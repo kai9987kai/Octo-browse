@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "exit_code": 0,
+    "seconds": 6.1
+  },
+  {
+    "command": [
+      "tests/live_ui_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 6.1
+  },
+  {
+    "command": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "exit_code": 0,
+    "seconds": 8.3
+  }
+]

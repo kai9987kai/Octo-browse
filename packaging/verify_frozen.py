@@ -1,0 +1,103 @@
+"""Check trusted local PyInstaller builds against the application source tree.
+
+Use the build interpreter. Read code objects for equality without executing
+frozen application code. Never use marshal to inspect an untrusted download.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import marshal
+import sys
+from pathlib import Path
+from types import CodeType
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ("octobrowse", "octobrowse_ui")
+DEFERRED = ("openai", "gtts", "speech_recognition", "requests", "cryptography.fernet", "keyring")
+PROFILE_FILES = {".env", "octobrowse_settings.json", "settings.json", "library.sqlite", "history.sqlite",
+                 "saved-pages.sqlite"}
+
+
+def project_inputs() -> tuple[dict[str, Path], dict[str, Path]]:
+    sources = {"main": ROOT / "main.py"}
+    for package in PACKAGES:
+        for path in sorted((ROOT / package).rglob("*.py")):
+            relative = path.relative_to(ROOT).with_suffix("")
+            module = ".".join(relative.parts).removesuffix(".__init__")
+            sources[module] = path
+    assets = {
+        path.relative_to(ROOT).as_posix(): path
+        for folder in ("assets", "examples/mv3_hello")
+        for path in sorted((ROOT / folder).rglob("*"))
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+    return sources, assets
+
+
+def check_source(path: Path, frozen: CodeType) -> bool:
+    # PyInstaller strips build-machine prefixes from co_filename. Compile
+    # with the exact filename it selected, including for nested functions.
+    if not isinstance(frozen, CodeType):
+        return False
+    return compile(path.read_bytes(), frozen.co_filename, "exec", dont_inherit=True, optimize=0) == frozen
+
+
+def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Path], *, standalone: bool) -> None:
+    from PyInstaller.archive.readers import CArchiveReader
+
+    archive = CArchiveReader(str(executable))
+    embedded = next(name for name in archive.toc if name.endswith(".pyz"))
+    modules = archive.open_embedded_archive(embedded)
+    files = {name.replace("\\", "/"): name for name in archive.toc}
+    internal = executable.parent / "_internal"
+    payload = set(files)
+    if not standalone:
+        payload.update(path.relative_to(internal).as_posix() for path in internal.rglob("*") if path.is_file())
+    errors = []
+    for name in payload:
+        if name.rsplit("/", 1)[-1].lower() in PROFILE_FILES:
+            errors.append(f"unexpected profile file {name}")
+    for name in DEFERRED:
+        if name not in modules.toc:
+            errors.append(f"missing optional module {name}")
+    for name, path in sources.items():
+        if name == "main":
+            code = marshal.loads(archive.extract(name))
+        elif name in modules.toc:
+            code = modules.extract(name)
+        else:
+            errors.append(f"missing {name}")
+            continue
+        if not check_source(path, code):
+            errors.append(f"code differs from {path.relative_to(ROOT)}")
+    for name, path in assets.items():
+        if name not in payload:
+            errors.append(f"missing {name}")
+            continue
+        data = archive.extract(files[name]) if standalone else (internal / name).read_bytes()
+        if path.read_bytes() != data:
+            errors.append(f"asset differs from {name}")
+    if errors:
+        raise ValueError(f"{executable.name} failed verification. " + ", ".join(sorted(errors)))
+
+
+def main() -> None:
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: verify_frozen.py <onedir executable> <portable executable>")
+    sources, assets = project_inputs()
+    check_build(Path(sys.argv[1]), sources, assets, standalone=False)
+    check_build(Path(sys.argv[2]), sources, assets, standalone=True)
+    hashes = {
+        path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (*sources.values(), *assets.values())
+    }
+    print(json.dumps({
+        "python_sources": len(sources), "assets": len(assets), "deferred_imports": DEFERRED,
+        "application_input_sha256": hashes,
+    }, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

@@ -49,9 +49,7 @@ $item = Get-Item -LiteralPath $setup
 if ($item.LastWriteTime -lt $buildStarted) {
     throw "Installer timestamp predates this build; refusing a stale artifact."
 }
-if (-not $item.VersionInfo.ProductVersion.StartsWith($Version)) {
-    throw "Installer ProductVersion '$($item.VersionInfo.ProductVersion)' does not match $Version."
-}
+Assert-OctoEmbeddedVersion -Item $item -Version $Version
 
 [pscustomobject]@{
     Version = $Version

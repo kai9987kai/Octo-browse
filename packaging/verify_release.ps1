@@ -27,9 +27,14 @@ if (-not (Test-Path -LiteralPath $installerExe -PathType Leaf)) {
     throw "Installer not found: $installerExe"
 }
 $installerItem = Get-Item -LiteralPath $installerExe
-if (-not $installerItem.VersionInfo.ProductVersion.StartsWith($Version)) {
-    throw "Installer ProductVersion '$($installerItem.VersionInfo.ProductVersion)' does not match $Version."
+Assert-OctoEmbeddedVersion -Item $installerItem -Version $Version
+
+$parity = & $Python (Join-Path $PSScriptRoot "verify_frozen.py") $onedirExe $portableExe
+if ($LASTEXITCODE -ne 0) {
+    throw "Frozen application code or assets differ from the source tree."
 }
+$parity = $parity | ConvertFrom-Json
+Write-Host "Both builds match $($parity.python_sources) application sources and $($parity.assets) assets."
 
 foreach ($requiredName in @("QtWebEngineProcess.exe", "qtwebengine_resources.pak", "icudtl.dat", "qt.conf")) {
     if (-not (Get-ChildItem -LiteralPath $onedirRoot -Recurse -File -Filter $requiredName | Select-Object -First 1)) {
@@ -78,16 +83,31 @@ foreach ($module in @(
     "octobrowse.frecency",
     "octobrowse.library_index",
     "octobrowse.local_summary",
+    "octobrowse.offline_reader",
     "octobrowse.optional_deps",
+    "octobrowse.page_changes",
     "octobrowse.public_suffix",
     "octobrowse.quote_anchor",
     "octobrowse.readability",
     "octobrowse.research",
+    "octobrowse.saved_pages",
     "octobrowse.session",
     "octobrowse.snapshots",
     "octobrowse.urls",
     "octobrowse.version",
-    "octobrowse.workspaces"
+    "octobrowse.workspace_review",
+    "octobrowse.workspaces",
+    "octobrowse_ui.chrome",
+    "octobrowse_ui.dashboard",
+    "octobrowse_ui.find",
+    "octobrowse_ui.icons",
+    "octobrowse_ui.library",
+    "octobrowse_ui.reader_export",
+    "octobrowse_ui.saved",
+    "octobrowse_ui.tabs",
+    "octobrowse_ui.verification",
+    "octobrowse_ui.widgets",
+    "octobrowse_ui.workspaces"
 )) {
     if (($archiveListing -join "`n") -notmatch [regex]::Escape($module)) {
         throw "Frozen archive is missing application module: $module"
@@ -100,24 +120,36 @@ if (($portableListing -join "`n") -notmatch 'examples[/\\]mv3_hello[/\\]manifest
     throw "Standalone payload is missing the bundled MV3 inspector sample."
 }
 
+foreach ($name in @("octobrowse.png", "tab-close.svg", "chevron-down.svg")) {
+    $pattern = 'assets[/\\]' + [regex]::Escape($name)
+    if (-not (Get-ChildItem -LiteralPath $onedirRoot -Recurse -File -Filter $name |
+        Where-Object { $_.Directory.Name -eq "assets" } | Select-Object -First 1)) {
+        throw "Onedir payload is missing $name."
+    }
+    if (-not ($portableListing -match $pattern)) {
+        throw "Standalone payload is missing $name."
+    }
+}
+
 function Invoke-SmokeTest {
     param(
         [Parameter(Mandatory = $true)][string]$Executable,
+        [ValidateSet("--smoke-test", "--workflow-smoke")][string]$Mode = "--smoke-test",
         [ValidateRange(1, 10)][int]$Attempts = 1,
         [ValidateRange(30, 300)][int]$TimeoutSeconds = 90
     )
 
     foreach ($attempt in 1..$Attempts) {
-        $process = Start-Process -FilePath $Executable -ArgumentList "--smoke-test" `
+        $process = Start-Process -FilePath $Executable -ArgumentList $Mode `
             -WindowStyle Hidden -PassThru
         if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
             $process.Kill()
-            throw "Smoke test attempt $attempt timed out after $TimeoutSeconds seconds: $Executable"
+            throw "$Mode attempt $attempt timed out after $TimeoutSeconds seconds: $Executable"
         }
         if ($process.ExitCode -ne 0) {
-            throw "Smoke test attempt $attempt failed with exit code $($process.ExitCode): $Executable"
+            throw "$Mode attempt $attempt failed with exit code $($process.ExitCode): $Executable"
         }
-        Write-Host "Smoke test attempt $attempt/$Attempts passed: $Executable"
+        Write-Host "$Mode attempt $attempt/$Attempts passed: $Executable"
     }
 }
 
@@ -125,6 +157,8 @@ if (-not $SkipSmokeTests) {
     Invoke-SmokeTest -Executable $onedirExe -Attempts 3
     # Onefile extraction is slower under Windows x64 emulation on ARM64.
     Invoke-SmokeTest -Executable $portableExe -TimeoutSeconds 180
+    Invoke-SmokeTest -Executable $onedirExe -Mode "--workflow-smoke"
+    Invoke-SmokeTest -Executable $portableExe -Mode "--workflow-smoke" -TimeoutSeconds 180
 }
 
 $artifacts = @($portableItem, $installerItem)
@@ -138,8 +172,8 @@ foreach ($artifact in $artifacts) {
         file = $artifact.Name
         bytes = $artifact.Length
         sha256 = $hash
-        file_version = $artifact.VersionInfo.FileVersion
-        product_version = $artifact.VersionInfo.ProductVersion
+        file_version = $artifact.VersionInfo.FileVersion.Trim()
+        product_version = $artifact.VersionInfo.ProductVersion.Trim()
         authenticode = [string]$signature.Status
     }
 }
@@ -154,11 +188,15 @@ $manifest = [ordered]@{
     python = (& $Python --version 2>&1 | Out-String).Trim()
     architecture = $architecture
     generated_utc = [DateTime]::UtcNow.ToString("o")
+    application_inputs = $parity
     validation = [ordered]@{
         embedded_versions = "passed"
         qt_resources = "passed"
         python_archives = "passed"
+        compiled_code_and_assets = "passed"
+        browser_assets = "passed"
         startup_smoke_tests = if ($SkipSmokeTests) { "skipped" } else { "passed" }
+        offline_workflow_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
     }
     onedir = [ordered]@{
         files = $onedirFiles.Count

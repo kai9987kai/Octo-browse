@@ -1,0 +1,87 @@
+[
+  {
+    "label": "stable-live-ui",
+    "command": [
+      "tests/live_ui_smoke.py"
+    ],
+    "env": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu",
+      "QT_QUICK_BACKEND": "software"
+    },
+    "exit_code": 0,
+    "seconds": 6.6
+  },
+  {
+    "label": "stable-live-workflows",
+    "command": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "env": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu",
+      "QT_QUICK_BACKEND": "software"
+    },
+    "exit_code": 0,
+    "seconds": 10.0
+  },
+  {
+    "label": "stable-main-probe",
+    "command": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "env": {
+      "QT_SCALE_FACTOR": "0.666667"
+    },
+    "exit_code": 0,
+    "seconds": 3.6
+  },
+  {
+    "label": "stable-alpha",
+    "command": [
+      "alpha.py",
+      "--smoke-test"
+    ],
+    "env": {
+      "QT_SCALE_FACTOR": "0.666667"
+    },
+    "exit_code": 0,
+    "seconds": 4.9
+  },
+  {
+    "label": "stable-main",
+    "command": [
+      "main.py",
+      "--smoke-test"
+    ],
+    "env": {
+      "QT_SCALE_FACTOR": "0.666667"
+    },
+    "exit_code": 0,
+    "seconds": 5.2
+  },
+  {
+    "label": "stable-recovery",
+    "command": [
+      "tests/live_workflow_smoke.py",
+      "--damaged-cache"
+    ],
+    "env": {
+      "QT_SCALE_FACTOR": "0.666667"
+    },
+    "exit_code": 0,
+    "seconds": 10.3
+  },
+  {
+    "label": "stable-native",
+    "command": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "env": {
+      "QT_SCALE_FACTOR": "0.666667"
+    },
+    "exit_code": 0,
+    "seconds": 9.2
+  }
+]

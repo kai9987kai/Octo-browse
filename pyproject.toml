@@ -14,8 +14,8 @@ dynamic = ["version", "dependencies"]
 Homepage = "https://github.com/kai9987kai/Octo-browse"
 
 [tool.setuptools]
-# Only the UI-independent helper package is importable as a library; main.py is
-# the application entry point and is deliberately not packaged.
+# The wheel exposes the UI-independent helper package. The desktop releases
+# bundle main.py and octobrowse_ui alongside it.
 packages = ["octobrowse"]
 
 [tool.setuptools.dynamic]
@@ -47,7 +47,7 @@ select = ["E", "F", "W", "B", "UP"]
 
 
 [tool.coverage.run]
-source = ["main", "octobrowse"]
+source = ["main", "octobrowse", "octobrowse_ui"]
 branch = false
 
 [tool.coverage.report]
@@ -59,9 +59,9 @@ exclude_lines = [
     "raise NotImplementedError",
     "if __name__ == .__main__.:",
 ]
-# RATCHET. Measured at 37% total / 89% for octobrowse when this gate landed.
-# Raise these as coverage improves; never lower them to make a build pass.
-fail_under = 35
+# Unit tests measured 57% overall, 94% for octobrowse and 88% for octobrowse_ui
+# on both local Windows runtimes. CI also enforces each package separately.
+fail_under = 50
 
 [tool.mypy]
 python_version = "3.10"

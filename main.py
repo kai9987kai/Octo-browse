@@ -50,6 +50,7 @@ from octobrowse.blockstats import BlockStats
 from octobrowse.evidence import capture_quote_anchor, check_quotes, same_source_url
 from octobrowse.library_index import LibraryIndex
 from octobrowse.local_summary import LocalSummary, summarize
+from octobrowse.page_changes import source_quotes
 from octobrowse.quote_anchor import QuoteAnchor
 from octobrowse import optional_deps
 from octobrowse.research import (
@@ -65,6 +66,7 @@ from octobrowse.readability import (
     normalize_readable_page,
 )
 from octobrowse.session import make_session_snapshot, normalize_session_snapshot
+from octobrowse.saved_pages import SavedPage, SavedPages, prepare_copy, source_key
 from octobrowse.snapshots import (
     SnapshotVerification,
     snapshot_filename,
@@ -78,6 +80,15 @@ from octobrowse.urls import (
 )
 from octobrowse.version import __version__
 from octobrowse.workspaces import make_workspace, normalize_workspaces, workspace_to_markdown
+from octobrowse_ui import chrome
+from octobrowse_ui.dashboard import Dashboard, render_dashboard
+from octobrowse_ui.find import PageFindBar
+from octobrowse_ui.icons import icon
+from octobrowse_ui.library import LibrarySearchDialog
+from octobrowse_ui.saved import STORAGE_ERRORS, ReviewPageDialog, SavedPagesDialog
+from octobrowse_ui.tabs import TabSwitcher
+from octobrowse_ui.widgets import SearchField, ToolDialog, WorkspaceRail
+from octobrowse_ui.workspaces import WorkspaceDialog
 
 try:
     import keyring
@@ -143,10 +154,10 @@ from PyQt6.QtWidgets import (
     QSizePolicy,
     QSpinBox,
     QSplitter,
-    QStyle,
     QTabWidget,
     QTextEdit,
     QToolBar,
+    QToolButton,
     QVBoxLayout,
     QWidget,
     QCalendarWidget,
@@ -270,6 +281,7 @@ class BrowserSettings:
     tab_hibernation_enabled: bool = True
     hibernation_minutes: int = 15
     python_automation_enabled: bool = False
+    compact_rail: bool = False
 
 
 @dataclass
@@ -374,6 +386,7 @@ class SettingsStore:
             news_api_key=news_key,
             theme=str(data.get("theme") or "default"),
             custom_theme=data.get("custom_theme") or None,
+            compact_rail=data.get("compact_rail") is True,
             ad_block_enabled=bool(data.get("ad_block_enabled", False)),
             user_agent=user_agent,
             search_engine=str(data.get("search_engine") or DEFAULT_SEARCH_ENGINE).lower(),
@@ -442,6 +455,7 @@ class SettingsStore:
             "news_api_key": news_fallback,
             "theme": settings.theme,
             "custom_theme": settings.custom_theme,
+            "compact_rail": settings.compact_rail,
             "ad_block_enabled": settings.ad_block_enabled,
             "user_agent": settings.user_agent,
             "search_engine": settings.search_engine,
@@ -720,6 +734,14 @@ class HistoryDatabase:
 # Everything else - javascript:, data:, vbscript:, blob: - is neutralized so a
 # crafted bookmark/history/title cannot run script in the internal origin.
 SAFE_LINK_SCHEMES = {"http", "https", "file", "ftp", "mailto", "octo"}
+
+
+def research_url(url: QUrl) -> str:
+    """Keep escaped spaces in source paths instead of treating them as separators."""
+    value = url.toString()
+    if any(char.isspace() for char in value):
+        return url.toString(QUrl.ComponentFormattingOption.FullyEncoded)
+    return value
 
 
 def safe_link_href(url: str) -> str:
@@ -1325,10 +1347,29 @@ class OctoWebPage(QWebEnginePage):
                 if isinstance(parent_view, QWebEngineView)
                 else ""
             )
-            if can_dispatch_octo_command(
+            if internal_page and parent_view.property("generated_page") and can_dispatch_octo_command(
                 url.toString(), internal_page, self.url().toString()
             ):
-                self.browser_window.handle_octo_command(url.toString())
+                # Qt reports rejecting a command navigation as a failed page
+                # load. Keep the generated document and dispatch outside the
+                # navigation callback, where opening a modal is safe.
+                parent_view.setProperty("internal_command", True)
+                command = url.toString()
+
+                def dispatch() -> None:
+                    try:
+                        if (
+                            not self.browser_window.shutting_down
+                            and self.browser_window.current_browser() is parent_view
+                            and parent_view.property("generated_page")
+                            and parent_view.property("internal_page") == internal_page
+                            and is_trusted_internal_url(self.url().toString())
+                        ):
+                            self.browser_window.handle_octo_command(command)
+                    except RuntimeError:
+                        return  # the view closed before dispatch
+
+                QTimer.singleShot(0, dispatch)
             else:
                 self.browser_window.set_status("Blocked an untrusted page from invoking an Octo command")
             return False
@@ -1435,6 +1476,7 @@ class SettingsDialog(QDialog):
             news_api_key=self.news_key_edit.text().strip(),
             theme=current.theme,
             custom_theme=current.custom_theme,
+            compact_rail=current.compact_rail,
             ad_block_enabled=current.ad_block_enabled,
             user_agent=self.user_agent_edit.text().strip(),
             search_engine=str(self.search_engine_combo.currentData() or DEFAULT_SEARCH_ENGINE),
@@ -1448,28 +1490,24 @@ class SettingsDialog(QDialog):
         )
 
 
-class CommandPalette(QDialog):
+class CommandPalette(ToolDialog):
     def __init__(self, parent: "OctoBrowse") -> None:
-        super().__init__(parent)
+        super().__init__(parent, "Command Palette", 620, 480)
         self.browser = parent
         self.commands = parent.available_commands()
-        self.setWindowTitle("Command Palette")
-        self.setModal(True)
-        self.resize(560, 420)
 
         layout = QVBoxLayout(self)
         title = QLabel("Run a command")
         title.setObjectName("PaletteTitle")
         layout.addWidget(title)
 
-        self.search = QLineEdit()
-        self.search.setPlaceholderText("Type an action, tool, panel, or setting...")
+        self.results = QListWidget()
+        self.search = SearchField(self.results, "Type an action, tool, panel or setting…")
         self.search.textChanged.connect(self.filter_commands)
         self.search.returnPressed.connect(self.run_selected)
         layout.addWidget(self.search)
 
-        self.results = QListWidget()
-        self.results.itemDoubleClicked.connect(lambda _item: self.run_selected())
+        self.results.itemActivated.connect(lambda _item: self.run_selected())
         layout.addWidget(self.results)
 
         self.filter_commands("")
@@ -1494,86 +1532,6 @@ class CommandPalette(QDialog):
         index = item.data(Qt.ItemDataRole.UserRole)
         self.accept()
         self.commands[index].handler()
-
-
-class LibrarySearchDialog(QDialog):
-    def __init__(self, parent: "OctoBrowse") -> None:
-        super().__init__(parent)
-        self.browser = parent
-        indexed_count = parent.rebuild_library_index()
-        self.setWindowTitle("Library Search")
-        self.setModal(True)
-        self.resize(700, 500)
-
-        layout = QVBoxLayout(self)
-        title = QLabel("Search everything")
-        title.setObjectName("PaletteTitle")
-        layout.addWidget(title)
-        search_mode = "FTS5 indexed search" if parent.library_index.fts_enabled else "indexed fallback search"
-        self.index_status = QLabel(f"{indexed_count} items · {search_mode}")
-        self.index_status.setObjectName("LibraryIndexStatus")
-        layout.addWidget(self.index_status)
-
-        self.search = QLineEdit()
-        self.search.setPlaceholderText(
-            "Search tabs, history, bookmarks, reading list, notes, tasks, and workspaces..."
-        )
-        self.search.textChanged.connect(self.filter_entries)
-        self.search.returnPressed.connect(self.open_selected)
-        layout.addWidget(self.search)
-
-        self.results = QListWidget()
-        self.results.itemDoubleClicked.connect(lambda _item: self.open_selected())
-        layout.addWidget(self.results)
-
-        self.filter_entries("")
-        self.search.setFocus()
-
-    def filter_entries(self, query: str) -> None:
-        self.results.clear()
-        for result in self.browser.library_index.search(query, limit=60):
-            entry = {
-                "kind": result.kind,
-                "title": result.title,
-                "url": result.url,
-                "snippet": result.snippet,
-                "source_id": result.source_id,
-            }
-            item = QListWidgetItem(self.format_entry(entry))
-            tooltip_parts = [part for part in (entry.get("url"), entry.get("snippet")) if part]
-            if tooltip_parts:
-                item.setToolTip("\n\n".join(tooltip_parts))
-            item.setData(Qt.ItemDataRole.UserRole, entry)
-            self.results.addItem(item)
-        if self.results.count():
-            self.results.setCurrentRow(0)
-        self.index_status.setText(
-            f"{self.results.count()} result{'s' if self.results.count() != 1 else ''} · "
-            f"{'FTS5' if self.browser.library_index.fts_enabled else 'fallback'} index"
-        )
-
-    def format_entry(self, entry: dict[str, Any]) -> str:
-        title = str(entry.get("title") or entry.get("url") or "Untitled").replace("\n", " ").strip()
-        snippet = str(entry.get("snippet") or "").replace("\n", " ").strip()
-        if len(title) > 96:
-            title = f"{title[:93]}..."
-        if snippet and snippet != title:
-            if len(snippet) > 150:
-                snippet = f"{snippet[:147]}..."
-            return f"{str(entry['kind']).upper()}  ·  {title}\n{snippet}"
-        return f"{str(entry['kind']).upper()}  ·  {title}"
-
-    def open_selected(self) -> None:
-        item = self.results.currentItem()
-        if not item:
-            return
-        entry = item.data(Qt.ItemDataRole.UserRole)
-        if not isinstance(entry, dict):
-            return
-        self.accept()
-        self.browser.open_library_entry(
-            self.browser.library_entry_for_result(entry)
-        )
 
 
 class OctoBrowse(QMainWindow):
@@ -1616,7 +1574,13 @@ class OctoBrowse(QMainWindow):
         # every title change scanned up to MAX_HISTORY_ITEMS rows, one PyQt
         # round-trip each, to find the row it already knew the key for.
         self._history_items: dict[str, QListWidgetItem] = {}
-        self.library_index = LibraryIndex(self.store.directory / "library.sqlite")
+        try:
+            self.library_index = LibraryIndex(self.store.directory / "library.sqlite")
+        except sqlite3.Error:
+            # A damaged or unavailable derived cache must not block startup.
+            # Leave the file untouched and build a session-only index instead.
+            self.library_index = LibraryIndex()
+        self.saved_pages = SavedPages(self.store.directory / "saved-pages.sqlite")
         self._library_routes: dict[str, dict[str, Any]] = {}
 
         self.dark_mode = self.settings.theme == "dark"
@@ -1637,7 +1601,7 @@ class OctoBrowse(QMainWindow):
         self.snapshot_targets_in_progress: set[str] = set()
         self.ai_task_metadata: dict[str, dict[str, Any]] = {}
         self.downloads: list[dict[str, str]] = []
-        self.closed_tabs: list[dict[str, str]] = []
+        self.closed_tabs: list[dict[str, Any]] = []
         self.ephemeral_paths: set[Path] = set()
         self.private_profile: QWebEngineProfile | None = None
         self.private_request_interceptor: OctoRequestInterceptor | None = None
@@ -1691,12 +1655,23 @@ class OctoBrowse(QMainWindow):
 
         self.tabs = QTabWidget()
         self.tabs.setTabsClosable(True)
+        self.tabs.setElideMode(Qt.TextElideMode.ElideRight)
+        self.tabs.setIconSize(QSize(16, 16))
+        self.switch_tabs_button = QToolButton()
+        self.switch_tabs_button.setObjectName("SwitchTabs")
+        self.switch_tabs_button.setAccessibleName("Search and switch tabs")
+        self.switch_tabs_button.setToolTip("Switch tabs (Ctrl+Shift+A)")
+        self.switch_tabs_button.clicked.connect(self.open_tab_switcher)
+        self.tabs.setCornerWidget(self.switch_tabs_button)
         self.tabs.setMovable(True)
         self.tabs.tabCloseRequested.connect(self.close_tab)
         self.tabs.currentChanged.connect(self.on_tab_changed)
         self.tabs.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tabs.customContextMenuRequested.connect(self.show_context_menu)
         self._active_browser: QWebEngineView | None = None
+        self._tab_generation = 0
+        self._view_sequence = 0
+        self._dashboard_digest = ""
 
         self.notes_sidebar = QListWidget()
         self.notes_sidebar.setToolTip("Saved research notes")
@@ -1789,15 +1764,13 @@ class OctoBrowse(QMainWindow):
         self.toolbar.setMovable(False)
         self.toolbar.setObjectName("BrowserToolbar")
         self.toolbar.setIconSize(QSize(18, 18))
-        self.toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
         self.addToolBar(self.toolbar)
-
-        self._add_action("Tab", "New Tab (Ctrl+T)", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab"), "Ctrl+T", QStyle.StandardPixmap.SP_FileIcon)
-        self._add_action("Priv", "Open Private Tab (Ctrl+Shift+N)", self.open_private_tab, "Ctrl+Shift+N", QStyle.StandardPixmap.SP_DialogResetButton)
-        self._add_action("Back", "Back (Backspace)", self.navigate_back, icon=QStyle.StandardPixmap.SP_ArrowBack)
-        self._add_action("Fwd", "Forward", self.navigate_forward, icon=QStyle.StandardPixmap.SP_ArrowForward)
-        self._add_action("Reload", "Refresh (F5)", self.refresh_page, "F5", QStyle.StandardPixmap.SP_BrowserReload)
-        self._add_action("Home", "Open Homepage", self.go_home, icon=QStyle.StandardPixmap.SP_DirHomeIcon)
+        self._icon_actions: dict[QAction, str] = {}
+        self._add_action("Back", "Back (Alt+Left)", self.navigate_back, "Alt+Left", "back")
+        self._add_action("Forward", "Forward (Alt+Right)", self.navigate_forward, "Alt+Right", "forward")
+        self.reload_action = self._add_action("Reload", "Reload (F5)", self.refresh_page, "F5", "reload")
+        self._add_action("Home", "Open homepage", self.go_home, icon_name="home")
 
         self.security_badge = QPushButton("Octo")
         self.security_badge.setObjectName("SecurityBadge")
@@ -1809,7 +1782,8 @@ class OctoBrowse(QMainWindow):
         self.url_bar.setObjectName("AddressBar")
         self.url_bar.setPlaceholderText("Enter URL or search term... (Ctrl+L)")
         self.url_bar.returnPressed.connect(self.navigate_to_url)
-        self.url_bar.setMinimumWidth(300)
+        self.url_bar.setMinimumWidth(150)
+        self.url_bar.setAccessibleName("Address or search")
         self.url_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.url_suggestions_model = QStringListModel(self.address_suggestions(), self)
         self.url_completer = QCompleter(self.url_suggestions_model, self)
@@ -1819,40 +1793,30 @@ class OctoBrowse(QMainWindow):
         self.url_bar.setCompleter(self.url_completer)
         self.toolbar.addWidget(self.url_bar)
 
-        self.find_bar = QLineEdit()
-        self.find_bar.setObjectName("FindBar")
-        self.find_bar.setPlaceholderText("Find in page")
-        self.find_bar.returnPressed.connect(self.find_in_page)
-        self.find_bar.textChanged.connect(self.find_in_page)
-        self.find_bar.hide()
-        self.toolbar.addWidget(self.find_bar)
+        self._add_action("Bookmark", "Add bookmark (Ctrl+D)", self.add_bookmark, "Ctrl+D", "star")
+        self.shield_action = self._add_action("Shield", "Toggle ad blocking", self.toggle_ad_block, icon_name="shield")
+        self.shield_action.setCheckable(True)
+        self._add_action("Find", "Find in page (Ctrl+F)", self.toggle_find_bar, "Ctrl+F", "find")
+        self._add_action("Commands", "Command palette (Ctrl+K)", self.open_command_palette, "Ctrl+K", "command")
+        self.toolbar.addSeparator()
+        self._add_action("New tab", "New tab (Ctrl+T)", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab"), "Ctrl+T", "plus")
+        self._add_action("Private", "New private tab (Ctrl+Shift+N)", self.open_private_tab, "Ctrl+Shift+N", "private")
+        self._add_action("Settings", "Settings", self.open_settings, icon_name="settings")
 
-        self.find_count_label = QLabel("")
-        self.find_count_label.setObjectName("FindCount")
-        self.find_count_label.hide()
-        self.toolbar.addWidget(self.find_count_label)
-
-        self._add_action("Find", "Find in Page (Ctrl+F)", self.toggle_find_bar, "Ctrl+F", QStyle.StandardPixmap.SP_FileDialogContentsView)
-        self.find_previous_action = self._add_action(
-            "Prev", "Previous Find Match (Shift+F3)", self.find_previous, "Shift+F3"
-        )
-        self.find_next_action = self._add_action(
-            "Next", "Next Find Match (F3)", self.find_in_page, "F3"
-        )
-        self.find_navigation_actions = [
-            self.find_previous_action,
-            self.find_next_action,
-        ]
-        for action in self.find_navigation_actions:
-            action.setVisible(False)
-        self._add_action("Cmd", "Command Palette (Ctrl+K)", self.open_command_palette, "Ctrl+K", QStyle.StandardPixmap.SP_ComputerIcon)
+        self.addToolBarBreak()
+        self.find_toolbar = PageFindBar(self)
+        self.addToolBar(self.find_toolbar)
+        self.find_bar = self.find_toolbar.field
+        self.find_count_label = self.find_toolbar.count
+        self.find_previous_action = self.find_toolbar.previous
+        self.find_next_action = self.find_toolbar.next_match
+        self.find_navigation_actions = [self.find_previous_action, self.find_next_action]
 
         theme_menu = QMenu("Themes", self)
         self._add_menu_action(theme_menu, "Default", "Use the default theme", lambda: self.set_theme("default"))
         self._add_menu_action(theme_menu, "Dark", "Use the dark theme", lambda: self.set_theme("dark"))
         self._add_menu_action(theme_menu, "Blue", "Use the blue theme", lambda: self.set_theme("blue"))
         self._add_menu_action(theme_menu, "Custom", "Pick a custom window colour", lambda: self.set_theme("custom"))
-        self.toolbar.addAction(theme_menu.menuAction())
 
         panels_menu = QMenu("Panels", self)
         self._add_menu_action(
@@ -1869,7 +1833,6 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(panels_menu, "Reading List", "Show reading list", lambda: self.toggle_panel(self.reading_sidebar))
         self._add_menu_action(panels_menu, "Bookmarks", "Show bookmarks", self.toggle_bookmarks)
         self._add_menu_action(panels_menu, "Extensions", "Show extension lab", self.toggle_extensions)
-        self.toolbar.addAction(panels_menu.menuAction())
 
         tools_menu = QMenu("Tools", self)
         self._add_menu_action(tools_menu, "Privacy Report", "Show ad-block and privacy state", self.show_privacy_report)
@@ -1919,38 +1882,19 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(tools_menu, "Plugin Manager", "Manage trusted Python automation", self.open_plugin_manager)
         self._add_menu_action(tools_menu, "Run Extension", "Run trusted Python automation with reduced builtins", self.run_extension)
         self._add_menu_action(tools_menu, "Run Trusted Extension", "Run extension with full Python access", self.run_trusted_extension)
-        self.toolbar.addAction(tools_menu.menuAction())
-
-        self._add_action("Block", "Toggle Ad Block", self.toggle_ad_block, icon=QStyle.StandardPixmap.SP_MessageBoxWarning)
-        self._add_action("Mark", "Add Bookmark (Ctrl+D)", self.add_bookmark, "Ctrl+D", QStyle.StandardPixmap.SP_DialogSaveButton)
-        self._add_action("Settings", "Settings", self.open_settings, icon=QStyle.StandardPixmap.SP_FileDialogDetailedView)
-
-        self.progress_bar = QProgressBar()
-        self.progress_bar.setObjectName("LoadProgress")
-        self.progress_bar.hide()
-        self.toolbar.addWidget(self.progress_bar)
-
-        self.weather_widget = QLabel("Weather: Loading...")
-        self.weather_widget.setObjectName("WeatherBadge")
-        self.toolbar.addWidget(self.weather_widget)
-
         self.setup_menus()
+        for menu in (tools_menu, panels_menu, theme_menu):
+            self.menuBar().addMenu(menu)
         self.setup_workspace_rail()
         self.setup_status_bar()
         self.apply_browser_chrome_style()
 
     def _add_action(
-        self,
-        text: str,
-        tooltip: str,
-        handler: Any,
-        shortcut: str | None = None,
-        icon: QStyle.StandardPixmap | None = None,
+        self, text: str, tooltip: str, handler: Any, shortcut: str | None = None, icon_name: str = "",
     ) -> QAction:
         action = QAction(text, self)
         action.setToolTip(tooltip)
-        if icon is not None:
-            action.setIcon(self.style().standardIcon(icon))
+        self._icon_actions[action] = icon_name
         if shortcut:
             action.setShortcut(shortcut)
         action.triggered.connect(handler)
@@ -1975,7 +1919,7 @@ class OctoBrowse(QMainWindow):
         return action
 
     def setup_workspace_rail(self) -> None:
-        self.workspace_rail = QToolBar("Workspace")
+        self.workspace_rail = WorkspaceRail("Workspace")
         self.workspace_rail.setObjectName("WorkspaceRail")
         self.workspace_rail.setMovable(False)
         self.workspace_rail.setOrientation(Qt.Orientation.Vertical)
@@ -1983,46 +1927,68 @@ class OctoBrowse(QMainWindow):
         self.workspace_rail.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.addToolBar(Qt.ToolBarArea.LeftToolBarArea, self.workspace_rail)
 
-        self._add_rail_action("Home", "Open dashboard", self.open_dashboard, QStyle.StandardPixmap.SP_DirHomeIcon)
-        self._add_rail_action("Search", "Search tabs and saved collections", self.open_library_search, QStyle.StandardPixmap.SP_FileDialogContentsView)
-        self._add_rail_action("Spaces", "Open named research workspaces", self.open_workspace_manager, QStyle.StandardPixmap.SP_DirIcon)
-        self._add_rail_action(
-            "MV3 Audit",
-            "Inspect a Manifest V3 package without executing it",
-            self.open_extension_inspector,
-            QStyle.StandardPixmap.SP_ComputerIcon,
-        )
-        self._add_rail_action("Audit", "Show implemented feature checklist", self.open_feature_audit, QStyle.StandardPixmap.SP_DialogApplyButton)
+        self._rail_actions: dict[str, QAction] = {}
+        self._add_rail_action("Dashboard", "Open dashboard", self.open_dashboard, "dashboard")
+        self._add_rail_action("Library", "Search tabs and collections (Ctrl+Shift+F)", self.open_library_search, "library")
+        self._add_rail_action("Saved Pages", "Read and compare saved text (Ctrl+Shift+Y)", self.open_saved_pages, "saved")
+        self._add_rail_action("Workspaces", "Open research workspaces", self.open_workspace_manager, "workspaces")
         self.workspace_rail.addSeparator()
-        self._add_rail_action(
-            "Notes",
-            "Show saved research notes",
-            lambda: self.toggle_panel(self.notes_sidebar),
-            QStyle.StandardPixmap.SP_FileIcon,
-        )
-        self._add_rail_action("Tasks", "Show todo list", lambda: self.toggle_panel(self.todo_sidebar), QStyle.StandardPixmap.SP_DialogYesButton)
-        self._add_rail_action("History", "Show history", lambda: self.toggle_panel(self.history_sidebar), QStyle.StandardPixmap.SP_FileDialogDetailedView)
-        self._add_rail_action("News", "Show news", lambda: self.toggle_panel(self.news_sidebar), QStyle.StandardPixmap.SP_MessageBoxInformation)
-        self._add_rail_action("Downloads", "Show downloads", lambda: self.toggle_panel(self.downloads_sidebar), QStyle.StandardPixmap.SP_ArrowDown)
-        self._add_rail_action("Reading", "Show reading list", lambda: self.toggle_panel(self.reading_sidebar), QStyle.StandardPixmap.SP_FileDialogListView)
-        self._add_rail_action("Bookmarks", "Show bookmarks", self.toggle_bookmarks, QStyle.StandardPixmap.SP_DialogSaveButton)
-        self._add_rail_action("Extensions", "Show extension lab", self.toggle_extensions, QStyle.StandardPixmap.SP_ComputerIcon)
+        self._panel_actions: dict[QWidget, QAction] = {}
+        for title, name, panel in (
+            ("Notes", "notes", self.notes_sidebar),
+            ("Tasks", "tasks", self.todo_sidebar),
+            ("History", "history", self.history_sidebar),
+            ("Downloads", "downloads", self.downloads_sidebar),
+            ("Reading list", "reading", self.reading_sidebar),
+            ("Bookmarks", "bookmarks", self.bookmarks_sidebar),
+            ("Calendar", "calendar", self.calendar_sidebar),
+            ("News", "news", self.news_sidebar),
+            ("Extensions", "code", self.extension_tab),
+        ):
+            action = self._add_rail_action(
+                title, f"Show {title.lower()}", lambda _checked=False, target=panel: self.toggle_panel(target), name,
+            )
+            action.setCheckable(True)
+            self._panel_actions[panel] = action
+        self.workspace_rail.addSeparator()
+        self._add_rail_action("MV3 Audit", "Inspect an extension package", self.open_extension_inspector, "inspect")
+        self._add_rail_action("Feature Audit", "Review implemented features", self.open_feature_audit, "audit")
+        self._add_rail_action("Compact rail", "Toggle compact rail (Ctrl+Shift+B)", self.toggle_compact_rail, "rail")
+        for name in ("dashboard", "audit"):
+            self._rail_actions[name].setCheckable(True)
+        self._sync_rail_width()
 
-    def _add_rail_action(
-        self,
-        text: str,
-        tooltip: str,
-        handler: Any,
-        icon: QStyle.StandardPixmap | None = None,
-    ) -> QAction:
+    def _add_rail_action(self, text: str, tooltip: str, handler: Any, icon_name: str) -> QAction:
         action = QAction(text, self)
         action.setToolTip(tooltip)
         action.setStatusTip(tooltip)
-        if icon is not None:
-            action.setIcon(self.style().standardIcon(icon))
+        self._icon_actions[action] = icon_name
+        self._rail_actions[icon_name] = action
         action.triggered.connect(handler)
         self.workspace_rail.addAction(action)
         return action
+
+    def _sync_rail_width(self) -> None:
+        compact = self.settings.compact_rail
+        self.workspace_rail.setProperty("compact", compact)
+        self.workspace_rail.setToolButtonStyle(
+            Qt.ToolButtonStyle.ToolButtonIconOnly if compact else Qt.ToolButtonStyle.ToolButtonTextBesideIcon
+        )
+        self._rail_actions["rail"].setText("Expand rail" if compact else "Compact rail")
+
+    def toggle_compact_rail(self) -> None:
+        self.settings.compact_rail = not self.settings.compact_rail
+        self._sync_rail_width()
+        self.apply_browser_chrome_style()
+        self.save_settings()
+
+    def _sync_rail_selection(self) -> None:
+        browser = self.current_browser()
+        current = browser.property("internal_page") if browser else ""
+        self._rail_actions["dashboard"].setChecked(current == "dashboard")
+        self._rail_actions["audit"].setChecked(current == "features")
+        for panel, action in self._panel_actions.items():
+            action.setChecked(not panel.isHidden())
 
     def setup_menus(self) -> None:
         menu_bar = self.menuBar()
@@ -2030,10 +1996,12 @@ class OctoBrowse(QMainWindow):
         file_menu = menu_bar.addMenu("File")
         self._add_menu_action(file_menu, "New Tab", "Open a new tab", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab"))
         self._add_menu_action(file_menu, "Private Tab", "Open a private tab", self.open_private_tab)
+        self._add_menu_action(file_menu, "Close Tab", "Close the active tab", lambda: self.close_tab(self.tabs.currentIndex()), "Ctrl+W")
         self._add_menu_action(file_menu, "Dashboard", "Open the OctoBrowse dashboard", self.open_dashboard)
         self._add_menu_action(file_menu, "Restore Saved Tabs", "Open tabs from the last saved session", self.restore_saved_tabs)
         self._add_menu_action(file_menu, "Reopen Closed Tab", "Restore the most recently closed tab", self.reopen_closed_tab, "Ctrl+Shift+T")
         self._add_menu_action(file_menu, "Save Page HTML...", "Save the current page HTML without resources", self.save_page)
+        self._add_menu_action(file_menu, "Save Page Text…", "Review and save a searchable offline copy", self.save_page_text, "Ctrl+Alt+S")
         self._add_menu_action(
             file_menu,
             "Save Verified Offline Snapshot...",
@@ -2051,7 +2019,10 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(file_menu, "View Source", "View page source", self.view_page_source)
 
         view_menu = menu_bar.addMenu("View")
+        self._add_menu_action(view_menu, "Focus Address Bar", "Select the current address", self.focus_address, "Ctrl+L")
+        self._add_menu_action(view_menu, "Toggle Compact Rail", "Show or hide workspace labels", self.toggle_compact_rail, "Ctrl+Shift+B")
         self._add_menu_action(view_menu, "Command Palette", "Search commands", self.open_command_palette)
+        self._add_menu_action(view_menu, "Switch Tabs", "Search, pin, mute or reopen a tab", self.open_tab_switcher, "Ctrl+Shift+A")
         self._add_menu_action(view_menu, "Next Tab", "Switch to the next tab", self.next_tab, "Ctrl+Tab")
         self._add_menu_action(view_menu, "Previous Tab", "Switch to the previous tab", self.previous_tab, "Ctrl+Shift+Tab")
         for tab_number in range(1, 10):
@@ -2072,6 +2043,7 @@ class OctoBrowse(QMainWindow):
         data_menu = menu_bar.addMenu("Data")
         self._add_menu_action(data_menu, "Add Bookmark", "Bookmark current page", self.add_bookmark)
         self._add_menu_action(data_menu, "Add to Reading List", "Save current page for later", self.add_to_reading_list)
+        self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
         self._add_menu_action(data_menu, "Add Note", "Attach a note to the current page", self.add_note_for_page)
         self._add_menu_action(
             data_menu,
@@ -2117,169 +2089,34 @@ class OctoBrowse(QMainWindow):
 
     def setup_status_bar(self) -> None:
         self.status_state = QLabel("Ready")
+        self.status_state.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.status_privacy = QLabel()
         self.status_blocked = QLabel()
         self.status_zoom = QLabel()
+        self.progress_bar = QProgressBar()
+        self.progress_bar.setObjectName("LoadProgress")
+        self.progress_bar.setTextVisible(False)
+        self.weather_widget = QLabel("Weather: Loading..." if self.settings.weather_api_key else "Weather: set API key")
+        self.weather_widget.setObjectName("WeatherBadge")
+        self.weather_widget.setMaximumWidth(240)
         self.statusBar().addWidget(self.status_state, 1)
-        self.statusBar().addPermanentWidget(self.status_privacy)
-        self.statusBar().addPermanentWidget(self.status_blocked)
-        self.statusBar().addPermanentWidget(self.status_zoom)
+        self.statusBar().addWidget(self.progress_bar)
+        self.progress_bar.hide()
+        self.statusBar().addWidget(self.weather_widget)
+        for widget in (self.status_privacy, self.status_blocked, self.status_zoom):
+            self.statusBar().addPermanentWidget(widget)
+        for widget in (self.status_state, self.weather_widget, self.status_privacy, self.status_blocked, self.status_zoom):
+            widget.setTextFormat(Qt.TextFormat.PlainText)
         self.update_status_badges()
 
     def apply_browser_chrome_style(self) -> None:
-        if self.dark_mode:
-            base_bg = "#111827"
-            toolbar_bg = "#172033"
-            panel_bg = "#0f172a"
-            field_bg = "#1f2937"
-            text = "#f8fafc"
-            subtle = "#9ca3af"
-            border = "#334155"
-            accent = "#60a5fa"
-            tab_bg = "#1f2937"
-            selected_tab = "#0f172a"
-            find_bg = "#243145"
-        else:
-            base_bg = "#f8fafc"
-            toolbar_bg = "#f8fafc"
-            panel_bg = "#ffffff"
-            field_bg = "#ffffff"
-            text = "#0f172a"
-            subtle = "#536174"
-            border = "#cfd7e3"
-            accent = "#2563eb"
-            tab_bg = "#eef2f7"
-            selected_tab = "#ffffff"
-            find_bg = "#fffef3"
-
-        self.chrome_stylesheet = f"""
-            QMainWindow {{
-                background: {base_bg};
-                color: {text};
-            }}
-            QMenuBar, QMenu {{
-                background: {panel_bg};
-                color: {text};
-                border: 1px solid {border};
-            }}
-            QMenuBar::item:selected, QMenu::item:selected {{
-                background: {accent};
-                color: #ffffff;
-            }}
-            QToolBar#BrowserToolbar {{
-                spacing: 6px;
-                padding: 6px 8px;
-                border-bottom: 1px solid {border};
-                background: {toolbar_bg};
-            }}
-            QToolBar#BrowserToolbar QToolButton {{
-                min-height: 28px;
-                padding: 4px 7px;
-                border: 1px solid transparent;
-                border-radius: 7px;
-                color: {text};
-            }}
-            QToolBar#BrowserToolbar QToolButton:hover {{
-                border-color: {border};
-                background: {field_bg};
-            }}
-            QToolBar#WorkspaceRail {{
-                spacing: 3px;
-                padding: 8px 6px;
-                background: {panel_bg};
-                border-right: 1px solid {border};
-            }}
-            QToolBar#WorkspaceRail QToolButton {{
-                min-width: 98px;
-                max-width: 118px;
-                min-height: 30px;
-                padding: 3px 7px;
-                border: 1px solid transparent;
-                border-radius: 7px;
-                color: {text};
-                text-align: left;
-            }}
-            QToolBar#WorkspaceRail QToolButton:pressed {{
-                background: {accent};
-                color: #ffffff;
-            }}
-            QToolBar#WorkspaceRail QToolButton:hover {{
-                background: {base_bg};
-                border-color: {border};
-            }}
-            QLineEdit#AddressBar {{
-                min-width: 280px;
-                max-width: 760px;
-                padding: 7px 11px;
-                border: 1px solid {border};
-                border-radius: 8px;
-                background: {field_bg};
-                color: {text};
-                selection-background-color: {accent};
-            }}
-            QLineEdit#FindBar {{
-                max-width: 180px;
-                padding: 6px 9px;
-                border: 1px solid {border};
-                border-radius: 7px;
-                background: {find_bg};
-                color: {text};
-            }}
-            QProgressBar#LoadProgress {{
-                max-width: 110px;
-                max-height: 10px;
-                border: 1px solid {border};
-                border-radius: 5px;
-                background: {base_bg};
-            }}
-            QProgressBar#LoadProgress::chunk {{
-                border-radius: 5px;
-                background: {accent};
-            }}
-            QLabel#WeatherBadge, QPushButton#SecurityBadge, QLabel#FindCount {{
-                padding: 3px 8px;
-                border: 1px solid {border};
-                border-radius: 7px;
-                background: {field_bg};
-                color: {text};
-            }}
-            QTabWidget::pane {{
-                border-top: 1px solid {border};
-            }}
-            QTabBar::tab {{
-                min-width: 96px;
-                max-width: 220px;
-                padding: 7px 12px;
-                border: 1px solid {border};
-                border-bottom: none;
-                background: {tab_bg};
-                color: {text};
-            }}
-            QTabBar::tab:selected {{
-                background: {selected_tab};
-                color: {text};
-            }}
-            QListWidget, QTextEdit, QPlainTextEdit {{
-                border: 1px solid {border};
-                background: {panel_bg};
-                color: {text};
-                selection-background-color: {accent};
-            }}
-            QStatusBar {{
-                background: {panel_bg};
-                color: {subtle};
-                border-top: 1px solid {border};
-            }}
-            QLabel#PaletteTitle {{
-                font-size: 18px;
-                font-weight: 600;
-                color: {text};
-            }}
-            QLabel#LibraryIndexStatus {{
-                color: {subtle};
-                padding-bottom: 4px;
-            }}
-            """
+        self.colors = chrome.colors(self.dark_mode, self.settings.theme, self.settings.custom_theme)
+        self.chrome_stylesheet = chrome.stylesheet(self.colors, resource_path("assets/tab-close.svg").as_posix())
+        for action, name in self._icon_actions.items():
+            action.setIcon(icon(name, self.colors.subtle))
+        self.switch_tabs_button.setIcon(icon("switch", self.colors.text))
+        for index in range(self.tabs.count()):
+            self._update_tab_icon(self.tabs.widget(index))
         self.refresh_app_stylesheet()
 
     def refresh_app_stylesheet(self) -> None:
@@ -2298,6 +2135,12 @@ class OctoBrowse(QMainWindow):
         private = bool(browser and browser.property("private"))
         zoom = browser.zoomFactor() if browser else 1.0
         self.status_privacy.setText("Private tab" if private else "Standard tab")
+        badge_name = "PrivateBadge" if private else "StandardBadge"
+        if self.status_privacy.objectName() != badge_name:
+            self.status_privacy.setObjectName(badge_name)
+            self.status_privacy.style().polish(self.status_privacy)
+        self.shield_action.setChecked(self.ad_block_enabled)
+        self._sync_rail_selection()
         interceptor = self.request_interceptor_for_browser(browser)
         self.status_blocked.setText(
             f"Shield {'on' if self.ad_block_enabled else 'off'} | "
@@ -2309,9 +2152,12 @@ class OctoBrowse(QMainWindow):
     def available_commands(self) -> list[BrowserCommand]:
         return [
             BrowserCommand("Open dashboard", "workspace overview", self.open_dashboard),
+            BrowserCommand("Toggle compact rail", "icons labels sidebar Ctrl+Shift+B", self.toggle_compact_rail),
             BrowserCommand("Feature audit", "implemented checklist", self.open_feature_audit),
-            BrowserCommand("Library search", "tabs history bookmarks notes tasks", self.open_library_search),
-            BrowserCommand("Research workspaces", "named tab sets save restore export", self.open_workspace_manager),
+            BrowserCommand("Library search", "tabs history bookmarks notes tasks saved pages Ctrl+Shift+F", self.open_library_search),
+            BrowserCommand("Save page text", "offline searchable readable copy Ctrl+Alt+S", self.save_page_text),
+            BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
+            BrowserCommand("Research workspaces", "named tab sets save restore export HTML offline reader quote review", self.open_workspace_manager),
             BrowserCommand("Save tabs as workspace", "capture current research session", self.save_current_workspace),
             BrowserCommand("Restore saved tabs", "last session", self.restore_saved_tabs),
             BrowserCommand("New tab", "Ctrl+T", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab")),
@@ -2338,6 +2184,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Copy markdown link", "title and URL", self.copy_markdown_link),
             BrowserCommand("Site info", "scheme host privacy zoom", self.show_site_info),
             BrowserCommand("Tab overview", "current tabs", self.open_tab_overview),
+            BrowserCommand("Switch tabs", "search tabs duplicates pinned muted recently closed Ctrl+Shift+A", self.open_tab_switcher),
             BrowserCommand("Browser identity", "user agent navigator brands", self.open_browser_identity_page),
             BrowserCommand("Test browser identity online", "what browser site", self.open_browser_identity_test),
             BrowserCommand(
@@ -2388,10 +2235,14 @@ class OctoBrowse(QMainWindow):
         ]
 
     def open_command_palette(self) -> None:
-        CommandPalette(self).exec()
+        dialog = CommandPalette(self)
+        dialog.exec()
+        dialog.deleteLater()
 
     def open_library_search(self) -> None:
-        LibrarySearchDialog(self).exec()
+        dialog = LibrarySearchDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
 
     def rebuild_library_index(self) -> int:
         """Atomically refresh searchable browser metadata without private tabs."""
@@ -2409,7 +2260,12 @@ class OctoBrowse(QMainWindow):
                     "source_id": route_id,
                 }
             )
-        count = self.library_index.rebuild(records=records)
+        try:
+            count = self.library_index.rebuild(records=records)
+        except sqlite3.Error:
+            self.library_index.close()
+            self.library_index = LibraryIndex()
+            count = self.library_index.rebuild(records=records)
         self._library_routes = routes
         return count
 
@@ -2423,6 +2279,7 @@ class OctoBrowse(QMainWindow):
             "octo:features",
             "octo:identity",
             "octo:tabs",
+            "octo:switch",
             "octo:downloads",
             "octo:reading",
             "octo:history",
@@ -2430,6 +2287,9 @@ class OctoBrowse(QMainWindow):
             "octo:todos",
             "octo:notes",
             "octo:library",
+            "octo:saved",
+            "octo:commands",
+            "octo:privacy",
             "octo:workspaces",
             "octo:permissions",
             "octo:extensions",
@@ -2467,6 +2327,7 @@ class OctoBrowse(QMainWindow):
     def _rebuild_address_suggestions(self) -> None:
         if hasattr(self, "url_suggestions_model"):
             self.url_suggestions_model.setStringList(self.address_suggestions())
+            self.refresh_current_dashboard()
 
     def apply_address_suggestion(self, text: str) -> None:
         # Flush any queued rebuild so an accepted suggestion acts on current
@@ -2498,9 +2359,10 @@ class OctoBrowse(QMainWindow):
                     "title": self.tabs.tabText(index),
                     "url": url,
                     "tab_index": index,
+                    "view_id": widget.property("view_id"),
                 }
             )
-        for entry in reversed(self.history[-120:]):
+        for entry in reversed(self.history[-MAX_HISTORY_ITEMS:]):
             entries.append({"kind": "History", "title": entry.get("title") or entry["url"], "url": entry["url"]})
         for url in self.bookmarks:
             entries.append({"kind": "Bookmark", "title": url, "url": url})
@@ -2543,11 +2405,27 @@ class OctoBrowse(QMainWindow):
         return entries
 
     def open_library_entry(self, entry: dict[str, Any]) -> None:
+        if entry.get("copy_id"):
+            self.open_saved_pages(copy_id=int(entry["copy_id"]), query=str(entry.get("query", "")))
+            return
         if entry.get("note_id"):
             self.open_research_note(str(entry["note_id"]))
             return
         if "tab_index" in entry:
-            self.tabs.setCurrentIndex(int(entry["tab_index"]))
+            # The selected tab may have moved, navigated or closed while a
+            # result was visible. Never activate a replacement at its index.
+            if entry.get("view_id") is None:
+                self.tabs.setCurrentIndex(int(entry["tab_index"]))
+                return
+            for i in range(self.tabs.count()):
+                view = self.tabs.widget(i)
+                if (
+                    view.property("view_id") == entry["view_id"] and not view.property("private")
+                    and view.url().toString() == entry["url"]
+                ):
+                    self.tabs.setCurrentWidget(view)
+                    return
+            self.set_status("The matching tab changed or closed. Refresh Library Search.")
             return
         if entry.get("workspace_id"):
             workspace = self.workspace_by_id(str(entry["workspace_id"]))
@@ -2576,7 +2454,7 @@ class OctoBrowse(QMainWindow):
                 continue
             if widget.property("ephemeral_path"):
                 continue
-            url = widget.url().toString()
+            url = research_url(widget.url())
             if self.is_internal_url(url):
                 continue
             if widget is current:
@@ -2704,94 +2582,9 @@ class OctoBrowse(QMainWindow):
             QMessageBox.critical(self, "Export Research Pack", str(exc))
 
     def open_workspace_manager(self) -> None:
-        dialog = QDialog(self)
-        dialog.setWindowTitle("Research Workspaces")
-        dialog.resize(700, 460)
-        layout = QVBoxLayout(dialog)
-        layout.addWidget(
-            QLabel(
-                "Named workspaces preserve tab order and pinned state. "
-                "Private tabs are deliberately excluded."
-            )
-        )
-        workspace_list = QListWidget()
-        layout.addWidget(workspace_list)
-
-        def refresh() -> None:
-            workspace_list.clear()
-            for workspace in sorted(
-                self.workspaces, key=lambda item: float(item.get("updated_at", 0)), reverse=True
-            ):
-                stamp = time.strftime(
-                    "%Y-%m-%d %H:%M", time.localtime(float(workspace.get("updated_at", 0)))
-                )
-                item = QListWidgetItem(
-                    f"{workspace['name']}  ·  {len(workspace['tabs'])} tabs  ·  {stamp}"
-                )
-                item.setData(Qt.ItemDataRole.UserRole, workspace["id"])
-                workspace_list.addItem(item)
-            if not workspace_list.count():
-                workspace_list.addItem("No saved workspaces yet.")
-
-        def selected() -> dict[str, Any] | None:
-            item = workspace_list.currentItem()
-            identifier = item.data(Qt.ItemDataRole.UserRole) if item else None
-            return self.workspace_by_id(str(identifier)) if identifier else None
-
-        def open_selected(replace: bool = False) -> None:
-            workspace = selected()
-            if workspace is not None:
-                self.restore_workspace(workspace, replace=replace)
-
-        def delete_selected() -> None:
-            workspace = selected()
-            if workspace is None:
-                return
-            answer = QMessageBox.question(
-                dialog,
-                "Delete Workspace",
-                f"Delete '{workspace['name']}'?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                QMessageBox.StandardButton.No,
-            )
-            if answer == QMessageBox.StandardButton.Yes:
-                self.workspaces = [item for item in self.workspaces if item["id"] != workspace["id"]]
-                self.save_settings()
-                refresh()
-
-        buttons = QHBoxLayout()
-        save_button = QPushButton("Save Current Tabs")
-        open_button = QPushButton("Open Alongside")
-        replace_button = QPushButton("Replace Ordinary Tabs")
-        export_button = QPushButton("Export Markdown")
-        research_button = QPushButton("Export Research Pack")
-        delete_button = QPushButton("Delete")
-        close_button = QPushButton("Close")
-        save_button.clicked.connect(lambda: (self.save_current_workspace(), refresh()))
-        open_button.clicked.connect(lambda: open_selected(False))
-        replace_button.clicked.connect(lambda: open_selected(True))
-        export_button.clicked.connect(lambda: self.export_workspace(selected()) if selected() else None)
-        research_button.clicked.connect(
-            lambda: self.export_workspace_research(selected())
-            if selected()
-            else None
-        )
-        delete_button.clicked.connect(delete_selected)
-        close_button.clicked.connect(dialog.accept)
-        for button in (
-            save_button,
-            open_button,
-            replace_button,
-            export_button,
-            research_button,
-            delete_button,
-            close_button,
-        ):
-            buttons.addWidget(button)
-        layout.addLayout(buttons)
-        workspace_list.itemDoubleClicked.connect(lambda _item: open_selected(False))
-        refresh()
+        dialog = WorkspaceDialog(self)
         dialog.exec()
+        dialog.deleteLater()
 
     def duplicate_current_tab(self) -> None:
         browser = self.current_browser()
@@ -2814,6 +2607,11 @@ class OctoBrowse(QMainWindow):
         safe_title = title.replace("[", "\\[").replace("]", "\\]")
         QApplication.clipboard().setText(f"[{safe_title}]({url})")
         self.set_status("Copied Markdown link")
+
+    def open_tab_switcher(self) -> None:
+        dialog = TabSwitcher(self)
+        dialog.exec()
+        dialog.deleteLater()
 
     def open_tab_overview(self) -> None:
         rows: list[str] = []
@@ -2906,7 +2704,10 @@ li {{ margin: 7px 0; }}
                 "Transactional SQLite/FTS5 library search with safe fallback",
                 "Left workspace rail and focused side panels",
                 "Tab overview",
+                "Search and manage tabs by profile, activity, duplicate address and recently closed status",
                 "Named research workspaces with restore, pinned state, Markdown, and research-pack export",
+                "Workspace coverage and on-device quote checks across the latest saved copies",
+                "Printable offline reader with selected workspace versions and optional notes per source",
                 "Pinned tabs and true background-age hibernation using Qt's recommended lifecycle state",
                 "Crash-resilient 30-second session autosave",
                 "Find-in-page with live match counter",
@@ -2916,6 +2717,7 @@ li {{ margin: 7px 0; }}
                 "SQLite-backed history with titles, visit counts, and context actions",
                 "Bookmarks with context actions",
                 "Persistent reading list",
+                "Explicit searchable page text with version comparison, local summaries and offline quote checks",
                 "Versioned selection-anchored research notes with Markdown export",
                 "Private and internal-page note persistence blocked across every write path",
                 "Todos",
@@ -3377,6 +3179,8 @@ code, pre {{
 
     def _wire_browser(self, browser: QWebEngineView) -> None:
         """Connections and engine settings shared by every tab."""
+        self._view_sequence += 1
+        browser.setProperty("view_id", self._view_sequence)
         browser.setProperty("last_active", time.time())
         browser.setProperty("background_since", 0.0)
         browser.setProperty("loading", False)
@@ -3401,6 +3205,9 @@ code, pre {{
         browser.loadProgress.connect(lambda progress, browser=browser: self.update_progress_bar(progress, browser))
         browser.loadFinished.connect(lambda ok, browser=browser: self.on_load_finished(browser, ok))
         browser.titleChanged.connect(lambda page_title, browser=browser: self.update_tab_title(browser, page_title))
+        browser.iconChanged.connect(lambda _icon, browser=browser: self._update_tab_icon(browser))
+        page.findTextFinished.connect(lambda result, browser=browser: self.find_toolbar.result(browser, result))
+        self._update_tab_icon(browser)
         page.fullScreenRequested.connect(self.handle_fullscreen_request)
         page.renderProcessTerminated.connect(
             lambda status, _code, browser=browser: self.handle_render_crash(browser, status)
@@ -3539,17 +3346,38 @@ code, pre {{
         if not browser.property("private"):
             self.update_history_title(browser.url().toString(), title)
 
+    def _update_tab_icon(self, browser: QWebEngineView) -> None:
+        if self.shutting_down:
+            return
+        index = self.tabs.indexOf(browser)
+        if index < 0:
+            return
+        image = browser.icon()
+        if browser.property("private"):
+            image = icon("private", self.colors.accent)
+        elif browser.property("generated_page"):
+            image = self.windowIcon()
+        elif image.isNull():
+            image = icon("globe", self.colors.subtle)
+        self.tabs.setTabIcon(index, image)
+
     def toggle_pin_current_tab(self) -> None:
         browser = self.current_browser()
-        if browser is None:
-            return
+        if browser is not None:
+            self.toggle_tab_pin(browser)
+
+    def toggle_tab_pin(self, browser: QWebEngineView) -> None:
         pinned = not bool(browser.property("pinned"))
         browser.setProperty("pinned", pinned)
         self.update_tab_title(browser, str(browser.property("raw_title") or browser.page().title()))
+        if not browser.property("private"):
+            self.save_settings()
         self.set_status("Pinned tab; automatic hibernation disabled" if pinned else "Unpinned tab")
 
     def close_tab(self, index: int) -> None:
         widget = self.tabs.widget(index)
+        if widget is None:
+            return
         if (
             isinstance(widget, QWebEngineView)
             and not widget.property("private")
@@ -3557,7 +3385,11 @@ code, pre {{
         ):
             url = widget.url().toString()
             if not self.is_internal_url(url):
-                self.closed_tabs.append({"url": url, "title": self.tabs.tabText(index) or "Closed Tab"})
+                self.closed_tabs.append({
+                    "url": url, "title": widget.property("raw_title") or widget.page().title() or url,
+                    "position": index, "pinned": bool(widget.property("pinned")),
+                    "muted": widget.page().isAudioMuted(), "zoom": widget.zoomFactor(),
+                })
                 self.closed_tabs = self.closed_tabs[-20:]
         if isinstance(widget, QWebEngineView):
             self.cleanup_browser_ephemeral(widget)
@@ -3592,15 +3424,31 @@ code, pre {{
             return
         self.ephemeral_paths.discard(candidate)
 
-    def reopen_closed_tab(self) -> None:
+    def reopen_closed_tab(self, _checked: bool = False, *, entry: dict[str, Any] | None = None) -> None:
         if not self.closed_tabs:
             self.set_status("No closed tabs")
             return
-        tab = self.closed_tabs.pop()
-        self.add_tab(QUrl(tab["url"]), tab.get("title", "Reopened"), private=False)
+        if entry is None:
+            index = len(self.closed_tabs) - 1
+        else:
+            index = next((i for i, candidate in enumerate(self.closed_tabs) if candidate is entry), -1)
+            if index == -1:
+                self.set_status("That tab is no longer in recently closed tabs.")
+                return
+        tab = self.closed_tabs.pop(index)
+        title = tab.get("title", "Reopened")
+        view = self.add_tab(QUrl(tab["url"]), title, private=False)
+        view.setProperty("pinned", tab.get("pinned", False))
+        view.page().setAudioMuted(tab.get("muted", False))
+        view.setZoomFactor(tab.get("zoom", 1.0))
+        self.update_tab_title(view, title)
+        target = min(self.tabs.count() - 1, tab.get("position", self.tabs.count() - 1))
+        self.tabs.tabBar().moveTab(self.tabs.indexOf(view), target)
+        self.update_status_badges()
         self.set_status("Reopened closed tab")
 
     def on_tab_changed(self, _index: int) -> None:
+        self._tab_generation += 1
         browser = self.current_browser()
         if not browser:
             return
@@ -3610,6 +3458,9 @@ code, pre {{
             previous.setProperty("background_since", now)
         self._active_browser = browser
         self.wake_browser(browser)
+        self.find_toolbar.sync(browser)
+        if browser.property("internal_page") == "dashboard":
+            QTimer.singleShot(0, self.refresh_current_dashboard)
         self.url_bar.setText(browser.url().toString())
         self.update_security_badge(browser.url(), browser)
         progress = int(browser.property("load_progress") or 0)
@@ -3652,6 +3503,16 @@ code, pre {{
     def refresh_page(self) -> None:
         browser = self.current_browser()
         if browser:
+            if browser.property("generated_page"):
+                rebuild = {
+                    "dashboard": self.open_dashboard,
+                    "tabs": self.open_tab_overview,
+                    "features": self.open_feature_audit,
+                    "identity": self.open_browser_identity_page,
+                }.get(browser.property("internal_page"))
+                if rebuild:
+                    rebuild()
+                    return
             browser.reload()
             self.set_status("Reloading")
 
@@ -3675,6 +3536,10 @@ code, pre {{
             browser.setUrl(self.build_url(url_text))
             self.set_status("Navigating")
 
+    def focus_address(self) -> None:
+        self.url_bar.setFocus()
+        self.url_bar.selectAll()
+
     def handle_octo_command(self, url_text: str) -> bool:
         command = url_text.strip().lower()
         if not command.startswith("octo:"):
@@ -3685,9 +3550,13 @@ code, pre {{
             "home": self.go_home,
             "identity": self.open_browser_identity_page,
             "tabs": self.open_tab_overview,
+            "switch": self.open_tab_switcher,
             "features": self.open_feature_audit,
             "audit": self.open_feature_audit,
             "library": self.open_library_search,
+            "saved": self.open_saved_pages,
+            "commands": self.open_command_palette,
+            "privacy": self.show_privacy_report,
             "search": self.open_library_search,
             "workspaces": self.open_workspace_manager,
             "workspace": self.open_workspace_manager,
@@ -3711,50 +3580,13 @@ code, pre {{
         return True
 
     def toggle_find_bar(self) -> None:
-        self.find_bar.setVisible(not self.find_bar.isVisible())
-        self.find_count_label.setVisible(self.find_bar.isVisible())
-        for action in self.find_navigation_actions:
-            action.setVisible(self.find_bar.isVisible())
-        if self.find_bar.isVisible():
-            self.find_bar.setFocus()
-            self.find_bar.selectAll()
-        else:
-            self.find_count_label.clear()
-            browser = self.current_browser()
-            if browser:
-                browser.page().findText("")
-
-    def _handle_find_result(self, result: Any) -> None:
-        try:
-            total = result.numberOfMatches()
-            active = result.activeMatch()
-        except Exception:
-            return
-        self.find_count_label.setText(f"{active}/{total}" if total else "0/0")
+        self.find_toolbar.toggle()
 
     def find_in_page(self) -> None:
-        browser = self.current_browser()
-        if not browser:
-            return
-        query = self.find_bar.text()
-        if not query:
-            self.find_count_label.clear()
-            browser.page().findText("")
-            return
-        try:
-            browser.page().findText(query, QWebEnginePage.FindFlag(0), self._handle_find_result)
-        except TypeError:
-            browser.page().findText(query)
+        self.find_toolbar.search()
 
     def find_previous(self) -> None:
-        browser = self.current_browser()
-        if not browser:
-            return
-        query = self.find_bar.text()
-        try:
-            browser.page().findText(query, QWebEnginePage.FindFlag.FindBackward, self._handle_find_result)
-        except TypeError:
-            browser.page().findText(query, QWebEnginePage.FindFlag.FindBackward)
+        self.find_toolbar.search(backward=True)
 
     def build_url(self, url_text: str) -> QUrl:
         lowered = url_text.lower()
@@ -3821,119 +3653,47 @@ code, pre {{
         self.update_status_badges()
 
     def open_dashboard(self) -> None:
-        self.add_html_tab(
-            self.build_dashboard_html(), "Dashboard", private=False, internal_page="dashboard"
-        )
+        # Overlapping setHtml calls can leave the second document at its
+        # underlying data: URL. Let the pending load finish with its genuine
+        # base URL, then refresh_current_dashboard will pick up changed data.
+        for index in range(self.tabs.count()):
+            existing = self.tabs.widget(index)
+            if (
+                existing.property("internal_page") == "dashboard"
+                and existing.property("generated_navigation_pending")
+            ):
+                self.tabs.setCurrentIndex(index)
+                return
+        content = self.build_dashboard_html()
+        self._dashboard_digest = hashlib.sha256(content.encode()).hexdigest()
+        self.add_html_tab(content, "Dashboard", private=False, internal_page="dashboard")
 
     def build_dashboard_html(self) -> str:
-        history_links = self._dashboard_links(self.history[-8:])
-        bookmark_links = self._dashboard_links(self.bookmarks[:10])
-        notes_count = len(self.notes)
-        todo_count = len(self.todos)
-        reading_count = len(self.reading_list)
-        blocked = self.request_interceptor.total_blocked()
-        downloads_count = len(self.downloads)
-        saved_tabs_count = len(normalize_session_snapshot(self.session_snapshot)["tabs"])
-        workspace_count = len(self.workspaces)
-        weather = html.escape(self.weather_widget.text() if hasattr(self, "weather_widget") else "Weather unavailable")
-        browser_identity = html.escape(
-            f"OctoBrowse {OCTO_BROWSER_VERSION} | Chromium {qWebEngineChromiumVersion()}"
+        try:
+            saved = self.saved_pages.usage().sources
+        except STORAGE_ERRORS:
+            saved = None
+        data = Dashboard(
+            history=self.history, bookmarks=self.bookmarks, workspaces=len(self.workspaces),
+            notes=len(self.notes), tasks=len(self.todos), reading=len(self.reading_list), saved=saved,
+            tabs=len(normalize_session_snapshot(self.session_snapshot)["tabs"]),
+            blocked=self.request_interceptor.total_blocked(), downloads=len(self.downloads),
+            weather=self.weather_widget.text(), features=sum(map(len, self.feature_catalog().values())),
+            version=OCTO_BROWSER_VERSION, chromium=qWebEngineChromiumVersion(),
         )
-        return f"""<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>OctoBrowse Dashboard</title>
-<style>
-body {{
-  margin: 0;
-  font-family: Segoe UI, Arial, sans-serif;
-  color: #172033;
-  background: #f4f7fb;
-}}
-main {{
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 34px 24px 48px;
-}}
-h1 {{ margin: 0 0 6px; font-size: 38px; }}
-.sub {{ color: #536174; margin-bottom: 24px; }}
-.grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }}
-.actions {{ margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px; }}
-.metric, .panel, .action {{
-  background: #ffffff;
-  border: 1px solid #dce3ec;
-  border-radius: 8px;
-  padding: 16px;
-}}
-.metric, .action {{ display: block; color: #172033; }}
-.metric strong {{ display: block; font-size: 24px; margin-top: 6px; }}
-.action strong {{ display: block; margin-bottom: 4px; }}
-.action span {{ color: #64748b; font-size: 13px; }}
-.metric:hover, .action:hover {{ border-color: #7aa7e8; box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08); }}
-.wide {{ margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
-a {{ color: #0f5dcc; text-decoration: none; }}
-li {{ margin: 8px 0; }}
-.empty {{ color: #6b7280; }}
-@media (max-width: 820px) {{
-  .grid, .actions, .wide {{ grid-template-columns: 1fr 1fr; }}
-}}
-@media (max-width: 560px) {{
-  .grid, .actions, .wide {{ grid-template-columns: 1fr; }}
-}}
-</style>
-</head>
-<body>
-<main>
-  <h1>OctoBrowse</h1>
-  <div class="sub">Workspace dashboard for quick return, privacy awareness, and page work.</div>
-  <section class="grid">
-    <a class="metric" href="octo:history">History<strong>{len(self.history)}</strong></a>
-    <a class="metric" href="octo:bookmarks">Bookmarks<strong>{len(self.bookmarks)}</strong></a>
-    <a class="metric" href="octo:todos">Todos<strong>{todo_count}</strong></a>
-    <a class="metric" href="octo:features">Features<strong>{sum(len(items) for items in self.feature_catalog().values())}</strong></a>
-    <a class="metric" href="octo:reading">Reading<strong>{reading_count}</strong></a>
-    <a class="metric" href="octo:tabs">Saved Tabs<strong>{saved_tabs_count}</strong></a>
-    <a class="metric" href="octo:workspaces">Workspaces<strong>{workspace_count}</strong></a>
-    <a class="metric" href="octo:extensions">MV3 Safety<strong>Audit</strong></a>
-  </section>
-  <section class="actions">
-    <a class="action" href="octo:features"><strong>Feature Audit</strong><span>Verify the old and new capability set.</span></a>
-    <a class="action" href="octo:library"><strong>Library Search</strong><span>Search tabs, history, bookmarks, notes, and tasks.</span></a>
-    <a class="action" href="octo:workspaces"><strong>Research Workspaces</strong><span>Save, restore, and export named tab sets.</span></a>
-    <a class="action" href="octo:identity"><strong>Browser Identity</strong><span>Inspect Octo Browser user agent and navigator values.</span></a>
-    <a class="action" href="octo:tabs"><strong>Tab Overview</strong><span>Review ordinary tabs without exposing private browsing.</span></a>
-    <a class="action" href="octo:downloads"><strong>Downloads</strong><span>Open download progress and completed files.</span></a>
-    <a class="action" href="octo:extensions"><strong>Extension Inspector</strong><span>Audit Manifest V3 packages without installing or executing them.</span></a>
-    <a class="action" href="octo:settings"><strong>Settings</strong><span>Manage homepage, keys, model, weather, and news.</span></a>
-  </section>
-  <section class="wide">
-    <div class="panel"><h2>Recent</h2>{history_links}</div>
-    <div class="panel"><h2>Bookmarks</h2>{bookmark_links}</div>
-  </section>
-  <section class="wide">
-    <div class="panel"><h2>Session</h2><p>{weather}</p><p>{notes_count} saved research notes.</p><p>{downloads_count} tracked downloads.</p><p>{blocked} requests blocked this session.</p><p>Identity: {browser_identity}</p></div>
-    <div class="panel"><h2>Shortcuts</h2><p>Ctrl+K command palette</p><p>Ctrl+F find in page</p><p>Ctrl+D bookmark</p><p>Ctrl+J downloads</p><p>Ctrl+Shift+T reopen tab</p></div>
-  </section>
-</main>
-</body>
-</html>"""
+        return render_dashboard(data, self.colors, dark=self.dark_mode)
 
-    def _dashboard_links(self, entries: list[Any]) -> str:
-        if not entries:
-            return '<p class="empty">Nothing saved yet.</p>'
-        items = []
-        for entry in entries:
-            if isinstance(entry, dict):
-                url = str(entry.get("url") or "")
-                label_text = str(entry.get("title") or "").strip() or url.replace("https://", "").replace("http://", "")
-            else:
-                url = str(entry)
-                label_text = url.replace("https://", "").replace("http://", "")
-            safe_url = safe_link_href(url)
-            label = html.escape(label_text[:72])
-            items.append(f'<li><a href="{safe_url}">{label}</a></li>')
-        return f"<ul>{''.join(items)}</ul>"
+    def refresh_current_dashboard(self) -> None:
+        if self.shutting_down:
+            return
+        browser = self.current_browser()
+        if (
+            browser is not None and browser.property("internal_page") == "dashboard"
+            and browser.property("generated_page") and not browser.property("loading")
+        ):
+            content = self.build_dashboard_html()
+            if hashlib.sha256(content.encode()).hexdigest() != self._dashboard_digest:
+                self.open_dashboard()
 
     def extract_readable_page(
         self,
@@ -3944,7 +3704,7 @@ li {{ margin: 8px 0; }}
 
         try:
             source_page = browser.page()
-            source_url = browser.url().toString()
+            source_url = research_url(browser.url())
             tab_index = self.tabs.indexOf(browser)
             fallback_title = (
                 source_page.title()
@@ -3962,7 +3722,7 @@ li {{ margin: 8px 0; }}
                 return (
                     self.tabs.indexOf(browser) >= 0
                     and browser.page() is source_page
-                    and browser.url().toString() == source_url
+                    and research_url(browser.url()) == source_url
                     and int(browser.property("document_generation") or 0)
                     == source_generation
                 )
@@ -3991,6 +3751,82 @@ li {{ margin: 8px 0; }}
             )
         except RuntimeError:
             return
+
+    def open_saved_pages(self, _checked: bool = False, *, copy_id: int | None = None, query: str = "") -> None:
+        dialog = SavedPagesDialog(self, copy_id=copy_id, query=query)
+        dialog.exec()
+        if dialog.changed:
+            self.set_status("Updated Saved Pages")
+            self.refresh_current_dashboard()
+        dialog.deleteLater()
+
+    def save_page_text(self) -> None:
+        """Review an explicit, document-bound extraction before any disk write."""
+        browser = self.current_browser()
+        if browser is None:
+            return
+        page = browser.page()
+        url = research_url(browser.url())
+        generation = browser.property("document_generation")
+        tab_generation = self._tab_generation
+
+        def eligible() -> bool:
+            try:
+                return (
+                    not self.shutting_down
+                    and self._tab_generation == tab_generation
+                    and self.current_browser() is browser
+                    and self.tabs.indexOf(browser) >= 0
+                    and browser.page() is page
+                    and page.profile() is self.profile
+                    and not page.profile().isOffTheRecord()
+                    and browser.property("private") is False
+                    and not browser.property("generated_page")
+                    and not browser.property("ephemeral_path")
+                    and not browser.property("loading")
+                    and browser.property("load_ok") is True
+                    and browser.property("document_generation") == generation
+                    and research_url(browser.url()) == url
+                )
+            except RuntimeError:
+                return False
+
+        if not eligible():
+            self.set_status("Save page text requires a fully loaded standard web page.")
+            return
+        try:
+            source_key(url)
+        except ValueError as exc:
+            self.set_status(str(exc))
+            return
+
+        def review(readable: ReadablePage) -> None:
+            if not eligible() or readable.url != url:
+                self.set_status("Page changed. Save cancelled.")
+                return
+            try:
+                candidate = prepare_copy(readable, private=browser.property("private"))
+                previous = self.saved_pages.latest(url)
+                dialog = ReviewPageDialog(self, candidate, previous)
+                accepted = dialog.exec() == QDialog.DialogCode.Accepted
+                dialog.deleteLater()
+                if not accepted:
+                    self.set_status("Save cancelled")
+                    return
+                # A redirect or reload could occur inside the modal event loop.
+                if not eligible():
+                    self.set_status("Page changed. Save cancelled.")
+                    return
+                if dialog.unchanged and previous:
+                    self.open_saved_pages(copy_id=previous.id)
+                    return
+                _saved, created = self.saved_pages.save(candidate, private=browser.property("private"))
+                self.set_status("Page text saved. Open Saved Pages with Ctrl+Shift+Y." if created else "Already saved")
+            except STORAGE_ERRORS as exc:
+                QMessageBox.warning(self, "Could not save page text", str(exc))
+
+        self.set_status("Preparing readable text for review…")
+        self.extract_readable_page(browser, review)
 
     def open_reader_view(self) -> None:
         browser = self.current_browser()
@@ -4306,6 +4142,7 @@ p {{ margin: 0 0 20px; }}
 
     def clear_history(self) -> None:
         self.history.clear()
+        self.closed_tabs = []
         self._history_index.clear()
         self._history_items.clear()
         self.history_sidebar.clear()
@@ -4320,13 +4157,15 @@ p {{ margin: 0 0 20px; }}
             "Clear Browser Data",
             "Clear browsing history, cookies, HTTP cache, visited-link state, saved site "
             "permissions, per-site controls, and active-tab web storage?\n\n"
-            "Bookmarks, notes, workspaces, and downloaded files are kept.",
+            "Bookmarks, notes, Saved Pages, workspaces, and downloaded files are kept. "
+            "Remove saved text separately under Data > Saved Pages.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
         self.history.clear()
+        self.closed_tabs = []
         self._history_index.clear()
         self._history_items.clear()
         self.history_sidebar.clear()
@@ -4364,6 +4203,7 @@ p {{ margin: 0 0 20px; }}
         if self.private_request_interceptor is not None:
             self.private_request_interceptor.reset_stats()
         self.save_settings()
+        self._rebuild_address_suggestions()
         QMessageBox.information(
             self,
             "Browser Data",
@@ -4395,6 +4235,10 @@ p {{ margin: 0 0 20px; }}
     def on_load_finished(self, browser: QWebEngineView, ok: bool = True) -> None:
         if self.shutting_down:
             return
+        command = bool(browser.property("internal_command"))
+        browser.setProperty("internal_command", False)
+        if command and browser.property("generated_page") and is_trusted_internal_url(browser.url().toString()):
+            ok = True
         browser.setProperty("loading", False)
         browser.setProperty("load_progress", 100 if ok else int(browser.property("load_progress") or 0))
         browser.setProperty("load_ok", bool(ok))
@@ -4404,13 +4248,19 @@ p {{ margin: 0 0 20px; }}
             browser.setProperty("generated_page", False)
             browser.setProperty("internal_page", "")
         browser.setProperty("generated_navigation_pending", False)
+        self._update_tab_icon(browser)
         if browser == self.current_browser():
             self.update_security_badge(browser.url(), browser)
             self.progress_bar.hide()
-            self.set_status("Ready" if ok else "Page failed to load — reload to retry")
+            if not command or self.status_state.text().startswith("Loading"):
+                self.set_status("Ready" if ok else "Page failed to load — reload to retry")
             self.update_status_badges()
+            if ok and browser.property("find_open") and self.find_bar.text():
+                self.find_toolbar.search()
         if self.dark_mode:
             self.apply_dark_mode(browser)
+        if ok and browser.property("internal_page") == "dashboard":
+            QTimer.singleShot(0, self.refresh_current_dashboard)
         self.inject_cosmetic_filters(browser)
 
     def inject_cosmetic_filters(self, browser: QWebEngineView) -> None:
@@ -4454,7 +4304,8 @@ p {{ margin: 0 0 20px; }}
         # and respects pages that already declare a dark color scheme.
         force_dark = getattr(QWebEngineSettings.WebAttribute, "ForceDarkMode", None)
         if force_dark is not None:
-            browser.settings().setAttribute(force_dark, self.dark_mode)
+            dashboard = browser.property("internal_page") == "dashboard"
+            browser.settings().setAttribute(force_dark, self.dark_mode and not dashboard)
             return
         css = """
             html, body {
@@ -4782,7 +4633,7 @@ p {{ margin: 0 0 20px; }}
             return
         if (
             bool(browser.property("private")) != source_private
-            or not same_source_url(browser.url().toString(), source_url)
+            or not same_source_url(research_url(browser.url()), source_url)
             or self.is_internal_url(source_url)
         ):
             self.set_status("Switch to the original source tab to check this quote.")
@@ -4799,30 +4650,14 @@ p {{ margin: 0 0 20px; }}
         browser = self.current_browser()
         if browser is None:
             return
-        source_url = browser.url().toString()
+        source_url = research_url(browser.url())
         if browser.property("loading"):
             self.set_status("Wait for the source page to finish loading, then check saved quotes again.")
             return
         if browser.property("private") or self.is_internal_url(source_url):
             self.set_status("Open the saved source in a standard tab to check research notes.")
             return
-        items: list[tuple[str, str, QuoteAnchor | None]] = []
-        for note in self.notes:
-            if note_id is not None and str(note.get("id")) != note_id:
-                continue
-            if not same_source_url(str(note.get("url", "")), source_url):
-                continue
-            title = str(note.get("title") or "Research note")
-            anchors = [
-                anchor for value in note.get("anchors", [])
-                if (anchor := QuoteAnchor.from_dict(value)) is not None
-            ]
-            quote = str(note.get("quote", ""))
-            if quote:
-                anchor = next((item for item in anchors if " ".join(item.exact.split()) == " ".join(quote.split())), None)
-                items.append((title, quote, anchor))
-            else:
-                items.extend((title, anchor.exact, anchor) for anchor in anchors)
+        items = source_quotes(self.notes, source_url, note_id)
         if not items:
             QMessageBox.information(
                 self, "Quote Check",
@@ -4840,10 +4675,12 @@ p {{ margin: 0 0 20px; }}
 
     def show_quote_check_report(
         self, readable: ReadablePage, items: list[tuple[str, str, QuoteAnchor | None]],
+        *, saved_at: str = "",
     ) -> None:
         """Display an ephemeral, document-bound text-presence report."""
         lines = [
             readable.title, readable.url,
+            *([f"Offline copy saved {saved_at}. The live source was not contacted."] if saved_at else []),
             f"Checked {time.strftime('%Y-%m-%d %H:%M:%S')} against {len(readable.text):,} extracted characters.",
             "Text presence only: this does not establish factual accuracy or authenticate a source.",
             "Missing text may have changed, be unloaded, or fall outside the readable extraction.", "",
@@ -4852,7 +4689,7 @@ p {{ margin: 0 0 20px; }}
         for index, ((title, quote, _anchor), result) in enumerate(zip(items[:100], results, strict=True), 1):
             lines.extend([f"{index}. {title} — {result.status.upper()}", result.message, f"Saved quote: {quote}"])
             if result.excerpt:
-                lines.append(f"Current context: {result.excerpt}")
+                lines.append(f"{'Saved' if saved_at else 'Current'} context: {result.excerpt}")
             lines.append("")
         if len(items) > 100:
             lines.append(f"Showing the first 100 of {len(items)} quotes. Open an individual note to check the rest.")
@@ -4873,6 +4710,7 @@ p {{ margin: 0 0 20px; }}
         buttons.addWidget(close_button)
         layout.addLayout(buttons)
         dialog.exec()
+        dialog.deleteLater()
 
     def summarize_page_offline(self) -> None:
         """Summarize the active page entirely on-device — no key, no network."""
@@ -4882,41 +4720,34 @@ p {{ margin: 0 0 20px; }}
         source_private = bool(browser.property("private"))
         self.set_status("Reading the page for an on-device summary...")
 
-        def show(readable: ReadablePage, source_private: bool = source_private) -> None:
-            summary = summarize(readable.text)
-            if not summary:
-                self.set_status("No readable article text found to summarize.")
-                QMessageBox.information(
-                    self,
-                    "On-Device Summary",
-                    "OctoBrowse could not find enough article text on this page "
-                    "to summarize.",
-                )
-                return
-            self.set_status(
-                f"On-device summary: {len(summary.bullets)} key sentences "
-                f"({summary.coverage:.0%} term coverage)."
-            )
-            self.show_ai_summary(
-                self.render_local_summary(summary, readable.title, readable.url),
-                readable.url,
-                readable.title,
-                source_private=source_private,
-                heading="On-Device Page Summary",
-                note_kind="local-summary",
-                # Each bullet carries the offset it was lifted from, so it can
-                # be anchored and found again even after the page changes.
-                anchors=[
-                    anchor
-                    for anchor in (
-                        capture_quote_anchor(summary.source_text, bullet.text)
-                        for bullet in summary.bullets
-                    )
-                    if anchor is not None
-                ],
-            )
+        self.extract_readable_page(
+            browser, lambda readable: self.show_local_summary(readable, source_private=source_private),
+        )
 
-        self.extract_readable_page(browser, show)
+    def show_local_summary(
+        self, readable: ReadablePage, *, source_private: bool, saved_copy: SavedPage | None = None,
+    ) -> None:
+        summary = summarize(readable.text)
+        if not summary:
+            self.set_status("No readable article text found to summarize.")
+            QMessageBox.information(
+                self, "On-Device Summary", "OctoBrowse could not find enough article text on this page to summarize.",
+            )
+            return
+        self.set_status(
+            f"On-device summary: {len(summary.bullets)} key sentences ({summary.coverage:.0%} term coverage)."
+        )
+        prefix = f"Offline copy #{saved_copy.id} saved {saved_copy.timestamp}\n\n" if saved_copy else ""
+        self.show_ai_summary(
+            prefix + self.render_local_summary(summary, readable.title, readable.url),
+            readable.url, readable.title, source_private=source_private,
+            heading="Saved Page Summary" if saved_copy else "On-Device Page Summary",
+            note_kind="local-summary", saved_copy=saved_copy,
+            anchors=[
+                anchor for bullet in summary.bullets
+                if (anchor := capture_quote_anchor(summary.source_text, bullet.text)) is not None
+            ],
+        )
 
     def summarize_page(self) -> None:
         if not self.ensure_openai_key():
@@ -5156,6 +4987,7 @@ p {{ margin: 0 0 20px; }}
         heading: str = "Cited Page Summary",
         note_kind: str = "ai-summary",
         anchors: list[QuoteAnchor] | None = None,
+        saved_copy: SavedPage | None = None,
     ) -> None:
         dialog = QDialog(self)
         dialog.setWindowTitle(heading)
@@ -5182,7 +5014,13 @@ p {{ margin: 0 0 20px; }}
                     self.set_status("Put the cursor on a quoted line first.")
                     return
                 dialog.accept()
-                self.locate_quote_in_page(anchor, source_url, source_private=source_private)
+                if saved_copy:
+                    self.show_quote_check_report(
+                        saved_copy.page, [("Selected summary quote", anchor.exact, anchor)],
+                        saved_at=saved_copy.timestamp,
+                    )
+                else:
+                    self.locate_quote_in_page(anchor, source_url, source_private=source_private)
 
             locate_button.clicked.connect(locate)
             buttons.addWidget(locate_button)
@@ -5216,6 +5054,7 @@ p {{ margin: 0 0 20px; }}
             buttons.addWidget(button)
         layout.addLayout(buttons)
         dialog.exec()
+        dialog.deleteLater()
 
     def handle_openai_error(self, task: str, error: str) -> None:
         metadata = self.ai_task_metadata.pop(task, {})
@@ -6435,8 +6274,10 @@ p {{ margin: 0 0 20px; }}
 
     def toggle_mute_current_tab(self) -> None:
         browser = self.current_browser()
-        if not browser:
-            return
+        if browser is not None:
+            self.toggle_tab_mute(browser)
+
+    def toggle_tab_mute(self, browser: QWebEngineView) -> None:
         page = browser.page()
         muted = not page.isAudioMuted()
         page.setAudioMuted(muted)
@@ -6504,6 +6345,10 @@ p {{ margin: 0 0 20px; }}
         snapshot_action = QAction("Save Verified Offline Snapshot...", self)
         snapshot_action.triggered.connect(self.save_offline_snapshot)
         menu.addAction(snapshot_action)
+
+        text_action = QAction("Save Page Text…", self)
+        text_action.triggered.connect(self.save_page_text)
+        menu.addAction(text_action)
 
         pdf_action = QAction("Save as PDF...", self)
         pdf_action.triggered.connect(self.save_page_as_pdf)
@@ -6856,6 +6701,7 @@ p {{ margin: 0 0 20px; }}
             for panel in self.side_panels:
                 panel.hide()
             self.apply_panel_split(None)
+            self._sync_rail_selection()
             self.set_status("Panel closed")
             self.tabs.setFocus()
             return
@@ -6868,6 +6714,7 @@ p {{ margin: 0 0 20px; }}
         widget.show()
         widget.raise_()
         self.apply_panel_split(widget)
+        self._sync_rail_selection()
         widget.setFocus()
         self.set_status(status or f"{self.panel_title(widget)} opened")
 
@@ -7105,6 +6952,7 @@ p {{ margin: 0 0 20px; }}
         quote: str,
         existing_note: dict[str, Any] | None = None,
         anchors: list[dict[str, Any]] | None = None,
+        saved_copy: SavedPage | None = None,
     ) -> None:
         editing = existing_note is not None
         if editing:
@@ -7114,10 +6962,15 @@ p {{ margin: 0 0 20px; }}
             quote = str(existing_note.get("quote", ""))
             body_text = str(existing_note.get("body", ""))
             anchors = existing_note.get("anchors")
+        elif saved_copy:
+            source_url = saved_copy.page.url
+            source_title = saved_copy.page.title
+            source_private = False
+            body_text = f"From offline copy #{saved_copy.id} saved {saved_copy.timestamp}."
         else:
             if browser is None:
                 return
-            source_url = browser.url().toString()
+            source_url = research_url(browser.url())
             source_title = (
                 browser.page().title()
                 or self.tabs.tabText(self.tabs.indexOf(browser)).replace("Private - ", "")
@@ -7183,6 +7036,7 @@ p {{ margin: 0 0 20px; }}
         layout.addLayout(buttons)
         body_input.setFocus()
         dialog.exec()
+        dialog.deleteLater()
 
     def open_research_note(self, note_id: str) -> None:
         note = self.research_note_by_id(note_id)
@@ -7451,6 +7305,8 @@ p {{ margin: 0 0 20px; }}
         if entry is not None and entry in self.history:
             self.history.remove(entry)
         self.history_db.remove(url)
+        self.closed_tabs = [tab for tab in self.closed_tabs if tab["url"] != url]
+        self.rebuild_library_index()
         self.refresh_address_suggestions()
         self.set_status("History entry removed")
 
@@ -7506,6 +7362,7 @@ p {{ margin: 0 0 20px; }}
             QMessageBox.warning(self, "Settings", f"Could not save settings: {exc}")
         finally:
             self.refresh_address_suggestions()
+            self.refresh_current_dashboard()
 
     def keyPressEvent(self, event: Any) -> None:
         if event.key() == Qt.Key.Key_Escape and self.find_bar.isVisible():
@@ -7602,6 +7459,7 @@ p {{ margin: 0 0 20px; }}
         self._quiesce_webengine()
         self.history_db.close()
         self.library_index.close()
+        self.saved_pages.close()
         for path in list(self.ephemeral_paths):
             self.cleanup_ephemeral_path(path)
         super().closeEvent(event)
@@ -7611,10 +7469,11 @@ def main() -> int:
     if "--version" in sys.argv:
         print(f"OctoBrowse {OCTO_BROWSER_VERSION}")
         return 0
-    smoke_test = "--smoke-test" in sys.argv
+    workflow_test = "--workflow-smoke" in sys.argv
+    smoke_test = "--smoke-test" in sys.argv or workflow_test
     if smoke_test:
         QStandardPaths.setTestModeEnabled(True)
-    app_args = [argument for argument in sys.argv if argument != "--smoke-test"]
+    app_args = [argument for argument in sys.argv if argument not in ("--smoke-test", "--workflow-smoke")]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
     app.setApplicationDisplayName(OCTO_BROWSER_NAME)
@@ -7631,13 +7490,23 @@ def main() -> int:
     try:
         store = IsolatedSettingsStore(smoke_state.name) if smoke_state is not None else None
         browser = OctoBrowse(settings_store=store)
+        probe = None
+        if smoke_test:
+            browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
+            browser.move(-4000, -4000)
         browser.show()
         if smoke_test:
             # Exercise both profile constructors without opening the user's
             # settings, credential vault, or optional cloud API integrations.
             browser.profile_for_tab(True)
-            QTimer.singleShot(3_000, browser.close)
-        return app.exec()
+            if workflow_test:
+                from octobrowse_ui.verification import WorkflowProbe
+
+                probe = WorkflowProbe(browser)
+            else:
+                QTimer.singleShot(3_000, browser.close)
+        status = app.exec()
+        return 1 if probe is not None and not probe.passed else status
     finally:
         if smoke_state is not None:
             if browser is not None:

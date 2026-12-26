@@ -49,7 +49,7 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install "coverage>=7.6"
       - name: Compile sources
-        run: python -m compileall -q main.py alpha.py octobrowse tests
+        run: python -m compileall -q main.py alpha.py octobrowse octobrowse_ui tests
       - name: Run regression tests with coverage
         env:
           QT_QPA_PLATFORM: offscreen
@@ -57,10 +57,12 @@ jobs:
         run: coverage run -m unittest discover -s tests -v
       - name: Coverage report
         run: coverage report
-      # The pure-logic package is where the project's testable value lives, so
-      # it carries a much higher floor than the Qt-heavy main.py.
+      # Keep these independent. Extra exercise of the helpers should never
+      # mask a regression in the desktop views.
       - name: Coverage floor for octobrowse/
-        run: coverage report --include="octobrowse/*" --fail-under=85
+        run: coverage report --include="octobrowse/*" --fail-under=90
+      - name: Coverage floor for octobrowse_ui/
+        run: coverage report --include="octobrowse_ui/*" --fail-under=80
 
   windows:
     name: Windows smoke
@@ -87,6 +89,27 @@ jobs:
           QT_QPA_PLATFORM: offscreen
           QTWEBENGINE_CHROMIUM_FLAGS: "--no-sandbox --disable-gpu"
         run: python main.py --smoke-test
+      - name: Exercise embedded WebEngine and saved text
+        timeout-minutes: 3
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: python main.py --workflow-smoke
+      - name: Live browser regression checks
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: python tests/live_ui_smoke.py
+      - name: Live workspace and saved page checks
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: python tests/live_workflow_smoke.py
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

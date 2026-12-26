@@ -1,0 +1,30 @@
+{
+  "baseline": "3.7",
+  "label_inventory": {
+    "features": {
+      "before": 73,
+      "after": 77,
+      "missing": []
+    },
+    "menus": {
+      "before": 76,
+      "after": 82,
+      "missing": []
+    },
+    "commands": {
+      "before": 59,
+      "after": 63,
+      "missing": []
+    }
+  },
+  "profile": {
+    "unchanged_legacy_settings_fields": 28,
+    "session_tabs": 3,
+    "active_index": 2,
+    "workspaces": 1,
+    "anchored_notes": 1,
+    "history_visits": 2,
+    "unchanged_index_refresh_writes": 0,
+    "separate_saved_pages": true
+  }
+}

@@ -19,7 +19,7 @@ $Version = Get-OctoVersion -Root $root -Python $Python -RequestedVersion $Versio
 Push-Location $root
 try {
     Invoke-OctoPython -Python $Python -Arguments @(
-        "-m", "compileall", "-q", "main.py", "alpha.py", "octobrowse", "tests"
+        "-m", "compileall", "-q", "main.py", "alpha.py", "octobrowse", "octobrowse_ui", "tests"
     ) -Description "Source compilation"
     Invoke-OctoPython -Python $Python -Arguments @(
         "-m", "unittest", "discover", "-s", "tests", "-v"

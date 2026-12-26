@@ -5,16 +5,20 @@ from __future__ import annotations
 import os
 import re
 import sqlite3
+import unicodedata
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
+
+from .research import MAX_NOTE_CONTENT_CHARS
 
 
 MAX_LIBRARY_RECORDS = 5_000
 MAX_KIND_CHARS = 32
 MAX_TITLE_CHARS = 500
 MAX_URL_CHARS = 4_096
-MAX_INDEXED_TEXT_CHARS = 12_000
+# A full quote and body plus the single space that separates them.
+MAX_INDEXED_TEXT_CHARS = MAX_NOTE_CONTENT_CHARS + 1
 MAX_SOURCE_ID_CHARS = 256
 MAX_QUERY_CHARS = 256
 MAX_QUERY_TERMS = 16
@@ -23,6 +27,35 @@ MAX_SEARCH_RESULTS = 100
 MAX_RESULT_SNIPPET_CHARS = 240
 
 _WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
+_COMBINING = re.compile(r"[\u0300-\u036f]")
+# Preserve the original strings for display. Only the search form folds Latin
+# accents. Decomposed accents have the same treatment as precomposed letters.
+_FOLD_MAP = {
+    code: base
+    for start, end in ((0xC0, 0x250), (0x1E00, 0x1F00))
+    for code in range(start, end)
+    if (base := _COMBINING.sub("", unicodedata.normalize("NFD", chr(code)))).isascii()
+}
+_FOLD_MAP.update(dict.fromkeys(range(0x300, 0x370), ""))
+_FOLD_CHARS = re.compile("[" + "".join(map(chr, _FOLD_MAP)) + "]")
+
+
+def fold_search_text(value: str) -> str:
+    """Normalize search terms identically for SQLite, fallback scans and excerpts."""
+    folded = value.casefold()
+    if folded.isascii():
+        return folded
+    if len(folded) < 256:
+        return folded.translate(_FOLD_MAP)
+    # A single accented letter otherwise makes str.translate perform a map
+    # lookup for every character in a long document. Replace just the distinct
+    # marks present, with a bounded number of passes for diverse input.
+    marks = set(_FOLD_CHARS.findall(folded))
+    if len(marks) > 32:
+        return folded.translate(_FOLD_MAP)
+    for mark in marks:
+        folded = folded.replace(mark, _FOLD_MAP[ord(mark)])
+    return folded
 
 
 @dataclass(frozen=True, slots=True)
@@ -58,6 +91,12 @@ class LibrarySearchResult:
 def _clean_text(value: Any, limit: int) -> str:
     if not isinstance(value, str):
         return ""
+    # Avoid splitting thousands of words in an already normalized note.
+    if (
+        len(value) >= 256 and value.isprintable() and "  " not in value
+        and not value.startswith(" ") and not value.endswith(" ")
+    ):
+        return value[:limit]
     return " ".join(value.replace("\x00", " ").split())[:limit]
 
 
@@ -255,10 +294,11 @@ def build_library_records(
     return tuple(records)
 
 
-def _query_tokens(query: Any) -> tuple[str, tuple[str, ...]]:
+def query_tokens(query: Any) -> tuple[str, tuple[str, ...]]:
+    """Share bounded prefix terms across the metadata and saved text stores."""
     if not isinstance(query, str):
         return "", ()
-    clean_query = " ".join(query[:MAX_QUERY_CHARS].split()).casefold()
+    clean_query = fold_search_text(" ".join(query[:MAX_QUERY_CHARS].split()))
     tokens: list[str] = []
     seen: set[str] = set()
     for match in _WORD_RE.finditer(clean_query):
@@ -271,28 +311,65 @@ def _query_tokens(query: Any) -> tuple[str, tuple[str, ...]]:
     return " ".join(tokens), tuple(tokens)
 
 
-def _fts_expression(tokens: tuple[str, ...]) -> str:
+def fts_expression(tokens: tuple[str, ...]) -> str:
     # Tokens come from _WORD_RE, but quoting keeps this safe if that tokenizer
     # changes later. A trailing star asks FTS5 for word-prefix candidates.
     return " AND ".join(f'"{token.replace(chr(34), chr(34) * 2)}"*' for token in tokens)
 
 
 def _words(value: str) -> tuple[str, ...]:
-    return tuple(match.group(0) for match in _WORD_RE.finditer(value.casefold()))
+    return tuple(match.group(0) for match in _WORD_RE.finditer(fold_search_text(value)))
+
+
+def prefix_offset(text: str, term: str) -> int:
+    """Find a word prefix in case-folded text using the same boundaries as _WORD_RE."""
+    position = text.find(term)
+    if position <= 0 or not text[position - 1].isalnum():
+        return position
+    # Avoid a Python loop over all occurrences in repetitive text.
+    match = re.search(r"(?<![^\W_])" + re.escape(term), text)
+    return match.start() if match else -1
+
+
+def original_offset(text: str, folded: str, offset: int) -> int:
+    """Map a folded character back to its source, including expansions and deletions."""
+    if offset < 0 or text.isascii():
+        return offset
+    if offset >= len(folded):
+        return len(text)
+    if len(text) == len(folded) and not _COMBINING.search(text):
+        return offset
+    # Narrow the search in disjoint halves. Only combining marks change
+    # length after casefold, so we can count units without replacing accents.
+    start, end = 0, len(text)
+    while end - start > 96:
+        middle = (start + end) // 2
+        left = text[start:middle].casefold()
+        size = len(left) - len(_COMBINING.findall(left))
+        if offset < size:
+            end = middle
+        else:
+            start = middle
+            offset -= size
+    for position, letter in enumerate(text[start:end], start):
+        offset -= 1 if letter.isascii() else len(fold_search_text(letter))
+        if offset < 0:
+            return position
+    return end
 
 
 def _row_matches_tokens(row: sqlite3.Row, tokens: tuple[str, ...]) -> bool:
-    words: list[str] = []
-    for field in ("kind", "title", "url", "snippet", "source_id"):
-        words.extend(_words(str(row[field])))
-    return all(any(word.startswith(token) for word in words) for token in tokens)
+    text = fold_search_text(" ".join(row[field] for field in ("kind", "title", "url", "snippet", "source_id")))
+    return all(prefix_offset(text, token) >= 0 for token in tokens)
 
 
 def _match_quality(
     row: sqlite3.Row, query_phrase: str, tokens: tuple[str, ...]
 ) -> tuple[int, int]:
-    title_phrase = " ".join(_words(str(row["title"])))
-    url_phrase = " ".join(_words(str(row["url"])))
+    title_words = _words(str(row["title"]))
+    url_words = _words(str(row["url"]))
+    title_phrase = " ".join(title_words)
+    url_phrase = " ".join(url_words)
     if title_phrase == query_phrase:
         return 0, 0
     if url_phrase == query_phrase:
@@ -302,8 +379,6 @@ def _match_quality(
     if url_phrase.startswith(query_phrase):
         return 1, 1
 
-    title_words = _words(str(row["title"]))
-    url_words = _words(str(row["url"]))
     if all(any(word.startswith(token) for word in title_words) for token in tokens):
         return 2, 0
     if all(any(word.startswith(token) for word in url_words) for token in tokens):
@@ -312,13 +387,14 @@ def _match_quality(
 
 
 def _display_snippet(text: str, tokens: tuple[str, ...]) -> str:
-    text = _clean_text(text, MAX_INDEXED_TEXT_CHARS)
+    # Rows are already normalized at insertion time.
+    text = text[:MAX_INDEXED_TEXT_CHARS]
     if len(text) <= MAX_RESULT_SNIPPET_CHARS:
         return text
-    lowered = text.casefold()
-    positions = [lowered.find(token) for token in tokens]
+    lowered = fold_search_text(text)
+    positions = [prefix_offset(lowered, token) for token in tokens]
     positions = [position for position in positions if position >= 0]
-    center = min(positions) if positions else 0
+    center = original_offset(text, lowered, min(positions)) if positions else 0
     start = max(0, center - MAX_RESULT_SNIPPET_CHARS // 3)
     prefix = start > 0
     suffix = True
@@ -346,11 +422,16 @@ class LibraryIndex:
         self.path = path
         self._connection = sqlite3.connect(str(path))
         self._connection.row_factory = sqlite3.Row
+        self._connection.create_function("octo_fold", 1, fold_search_text, deterministic=True)
         self._closed = False
         self._fts_enabled = False
-        self._create_base_schema()
-        if enable_fts:
-            self._enable_fts()
+        try:
+            self._create_base_schema()
+            if enable_fts:
+                self._enable_fts()
+        except Exception:
+            self.close()
+            raise
 
     @property
     def fts_enabled(self) -> bool:
@@ -374,11 +455,16 @@ class LibraryIndex:
             "CREATE INDEX IF NOT EXISTS library_records_sort "
             "ON library_records(sort_order)"
         )
+        self._connection.execute("CREATE TABLE IF NOT EXISTS library_fts_ready (id INTEGER PRIMARY KEY)")
         self._connection.commit()
 
     def _enable_fts(self) -> None:
         try:
             with self._connection:
+                self._connection.execute("BEGIN IMMEDIATE")
+                exists = self._connection.execute(
+                    "SELECT 1 FROM sqlite_master WHERE name='library_records_fts'"
+                ).fetchone()
                 self._connection.execute(
                     """
                     CREATE VIRTUAL TABLE IF NOT EXISTS library_records_fts
@@ -392,23 +478,30 @@ class LibraryIndex:
                     )
                     """
                 )
-                # A previous run may deliberately have used LIKE-only mode.
-                # Refreshing here prevents a persisted FTS table going stale.
-                self._connection.execute("DELETE FROM library_records_fts")
-                self._connection.execute(
-                    """
-                    INSERT INTO library_records_fts(
-                        rowid, kind, title, url, snippet, source_id
+                # Upgrade old indexes once. Fallback writes invalidate this
+                # marker in the same transaction as the modified base rows.
+                if not exists or not self._fts_current():
+                    self._connection.execute("DELETE FROM library_records_fts")
+                    self._connection.execute(
+                        """
+                        INSERT INTO library_records_fts(
+                            rowid, kind, title, url, snippet, source_id
+                        )
+                        SELECT id, octo_fold(kind), octo_fold(title), octo_fold(url),
+                               octo_fold(snippet), octo_fold(source_id)
+                        FROM library_records
+                        """
                     )
-                    SELECT id, kind, title, url, snippet, source_id
-                    FROM library_records
-                    """
-                )
+                    self._connection.execute("INSERT OR IGNORE INTO library_fts_ready VALUES (1)")
+                self._connection.execute("SELECT rowid FROM library_records_fts LIMIT 0")
         except sqlite3.OperationalError:
             self._connection.rollback()
             self._fts_enabled = False
         else:
             self._fts_enabled = True
+
+    def _fts_current(self) -> bool:
+        return bool(self._connection.execute("SELECT 1 FROM library_fts_ready WHERE id=1").fetchone())
 
     def rebuild(
         self,
@@ -460,17 +553,35 @@ class LibraryIndex:
             )
             for index, record in enumerate(normalized)
         ]
+        if self._fts_enabled and not self._fts_current():
+            self._enable_fts()
         with self._connection:
+            self._connection.execute("BEGIN IMMEDIATE")
+            # Compare by stable position, including route IDs. An unchanged
+            # library causes no database writes, even across browser restarts.
+            pending = {row[0]: row for row in rows}
+            removed = []
+            for old in self._connection.execute(
+                "SELECT id,kind,title,url,snippet,source_id,sort_order FROM library_records"
+            ):
+                if pending.get(old[0]) == tuple(old):
+                    del pending[old[0]]
+                else:
+                    removed.append((old[0],))
+            if not pending and not removed:
+                return len(rows)
             if self._fts_enabled:
-                self._connection.execute("DELETE FROM library_records_fts")
-            self._connection.execute("DELETE FROM library_records")
+                self._connection.executemany("DELETE FROM library_records_fts WHERE rowid=?", removed)
+            else:
+                self._connection.execute("DELETE FROM library_fts_ready")
+            self._connection.executemany("DELETE FROM library_records WHERE id=?", removed)
             self._connection.executemany(
                 """
                 INSERT INTO library_records(
                     id, kind, title, url, snippet, source_id, sort_order
                 ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                rows,
+                pending.values(),
             )
             if self._fts_enabled:
                 self._connection.executemany(
@@ -479,22 +590,28 @@ class LibraryIndex:
                         rowid, kind, title, url, snippet, source_id
                     ) VALUES (?, ?, ?, ?, ?, ?)
                     """,
-                    [row[:6] for row in rows],
+                    (
+                        (row[0], *(field if field.isascii() else fold_search_text(field) for field in row[1:6]))
+                        for row in pending.values()
+                    ),
                 )
         return len(rows)
 
-    def _all_rows(self) -> list[sqlite3.Row]:
+    def _recent_rows(self, kind: str, limit: int) -> list[sqlite3.Row]:
         return list(
             self._connection.execute(
                 """
                 SELECT id, kind, title, url, snippet, source_id, sort_order
                 FROM library_records
+                WHERE (? = '' OR kind = ?)
                 ORDER BY sort_order, id
-                """
+                LIMIT ?
+                """,
+                (kind, kind, limit),
             )
         )
 
-    def _fts_rows(self, tokens: tuple[str, ...]) -> list[sqlite3.Row]:
+    def _fts_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:
         return list(
             self._connection.execute(
                 """
@@ -504,19 +621,20 @@ class LibraryIndex:
                 JOIN library_records AS r
                   ON r.id = library_records_fts.rowid
                 WHERE library_records_fts MATCH ?
+                  AND (? = '' OR r.kind = ?)
                 """,
-                (_fts_expression(tokens),),
+                (fts_expression(tokens), kind, kind),
             )
         )
 
-    def _like_rows(self, tokens: tuple[str, ...]) -> list[sqlite3.Row]:
-        clauses: list[str] = []
-        parameters: list[str] = []
+    def _like_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:
+        clauses = ["(? = '' OR kind = ?)"]
+        parameters = [kind, kind]
         for token in tokens:
             clauses.append(
                 "("
-                "kind LIKE ? OR title LIKE ? OR url LIKE ? OR "
-                "snippet LIKE ? OR source_id LIKE ?"
+                "octo_fold(kind) LIKE ? OR octo_fold(title) LIKE ? OR octo_fold(url) LIKE ? OR "
+                "octo_fold(snippet) LIKE ? OR octo_fold(source_id) LIKE ?"
                 ")"
             )
             pattern = f"%{token}%"
@@ -528,7 +646,7 @@ class LibraryIndex:
         )
         return list(self._connection.execute(query, parameters))
 
-    def search(self, query: Any, limit: int = 50) -> tuple[LibrarySearchResult, ...]:
+    def search(self, query: Any, limit: int = 50, *, kind: str = "") -> tuple[LibrarySearchResult, ...]:
         """Return deterministic exact/prefix-ranked results without raw FTS syntax."""
         try:
             result_limit = int(limit)
@@ -538,20 +656,22 @@ class LibraryIndex:
             return ()
         result_limit = min(result_limit, MAX_SEARCH_RESULTS)
 
-        query_phrase, tokens = _query_tokens(query)
+        query_phrase, tokens = query_tokens(query)
         if not tokens:
             if isinstance(query, str) and query.strip():
                 return ()
-            rows = self._all_rows()[:result_limit]
+            rows = self._recent_rows(kind, result_limit)
         else:
+            if self._fts_enabled and not self._fts_current():
+                self._enable_fts()
             if self._fts_enabled:
                 try:
-                    rows = self._fts_rows(tokens)
+                    rows = self._fts_rows(tokens, kind)
                 except sqlite3.OperationalError:
                     self._fts_enabled = False
-                    rows = self._like_rows(tokens)
+                    rows = self._like_rows(tokens, kind)
             else:
-                rows = self._like_rows(tokens)
+                rows = self._like_rows(tokens, kind)
             rows = [row for row in rows if _row_matches_tokens(row, tokens)]
             rows.sort(
                 key=lambda row: (
@@ -598,4 +718,9 @@ __all__ = [
     "MAX_TITLE_CHARS",
     "MAX_URL_CHARS",
     "build_library_records",
+    "fold_search_text",
+    "fts_expression",
+    "original_offset",
+    "prefix_offset",
+    "query_tokens",
 ]

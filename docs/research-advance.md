@@ -3,6 +3,9 @@
 Included in OctoBrowse 3.7; researched 5 September 2026. Existing 3.6 release
 binaries do not include these changes.
 
+For the 3.8 workflows and current Windows test results, see
+[Saved Pages](saved-pages.md) and [validation](validation/README.md).
+
 ## Revisit saved evidence
 
 Select text and press **Ctrl+Alt+N**, or choose **Save as Note** from an on-device

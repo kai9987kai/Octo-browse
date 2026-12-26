@@ -175,11 +175,11 @@ def _check_prepared(
     return QuoteCheck(status, count, _excerpt(text, start, end), detail, matched)
 
 
-def capture_quote_anchor(text: str, quote: str) -> QuoteAnchor | None:
-    """Capture bounded context only when the complete quote occurs once.
+def capture_quote_anchor(text: str, quote: str, *, offset: int | None = None) -> QuoteAnchor | None:
+    """Capture context for a unique passage or a verified selection in this text.
 
-    Missing or repeated selections retain their exact text with no location
-    hints, so future checks cannot mistake a guessed position for evidence.
+    An offline text editor can identify the exact selected slice. Live DOM
+    selections without this information must never guess between duplicates.
     """
     if not isinstance(quote, str) or not quote.strip() or len(quote) > MAX_QUOTE_CHARS:
         return None
@@ -188,6 +188,12 @@ def capture_quote_anchor(text: str, quote: str) -> QuoteAnchor | None:
     if not isinstance(text, str) or not text:
         return fallback
     text = text[:MAX_READABLE_CHARS]
+    if type(offset) is int and offset >= 0 and text.startswith(quote, offset):
+        end = offset + len(quote)
+        return QuoteAnchor(
+            exact=quote, prefix=text[max(0, offset - CONTEXT_CHARS):offset],
+            suffix=text[end:end + CONTEXT_CHARS], offset_hint=offset,
+        )
     folded, starts, ends = _fold_with_spans(text)
     needle = _fold(quote)
     positions = _positions(folded, needle)
@@ -203,7 +209,8 @@ def capture_quote_anchor(text: str, quote: str) -> QuoteAnchor | None:
     )
 
 
-def _url_identity(value: str) -> tuple[object, ...] | None:
+def source_identity(value: str) -> tuple[object, ...] | None:
+    """Return the source key shared by quote checks and saved revisions."""
     if (
         not isinstance(value, str)
         or not value
@@ -246,5 +253,5 @@ def _url_identity(value: str) -> tuple[object, ...] | None:
 
 def same_source_url(left: str, right: str) -> bool:
     """Compare source identity, normalizing only an empty HTTP(S) path to `/`."""
-    identity = _url_identity(left)
-    return identity is not None and identity == _url_identity(right)
+    identity = source_identity(left)
+    return identity is not None and identity == source_identity(right)

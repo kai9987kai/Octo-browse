@@ -7,6 +7,30 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## New in 3.8
+
+Save the readable text of a page, find an older passage after the site
+changes, and compare saved versions with your notes. Research Workspaces
+shows which sources you can read offline and checks quotes against the latest
+saved text without reopening the sites. Choose specific versions and optional
+notes to make a self-contained, printable [offline reader](docs/examples/shorebird-reader.html).
+
+![OctoBrowse dashboard in dark mode with the workspace rail and library search](docs/images/dashboard.png)
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Alt+S | Review and save the current standard web page as searchable text |
+| Ctrl+Shift+Y | Read, compare, export or delete saved versions |
+| Ctrl+Shift+F | Search the library, including the full text of saved revisions |
+| Ctrl+Shift+A | Switch tabs, filter duplicates, pin, mute or reopen a closed tab |
+| Ctrl+Shift+B | Switch between a labelled and icon-only workspace rail |
+| Ctrl+F, F3, Shift+F3 | Find in this tab, move forward or move backward |
+| Ctrl+Shift+S | Save the existing MHTML snapshot and its provenance sidecar |
+
+See the [illustrated workflow guide](docs/saved-pages.md),
+[print example](docs/examples/shorebird-reader.pdf), [local validation results](docs/validation/README.md)
+and [3.8 release notes](RELEASE_NOTES_v3.8.md).
+
 ## Entry points
 
 - `main.py` is the maintained application.
@@ -17,6 +41,9 @@ scratchpad, and opt-in trusted Python automation.
 
 - Tabbed browsing with movable/closable tabs, dynamic page titles, Ctrl+Tab /
   Ctrl+1-9 tab navigation, and per-tab audio mute.
+- A searchable tab switcher groups open tabs by the current profile. Find
+  duplicates, playing or muted tabs, pinned tabs and sleeping tabs. Reopen
+  one of the last 20 standard tabs with its position, pin, mute and zoom.
 - Activity-safe background-tab hibernation uses Qt's recommended lifecycle
   state, skips pinned tabs and pages with active content or forms, and reloads
   discarded tabs automatically when reselected.
@@ -25,6 +52,13 @@ scratchpad, and opt-in trusted Python automation.
   restored as a replacement, searched from Library Search, or exported as
   Markdown or as a research pack containing matching notes. Private tabs are
   never captured.
+- A workspace can also be reviewed offline. Repeated tabs share one source
+  check, and you can read a saved copy or copy a report of addresses and
+  counts. Selecting a different workspace cancels pending checks.
+- **Export offline reader** combines chosen versions into a printable HTML
+  file with a table of contents for multiple sources. Preview the text and
+  choose whether to include notes for each address. Notes start unchecked.
+  The document is unencrypted, contains no scripts and needs no server.
 - Selection-anchored Research Notes (`Ctrl+Alt+N`) preserve source title, URL,
   quoted evidence, commentary, timestamps, and kind in a versioned bounded
   format. Legacy notes migrate automatically; notes can be viewed, edited,
@@ -73,7 +107,7 @@ scratchpad, and opt-in trusted Python automation.
   required and optional API/host access plus content-script matches. It rejects
   legacy manifests, unsafe ZIP paths, duplicate entries, and oversized packages
   before any code can run.
-- Find-in-page match counter, HTML5 fullscreen for video players, built-in PDF
+- Per-tab Find with a live match counter and case toggle, HTML5 fullscreen for video players, built-in PDF
   viewer, and render-process crash auto-recovery.
 - Cleaner browser chrome with a compact navigation toolbar, left workspace rail,
   full menu bar, status badges, a command palette (`Ctrl+K`), and in-page find
@@ -85,12 +119,15 @@ scratchpad, and opt-in trusted Python automation.
   Octo Browser capabilities are present.
 - Transactional SQLite/FTS5 Library Search (`Ctrl+Shift+F`) for fast ranked
   search across ordinary open tabs, history, bookmarks, reading-list items,
-  research-note titles/quotes/commentary, tasks, and workspaces. It falls back
-  safely when FTS5 is unavailable and never indexes private tabs.
+  research-note titles/quotes/commentary, tasks, and workspaces. Filter by
+  collection and search every version in Saved Pages. Unchanged metadata
+  rows are reused. Search falls back when FTS5 is unavailable and excludes
+  private tabs.
 - Smart address commands: `octo:dashboard`, `octo:identity`, `octo:tabs`,
   `octo:features`, `octo:library`, `octo:downloads`, `octo:reading`,
   `octo:history`, `octo:bookmarks`, `octo:todos`, `octo:notes`,
-  `octo:permissions`, `octo:extensions`, `octo:workspaces`, plus bang searches
+  `octo:permissions`, `octo:extensions`, `octo:workspaces`, `octo:saved`,
+  `octo:switch`, plus bang searches
   like `!yt`, `!gh`, `!w`, `!maps`, `!news`, `!pypi`, and `!mdn`.
 - Address-bar autocomplete for Octo commands, bang searches, history,
   bookmarks, and reading list items.
@@ -128,6 +165,11 @@ scratchpad, and opt-in trusted Python automation.
   `history.sqlite` and the rebuildable unified-search index in
   `library.sqlite`; API keys use the OS credential vault through `keyring` when
   available.
+- Saved Pages keeps reviewed text, address, title, byline, extraction details
+  and time in a separate, unencrypted `saved-pages.sqlite` file. There is no
+  automatic capture. The limits are 120,000 readable characters per copy,
+  250 copies and 12 million readable characters overall. Use **Data > Saved
+  Pages** to remove copies. Clearing history leaves them intact.
 - Crash-resilient, versioned session restore preserves as many as 50 standard
   tabs, including order, duplicate URLs, titles, pinned state, and the active
   position, with an atomic 30-second autosave. Legacy URL-only sessions migrate
@@ -217,9 +259,12 @@ python alpha.py
 ## Building the Windows release
 
 The one-command release pipeline compiles and tests the source, builds both
-application formats, creates the Inno Setup installer, smoke-tests the frozen
-apps, checks embedded versions and QtWebEngine resources, and writes SHA-256
-checksums plus a JSON build manifest:
+application formats, creates the Inno Setup installer, and checks embedded
+versions, modules, icons and QtWebEngine resources. It compares each packaged
+application code object with the current source, checks the deferred imports
+and verifies the bundled assets byte for byte. Both frozen applications
+also run startup and offline workflow tests in temporary profiles. The
+pipeline writes SHA-256 checksums and a JSON build manifest.
 
 ```powershell
 # Requires Inno Setup: winget install --id JRSoftware.InnoSetup
@@ -320,6 +365,13 @@ a secure vault on that system.
 - `octobrowse/library_index.py`: bounded transactional SQLite/FTS5 metadata
   search with sanitized prefix queries, deterministic ranking, and LIKE
   fallback.
+- `octobrowse/saved_pages.py` manages separate versioned text and its optional
+  external-content FTS5 index. `octobrowse/page_changes.py` compares extracted
+  passages and quote status. `octobrowse/workspace_review.py` groups sources
+  and checks the planned copies. `octobrowse/offline_reader.py` emits selected
+  versions and optional source notes as self-contained HTML.
+- `octobrowse_ui/` contains the native browser controls, dashboard, search,
+  tab switcher, offline reader, workspace review and packaged runtime probe.
 - `octobrowse/research.py`: versioned research-note migration, validation, and
   Markdown/workspace research-pack export.
 - `octobrowse/readability.py`: bounded semantic DOM scoring, text-only article
@@ -343,22 +395,24 @@ a secure vault on that system.
 
 ## Roadmap
 
-- Optional full-page text capture with explicit storage controls; the current
-  FTS5 index intentionally stores browser metadata and user-authored research
-  text, not page bodies.
+- Add backup and restore for the full Saved Pages collection with a preview
+  of duplicate sources and potential conflicts.
 - Procedural cosmetic filters (`#?#`) and scriptlet compatibility.
 - Revisit native extension execution after Qt/PyQt provides a stable Windows
   enablement path; retain provenance and permission review before activation.
 
-See [research and change notes](docs/research-advance.md) for the sources behind
-the current improvements, usage instructions, and validation scope.
+See [3.8 workflow and validation](docs/saved-pages.md) for current behavior and
+[3.7 research notes](docs/research-advance.md) for the earlier design work.
 
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -v
-python -m py_compile main.py alpha.py
+python -m compileall -q main.py alpha.py octobrowse octobrowse_ui tests
 python tests/live_ui_smoke.py
+python tests/live_workflow_smoke.py
+python main.py --workflow-smoke
+python tests/benchmark_search.py
 ```
 
 Lint and coverage use the settings in `pyproject.toml`:
@@ -366,15 +420,22 @@ Lint and coverage use the settings in `pyproject.toml`:
 ```bash
 ruff check .
 coverage run -m unittest discover -s tests
-coverage report --include="octobrowse/*" --fail-under=85
+coverage report
+coverage report --include="octobrowse/*" --fail-under=90
+coverage report --include="octobrowse_ui/*" --fail-under=80
 ```
 
 GitHub Actions runs ruff, the unit regression suite on Python 3.10 and 3.13
-under coverage floors, and a Windows job covering the tests, the `--smoke-test`
-entry point, and packaging-script analysis. The
+under coverage floors, and a Windows job covering the tests, both isolated
+application probes, the live suites and packaging-script analysis. The
 live smoke additionally constructs both profile types, exercises isolated
 semantic extraction and the encoded Reader View budget, saves overlapping
 standard/private verified snapshots, checks private-history isolation, and
 drives the real MV3 inspector against the bundled permission-free sample.
 It also saves and reloads summary anchors, inspects the rendered Quote Check
 dialog, and confirms that cosmetic exceptions restore previously hidden content.
+The workflow suite additionally checks native tab recovery, dashboard actions,
+per-tab Find, storage consent, revision routing, quote changes, workspace
+coverage and cancellation. It opens an exported reader at desktop and phone
+widths, counts external requests and prints a PDF. It writes synthetic
+examples to `build/qa/`.

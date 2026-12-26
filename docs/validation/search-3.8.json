@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "absent": {
+      "median_ms": 0.157,
+      "samples_ms": [
+        0.169,
+        0.158,
+        0.152,
+        0.157,
+        0.152
+      ]
+    },
+    "canary399": {
+      "median_ms": 0.273,
+      "samples_ms": [
+        0.319,
+        0.296,
+        0.273,
+        0.271,
+        0.259
+      ]
+    },
+    "characters": 5761890,
+    "field re": {
+      "median_ms": 44.122,
+      "samples_ms": [
+        38.233,
+        35.684,
+        47.895,
+        44.47,
+        44.122
+      ]
+    },
+    "fts5": true,
+    "initial_rebuild": {
+      "median_ms": 154.865,
+      "samples_ms": [
+        154.865
+      ]
+    },
+    "notes": 500,
+    "river": {
+      "median_ms": 39.524,
+      "samples_ms": [
+        39.524,
+        41.62,
+        37.726,
+        38.535,
+        41.42
+      ]
+    },
+    "unchanged_rebuild": {
+      "median_ms": 55.623,
+      "samples_ms": [
+        55.721,
+        55.212,
+        55.623,
+        53.525,
+        58.25
+      ]
+    },
+    "unchanged_sqlite_changes": 0
+  },
+  "multilingual": {
+    "characters": 2136180,
+    "copies": 20,
+    "fallback": {
+      "absent": {
+        "median_ms": 105.902,
+        "samples_ms": [
+          107.037,
+          105.902,
+          105.314,
+          97.442,
+          108.017
+        ]
+      },
+      "sand": {
+        "median_ms": 171.239,
+        "samples_ms": [
+          167.349,
+          183.287,
+          177.561,
+          171.239,
+          165.634
+        ]
+      },
+      "strasse cafe": {
+        "median_ms": 8.058,
+        "samples_ms": [
+          9.733,
+          5.994,
+          8.058,
+          8.653,
+          7.32
+        ]
+      }
+    },
+    "fts5": {
+      "absent": {
+        "median_ms": 0.228,
+        "samples_ms": [
+          0.374,
+          0.251,
+          0.228,
+          0.215,
+          0.208
+        ]
+      },
+      "sand": {
+        "median_ms": 173.632,
+        "samples_ms": [
+          169.724,
+          180.474,
+          174.221,
+          169.32,
+          173.632
+        ]
+      },
+      "strasse cafe": {
+        "median_ms": 10.321,
+        "samples_ms": [
+          11.86,
+          10.115,
+          10.285,
+          10.321,
+          13.469
+        ]
+      }
+    }
+  },
+  "platform": "Windows-11-10.0.28120-SP0",
+  "python": "3.12.10",
+  "repeats": 5,
+  "saved": {
+    "characters": 11600900,
+    "copies": 100,
+    "fallback": {
+      "absent": {
+        "median_ms": 52.505,
+        "samples_ms": [
+          56.196,
+          65.036,
+          52.505,
+          50.427,
+          50.553
+        ]
+      },
+      "sand": {
+        "median_ms": 41.539,
+        "samples_ms": [
+          34.47,
+          38.469,
+          41.539,
+          48.927,
+          53.831
+        ]
+      },
+      "shorebirds water": {
+        "median_ms": 23.4,
+        "samples_ms": [
+          23.546,
+          23.797,
+          22.78,
+          23.4,
+          22.825
+        ]
+      }
+    },
+    "fts5": {
+      "absent": {
+        "median_ms": 0.227,
+        "samples_ms": [
+          0.304,
+          0.245,
+          0.227,
+          0.216,
+          0.209
+        ]
+      },
+      "sand": {
+        "median_ms": 45.491,
+        "samples_ms": [
+          46.469,
+          42.907,
+          49.86,
+          45.491,
+          43.81
+        ]
+      },
+      "shorebirds water": {
+        "median_ms": 30.851,
+        "samples_ms": [
+          30.508,
+          30.851,
+          31.431,
+          31.646,
+          29.401
+        ]
+      }
+    }
+  },
+  "sqlite": "3.49.1"
+}

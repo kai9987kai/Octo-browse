@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "absent": {
+      "median_ms": 0.073,
+      "samples_ms": [
+        0.141,
+        0.131,
+        0.073,
+        0.061,
+        0.058
+      ]
+    },
+    "canary399": {
+      "median_ms": 2.031,
+      "samples_ms": [
+        2.076,
+        2.16,
+        2.031,
+        1.876,
+        1.359
+      ]
+    },
+    "characters": 5761890,
+    "field re": {
+      "median_ms": 661.484,
+      "samples_ms": [
+        709.545,
+        661.484,
+        675.983,
+        649.438,
+        651.148
+      ]
+    },
+    "fts5": true,
+    "initial_rebuild": {
+      "median_ms": 176.791,
+      "samples_ms": [
+        176.791
+      ]
+    },
+    "notes": 500,
+    "river": {
+      "median_ms": 639.824,
+      "samples_ms": [
+        683.022,
+        621.625,
+        639.824,
+        627.754,
+        651.524
+      ]
+    },
+    "unchanged_rebuild": {
+      "median_ms": 364.989,
+      "samples_ms": [
+        335.657,
+        370.151,
+        346.411,
+        388.982,
+        364.989
+      ]
+    },
+    "unchanged_sqlite_changes": 23182
+  },
+  "platform": "Windows-11-10.0.28120-SP0",
+  "python": "3.12.10",
+  "repeats": 5,
+  "sqlite": "3.49.1"
+}

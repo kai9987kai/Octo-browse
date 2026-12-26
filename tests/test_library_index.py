@@ -13,9 +13,30 @@ from octobrowse.library_index import (
     LibrarySearchResult,
     build_library_records,
 )
+from octobrowse.research import MAX_NOTE_CONTENT_CHARS, MAX_NOTE_QUOTE_CHARS, make_research_note
 
 
 class LibraryIndexTests(unittest.TestCase):
+    def test_long_fold_and_original_offsets_match_a_character_by_character_reference(self) -> None:
+        fold = library_module.fold_search_text
+        offset = library_module.original_offset
+        samples = (
+            ("⛵️ Straße / Café e\u0301 東京 İ ﬀ ἄλφα " * 130) + "End",
+            "ß\u0301" * 320 + " double",  # equal length after expansion and removal
+            "\u0301" * 530 + "Á" + "\u0301" * 517 + "İ",
+            "".join(map(chr, range(0xC0, 0x250))) * 4,
+            "🌳" * 505 + "Straße" * 120,
+        )
+        for text in samples:
+            pieces = [fold(letter) for letter in text]
+            expected = [i for i, piece in enumerate(pieces) for _ in piece]
+            normalized = fold(text)
+            self.assertEqual(normalized, "".join(pieces))
+            positions = set(range(0, len(expected), 47)) | {0, len(expected) // 2, len(expected) - 1}
+            for pos in positions:
+                self.assertEqual(offset(text, normalized, pos), expected[pos], (pos, text[:30]))
+            self.assertEqual(offset(text, normalized, len(normalized)), len(text))
+
     def test_structured_research_note_indexes_title_quote_and_body(self) -> None:
         with LibraryIndex(":memory:") as index:
             count = index.rebuild(
@@ -272,6 +293,69 @@ class LibraryIndexTests(unittest.TestCase):
                 "Updated in fallback mode",
             )
             self.assertEqual(resynchronized.search("persistent"), ())
+
+    def test_every_character_of_a_maximum_length_note_is_searchable(self) -> None:
+        quote = "Q" * MAX_NOTE_QUOTE_CHARS
+        body = "x" * (MAX_NOTE_CONTENT_CHARS - len(quote) - 8) + " kestrel"
+        note = make_research_note("https://example.test/full", "Study", quote, body)
+        self.assertEqual(len(note["quote"]) + len(note["body"]), MAX_NOTE_CONTENT_CHARS)
+        for mode in (True, False):
+            with self.subTest(fts=mode), LibraryIndex(enable_fts=mode) as index:
+                index.rebuild(notes=[note])
+                self.assertTrue(index.search("kestrel")[0].snippet.endswith("kestrel"))
+
+    def test_prefix_excerpts_and_folding_match_on_both_backends(self) -> None:
+        records = [
+            LibraryRecord("Note", "Day one", snippet="ß" * 2000 + " swallows " + "other " * 100 + "_wall of water"),
+            LibraryRecord("Note", "Lange Straße", snippet="BÄUME am Ufer"),
+            LibraryRecord("Note", "Other", snippet="swallows"),
+        ]
+        for mode in (True, False):
+            with self.subTest(fts=mode), LibraryIndex(enable_fts=mode) as index:
+                index.rebuild(records)
+                matches = index.search("wall")
+                self.assertEqual(len(matches), 1)
+                self.assertIn("_wall of water", matches[0].snippet)
+                self.assertEqual(index.search("STRASSE bäu")[0].title, "Lange Straße")
+                self.assertFalse(index.search("rasse"))
+
+    def test_differential_rebuild_skips_unchanged_rows_and_removes_stale_routes(self) -> None:
+        original = [LibraryRecord("Note", name, source_id=str(i)) for i, name in enumerate(("Alpha", "Beta", "Gamma"))]
+        for mode in (True, False):
+            with self.subTest(fts=mode), LibraryIndex(enable_fts=mode) as index:
+                index.rebuild(original)
+                changes = index._connection.total_changes
+                self.assertEqual(index.rebuild(original), 3)
+                self.assertEqual(changes, index._connection.total_changes)
+                index._connection.execute("""
+                    CREATE TRIGGER keep_middle BEFORE DELETE ON library_records WHEN OLD.id=2
+                    BEGIN SELECT RAISE(ABORT, 'rewrote unchanged row'); END
+                """)
+                index.rebuild([original[2], original[1]])
+                self.assertEqual([item.source_id for item in index.search("")], ["2", "1"])
+                self.assertEqual(len(index.search("gam")), 1)
+                self.assertEqual(index.search("alpha"), ())
+                index._connection.execute("DROP TRIGGER keep_middle")
+                index.rebuild([])
+                self.assertFalse(index.search("beta"))
+                self.assertFalse(index.search(""))
+
+    def test_unmodified_restart_and_concurrent_fallback_writes(self) -> None:
+        path = self.root / "library.sqlite"
+        records = [LibraryRecord("Note", "Old title")]
+        with LibraryIndex(path) as first:
+            first.rebuild(records)
+        with LibraryIndex(path) as primary, LibraryIndex(path, enable_fts=False) as secondary:
+            before = primary._connection.total_changes
+            primary.rebuild(records)
+            self.assertEqual(primary._connection.total_changes, before)
+            secondary.rebuild([LibraryRecord("Note", "New title")])
+            self.assertFalse(primary.search("old"))
+            self.assertEqual(primary.search("new")[0].title, "New title")
+            secondary.rebuild([])
+            primary.rebuild(records)
+            self.assertFalse(primary.search("new"))
+            self.assertTrue(primary.search("old"))
 
     def test_malformed_source_values_are_skipped_without_stringifying_them(
         self,

@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from PyQt6.QtCore import QStandardPaths, QTimer, QUrl
+from PyQt6.QtWebEngineCore import QWebEngineSettings
 from PyQt6.QtWidgets import QApplication, QDialog, QPlainTextEdit, QPushButton
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -102,7 +103,7 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
     if browser.security_badge.text() != "Octo":
         raise AssertionError(
             "Generated dashboard did not retain app identity after its real load: "
-            f"url={dashboard.url().toString()}, generated={dashboard.property('generated_page')}, "
+            f"url={dashboard.url().toString()[:100]}, generated={dashboard.property('generated_page')}, "
             f"loading={dashboard.property('loading')}, pending={dashboard.property('generated_navigation_pending')}, "
             f"load_ok={dashboard.property('load_ok')}, badge={browser.security_badge.text()}"
         )
@@ -151,6 +152,7 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
         "Readable Article Smoke",
         private=False,
     )
+    article_tab.settings().setAttribute(QWebEngineSettings.WebAttribute.AutoLoadIconsForPage, False)
     article_tab.setHtml(
         """<!doctype html>
 <html lang="en">
@@ -367,6 +369,7 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
         "Private Snapshot Smoke",
         private=True,
     )
+    private_snapshot_tab.settings().setAttribute(QWebEngineSettings.WebAttribute.AutoLoadIconsForPage, False)
     private_snapshot_tab.setHtml(
         """<!doctype html>
 <html>

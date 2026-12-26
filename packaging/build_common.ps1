@@ -179,6 +179,22 @@ function Get-OctoPyInstallerArguments {
     )
 }
 
+function Assert-OctoEmbeddedVersion {
+    param(
+        [Parameter(Mandatory = $true)][System.IO.FileInfo]$Item,
+        [Parameter(Mandatory = $true)][string]$Version
+    )
+    $parts = @($Version.Split('.'))
+    while ($parts.Count -lt 4) { $parts += "0" }
+    $expected = $parts -join '.'
+    foreach ($field in @("ProductVersion", "FileVersion")) {
+        $actual = ([string]$Item.VersionInfo.$field).Trim()
+        if ($actual -ne $expected) {
+            throw "$($Item.Name) $field '$actual' does not match '$expected'."
+        }
+    }
+}
+
 function Assert-OctoExecutableMetadata {
     param(
         [Parameter(Mandatory = $true)][string]$Path,
@@ -189,9 +205,7 @@ function Assert-OctoExecutableMetadata {
         throw "Expected executable was not produced: $Path"
     }
     $item = Get-Item -LiteralPath $Path
-    if (-not $item.VersionInfo.ProductVersion.StartsWith($Version)) {
-        throw "Executable ProductVersion '$($item.VersionInfo.ProductVersion)' does not match $Version."
-    }
+    Assert-OctoEmbeddedVersion -Item $item -Version $Version
     if ($item.Length -lt 1MB) {
         throw "Executable is unexpectedly small: $($item.Length) bytes."
     }
