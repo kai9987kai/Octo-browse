@@ -1605,7 +1605,7 @@ class OctoBrowse(QMainWindow):
         self.pending_snapshot_saves: dict[str, dict[str, Any]] = {}
         self.snapshot_targets_in_progress: set[str] = set()
         self.ai_task_metadata: dict[str, dict[str, Any]] = {}
-        self.downloads: list[dict[str, str]] = []
+        self.downloads: list[dict[str, str | QWebEngineDownloadRequest]] = []
         self.closed_tabs: list[dict[str, Any]] = []
         self.ephemeral_paths: set[Path] = set()
         self.private_profile: QWebEngineProfile | None = None
@@ -5380,7 +5380,10 @@ p {{ margin: 0 0 20px; }}
             self.downloads_sidebar,
             status=f"{activity} {target.name}",
         )
-        self.downloads.append({"file": str(target), "status": "downloading"})
+        # The sidebar stores the Qt object, but does not keep its Python
+        # wrapper alive. Retain the wrapper and its signal handlers until
+        # completion. Only the separate downloads_history is persisted.
+        self.downloads.append({"file": str(target), "status": "downloading", "request": download})
 
         try:
             download.receivedBytesChanged.connect(lambda item=item, download=download: self.update_download_progress(download, item))
@@ -5425,7 +5428,8 @@ p {{ margin: 0 0 20px; }}
             item.setData(DOWNLOAD_REQUEST_ROLE, None)
             item.setData(DOWNLOAD_SNAPSHOT_ROLE, None)
             file_path = str(item.data(DOWNLOAD_PATH_ROLE) or filename)
-            self.downloads = [record for record in self.downloads if record.get("file") != file_path]
+            # Two profiles can use the same download ID or destination.
+            self.downloads = [record for record in self.downloads if record["request"] is not download]
             if finished_status == "complete" and isinstance(snapshot_request, dict):
                 self.create_snapshot_manifest(file_path, snapshot_request, item)
             elif isinstance(snapshot_request, dict):

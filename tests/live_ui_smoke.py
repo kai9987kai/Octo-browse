@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import faulthandler
+import gc
 import tempfile
 import time
 from pathlib import Path
@@ -405,6 +406,13 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
     with tempfile.TemporaryDirectory() as temp:
         archive = Path(temp) / "live-dashboard.mhtml"
         private_archive = Path(temp) / "live-private.mhtml"
+        # Collect after Qt has returned from downloadRequested. The original
+        # Python wrappers and their completion callbacks must stay alive.
+        def collect_during_save(_request: object) -> None:
+            QTimer.singleShot(0, gc.collect)
+
+        browser.profile.downloadRequested.connect(collect_during_save)
+        browser.profile_for_tab(True).downloadRequested.connect(collect_during_save)
         browser.start_offline_snapshot(dashboard, str(archive))
         browser.start_offline_snapshot(private_snapshot_tab, str(private_archive))
         manifest = manifest_path_for_archive(archive)
@@ -418,6 +426,7 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
                 and not browser.snapshot_workers
                 and not browser.pending_snapshot_saves
                 and not browser.snapshot_targets_in_progress
+                and not browser.downloads
             ):
                 break
             time.sleep(0.01)
@@ -425,13 +434,14 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
             browser.snapshot_workers
             or browser.pending_snapshot_saves
             or browser.snapshot_targets_in_progress
+            or browser.downloads
             or dashboard.page().property("pending_snapshot_token")
             or private_snapshot_tab.page().property("pending_snapshot_token")
         ):
             raise AssertionError(
                 "Concurrent snapshots did not finish "
                 f"(workers={len(browser.snapshot_workers)}, pending={len(browser.pending_snapshot_saves)}, "
-                f"targets={len(browser.snapshot_targets_in_progress)}, "
+                f"targets={len(browser.snapshot_targets_in_progress)}, downloads={len(browser.downloads)}, "
                 f"dashboard_token={bool(dashboard.page().property('pending_snapshot_token'))}, "
                 f"private_token={bool(private_snapshot_tab.page().property('pending_snapshot_token'))}, "
                 f"dashboard_files={(archive.exists(), manifest.exists())}, "

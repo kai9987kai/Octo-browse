@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import sys
 import tempfile
 import time
@@ -17,6 +18,7 @@ from octobrowse.page_archive import plan_restore, read_backup, write_backup
 from octobrowse.page_changes import compare_pages
 from octobrowse.readability import ReadablePage
 from octobrowse.saved_pages import SavedPages
+from octobrowse.snapshots import verify_snapshot_bundle
 
 from .library import LibrarySearchDialog
 from .pane_compare import PaneComparison
@@ -57,6 +59,7 @@ class WorkflowProbe(QObject):
         if sys.stdout is not None and not error:
             print("Dashboard, WebEngine, extraction, offline revisions and library routing passed.", flush=True)
             print("Backup, restore, undo, passage search, split layout and pane comparison passed.", flush=True)
+            print("Offline snapshot, provenance and download cleanup passed.", flush=True)
         # A WebEngine callback must unwind before its view is destroyed.
         QTimer.singleShot(0, self.browser.close)
 
@@ -116,6 +119,28 @@ class WorkflowProbe(QObject):
                 self.comparison.reject()
                 self.comparison.deleteLater()
                 self.browser.tabs.end_split()
+                self.stage = "offline snapshot"
+                self.archive = self.browser.store.directory / "fixture.mhtml"
+                self.browser.profile.downloadRequested.connect(lambda _: QTimer.singleShot(0, gc.collect))
+                self.browser.start_offline_snapshot(self.view, str(self.archive))
+            elif self.stage == "offline snapshot":
+                if (
+                    self.browser.pending_snapshot_saves or self.browser.snapshot_targets_in_progress
+                    or self.browser.snapshot_workers or self.browser.downloads
+                ):
+                    return
+                result = verify_snapshot_bundle(self.archive)
+                source = (result.manifest or {}).get("source", {})
+                if (
+                    not result.valid or source.get("url") != _URL + "/other"
+                    or source.get("private_capture") is not False
+                ):
+                    raise ValueError("The saved archive or its source did not verify.")
+                if not any(
+                    item.get("file") == str(self.archive) and item.get("status") == "complete"
+                    for item in self.browser.downloads_history
+                ):
+                    raise ValueError("The completed snapshot is missing from download history.")
                 self._finish()
         except Exception as exc:
             self._finish(str(exc) or type(exc).__name__)
