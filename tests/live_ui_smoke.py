@@ -378,15 +378,29 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
 </html>""",
         QUrl("https://private.example/snapshot-smoke"),
     )
+    # Returning to the dashboard schedules a refresh after the notes change.
+    # Wait for both documents, including the private tab's second navigation
+    # after about:blank, before asking WebEngine to save them concurrently.
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline:
         app.processEvents()
         if (
-            not private_snapshot_tab.property("loading")
-            and private_snapshot_tab.url().host() == "private.example"
+            all(
+                view.property("load_ok") and not view.property("loading") and not view.page().isLoading()
+                for view in (dashboard, private_snapshot_tab)
+            )
+            and not dashboard.property("generated_navigation_pending")
+            and dashboard.url().host() == "octobrowse.local"
+            and private_snapshot_tab.url() == QUrl("https://private.example/snapshot-smoke")
+            and private_snapshot_tab.title() == "Private capture sentinel"
         ):
             break
         time.sleep(0.01)
+    else:
+        raise AssertionError(
+            "Snapshot documents did not finish loading "
+            f"(dashboard={dashboard.property('load_ok')}, private={private_snapshot_tab.property('load_ok')})."
+        )
     original_downloads_history = list(browser.downloads_history)
     with tempfile.TemporaryDirectory() as temp:
         archive = Path(temp) / "live-dashboard.mhtml"
@@ -415,7 +429,13 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
             or private_snapshot_tab.page().property("pending_snapshot_token")
         ):
             raise AssertionError(
-                "Concurrent snapshots left workers, tokens, or target locks behind."
+                "Concurrent snapshots did not finish "
+                f"(workers={len(browser.snapshot_workers)}, pending={len(browser.pending_snapshot_saves)}, "
+                f"targets={len(browser.snapshot_targets_in_progress)}, "
+                f"dashboard_token={bool(dashboard.page().property('pending_snapshot_token'))}, "
+                f"private_token={bool(private_snapshot_tab.page().property('pending_snapshot_token'))}, "
+                f"dashboard_files={(archive.exists(), manifest.exists())}, "
+                f"private_files={(private_archive.exists(), private_manifest.exists())})."
             )
         verification = verify_snapshot_bundle(archive)
         private_verification = verify_snapshot_bundle(private_archive)
