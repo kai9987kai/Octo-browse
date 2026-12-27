@@ -11,7 +11,8 @@ import json
 import math
 import sqlite3
 import time
-from dataclasses import dataclass
+import unicodedata
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -20,7 +21,10 @@ from .evidence import source_identity
 from .library_index import (
     MAX_RESULT_SNIPPET_CHARS, fold_search_text, fts_expression, original_offset, prefix_offset, query_tokens,
 )
-from .readability import MAX_READABLE_CHARS, ReadablePage, normalize_readable_page
+from .readability import (
+    MAX_READABLE_BYLINE_CHARS, MAX_READABLE_CHARS, MAX_READABLE_LANGUAGE_CHARS, MAX_READABLE_METHOD_CHARS,
+    MAX_READABLE_SITE_CHARS, MAX_READABLE_TITLE_CHARS, ReadablePage, normalize_readable_page,
+)
 from .research import MAX_NOTE_URL_CHARS
 from .urls import INTERNAL_HTTPS_HOST
 
@@ -64,6 +68,7 @@ class PageHit:
     url: str
     saved_at: float
     snippet: str
+    position: int = 0
 
     @property
     def date(self) -> datetime:
@@ -75,6 +80,14 @@ class PageUsage:
     copies: int = 0
     sources: int = 0
     characters: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class RestoreReceipt:
+    """Session-only guard for undoing exactly one reviewed restore."""
+
+    inserted: tuple[int, ...]
+    after: tuple[SavedPage, ...]
 
 
 def source_key(url: str) -> str:
@@ -97,7 +110,7 @@ def source_key(url: str) -> str:
 
 
 def prepare_copy(page: ReadablePage, *, private: bool) -> ReadablePage:
-    """Validate before preview and again at the sole persistence boundary."""
+    """Validate before preview and again before saving an ordinary capture."""
     if private is not False:
         raise ValueError("Private tabs cannot be saved to Saved Pages.")
     source_key(page.url)
@@ -120,6 +133,31 @@ def prepare_copy(page: ReadablePage, *, private: bool) -> ReadablePage:
     return cleaned
 
 
+def validate_stored_page(page: ReadablePage) -> None:
+    """Check a complete stored record without normalizing a second time.
+
+    Removing an invisible character between a letter and a combining mark
+    can make a second NFKC pass change a real 3.8 capture. Metadata truncated
+    at the field limit can also end in a space. Keep those bytes intact.
+    """
+    source_key(page.url)
+    if page.excerpt or not page.title.strip() or not page.method.strip() or not page.text.strip():
+        raise ValueError("Missing or unexpected saved page data.")
+    for value, limit in (
+        (page.title, MAX_READABLE_TITLE_CHARS), (page.byline, MAX_READABLE_BYLINE_CHARS),
+        (page.site_name, MAX_READABLE_SITE_CHARS), (page.language, MAX_READABLE_LANGUAGE_CHARS),
+        (page.method, MAX_READABLE_METHOD_CHARS),
+    ):
+        if len(value) > limit or "\x00" in value or any(c.isspace() and c != " " for c in value):
+            raise ValueError("Invalid or oversized saved page data.")
+        value.encode("utf-8")
+    if len(page.text) > MAX_READABLE_CHARS:
+        raise ValueError("Invalid or oversized saved page data.")
+    page.text.encode("utf-8")
+    if any(ch not in "\n\t" and unicodedata.category(ch) in {"Cc", "Cf"} for ch in set(page.text)):
+        raise ValueError("Invalid control character in the saved text.")
+
+
 def _excerpt(text: str, offset: int = 0) -> str:
     size = MAX_RESULT_SNIPPET_CHARS - 2
     start = max(0, min(offset - size // 3, len(text) - size))
@@ -129,7 +167,10 @@ def _excerpt(text: str, offset: int = 0) -> str:
 
 def _hit(row: sqlite3.Row, offset: int = 0) -> PageHit:
     _validate_fields(row, ("title", "url", "excerpt"))
-    return PageHit(row["id"], row["title"], row["url"], row["saved_at"], _excerpt(row["excerpt"] or "", offset))
+    return PageHit(
+        row["id"], row["title"], row["url"], row["saved_at"],
+        _excerpt(row["excerpt"] or "", offset), row["position"],
+    )
 
 
 def _validate_fields(row: sqlite3.Row, fields: tuple[str, ...]) -> None:
@@ -205,6 +246,9 @@ class SavedPages:
                     characters INTEGER NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS pages_source ON pages(source, id);
+                CREATE TABLE IF NOT EXISTS page_order (id INTEGER PRIMARY KEY, position INTEGER NOT NULL);
+                CREATE TEMP VIEW ordered_pages AS
+                    SELECT p.*,COALESCE(o.position,p.id) AS position FROM pages p LEFT JOIN page_order o ON p.id=o.id;
                 CREATE TABLE IF NOT EXISTS search_dirty (id INTEGER PRIMARY KEY);
                 PRAGMA user_version={_SCHEMA};
             """)
@@ -287,8 +331,23 @@ class SavedPages:
         db = self._connect()
         if db is None:
             return None
-        row = db.execute("SELECT * FROM pages WHERE source=? ORDER BY id DESC LIMIT 1", (source_key(url),))
+        row = db.execute(
+            """SELECT * FROM pages WHERE id=(
+                   SELECT id FROM ordered_pages WHERE source=? ORDER BY position DESC LIMIT 1
+               )""", (source_key(url),),
+        )
         return self._unpack(row.fetchone())
+
+    @staticmethod
+    def _insert(db: sqlite3.Connection, page: ReadablePage, timestamp: float) -> int:
+        cursor = db.execute(
+            """INSERT INTO pages(source,saved_at,title,url,byline,site_name,language,method,text,characters)
+               VALUES (?,?,?,?,?,?,?,?,?,?)""",
+            (source_key(page.url), timestamp, page.title, page.url, page.byline, page.site_name,
+             page.language, page.method, page.text, len(page.text)),
+        )
+        assert cursor.lastrowid is not None
+        return cursor.lastrowid
 
     def save(self, page: ReadablePage, *, private: bool, now: float | None = None) -> tuple[SavedPage, bool]:
         """Return the saved copy and whether a new revision was written."""
@@ -309,16 +368,68 @@ class SavedPages:
             usage = self.usage()
             if usage.copies >= MAX_COPIES or usage.characters + len(page.text) > MAX_TOTAL_CHARS:
                 raise ValueError("Saved Pages is full. Delete a saved copy before saving another.")
-            cursor = db.execute(
-                """INSERT INTO pages(source,saved_at,title,url,byline,site_name,language,method,text,characters)
-                   VALUES (?,?,?,?,?,?,?,?,?,?)""",
-                (source_key(page.url), timestamp, page.title, page.url, page.byline, page.site_name,
-                 page.language, page.method, page.text, len(page.text)),
-            )
-            copy_id = cursor.lastrowid
-            assert copy_id is not None
+            copy_id = self._insert(db, page, timestamp)
             self._index_change(db, "id=?", (copy_id,), deleting=False)
         return SavedPage(copy_id, timestamp, page), True
+
+    def snapshot(self) -> tuple[SavedPage, ...]:
+        """All versions in logical order from one SQLite statement, oldest first."""
+        db = self._connect()
+        if db is None:
+            return ()
+        rows: list[tuple[int, SavedPage]] = []
+        size = 0
+        for row in db.execute("SELECT * FROM ordered_pages LIMIT ?", (MAX_COPIES + 1,)):
+            copy = self._unpack(row)
+            assert copy is not None
+            size += len(copy.page.text)
+            if len(rows) >= MAX_COPIES or size > MAX_TOTAL_CHARS:
+                raise ValueError("Saved Pages exceeds the supported backup limits.")
+            rows.append((row["position"], copy))
+        return tuple(copy for _, copy in sorted(rows, key=lambda row: row[0]))
+
+    def restore(self, expected: tuple[SavedPage, ...], ordered: tuple[SavedPage, ...]) -> RestoreReceipt:
+        """Insert only new (id=0) records, keeping every local ID and relative position."""
+        if tuple(item for item in ordered if item.id) != expected:
+            raise ValueError("Restore cannot remove, reorder or overwrite local versions.")
+        if len(ordered) > MAX_COPIES or sum(len(item.page.text) for item in ordered) > MAX_TOTAL_CHARS:
+            raise ValueError("Not enough space in Saved Pages. Select fewer sources.")
+        for item in ordered:
+            if item.id:
+                continue
+            if type(item.saved_at) not in (int, float) or not 0 <= item.saved_at < 253402300800:
+                raise ValueError("Invalid capture date.")
+            validate_stored_page(item.page)
+        if ordered == expected:
+            return RestoreReceipt((), expected)
+        db = self._connect(create=True)
+        assert db is not None
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            if self.snapshot() != expected:
+                raise ValueError("Saved Pages changed after preview. Review the backup again.")
+            inserted = []
+            after = []
+            for item in ordered:
+                if not item.id:
+                    new_id = self._insert(db, item.page, item.saved_at)
+                    inserted.append(new_id)
+                    item = replace(item, id=new_id)
+                after.append(item)
+            # Only the order is dense. IDs remain immutable, so existing UI
+            # selections stay valid. Subsequent AUTOINCREMENT saves sort last.
+            db.execute("DELETE FROM page_order")
+            db.executemany(
+                "INSERT INTO page_order VALUES (?,?)", ((item.id, n) for n, item in enumerate(after, 1))
+            )
+            self._index_change(db, "id>=?", (inserted[0],), deleting=False)
+        return RestoreReceipt(tuple(inserted), tuple(after))
+
+    def undo_restore(self, receipt: RestoreReceipt) -> int:
+        if not receipt.inserted:
+            return 0
+        placeholders = ",".join("?" for _ in receipt.inserted)
+        return self._delete(f"id IN ({placeholders})", receipt.inserted, expected=receipt.after)
 
     def delete(self, copy_id: int) -> int:
         """Delete exactly one revision. AUTOINCREMENT prevents stale UI ID reuse."""
@@ -327,13 +438,16 @@ class SavedPages:
     def clear(self) -> int:
         return self._delete("1", ())
 
-    def _delete(self, condition: str, args: tuple) -> int:
+    def _delete(self, condition: str, args: tuple, *, expected: tuple[SavedPage, ...] | None = None) -> int:
         db = self._connect()
         if db is None:
             return 0
         with db:
             db.execute("BEGIN IMMEDIATE")
+            if expected is not None and self.snapshot() != expected:
+                raise ValueError("Saved Pages changed after the restore. No copies were removed.")
             self._index_change(db, condition, args, deleting=True)
+            db.execute(f"DELETE FROM page_order WHERE {condition}", args)
             return db.execute(f"DELETE FROM pages WHERE {condition}", args).rowcount
 
     def revisions(self, url: str) -> tuple[PageHit, ...]:
@@ -341,8 +455,8 @@ class SavedPages:
         if db is None:
             return ()
         return tuple(_hit(row) for row in db.execute(
-            """SELECT id,title,url,saved_at,'' AS excerpt FROM pages
-               WHERE source=? ORDER BY id DESC LIMIT ?""",
+            """SELECT id,title,url,saved_at,position,'' AS excerpt FROM ordered_pages
+               WHERE source=? ORDER BY position DESC LIMIT ?""",
             (source_key(url), MAX_COPIES),
         ))
 
@@ -357,8 +471,8 @@ class SavedPages:
             return ()
         if not terms:
             rows = db.execute(
-                """SELECT id,title,url,saved_at,substr(text,1,?) AS excerpt
-                   FROM pages ORDER BY id DESC LIMIT ?""",
+                """SELECT id,title,url,saved_at,position,substr(text,1,?) AS excerpt
+                   FROM ordered_pages ORDER BY position DESC LIMIT ?""",
                 (MAX_RESULT_SNIPPET_CHARS, limit),
             )
             return tuple(_hit(row) for row in rows)
@@ -369,8 +483,9 @@ class SavedPages:
                 # Rank only row IDs. Sorting 12 million characters with the
                 # scores can spill full page bodies into SQLite temp files.
                 ranked = db.execute(
-                    """SELECT rowid FROM page_search WHERE page_search MATCH ?
-                       ORDER BY bm25(page_search,6,3,3,1),rowid DESC LIMIT ?""",
+                    """SELECT s.rowid FROM page_search s LEFT JOIN page_order o ON s.rowid=o.id
+                       WHERE page_search MATCH ?
+                       ORDER BY bm25(page_search,6,3,3,1),COALESCE(o.position,s.rowid) DESC LIMIT ?""",
                     (fts_expression(terms), limit),
                 )
                 ids = [row[0] for row in ranked]
@@ -378,7 +493,8 @@ class SavedPages:
                     return ()
                 variables = ",".join("?" for _ in ids)
                 rows = db.execute(
-                    f"SELECT id,title,url,saved_at,byline,text AS excerpt FROM pages WHERE id IN ({variables})",
+                    f"""SELECT id,title,url,saved_at,position,byline,text AS excerpt FROM ordered_pages
+                        WHERE id IN ({variables})""",
                     ids,
                 )
                 matches = {row["id"]: _matching_hit(row, terms, indexed=True) for row in rows}
@@ -388,7 +504,13 @@ class SavedPages:
                 self.fts_enabled = False
         # No raw query syntax, wildcards or unbounded regexes in fallback mode.
         hits = []
-        for row in db.execute("SELECT id,title,url,saved_at,byline,text AS excerpt FROM pages ORDER BY id DESC"):
+        # Sort IDs only. Avoid copying long bodies into SQLite's temporary sorter.
+        rows = db.execute("""
+            SELECT p.id,p.title,p.url,p.saved_at,o.position,p.byline,p.text AS excerpt
+            FROM (SELECT id,position FROM ordered_pages ORDER BY position DESC LIMIT ?) o
+            CROSS JOIN pages p ON p.id=o.id
+        """, (MAX_COPIES,))
+        for row in rows:
             if hit := _matching_hit(row, terms, indexed=False):
                 hits.append(hit)
                 if len(hits) >= limit:

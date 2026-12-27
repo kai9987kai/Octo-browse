@@ -1,0 +1,125 @@
+{
+  "product": "OctoBrowse",
+  "version": "3.9",
+  "preview": true,
+  "target": "Windows x64",
+  "python": "3.12.10",
+  "architecture": "win-amd64",
+  "generated_utc": "2026-12-27T00:22:09.429420+00:00",
+  "application_inputs": {
+    "application_input_sha256": {
+      "assets/chevron-down.svg": "0e03c70d4710a0a877f41d837276f02e2f3b3f225ad3eca07e2755dcc62db7cb",
+      "assets/octobrowse.ico": "9440e043f826bcd1ae418349fef1a779bb7346736ace64fa523e0228684696b1",
+      "assets/octobrowse.png": "e6472cb420a72a95b8fd1d3c91b25b8ca09abfa52813c0c8e5d94048551d535b",
+      "assets/tab-close.svg": "8a1e8181559742beeb2c0c21f4b8008e582d8223f9fe15927a59a6ed12385c3c",
+      "examples/mv3_hello/manifest.json": "52bc8f19d621d05b1211a77d12797410c1b32ca261b22efa67eeba78241b7d49",
+      "examples/mv3_hello/popup.html": "ddd33c76d51047416f3794368e6d3ab26fdcf13ccf52ca4178f0c83e0dec0b40",
+      "main.py": "d9a0396b8fcda586db478ac5e8605a9fc86d70eced36c3927d3ee3b33dd82e56",
+      "octobrowse/__init__.py": "b0e38fb6ad453f385afc1267587fea86b7eb3365ba4e123a73d0c7cbe3b46326",
+      "octobrowse/ai_context.py": "17ce150b675a7661c6983caa4c9c13f43cb5685460e7bc1b30cbd07bd790b693",
+      "octobrowse/blockstats.py": "2366295947388b538744bd89f08508003627049dd976c16988009e077f59cdc6",
+      "octobrowse/evidence.py": "64a7c7ad4721c888e71b208cda9ec7de87f983d6a4e9dbd07e2418849eaa7c89",
+      "octobrowse/extensions.py": "9902b8f27dc6c69252b1aa1f54c30d9be6fbd71b3c50de4d2afb4bbf06e738ec",
+      "octobrowse/filtering.py": "babfbd39101e2cfb4f72c8d5cacccf83004cac4d50024e8f9ce2c857af543d14",
+      "octobrowse/frecency.py": "42fb5f6232abb16387ecd0b5a90834e5dc0c4a06acab40e7db7434b2b2b063ea",
+      "octobrowse/library_index.py": "575ed9518054fb2487d3bd5a9a95f401e82b614df0a3089245e16047e14652b6",
+      "octobrowse/local_summary.py": "43f96bb477ffc6d7ba6bfe94896de5371b88b71574db3692bf19c1827e10b742",
+      "octobrowse/offline_reader.py": "065872f60546137d3c45fc191e221a51b3cd59e1a1731af7a81c1367851a38d4",
+      "octobrowse/optional_deps.py": "a862e53c43281d5a295f46fea4afaff877a5e6a601bbd4d4095931160e1aa755",
+      "octobrowse/page_archive.py": "8758820a46b2c9ec7635d94a6b576c45cc3287f6b9ff6f7a8e7ef1295a2e6b9f",
+      "octobrowse/page_changes.py": "5425ed1639fb78007d40df1c46d90ccd53abcf9fda7c978a219606020796d6c3",
+      "octobrowse/passages.py": "b6c12c3ec6e2a9e0bc1fde02820f1f2d0db5d2ee6a059acfef6766d5e830d105",
+      "octobrowse/public_suffix.py": "d8934e71a155e6bd73fb218f5cc4fd2526ac0607e63580fc24466d309dcf2a3c",
+      "octobrowse/quote_anchor.py": "1287b9ea6cef45e1b9282147a1461976fed2ed690193c2379c13ac6aefb97e78",
+      "octobrowse/readability.py": "d1dfae75721435068c95720271209ea06bca07bcbc7b625d34c0748065c75e7a",
+      "octobrowse/research.py": "eccea38e53152565bcca758734bddd9955fe97c07f52905f04a575a22036aecb",
+      "octobrowse/saved_pages.py": "3868f2a4656606ca44b7a7674616b66e5e6198d231b2f1b5386bbf64bcb3e486",
+      "octobrowse/session.py": "e106b3003aee361aef6d2414dc370beda38647bb83cba82721ecdff65c13688a",
+      "octobrowse/snapshots.py": "d11b1d1966f3facfab30fda7159b3d33edc382c8e0dd4982b079aa004339778f",
+      "octobrowse/urls.py": "5667eca66b3bfeb9bec2520bdcb100c19ff2b85804c6002f3f32b7ea9b6fef74",
+      "octobrowse/version.py": "2fe70b42f8254e9286089a64cc342f2364580fd5007eac32b2ef41b5cb0d6eab",
+      "octobrowse/workspace_review.py": "7c20cb2e4a690f233152e637fc65003f49b4603c3e306ad2c424003a677f89fb",
+      "octobrowse/workspaces.py": "383500e7fedee1cbb534f36ae0fd86c53961a3c14e71c04238bf65d8fb591b2c",
+      "octobrowse_ui/__init__.py": "605e1c215a8609635464ce1de4fd568a4796f724bf51e2bff784d700659f3a1c",
+      "octobrowse_ui/backups.py": "9e0ff04c6897aac39d24a4d42026e6c8e43ee6435aa633f9fdde0ceb1b66c9ce",
+      "octobrowse_ui/chrome.py": "035300b2c7e55103207953bc4cd1c76aaaab57cb425b08d5ea076237376e1c94",
+      "octobrowse_ui/dashboard.py": "b733aaa15d241532a91479e31d1b13d6a04d2138784d160a87a2412939abc1de",
+      "octobrowse_ui/find.py": "26cfc4477cd8ebc30e97a29c04fbe8b207e17332753695e8173767874714b5ab",
+      "octobrowse_ui/icons.py": "9a2b928766872b59fd6f43ae12338ef95e8fa500ba2f4a80a83342c92c3540ea",
+      "octobrowse_ui/library.py": "58df61cbbb02d13485eb064ea35ab44aceb3fd498cead64c901116336cb2651f",
+      "octobrowse_ui/link_split.py": "19f0fb8eb7af6e8cff2f960ba4553a402963c8428f887fba238834524807370b",
+      "octobrowse_ui/linked_scroll.py": "d58f50191643cd263562c35ded688b85b342c40364858a2b5a989a586bce9802",
+      "octobrowse_ui/pane_compare.py": "e7302e1764c77c5a8dcddd81ae38a950af525ea6ebc43c6b474d30e102f4e666",
+      "octobrowse_ui/reader_export.py": "cc92bc4d067bf81f8f0100e0bd3a361fa5cd82b263d3375353e609f2324766fe",
+      "octobrowse_ui/saved.py": "dc94a9d85f86be320e3690bf6c7b4a6a00547007668b675a78289336d1cf2854",
+      "octobrowse_ui/split.py": "c2b180dee733d03c58fe80f2ba5ed9e881be0c235579fe4fc61e58fc93390004",
+      "octobrowse_ui/tab_search.py": "8bbe34929fbde2c4802223c3cfba792f354c1e293aa5b882f762b35aaba7b777",
+      "octobrowse_ui/tabs.py": "4967fd1b1277078996347e2f1f5b0202171dc327b753f5f146f0213248d504ff",
+      "octobrowse_ui/verification.py": "46e2bb8cf54672e2ecfa32458c56785fc457bcd8637d2cfd4d4cdba5d3106394",
+      "octobrowse_ui/widgets.py": "d0edb0139545c5c7ce2a2496bea9c0dfc0b786554d1aea4329353e475efcbd23",
+      "octobrowse_ui/workspaces.py": "84123c4bea7106693f544da215d1bb755ea8a95d334923c2163da9d45dd67e2d"
+    },
+    "assets": 6,
+    "deferred_imports": [
+      "openai",
+      "gtts",
+      "speech_recognition",
+      "requests",
+      "cryptography.fernet",
+      "keyring"
+    ],
+    "python_sources": 44,
+    "runtime_comparison": {
+      "base_library_members": 155,
+      "embedded_entries": 14,
+      "internal_bytes": 479624994,
+      "internal_files": 2652
+    }
+  },
+  "validation": {
+    "embedded_application_versions": "passed",
+    "compiled_code_and_assets": "passed",
+    "runtime_files_and_embedded_entries": "passed",
+    "onedir_startup": "passed",
+    "onedir_offline_workflow": "passed",
+    "additional_folder_checks": [
+      {
+        "mode": "--smoke-test",
+        "exit_code": 0,
+        "seconds": 4.69
+      },
+      {
+        "mode": "--workflow-smoke",
+        "exit_code": 0,
+        "seconds": 3.19
+      }
+    ],
+    "onefile_startup": "extraction stopped due to insufficient disk space before application startup",
+    "onefile_offline_workflow": "not run",
+    "installer": "not built"
+  },
+  "onedir": {
+    "files": 2653,
+    "bytes": 490958488,
+    "qt_files_hardlinked_in_local_staging": 124,
+    "executable": {
+      "file": "OctoBrowse.exe",
+      "bytes": 11333494,
+      "file_version": "3.9.0.0",
+      "product_version": "3.9.0.0",
+      "authenticode": "NotSigned",
+      "sha256": "ADF6F1F7BC8239481EA825B6DA6A6827C8A7B7AE13081033C9D4545A79E5D88B"
+    }
+  },
+  "artifacts": [
+    {
+      "file": "OctoBrowse-3.9.exe",
+      "bytes": 202396827,
+      "file_version": "3.9.0.0",
+      "product_version": "3.9.0.0",
+      "authenticode": "NotSigned",
+      "sha256": "6C79C759F30F8A241C51D5A2FC23152F96C9B2D6EE373678691436EF46ED9B8D"
+    }
+  ],
+  "signed": false
+}

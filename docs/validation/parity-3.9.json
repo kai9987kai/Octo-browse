@@ -1,0 +1,16 @@
+{
+  "portable_sha256": "6c79c759f30f8a241c51d5a2fc23152f96c9b2d6ee373678691436ef46ed9b8d",
+  "onedir_exe_sha256": "adf6f1f7bc8239481ea825b6da6a6827c8a7b7ae13081033c9d4545a79e5d88b",
+  "internal_files": 2652,
+  "matched_files": 2651,
+  "matched_bytes": 478291277,
+  "matching_embedded_entries": 14,
+  "ordered_names_and_digests_sha256": "3d525f4da3cad1181abcd057646854d5c931558c521fc09af3e0fb43d0d7f077",
+  "nested_zip": {
+    "name": "base_library.zip",
+    "identical_members": 155,
+    "same_order": false,
+    "portable_sha256": "6e317ede929008e947914434da2dd0c39561dd6e1c24daf0f7452e7f2f44ffd6",
+    "onedir_sha256": "4d07727db850e35deb1dabe5ec12dc77644e8a91ac195b2cd6a3c52a25de919c"
+  }
+}

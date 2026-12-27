@@ -122,7 +122,7 @@ def _compare(
     except STORAGE_ERRORS:
         versions = ()
     for idx, hit in enumerate(versions):
-        if hit.id <= older.id:
+        if hit.id == older.id or picker.count():
             picker.addItem(f"Version {len(versions) - idx}   ·   {_date(hit)}", hit.id)
     if picker.count() > 1 and picker.currentData() == older.id:
         timeline.addWidget(picker)
@@ -273,6 +273,7 @@ class SavedPagesDialog(ToolDialog):
         )
         self.status.setWordWrap(True)
         footer.addWidget(self.status, 1)
+        footer.addWidget(button("Backup and restore…", self.open_backups))
         footer.addWidget(button("Close", self.accept))
         layout.addLayout(footer)
         shortcut(self, "Ctrl+F", self._focus_find)
@@ -281,6 +282,11 @@ class SavedPagesDialog(ToolDialog):
         shortcut(self, "Shift+F3", lambda: self.find_next(backward=True))
         self.refresh()
         self.search.setFocus()
+
+    def open_backups(self) -> None:
+        if self.browser.open_page_backups():
+            self.changed = True
+            self.refresh()
 
     def _build_reader(self) -> None:
         layout = QVBoxLayout(self.reader)

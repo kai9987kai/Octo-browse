@@ -1,0 +1,86 @@
+{
+  "baseline_revision": "bdd51bbde7de908290fc0c7efc1eaedcc8ff58d5",
+  "unchanged_original_test_methods": 370,
+  "added_test_methods": 66,
+  "syntax_checked_python_310": 97,
+  "runs": [
+    {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.49.1",
+        "coverage": "7.18.0"
+      },
+      "passed": 436,
+      "seconds": 7.454,
+      "unit_statement_coverage": {
+        "all": {
+          "statements": 11132,
+          "missed": 4119,
+          "percent": 63
+        },
+        "octobrowse": {
+          "statements": 3413,
+          "missed": 182,
+          "percent": 95
+        },
+        "octobrowse_ui": {
+          "statements": 3153,
+          "missed": 288,
+          "percent": 91
+        }
+      },
+      "combined_statement_coverage": {
+        "statements": 11132,
+        "missed": 2497,
+        "percent": 78
+      }
+    },
+    {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.8.2",
+        "qt_compiled": "6.8.2",
+        "pyqt": "6.8.1",
+        "webengine": "6.8.2",
+        "webengine_binding": "6.8.0",
+        "chromium": "122.0.6261.171",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.0"
+      },
+      "passed": 436,
+      "seconds": 6.947,
+      "unit_statement_coverage": {
+        "all": {
+          "statements": 11132,
+          "missed": 4119,
+          "percent": 63
+        },
+        "octobrowse": {
+          "statements": 3413,
+          "missed": 182,
+          "percent": 95
+        },
+        "octobrowse_ui": {
+          "statements": 3153,
+          "missed": 288,
+          "percent": 91
+        }
+      },
+      "combined_statement_coverage": {
+        "statements": 11132,
+        "missed": 2498,
+        "percent": 78
+      }
+    }
+  ]
+}

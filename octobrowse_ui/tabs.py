@@ -6,11 +6,12 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QUrl, Qt
 from PyQt6.QtWebEngineCore import QWebEnginePage
 from PyQt6.QtWebEngineWidgets import QWebEngineView
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QListWidget, QListWidgetItem, QVBoxLayout
 
+from .split import BrowserTabs
 from .widgets import SearchField, ToolDialog, button, label, shortcut
 
 if TYPE_CHECKING:
@@ -27,21 +28,30 @@ class TabChoice:
 
 
 class TabSwitcher(ToolDialog):
-    def __init__(self, browser: OctoBrowse) -> None:
-        super().__init__(browser, "Switch Tabs", 720, 540)
+    def __init__(self, browser: OctoBrowse, *, pairing: bool = False) -> None:
+        super().__init__(browser, "Split View" if pairing else "Switch Tabs", 720, 540)
         self.browser = browser
-        current = browser.current_browser()
+        self.pairing = pairing
+        self.source = current = browser.current_browser()
         self.private = bool(current and current.property("private"))
         self.choices: list[TabChoice] = []
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 18, 20, 18)
         layout.setSpacing(12)
         header = QHBoxLayout()
-        header.addWidget(label("Private tabs" if self.private else "Switch tabs", "PaletteTitle"))
+        title = "Private tabs" if self.private else "Switch tabs"
+        if pairing:
+            title = "Split with a private tab" if self.private else "Split with another tab"
+        header.addWidget(label(title, "PaletteTitle"))
         header.addStretch()
         self.count = label("")
         header.addWidget(self.count)
         layout.addLayout(header)
+        if pairing:
+            name = " ".join(str(current.property("raw_title") or "Current tab").split())
+            source = label("Keep open   ·   " + name[:72])
+            source.setWordWrap(True)
+            layout.addWidget(source)
         self.results = QListWidget()
         self.results.setAccessibleName("Matching tabs")
         self.results.currentRowChanged.connect(self._sync)
@@ -52,8 +62,10 @@ class TabSwitcher(ToolDialog):
         self.filter = QComboBox()
         self.filter.setAccessibleName("Filter tabs")
         self.filter.addItems(["Open tabs", "Pinned", "Playing", "Muted", "Sleeping", "Duplicates"])
-        if not self.private:
+        if not self.private and not pairing:
             self.filter.addItem("Recently closed")
+        if isinstance(browser.tabs, BrowserTabs) and not pairing:
+            self.filter.addItem("Split")
         self.filter.currentIndexChanged.connect(self.refresh)
         fields = QHBoxLayout()
         fields.addWidget(self.search, 1)
@@ -72,6 +84,12 @@ class TabSwitcher(ToolDialog):
         self.mute.setToolTip("Toggle mute (Alt+M)")
         actions.addWidget(self.pin)
         actions.addWidget(self.mute)
+        self.split = button("Split view", self.pair)
+        actions.addWidget(self.split)
+        if pairing:
+            create = button("New tab beside", self.create_partner)
+            create.setToolTip("Open your homepage in a new tab in this profile")
+            actions.addWidget(create)
         actions.addStretch()
         actions.addWidget(button("Cancel", self.reject))
         self.go = button("Switch", self.activate, "Primary")
@@ -117,6 +135,10 @@ class TabSwitcher(ToolDialog):
                 flags.append("Sleeping")
             if counts[urls[view]] > 1:
                 flags.append("Duplicate")
+            if isinstance(tabs, BrowserTabs) and tabs.partner(view):
+                flags.append("Split")
+            if self.pairing and not tabs.can_pair(self.source, view):
+                continue
             title = view.property("raw_title") or tabs.tabText(tabs.indexOf(view))
             url = urls[view]
             if view.property("internal_page"):
@@ -170,10 +192,18 @@ class TabSwitcher(ToolDialog):
         self.mute.setEnabled(bool(choice))
         self.pin.setText("Unpin" if "Pinned" in flags else "Pin")
         self.mute.setText("Unmute" if "Muted" in flags else "Mute")
-        self.go.setText("Reopen" if closed else "Switch")
+        tabs = self.browser.tabs
+        self.split.setVisible(not self.pairing and not closed and isinstance(tabs, BrowserTabs))
+        can_pair = choice and isinstance(tabs, BrowserTabs) and tabs.can_pair(self.source, choice.view)
+        self.split.setEnabled(bool(can_pair))
+        self.go.setText("Split view" if self.pairing else "Reopen" if closed else "Switch")
         self.go.setEnabled(bool(choice))
-        if not choice:
+        if self.pairing and not choice and not self.search.text() and self.filter.currentIndex() == 0:
+            self.hint.setText("Open another tab in this profile or end a previous split to free a tab.")
+        elif not choice:
             self.hint.setText("No matching tabs. Try a different filter or search.")
+        elif self.pairing:
+            self.hint.setText("Enter  Pair tabs    ·    Ctrl+Shift+Space  Switch panes    ·    Ctrl+Shift+E  End split")
         elif closed:
             self.hint.setText("Only standard tabs closed in this session are kept here.")
         else:
@@ -203,6 +233,9 @@ class TabSwitcher(ToolDialog):
             self.refresh(keep=view)
 
     def activate(self) -> None:
+        if self.pairing:
+            self.pair()
+            return
         choice = self.selected()
         if choice is None:
             return
@@ -213,3 +246,23 @@ class TabSwitcher(ToolDialog):
             self.accept()
             self.browser.tabs.setCurrentWidget(view)
             view.setFocus(Qt.FocusReason.ShortcutFocusReason)
+
+    def pair(self) -> None:
+        view = self._target()
+        tabs = self.browser.tabs
+        if view is not None and tabs.currentWidget() is self.source and tabs.split(self.source, view):
+            self.accept()
+            self.source.setFocus(Qt.FocusReason.ShortcutFocusReason)
+        else:
+            self.hint.setText("The selected tabs changed. Close this picker and choose again.")
+
+    def create_partner(self) -> None:
+        tabs = self.browser.tabs
+        if tabs.currentWidget() is not self.source or tabs.partner(self.source) or tabs.page_fullscreen:
+            self.hint.setText("The active tab changed. Close this picker and choose again.")
+            return
+        self.accept()
+        new = self.browser.add_tab(QUrl(self.browser.settings.homepage), "New Tab", private=self.private)
+        if tabs.split(self.source, new):
+            tabs.focus_other()
+            self.browser.focus_address()

@@ -211,3 +211,35 @@ function Assert-OctoExecutableMetadata {
     }
     return $item
 }
+
+function Get-OctoReleaseAssets {
+    # Resolve one specific set of reports. Never mix the generic manifest
+    # of an older release with a pair of freshly built executables.
+    param(
+        [Parameter(Mandatory = $true)][string]$ReleaseDir,
+        [Parameter(Mandatory = $true)][string]$Version,
+        [switch]$VersionedReports
+    )
+
+    $prefix = if ($VersionedReports) { "OctoBrowse-$Version-" } else { "" }
+    $manifestPath = Join-Path $ReleaseDir "${prefix}build-manifest.json"
+    $checksumsPath = Join-Path $ReleaseDir "${prefix}SHA256SUMS.txt"
+    $report = Get-Content -LiteralPath $manifestPath -Encoding UTF8 -Raw -ErrorAction Stop | ConvertFrom-Json
+    if ($report.product -cne "OctoBrowse" -or $report.version -ne $Version) {
+        throw "Expected OctoBrowse $Version in $manifestPath. Check -VersionedReports."
+    }
+    $lines = @(Get-Content -LiteralPath $checksumsPath -Encoding ASCII -ErrorAction Stop)
+    $paths = foreach ($name in @("OctoBrowse-$Version.exe", "OctoBrowse-$Version-Setup.exe")) {
+        $path = Join-Path $ReleaseDir $name
+        $item = Assert-OctoExecutableMetadata -Path $path -Version $Version
+        $records = @($report.artifacts | Where-Object { $_.file -ceq $name })
+        $matching = @($lines | Where-Object { $_.EndsWith("  $name", [StringComparison]::Ordinal) })
+        $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash
+        if ($records.Count -ne 1 -or $records[0].bytes -ne $item.Length -or $records[0].sha256 -ne $hash -or
+            $matching.Count -ne 1 -or $matching[0] -ne "$hash  $name") {
+            throw "The release manifest, checksum list and $name must agree."
+        }
+        $path
+    }
+    return @($paths) + @($checksumsPath, $manifestPath)
+}

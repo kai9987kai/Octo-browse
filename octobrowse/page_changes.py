@@ -1,9 +1,9 @@
-"""Compare bounded readable text and saved quotations from the same source."""
+"""Align bounded reading passages and compare revisions and quotes from the same source."""
 
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import Any
@@ -77,6 +77,85 @@ def _blocks(text: str, group: int) -> list[str]:
     return ["\n\n".join(paragraphs[i:i + group]) for i in range(0, len(paragraphs), group)]
 
 
+def _alignment(first: str, second: str) -> tuple[int, list[str], list[str], Sequence[tuple[str, int, int, int, int]]]:
+    # Limit the number of blocks even on a page of one-word paragraphs.
+    group = 1 + max(first.count("\n\n"), second.count("\n\n")) // MAX_DIFF_BLOCKS
+    left, right = _blocks(first, group), _blocks(second, group)
+    if first == second:
+        return group, left, right, [("equal", 0, len(left), 0, len(right))]
+    return group, left, right, SequenceMatcher(None, left, right, autojunk=False).get_opcodes()
+
+
+@dataclass(frozen=True, slots=True)
+class AlignedSection:
+    """A single pair of ranges in visual pane order. No temporal claim is implied."""
+
+    left_label: str
+    right_label: str
+    left: str
+    right: str
+
+    @property
+    def shared(self) -> bool:
+        return self.left == self.right
+
+    def highlights(self) -> tuple[Spans, Spans]:
+        if self.shared:
+            return ((self.left, False),), ((self.right, False),)
+        return Change("", self.left, self.right).highlights()
+
+    def find_phrases(self) -> tuple[str, str]:
+        """Use short literal phrases for WebEngine, which finds the first occurrence."""
+        def lead(text: str) -> str:
+            first = " ".join(text.split("\n\n", 1)[0].split())
+            if len(first) <= 140:
+                return first
+            return first[:140].rsplit(" ", 1)[0]
+
+        return lead(self.left), lead(self.right)
+
+
+def align_panes(left: ReadablePage, right: ReadablePage) -> tuple[AlignedSection, ...]:
+    """Align two independent articles, preserving shared text and unmatched ranges.
+
+    Literal matching gives stable landmarks, even if one article includes extra
+    paragraphs. Pair equal-sized replacements by position, otherwise leave the
+    whole range together. This never treats two URLs as revisions or checks notes.
+    """
+    if max(len(left.text), len(right.text)) > MAX_READABLE_CHARS:
+        raise ValueError("Page text exceeds the readable extraction limit.")
+    if not left.text or not right.text:
+        raise ValueError("Both panes need readable text.")
+    group, first, second, codes = _alignment(left.text, right.text)
+    # Semantic extraction often returns the same H1 as metadata and as
+    # the first full paragraph. Count the heading only once when both do.
+    repeated = first[0] == left.title and second[0] == right.title
+    sections = [
+        AlignedSection(name if a else "", name if b else "", a, b)
+        for name, a, b in (("Title", left.title, right.title), ("Byline", left.byline, right.byline))
+        if (a or b) and not (repeated and name == "Title")
+    ]
+
+    def label(index: int, text: str) -> str:
+        if not text:
+            return ""
+        if repeated and index == 0 and "\n\n" not in text:
+            return "Title and paragraph 1"
+        start = index * group + 1
+        end = start + text.count("\n\n")
+        return f"Paragraph {start}" if start == end else f"Paragraphs {start}–{end}"
+
+    for _, a, b, c, d in codes:
+        if b - a == d - c:
+            for i in range(b - a):
+                x, y = first[a + i], second[c + i]
+                sections.append(AlignedSection(label(a + i, x), label(c + i, y), x, y))
+        else:
+            x, y = "\n\n".join(first[a:b]), "\n\n".join(second[c:d])
+            sections.append(AlignedSection(label(a, x), label(c, y), x, y))
+    return tuple(sections)
+
+
 def compare_pages(older: ReadablePage, newer: ReadablePage) -> tuple[Change, ...]:
     """Report every changed range, without a quadratic character-level diff."""
     if not same_source_url(older.url, newer.url):
@@ -89,12 +168,8 @@ def compare_pages(older: ReadablePage, newer: ReadablePage) -> tuple[Change, ...
         if old != new
     ]
     if older.text != newer.text:
-        # Bound the sequence length even on pages full of one-word paragraphs.
-        # Group whole paragraphs instead of truncating either end of a page.
-        group = 1 + max(older.text.count("\n\n"), newer.text.count("\n\n")) // MAX_DIFF_BLOCKS
-        left, right = _blocks(older.text, group), _blocks(newer.text, group)
-        matcher = SequenceMatcher(None, left, right, autojunk=False)
-        for tag, a, b, c, d in matcher.get_opcodes():
+        group, left, right, codes = _alignment(older.text, newer.text)
+        for tag, a, b, c, d in codes:
             if tag == "equal":
                 continue
             if group == 1 and b - a == d - c:

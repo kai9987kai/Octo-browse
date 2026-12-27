@@ -13,12 +13,16 @@ from PyQt6.QtCore import QObject, QTimer, QUrl, Qt
 from PyQt6.QtWebEngineCore import QWebEngineScript
 
 from octobrowse.offline_reader import Chapter
+from octobrowse.page_archive import plan_restore, read_backup, write_backup
 from octobrowse.page_changes import compare_pages
 from octobrowse.readability import ReadablePage
+from octobrowse.saved_pages import SavedPages
 
 from .library import LibrarySearchDialog
+from .pane_compare import PaneComparison
 from .reader_export import write_reader
 from .saved import SavedPagesDialog
+from .tab_search import TabSearch
 
 if TYPE_CHECKING:
     from main import OctoBrowse
@@ -52,6 +56,7 @@ class WorkflowProbe(QObject):
             print(f"Workflow smoke failed at {self.stage}. {error}", file=sys.stderr, flush=True)
         if sys.stdout is not None and not error:
             print("Dashboard, WebEngine, extraction, offline revisions and library routing passed.", flush=True)
+            print("Backup, restore, undo, passage search, split layout and pane comparison passed.", flush=True)
         # A WebEngine callback must unwind before its view is destroyed.
         QTimer.singleShot(0, self.browser.close)
 
@@ -79,6 +84,39 @@ class WorkflowProbe(QObject):
             elif self.stage == "local fixture" and self.view.url() == QUrl(_URL):
                 self.stage = "article extraction"
                 self.browser.extract_readable_page(self.view, self._verify)
+            elif self.stage == "second fixture" and self.view.url() == QUrl(_URL + "/other"):
+                self.stage = "passage search"
+                self.search = TabSearch(self.browser)
+                self.search.search.setText("sandpipers")
+                self.search.start()
+            elif self.stage == "passage search" and not self.search.queue and not self.search.pending:
+                if self.search.results.count() != 2:
+                    raise ValueError("Expected two matching web documents.")
+                self.stage = "split layout"
+                self.search.results.selectAll()
+                self.search.compare()
+                self.search.deleteLater()
+                pair = self.browser.tabs.active_pair
+                if pair is None or not self.browser.tabs.partner(self.view):
+                    raise ValueError("The two matches were not paired.")
+                pair.swap()
+                pair.rotate()
+                snapshot = self.browser.get_session_snapshot()
+                if len(snapshot["tabs"]) != 2 or not any("split" in t for t in snapshot["tabs"]):
+                    raise ValueError("Missing session layout.")
+                self.stage = "pane comparison"
+                self.comparison = PaneComparison(self.browser)
+            elif self.stage == "pane comparison" and self.comparison.sections:
+                body = self.comparison.body.toPlainText()
+                if "Second survey" not in body or "Field log" not in body:
+                    raise ValueError("Missing differences in the aligned document.")
+                self.comparison.mode.setCurrentIndex(1)
+                if "sandpipers" not in self.comparison.body.toPlainText():
+                    raise ValueError("Missing shared text in the aligned document.")
+                self.comparison.reject()
+                self.comparison.deleteLater()
+                self.browser.tabs.end_split()
+                self._finish()
         except Exception as exc:
             self._finish(str(exc) or type(exc).__name__)
 
@@ -128,9 +166,21 @@ class WorkflowProbe(QObject):
                 html = path.read_text(encoding="utf-8")
                 if "tidepools" not in html or "A revised report." in html or "<script" in html:
                     raise ValueError("The portable reader did not contain the selected copy.")
+                self.stage = "verified backup and restore"
+                archive = Path(directory) / "check.octopages"
+                write_backup(store, archive)
+                with SavedPages(Path(directory) / "restored.sqlite") as target:
+                    plan = plan_restore(target.snapshot(), read_backup(archive))
+                    receipt = target.restore(plan.local, plan.order({source.key for source in plan.sources}))
+                    if target.snapshot() != store.snapshot() or len(target.search("tidepools")) != 1:
+                        raise ValueError("The restored copies did not match.")
+                    if target.undo_restore(receipt) != 2 or target.snapshot():
+                        raise ValueError("Restore undo failed.")
             if store.clear() != 2 or store.search("tidepools"):
                 raise ValueError("Saved copies were not cleared.")
+            self.stage = "second fixture"
+            self.view = self.browser.add_tab(QUrl("about:blank"), "Second fixture", private=False)
+            self.view.setHtml(_HTML.replace("Field log", "Second survey"), QUrl(_URL + "/other"))
         except Exception as exc:
             self._finish(str(exc) or type(exc).__name__)
             return
-        self._finish()

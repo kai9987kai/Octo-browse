@@ -337,11 +337,34 @@ def original_offset(text: str, folded: str, offset: int) -> int:
         return offset
     if offset >= len(folded):
         return len(text)
+    if offset == 0 and fold_search_text(text[0]):
+        return 0
     if len(text) == len(folded) and not _COMBINING.search(text):
         return offset
+    start, end = 0, len(text)
+    if end > 192:
+        # Check the shorter side of a proportional estimate. The estimate
+        # is only a starting point: count the exact folded units there.
+        pivot = offset * end // len(folded)
+        suffix = pivot > end // 2
+        part = (text[pivot:] if suffix else text[:pivot]).casefold()
+        units = len(part) - len(_COMBINING.findall(part))
+        delta = offset - (len(folded) - units if suffix else units)
+        if -64 <= delta < 64:
+            # Most estimates land within a few characters. Walk backwards
+            # when the target precedes the pivot, including zero-width marks.
+            steps = range(pivot, min(pivot + 64, end)) if delta >= 0 else range(pivot - 1, max(pivot - 65, -1), -1)
+            remaining = delta if delta >= 0 else -delta - 1
+            for i in steps:
+                remaining -= 1 if text[i].isascii() else len(fold_search_text(text[i]))
+                if remaining < 0:
+                    return i
+        if delta >= 0:
+            start, offset = pivot, delta
+        else:
+            end = pivot
     # Narrow the search in disjoint halves. Only combining marks change
     # length after casefold, so we can count units without replacing accents.
-    start, end = 0, len(text)
     while end - start > 96:
         middle = (start + end) // 2
         left = text[start:middle].casefold()

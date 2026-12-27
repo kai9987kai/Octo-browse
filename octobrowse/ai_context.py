@@ -26,7 +26,7 @@ DEFAULT_MAX_CHUNKS = 8
 _MIN_CHUNK_CHARS = 256
 _MIN_CONTEXT_CHAR_BUDGET = 512
 _TOKEN_RE = re.compile(r"[^\W_]+(?:['\u2019][^\W_]+)?", re.UNICODE)
-_WHITESPACE_RE = re.compile(r"[^\S\n]+")
+_ASCII_CONTROLS = {n: None for n in (*range(32), 127) if n not in (9, 10)}
 
 _STOP_WORDS = frozenset(
     {
@@ -103,16 +103,24 @@ def clean_page_text(text: str) -> str:
     """
 
     normalized = unicodedata.normalize("NFKC", str(text)).replace("\r\n", "\n").replace("\r", "\n")
-    normalized = "".join(
-        character
-        for character in normalized
-        if character in {"\n", "\t"} or unicodedata.category(character) not in {"Cc", "Cf"}
-    )
+    if normalized.isascii():
+        normalized = normalized.translate(_ASCII_CONTROLS)
+    else:
+        # Classify distinct characters once. A few invisible marks in a long
+        # article should not force a Python-level copy of every character.
+        controls = {
+            ch for ch in set(normalized) if ch not in {"\n", "\t"} and unicodedata.category(ch) in {"Cc", "Cf"}
+        }
+        if len(controls) > 12:
+            normalized = normalized.translate(dict.fromkeys(map(ord, controls)))
+        else:
+            for ch in controls:
+                normalized = normalized.replace(ch, "")
 
     paragraphs: list[str] = []
     current_lines: list[str] = []
     for raw_line in normalized.split("\n"):
-        line = _WHITESPACE_RE.sub(" ", raw_line).strip()
+        line = " ".join(raw_line.split())
         if line:
             current_lines.append(line)
         elif current_lines:

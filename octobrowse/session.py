@@ -10,6 +10,33 @@ MAX_SESSION_TABS = 50
 SESSION_VERSION = 2
 
 
+def attach_split_layouts(values: list[Any], indexed: list[tuple[int, dict[str, Any]]]) -> None:
+    """Map validated split partners through filtering and tab limits.
+
+    Only the first visual pane describes a pair. No address matching is
+    involved, so duplicate URLs and a right pane earlier in the tab strip
+    are unambiguous. Ordinary records retain their original schema.
+    """
+    positions = {original: index for index, (original, _) in enumerate(indexed)}
+    used: set[int] = set()
+    for original, record in indexed:
+        raw = values[original]
+        layout = raw.get("split") if isinstance(raw, dict) else None
+        if not isinstance(layout, dict) or original in used:
+            continue
+        partner = layout.get("partner")
+        orientation = layout.get("layout")
+        share = layout.get("share")
+        if (
+            type(partner) is not int or partner == original or partner not in positions or partner in used
+            or orientation not in ("auto", "columns", "rows")
+            or type(share) is not int or not 1 <= share <= 999
+        ):
+            continue
+        record["split"] = {"partner": positions[partner], "layout": orientation, "share": share}
+        used.update((original, partner))
+
+
 def _clean_tabs(values: Any) -> list[tuple[int, dict[str, Any]]]:
     """Normalize persisted tab records and retain their source positions."""
     if not isinstance(values, list):
@@ -36,6 +63,7 @@ def _clean_tabs(values: Any) -> list[tuple[int, dict[str, Any]]]:
         if not url:
             continue
         tabs.append((source_index, {"url": url, "title": title, "pinned": pinned}))
+    attach_split_layouts(values, tabs)
     return tabs
 
 
@@ -106,4 +134,4 @@ def normalize_session_snapshot(value: Any) -> dict[str, Any]:
     }
 
 
-__all__ = ["MAX_SESSION_TABS", "make_session_snapshot", "normalize_session_snapshot"]
+__all__ = ["MAX_SESSION_TABS", "attach_split_layouts", "make_session_snapshot", "normalize_session_snapshot"]

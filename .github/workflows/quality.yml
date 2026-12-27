@@ -57,7 +57,7 @@ jobs:
           # Python 3.10 has no built-in tomllib for the pyproject.toml settings.
           python -m pip install "coverage[toml]>=7.6"
       - name: Compile sources
-        run: python -m compileall -q main.py alpha.py octobrowse octobrowse_ui tests
+        run: python -m compileall -q main.py alpha.py octobrowse octobrowse_ui examples tests packaging
       - name: Run regression tests with coverage
         env:
           QT_QPA_PLATFORM: offscreen
@@ -118,6 +118,16 @@ jobs:
           QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
           QT_QUICK_BACKEND: software
         run: python tests/live_workflow_smoke.py
+      - name: Live split layouts, tab search and Saved Pages backups
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python tests/live_39_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python examples/compare_tabs.py --check
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

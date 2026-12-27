@@ -119,6 +119,7 @@ def stylesheet(p: Colors, close_icon: str) -> str:
     }}
     QPushButton:hover {{ border-color: {p.accent}; color: {p.accent}; background: {p.tint}; }}
     QPushButton:pressed {{ background: {p.hover}; }}
+    QPushButton:checked {{ background: {p.tint}; border-color: {p.accent}; color: {p.accent}; }}
     QPushButton:focus {{ border-color: {p.accent}; }}
     QPushButton#Primary {{ background: {p.primary}; color: #ffffff; border-color: {p.primary}; font-weight: 600; }}
     QPushButton#Primary:hover {{ background: #3438a0; }}
@@ -145,6 +146,20 @@ def stylesheet(p: Colors, close_icon: str) -> str:
     QTabBar::close-button {{ image: url("{close_icon}"); width: 16px; height: 16px; }}
     QTabBar::close-button:hover {{ background: {p.hover}; border-radius: 5px; }}
     QSplitter::handle {{ background: {p.line}; width: 2px; }}
+    QSplitter#SplitPair::handle {{ background: {p.line}; width: 6px; height: 6px; }}
+    QSplitter#SplitPair::handle:hover {{ background: {p.accent}; }}
+    QWidget#PaneHeader {{ background: {p.panel}; border-bottom: 1px solid {p.line}; }}
+    QWidget#PaneHeader QToolButton, QPushButton#PaneAddress {{
+        background: transparent; color: {p.subtle}; border-radius: 5px;
+        border: 1px solid transparent; padding: 4px; min-height: 17px;
+    }}
+    QPushButton#PaneAddress {{ text-align: left; padding-left: 9px; font-size: 12px; }}
+    QWidget#PaneHeader QToolButton:hover, QPushButton#PaneAddress:hover {{ background: {p.hover}; }}
+    QWidget#PaneHeader QToolButton:checked {{ background: {p.tint}; border-color: {p.accent}; }}
+    QWidget#PaneHeader QToolButton:focus, QPushButton#PaneAddress:focus {{ border-color: {p.accent}; }}
+    QPushButton#PaneAddress:checked {{
+        background: {p.tint}; border-left: 3px solid {p.accent}; color: {p.accent}; font-weight: 600;
+    }}
     QListWidget, QTextEdit, QPlainTextEdit {{
         border: 1px solid {p.line}; border-radius: 6px; background: {p.field};
         color: {p.text}; selection-background-color: {p.primary}; selection-color: white;

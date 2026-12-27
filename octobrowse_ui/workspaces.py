@@ -67,7 +67,7 @@ class WorkspaceDialog(ToolDialog):
         header.addWidget(self.export_reader)
         header.addWidget(button("Save Current Tabs", self._save, "Primary"))
         layout.addLayout(header)
-        intro = label("Save standard tabs in order with their pins. Private tabs stay out of workspaces.")
+        intro = label("Save standard tabs with their pins and split layouts. Private tabs stay out of workspaces.")
         intro.setWordWrap(True)
         layout.addWidget(intro)
         columns = QHBoxLayout()
@@ -143,7 +143,9 @@ class WorkspaceDialog(ToolDialog):
                     continue
                 stamp = time.strftime("%d %b %Y, %H:%M", time.localtime(record["updated_at"]))
                 count = len(record["tabs"])
-                item = QListWidgetItem(f"{record['name']}\n{count} tab{'s' if count != 1 else ''}  ·  {stamp}")
+                pairs = sum("split" in tab for tab in record["tabs"])
+                layout = f"  ·  {pairs} split{'s' if pairs != 1 else ''}" if pairs else ""
+                item = QListWidgetItem(f"{record['name']}\n{count} tab{'s' if count != 1 else ''}{layout}  ·  {stamp}")
                 item.setData(Qt.ItemDataRole.UserRole, record["id"])
                 self.list.addItem(item)
             if self.list.count():

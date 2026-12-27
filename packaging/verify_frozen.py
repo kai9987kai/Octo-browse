@@ -7,11 +7,13 @@ frozen application code. Never use marshal to inspect an untrusted download.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import marshal
 import sys
 from pathlib import Path
 from types import CodeType
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ("octobrowse", "octobrowse_ui")
@@ -44,6 +46,56 @@ def check_source(path: Path, frozen: CodeType) -> bool:
     return compile(path.read_bytes(), frozen.co_filename, "exec", dont_inherit=True, optimize=0) == frozen
 
 
+def check_library_zip(portable: bytes, staged: Path) -> int:
+    """Python's base library can be written in a different member order."""
+    with ZipFile(io.BytesIO(portable)) as left, ZipFile(staged) as right:
+        names = left.namelist()
+        if len(set(names)) != len(names) or sorted(names) != sorted(right.namelist()):
+            raise ValueError("Different or duplicate base_library.zip members.")
+        for name in names:
+            if left.read(name) != right.read(name):
+                raise ValueError(f"Base library member differs: {name}")
+        return len(names)
+
+
+def compare_runtime(onedir: Path, portable: Path) -> dict[str, int]:
+    """Verify the complete runtime without extracting another copy to disk."""
+    from PyInstaller.archive.readers import CArchiveReader
+
+    app = CArchiveReader(str(onedir))
+    single = CArchiveReader(str(portable))
+    internal = onedir.parent / "_internal"
+    staged = {p.relative_to(internal).as_posix(): p for p in internal.rglob("*") if p.is_file()}
+    payload = {k.replace("\\", "/"): k for k in single.toc if k not in app.toc}
+    if set(payload) != set(staged) or len(payload) + len(app.toc) != len(single.toc):
+        raise ValueError("Portable and folder runtime inventories differ.")
+    for name in app.toc:
+        if (name not in single.toc or app.toc[name][-1] != single.toc[name][-1]
+                or app.extract(name) != single.extract(name)):
+            raise ValueError(f"Embedded archive entry differs: {name}")
+    total = 0
+    library_members = 0
+    for name, path in staged.items():
+        key = payload[name]
+        if single.toc[key][-1] not in {"b", "x", "Z"}:
+            raise ValueError(f"Unexpected runtime entry type: {name}")
+        total += path.stat().st_size
+        if name == "base_library.zip":
+            library_members = check_library_zip(single.extract(key), path)
+            continue
+        expected = hashlib.sha256(single.extract(key)).digest()
+        actual = hashlib.sha256()
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                actual.update(chunk)
+        if actual.digest() != expected:
+            raise ValueError(f"Runtime file differs: {name}")
+    return {
+        "internal_files": len(staged), "internal_bytes": total,
+        "base_library_members": library_members, "embedded_entries": len(app.toc),
+    }
+
+
 def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Path], *, standalone: bool) -> None:
     from PyInstaller.archive.readers import CArchiveReader
 
@@ -57,7 +109,8 @@ def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Pa
         payload.update(path.relative_to(internal).as_posix() for path in internal.rglob("*") if path.is_file())
     errors = []
     for name in payload:
-        if name.rsplit("/", 1)[-1].lower() in PROFILE_FILES:
+        filename = name.rsplit("/", 1)[-1].lower()
+        if filename in PROFILE_FILES or filename.endswith(".octopages") or filename.startswith(".octopages-"):
             errors.append(f"unexpected profile file {name}")
     for name in DEFERRED:
         if name not in modules.toc:
@@ -96,6 +149,7 @@ def main() -> None:
     print(json.dumps({
         "python_sources": len(sources), "assets": len(assets), "deferred_imports": DEFERRED,
         "application_input_sha256": hashes,
+        "runtime_comparison": compare_runtime(Path(sys.argv[1]), Path(sys.argv[2])),
     }, sort_keys=True))
 
 

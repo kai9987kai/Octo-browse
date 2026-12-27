@@ -125,11 +125,11 @@ def build_review(
             skipped += 1
             continue
         tabs.setdefault(key, []).append(number)
-    versions: dict[str, list[int]] = defaultdict(list)
+    versions: dict[str, list[PageHit]] = defaultdict(list)
     for hit in copies[:MAX_COPIES]:
         key = source_key(hit.url)
         if key in tabs:
-            versions[key].append(hit.id)
+            versions[key].append(hit)
     grouped_notes: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for note in notes[-MAX_RESEARCH_NOTES:]:
         try:
@@ -143,8 +143,9 @@ def build_review(
         first = record["tabs"][positions[0] - 1]
         url = first["url"]
         items = grouped_notes[key]
+        ordered = sorted(versions[key], key=lambda hit: hit.position or hit.id, reverse=True)
         sources.append(ReviewSource(
-            first["title"] or url, url, tuple(positions), tuple(sorted(versions[key], reverse=True)),
+            first["title"] or url, url, tuple(positions), tuple(hit.id for hit in ordered),
             len(items), tuple(source_quotes(items, url)),
         ))
     return WorkspaceReview(record["name"], tuple(sources), skipped)

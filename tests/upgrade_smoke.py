@@ -1,4 +1,4 @@
-"""Verify an in-place upgrade of *synthetic* data from a trusted 3.7 checkout.
+"""Verify an in-place upgrade of *synthetic* data from a trusted 3.7 or 3.8 checkout.
 
 The only argument is the trusted old source directory. The child interpreter
 imports it to write fresh data under a temporary directory. Neither launch
@@ -30,7 +30,8 @@ def seed(folder: Path) -> None:
     from octobrowse.version import __version__
     from octobrowse.workspaces import make_workspace
 
-    assert __version__ == "3.7", __version__
+    assert __version__ in {"3.7", "3.8"}, __version__
+    (folder / "baseline.txt").write_text(__version__, encoding="ascii")
     settings = BrowserSettings(
         theme="dark", search_engine="duckduckgo", homepage=URL, https_only=True, gpc_enabled=False,
         block_third_party_cookies=True, hibernation_minutes=18,
@@ -44,6 +45,14 @@ def seed(folder: Path) -> None:
     ]
     workspace = make_workspace("Field work", tabs, 2, now=250)
     store = IsolatedSettingsStore(folder)
+    if __version__ == "3.8":
+        from octobrowse.readability import ReadablePage
+        from octobrowse.saved_pages import SavedPages
+
+        settings.compact_rail = True
+        with SavedPages(folder / "saved-pages.sqlite") as pages:
+            for when, text in ((90, QUOTE), (40, "Sandpipers returned."), (10, QUOTE)):
+                pages.save(ReadablePage(text, TITLE, URL), private=False, now=when)
     store.save(
         settings, [URL], [note], ["Review counts"], make_session_snapshot(tabs, 2),
         [URL + "#new"], {"https://migration.example.test": {"Geolocation": False}},
@@ -68,6 +77,7 @@ def inventory(directory: Path) -> dict[str, set[str]]:
     method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "feature_catalog")
     catalog = ast.literal_eval(next(node.value for node in ast.walk(method) if isinstance(node, ast.Return)))
     items = {"features": {item for group in catalog.values() for item in group}, "menus": set(), "commands": set()}
+    items["shortcuts"] = set()
     for node in ast.walk(cls):
         if isinstance(node, ast.Call):
             name = ast.unparse(node.func)
@@ -75,10 +85,22 @@ def inventory(directory: Path) -> dict[str, set[str]]:
                 items["menus"].add(ast.unparse(node.args[1]))
             elif name == "BrowserCommand":
                 items["commands"].add(ast.unparse(node.args[0]))
+            if name.endswith(("._add_menu_action", "._add_action")):
+                position = 4 if name.endswith("._add_menu_action") else 3
+                if len(node.args) > position and isinstance(node.args[position], ast.Constant):
+                    key = node.args[position].value
+                    if key:
+                        items["shortcuts"].add(key)
+    # The find shortcuts moved out of the main toolbar into PageFindBar in 3.8.
+    find = directory / "octobrowse_ui" / "find.py"
+    if find.exists():
+        for node in ast.walk(ast.parse(find.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "self._action":
+                items["shortcuts"].add(ast.literal_eval(node.args[1]))
     return items
 
 
-def verify(folder: Path) -> dict:
+def verify(folder: Path, baseline: str) -> dict:
     from main import HistoryDatabase, IsolatedSettingsStore
     from octobrowse.library_index import LibraryIndex
     from octobrowse.readability import ReadablePage
@@ -87,7 +109,7 @@ def verify(folder: Path) -> dict:
     store = IsolatedSettingsStore(folder)
     previous = json.loads(store.path.read_text(encoding="utf-8"))
     settings, _history, *collections = store.load()
-    assert not settings.compact_rail
+    assert settings.compact_rail is (baseline == "3.8")
     assert settings.theme == "dark" and settings.homepage == URL
     notes, session, workspaces = collections[1], collections[3], collections[-1]
     assert notes[0]["anchors"][0]["exact"] == QUOTE
@@ -104,18 +126,36 @@ def verify(folder: Path) -> dict:
         index.rebuild(notes=notes, history=visits, workspaces=workspaces)
         assert index._connection.total_changes == before
         assert index.search("flooded")[0].source_id == notes[0]["id"]
-    assert not (folder / "saved-pages.sqlite").exists()
+    assert (folder / "saved-pages.sqlite").exists() is (baseline == "3.8")
     with SavedPages(folder / "saved-pages.sqlite") as pages:
-        assert pages.usage().copies == 0
+        original_copies = pages.usage().copies
+        if baseline == "3.8":
+            from octobrowse.page_archive import plan_restore, read_backup, write_backup
+
+            assert original_copies == 3
+            original = pages.snapshot()
+            assert [copy.saved_at for copy in original] == [90, 40, 10]
+            assert [copy.page.text for copy in original] == [QUOTE, "Sandpipers returned.", QUOTE]
+            assert pages.latest(URL) == original[-1] and pages.search("sandpipers")[0].id == 2
+            backup = folder / "old.octopages"
+            assert write_backup(pages, backup) == 3
+            plan = plan_restore(original, read_backup(backup))
+            assert plan.sources[0].missing == 0
+            assert pages.snapshot() == original
+        else:
+            assert original_copies == 0
         pages.save(ReadablePage("A later observation.", TITLE, URL), private=False)
+        assert pages.usage().copies == original_copies + 1
     settings.compact_rail = True
     store.save(settings, *collections)
     current = json.loads(store.path.read_text(encoding="utf-8"))
-    assert current.pop("compact_rail") is True
+    if baseline == "3.7":
+        assert current.pop("compact_rail") is True
     assert current == previous, [k for k in set(current) | set(previous) if current.get(k) != previous.get(k)]
     assert store.load()[0].compact_rail
     return {
         "unchanged_legacy_settings_fields": len(previous),
+        "preserved_saved_versions": original_copies,
         "session_tabs": len(session["tabs"]), "active_index": session["active_index"], "workspaces": len(workspaces),
         "anchored_notes": len(notes), "history_visits": visits[0]["visits"],
         "unchanged_index_refresh_writes": 0, "separate_saved_pages": True,
@@ -142,8 +182,9 @@ def main() -> None:
             str(old), str(Path(__file__).resolve()), state,
         ], check=True, timeout=45)
         sys.path.insert(0, str(ROOT))
-        result = verify(Path(state))
-    print(json.dumps({"baseline": "3.7", "label_inventory": counts, "profile": result}, indent=2))
+        baseline = (Path(state) / "baseline.txt").read_text(encoding="ascii")
+        result = verify(Path(state), baseline)
+    print(json.dumps({"baseline": baseline, "label_inventory": counts, "profile": result}, indent=2))
 
 
 if __name__ == "__main__":

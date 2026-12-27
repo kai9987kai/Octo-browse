@@ -29,6 +29,8 @@ class Dashboard:
     features: int
     version: str
     chromium: str
+    open_web_tabs: int | None = None
+    split_pairs: int = 0
 
 
 def _links(entries: Sequence[Any], empty: str, icon: str) -> str:
@@ -112,6 +114,17 @@ def render_dashboard(data: Dashboard, colors: Colors, *, dark: bool) -> str:
         _stat("reading", "reading", "Reading list", data.reading),
         _stat("todos", "tasks", "Tasks", data.tasks),
     ))
+    actions = ""
+    if data.open_web_tabs is not None:
+        count = data.open_web_tabs
+        web_tabs = f"{count} web tab{'' if count == 1 else 's'}"
+        pairs = f"{data.split_pairs} pair{'' if data.split_pairs == 1 else 's'}"
+        actions = '<nav class="actions" aria-label="Tab and backup tools">' + "".join((
+            _tool("switch", "switch", f"Switch tabs · {web_tabs}"),
+            _tool("findtabs", "find", "Find across tabs"),
+            _tool("split", "split", f"Split view · {pairs}" if data.split_pairs else "Split view"),
+            _tool("backups", "saved", "Backup and restore"),
+        )) + "</nav>"
     tools = "".join((
         _tool("tabs", "tabs", f"Tab overview · {data.tabs} saved"),
         _tool("downloads", "downloads", f"Downloads · {data.downloads}"),
@@ -127,6 +140,7 @@ def render_dashboard(data: Dashboard, colors: Colors, *, dark: bool) -> str:
         for name, key in (
             ("Find in page", "Ctrl+F"), ("Bookmark", "Ctrl+D"), ("Downloads", "Ctrl+J"),
             ("Reopen tab", "Ctrl+Shift+T"), ("Save page text", "Ctrl+Alt+S"), ("Capture quote", "Ctrl+Alt+N"),
+            ("Split view", "Ctrl+Shift+E"), ("Find across tabs", "Ctrl+Alt+F"), ("Page backup", "Ctrl+Alt+B"),
         )
     )
     today = html.escape(date.today().strftime("%A, %d %B"))
@@ -185,6 +199,10 @@ kbd {{ display:inline-block; white-space:nowrap; font:12px 'Segoe UI',sans-serif
 .link svg {{ width:15px }}
 .tools {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 14px; margin:8px -9px 18px }}
 .tool {{ display:flex; padding:9px; border-radius:8px; gap:9px; align-items:center; min-width:0; font-size:13px }}
+.actions {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:12px 0;
+            background:{p.tint}; color:{p.accent}; border-radius:10px; padding:4px }}
+.actions .tool {{ justify-content:center; font-weight:550 }}
+.actions .tool:hover {{ background:{p.panel} }}
 .shortcuts {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:14px 20px; gap:12px 30px }}
 .shortcuts div {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
                   color:{p.subtle}; font-size:13px; gap:4px }}
@@ -203,6 +221,8 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
  .search {{ font-size:14px }}
  .stats {{ grid-template-columns:repeat(auto-fit,minmax(120px,1fr)) }}
  .tools {{ grid-template-columns:repeat(2,minmax(0,1fr)) }}
+ .actions {{ grid-template-columns:repeat(2,minmax(0,1fr)) }}
+ .actions .tool {{ justify-content:start }}
  .columns {{ grid-template-columns:1fr }}
  header {{ padding:22px }}
 }}
@@ -211,7 +231,7 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
  .hero {{ max-width:100% }}
  .shortcuts {{ grid-template-columns:1fr }}
 }}
-@media(max-width:350px) {{ .tools {{ grid-template-columns:1fr }} }}
+@media(max-width:380px) {{ .tools,.actions {{ grid-template-columns:1fr }} }}
 </style></head>
 <body><main>
 <header>{_chart()}<div class="hero">
@@ -221,6 +241,7 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
   </a>
 </div></header>
 <nav class="stats" aria-label="Collections">{stats}</nav>
+{actions}
 <div class="columns">
  <section class="panel">
    <div class="heading"><h2>Recent <small>{len(data.history):,}</small></h2><a href="octo:history">History →</a></div>

@@ -2,11 +2,12 @@ param(
     [string]$Python = "",
     [string]$Version = "",
     [switch]$SkipDependencyInstall,
-    [switch]$SkipSmokeTests
+    [switch]$SkipSmokeTests,
+    [switch]$VersionedReports
 )
 
 # One-command release build: verify sources, build onedir + standalone EXE,
-# create the Inno installer, smoke-test, and write checksums/manifest.
+# smoke-test, create the Inno installer and write checksums/manifest.
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
@@ -37,6 +38,6 @@ $buildAppArgs = @{
 & (Join-Path $PSScriptRoot "build_app.ps1") @buildAppArgs
 & (Join-Path $PSScriptRoot "build_portable.ps1") `
     -Python $Python -Version $Version -SkipDependencyInstall
-& (Join-Path $PSScriptRoot "build_inno.ps1") -Python $Python -Version $Version
 & (Join-Path $PSScriptRoot "verify_release.ps1") `
-    -Python $Python -Version $Version -SkipSmokeTests:$SkipSmokeTests
+    -Python $Python -Version $Version -SkipSmokeTests:$SkipSmokeTests -VersionedReports:$VersionedReports `
+    -BuildInstaller

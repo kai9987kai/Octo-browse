@@ -1,0 +1,74 @@
+{
+  "3.7": {
+    "baseline": "3.7",
+    "label_inventory": {
+      "features": {
+        "before": 73,
+        "after": 83,
+        "missing": []
+      },
+      "menus": {
+        "before": 76,
+        "after": 87,
+        "missing": []
+      },
+      "commands": {
+        "before": 59,
+        "after": 68,
+        "missing": []
+      },
+      "shortcuts": {
+        "before": 21,
+        "after": 35,
+        "missing": []
+      }
+    },
+    "profile": {
+      "unchanged_legacy_settings_fields": 28,
+      "preserved_saved_versions": 0,
+      "session_tabs": 3,
+      "active_index": 2,
+      "workspaces": 1,
+      "anchored_notes": 1,
+      "history_visits": 2,
+      "unchanged_index_refresh_writes": 0,
+      "separate_saved_pages": true
+    }
+  },
+  "3.8": {
+    "baseline": "3.8",
+    "label_inventory": {
+      "features": {
+        "before": 77,
+        "after": 83,
+        "missing": []
+      },
+      "menus": {
+        "before": 82,
+        "after": 87,
+        "missing": []
+      },
+      "commands": {
+        "before": 63,
+        "after": 68,
+        "missing": []
+      },
+      "shortcuts": {
+        "before": 30,
+        "after": 35,
+        "missing": []
+      }
+    },
+    "profile": {
+      "unchanged_legacy_settings_fields": 29,
+      "preserved_saved_versions": 3,
+      "session_tabs": 3,
+      "active_index": 2,
+      "workspaces": 1,
+      "anchored_notes": 1,
+      "history_visits": 2,
+      "unchanged_index_refresh_writes": 0,
+      "separate_saved_pages": true
+    }
+  }
+}

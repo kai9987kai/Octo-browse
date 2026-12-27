@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtCore import QItemSelectionModel, Qt, pyqtSignal
 from PyQt6.QtGui import QKeyEvent, QKeySequence, QResizeEvent, QShortcut
 from PyQt6.QtWidgets import QDialog, QLabel, QLineEdit, QListWidget, QPushButton, QToolBar, QWidget
 
@@ -53,7 +53,9 @@ class SearchField(QLineEdit):
             count = self.results.count()
             if count:
                 offset = 1 if event.key() == Qt.Key.Key_Down else -1
-                self.results.setCurrentRow((self.results.currentRow() + offset) % count)
+                self.results.setCurrentRow(
+                    (self.results.currentRow() + offset) % count, QItemSelectionModel.SelectionFlag.ClearAndSelect
+                )
             event.accept()
         else:
             super().keyPressEvent(event)

@@ -1,7 +1,9 @@
 param(
     [string]$Version = "",
     [string]$Python = "",
-    [switch]$SkipSmokeTests
+    [switch]$SkipSmokeTests,
+    [switch]$VersionedReports,
+    [switch]$BuildInstaller
 )
 
 # Validate both frozen application formats and the installer, then emit
@@ -23,11 +25,9 @@ $installerExe = Join-Path $releaseDir "OctoBrowse-$Version-Setup.exe"
 
 $onedirItem = Assert-OctoExecutableMetadata -Path $onedirExe -Version $Version
 $portableItem = Assert-OctoExecutableMetadata -Path $portableExe -Version $Version
-if (-not (Test-Path -LiteralPath $installerExe -PathType Leaf)) {
+if (-not $BuildInstaller -and -not (Test-Path -LiteralPath $installerExe -PathType Leaf)) {
     throw "Installer not found: $installerExe"
 }
-$installerItem = Get-Item -LiteralPath $installerExe
-Assert-OctoEmbeddedVersion -Item $installerItem -Version $Version
 
 $parity = & $Python (Join-Path $PSScriptRoot "verify_frozen.py") $onedirExe $portableExe
 if ($LASTEXITCODE -ne 0) {
@@ -35,6 +35,8 @@ if ($LASTEXITCODE -ne 0) {
 }
 $parity = $parity | ConvertFrom-Json
 Write-Host "Both builds match $($parity.python_sources) application sources and $($parity.assets) assets."
+$runtime = $parity.runtime_comparison
+Write-Host "Compared $($runtime.internal_files) runtime files and $($runtime.embedded_entries) embedded entries."
 
 foreach ($requiredName in @("QtWebEngineProcess.exe", "qtwebengine_resources.pak", "icudtl.dat", "qt.conf")) {
     if (-not (Get-ChildItem -LiteralPath $onedirRoot -Recurse -File -Filter $requiredName | Select-Object -First 1)) {
@@ -85,7 +87,9 @@ foreach ($module in @(
     "octobrowse.local_summary",
     "octobrowse.offline_reader",
     "octobrowse.optional_deps",
+    "octobrowse.page_archive",
     "octobrowse.page_changes",
+    "octobrowse.passages",
     "octobrowse.public_suffix",
     "octobrowse.quote_anchor",
     "octobrowse.readability",
@@ -97,13 +101,19 @@ foreach ($module in @(
     "octobrowse.version",
     "octobrowse.workspace_review",
     "octobrowse.workspaces",
+    "octobrowse_ui.backups",
     "octobrowse_ui.chrome",
     "octobrowse_ui.dashboard",
     "octobrowse_ui.find",
     "octobrowse_ui.icons",
     "octobrowse_ui.library",
+    "octobrowse_ui.link_split",
+    "octobrowse_ui.linked_scroll",
+    "octobrowse_ui.pane_compare",
     "octobrowse_ui.reader_export",
     "octobrowse_ui.saved",
+    "octobrowse_ui.split",
+    "octobrowse_ui.tab_search",
     "octobrowse_ui.tabs",
     "octobrowse_ui.verification",
     "octobrowse_ui.widgets",
@@ -140,6 +150,19 @@ function Invoke-SmokeTest {
     )
 
     foreach ($attempt in 1..$Attempts) {
+        if ($Executable -eq $portableExe) {
+            # Extraction happens before Python can handle an out-of-space
+            # exception. Check again before each launch as free space changes.
+            $tempRoot = [IO.Path]::GetPathRoot([IO.Path]::GetTempPath())
+            if ($tempRoot -match '^[a-zA-Z]:') {
+                $available = [IO.DriveInfo]::new($tempRoot).AvailableFreeSpace
+                $required = [int64]$runtime.internal_bytes
+                if ($available -lt $required) {
+                    throw ("Portable test needs {0:N0} bytes for extraction. Only {1:N0} bytes are free on {2}. " +
+                        "Free space or set TEMP and TMP to another drive.") -f $required, $available, $tempRoot
+                }
+            }
+        }
         $process = Start-Process -FilePath $Executable -ArgumentList $Mode `
             -WindowStyle Hidden -PassThru
         if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
@@ -161,6 +184,13 @@ if (-not $SkipSmokeTests) {
     Invoke-SmokeTest -Executable $portableExe -Mode "--workflow-smoke" -TimeoutSeconds 180
 }
 
+# Defer installer compression until both applications pass and the temporary
+# onefile extraction has been released. Verification alone never rebuilds it.
+if ($BuildInstaller) {
+    & (Join-Path $PSScriptRoot "build_inno.ps1") -Python $Python -Version $Version
+}
+$installerItem = Get-Item -LiteralPath $installerExe
+Assert-OctoEmbeddedVersion -Item $installerItem -Version $Version
 $artifacts = @($portableItem, $installerItem)
 $artifactRecords = @()
 $checksumLines = @()
@@ -177,7 +207,8 @@ foreach ($artifact in $artifacts) {
         authenticode = [string]$signature.Status
     }
 }
-$checksumsPath = Join-Path $releaseDir "SHA256SUMS.txt"
+$reportPrefix = if ($VersionedReports) { "OctoBrowse-$Version-" } else { "" }
+$checksumsPath = Join-Path $releaseDir "${reportPrefix}SHA256SUMS.txt"
 Set-Content -LiteralPath $checksumsPath -Value ($checksumLines -join "`n") -Encoding ASCII
 
 $onedirFiles = Get-ChildItem -LiteralPath $onedirRoot -Recurse -File
@@ -194,6 +225,7 @@ $manifest = [ordered]@{
         qt_resources = "passed"
         python_archives = "passed"
         compiled_code_and_assets = "passed"
+        runtime_files_and_embedded_entries = "passed"
         browser_assets = "passed"
         startup_smoke_tests = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         offline_workflow_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
@@ -206,7 +238,7 @@ $manifest = [ordered]@{
     artifacts = $artifactRecords
     signed = @($artifactRecords | Where-Object { $_.authenticode -eq "Valid" }).Count -eq $artifactRecords.Count
 }
-$manifestPath = Join-Path $releaseDir "build-manifest.json"
+$manifestPath = Join-Path $releaseDir "${reportPrefix}build-manifest.json"
 Set-Content -LiteralPath $manifestPath -Value ($manifest | ConvertTo-Json -Depth 6) -Encoding UTF8
 
 [pscustomobject]@{

@@ -1,0 +1,346 @@
+[
+  {
+    "environment": {
+      "python": "3.12.10",
+      "os": "Windows-11-10.0.28120-SP0",
+      "platform": "win-amd64",
+      "qt_runtime": "6.12.1",
+      "qt_compiled": "6.12.0",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "webengine_binding": "6.140.1",
+      "chromium": "140.0.7339.264",
+      "sqlite": "3.49.1",
+      "coverage": "7.18.0"
+    },
+    "runs": [
+      {
+        "command": [
+          "-m",
+          "pip",
+          "check"
+        ],
+        "mode": "console",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 0.83
+      },
+      {
+        "command": [
+          "tests/upgrade_smoke.py",
+          "build/qa/original"
+        ],
+        "mode": "offscreen",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 1.57
+      },
+      {
+        "command": [
+          "tests/upgrade_smoke.py",
+          "build/qa/v38"
+        ],
+        "mode": "offscreen",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 1.52
+      },
+      {
+        "command": [
+          "tests/live_ui_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 3.79
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 6.84
+      },
+      {
+        "command": [
+          "tests/live_39_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 6.66
+      },
+      {
+        "command": [
+          "examples/compare_tabs.py",
+          "--check"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 2.17
+      },
+      {
+        "command": [
+          "main.py",
+          "--workflow-smoke"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 2.3
+      },
+      {
+        "command": [
+          "alpha.py",
+          "--smoke-test"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 4.45
+      },
+      {
+        "command": [
+          "main.py",
+          "--smoke-test"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 4.56
+      },
+      {
+        "command": [
+          "main.py",
+          "--workflow-smoke"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 3.58
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py",
+          "--damaged-cache"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 10.2
+      },
+      {
+        "command": [
+          "tests/live_ui_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 4.06
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 9.3
+      },
+      {
+        "command": [
+          "tests/live_39_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 7.73
+      },
+      {
+        "command": [
+          "examples/compare_tabs.py",
+          "--check"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 2.91
+      }
+    ]
+  },
+  {
+    "environment": {
+      "python": "3.13.14",
+      "os": "Windows-11-10.0.28120-SP0",
+      "platform": "win-amd64",
+      "qt_runtime": "6.8.2",
+      "qt_compiled": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "webengine_binding": "6.8.0",
+      "chromium": "122.0.6261.171",
+      "sqlite": "3.50.4",
+      "coverage": "7.18.0"
+    },
+    "runs": [
+      {
+        "command": [
+          "-m",
+          "pip",
+          "check"
+        ],
+        "mode": "console",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 0.84
+      },
+      {
+        "command": [
+          "tests/upgrade_smoke.py",
+          "build/qa/original"
+        ],
+        "mode": "offscreen",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 1.78
+      },
+      {
+        "command": [
+          "tests/upgrade_smoke.py",
+          "build/qa/v38"
+        ],
+        "mode": "offscreen",
+        "coverage": false,
+        "exit_code": 0,
+        "seconds": 1.79
+      },
+      {
+        "command": [
+          "tests/live_ui_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 3.3
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 6.53
+      },
+      {
+        "command": [
+          "tests/live_39_smoke.py"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 6.06
+      },
+      {
+        "command": [
+          "examples/compare_tabs.py",
+          "--check"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 2.01
+      },
+      {
+        "command": [
+          "main.py",
+          "--workflow-smoke"
+        ],
+        "mode": "offscreen",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 2.45
+      },
+      {
+        "command": [
+          "alpha.py",
+          "--smoke-test"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 5.13
+      },
+      {
+        "command": [
+          "main.py",
+          "--smoke-test"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 5.77
+      },
+      {
+        "command": [
+          "main.py",
+          "--workflow-smoke"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 3.95
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py",
+          "--damaged-cache"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 9.68
+      },
+      {
+        "command": [
+          "tests/live_ui_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 4.54
+      },
+      {
+        "command": [
+          "tests/live_workflow_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 9.86
+      },
+      {
+        "command": [
+          "tests/live_39_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 8.15
+      },
+      {
+        "command": [
+          "examples/compare_tabs.py",
+          "--check"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 0,
+        "seconds": 3.82
+      }
+    ]
+  }
+]

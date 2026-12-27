@@ -1,6 +1,9 @@
 param(
     [string]$Version = "",
-    [string]$Python = ""
+    [string]$Python = "",
+    [switch]$VersionedReports,
+    [switch]$IncludeSource,
+    [switch]$CheckOnly
 )
 
 # Publish an already-built, verified release. This script never creates a
@@ -16,12 +19,14 @@ $Version = Get-OctoVersion -Root $root -Python $Python -RequestedVersion $Versio
 $tag = "v$Version"
 $notes = Join-Path $root "RELEASE_NOTES_v$Version.md"
 $releaseDir = Join-Path $root "release"
-$assets = @(
-    (Join-Path $releaseDir "OctoBrowse-$Version.exe"),
-    (Join-Path $releaseDir "OctoBrowse-$Version-Setup.exe"),
-    (Join-Path $releaseDir "SHA256SUMS.txt"),
-    (Join-Path $releaseDir "build-manifest.json")
-)
+$assets = @(Get-OctoReleaseAssets -ReleaseDir $releaseDir -Version $Version -VersionedReports:$VersionedReports)
+if ($IncludeSource) {
+    $zip = Join-Path $releaseDir "OctoBrowse-$Version-source.zip"
+    Invoke-OctoPython -Python $Python -Arguments @(
+        (Join-Path $PSScriptRoot "build_source.py"), "--verify", "--manifest", $assets[-1]
+    ) -Description "Source ZIP verification"
+    $assets += @($zip, "$zip.sha256")
+}
 
 if (-not (Test-Path -LiteralPath $notes -PathType Leaf)) {
     throw "Release notes not found: $notes"
@@ -30,6 +35,11 @@ foreach ($asset in $assets) {
     if (-not (Test-Path -LiteralPath $asset -PathType Leaf)) {
         throw "Required release artifact not found: $asset"
     }
+}
+
+if ($CheckOnly) {
+    Write-Host "Verified $($assets.Count) local release files for $tag. No GitHub operations requested."
+    return
 }
 
 & gh auth status

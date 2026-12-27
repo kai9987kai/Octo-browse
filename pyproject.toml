@@ -59,7 +59,7 @@ exclude_lines = [
     "raise NotImplementedError",
     "if __name__ == .__main__.:",
 ]
-# Unit tests measured 57% overall, 94% for octobrowse and 88% for octobrowse_ui
+# Unit tests measured 63% overall, 95% for octobrowse and 91% for octobrowse_ui
 # on both local Windows runtimes. CI also enforces each package separately.
 fail_under = 50
 

@@ -7,6 +7,36 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## 3.9 development preview
+
+Find a phrase across open pages and read two of the results side by side.
+Compare the exact wording, then jump from a difference to the passage in
+each live tab. You can also back up the whole Saved Pages collection,
+review incoming versions and restore only the sources you choose.
+
+![Two live field reports in an OctoBrowse split, with independent addresses and form drafts](docs/images/split-view-3.9.png)
+
+**Try a temporary demo.** From a source checkout with the dependencies
+installed, open [try_demo.cmd](packaging/try_demo.cmd) on Windows or run
+`python examples/compare_tabs.py`. Two local articles open side by side.
+Choose **Find sandpipers**, **Compare text** or **Try restore**. The demo
+uses a fresh profile. Files you deliberately export remain on disk.
+See the [demo walkthrough](docs/comparing-tabs.md#try-the-sample-workspace).
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Shift+E | Pair two tabs, open a new tab beside this one or end a split |
+| Ctrl+Shift+Space | Focus the other pane |
+| Ctrl+Alt+F | Find a phrase across loaded web tabs, optionally only this split |
+| Ctrl+Shift+X | Align the two panes and filter differences or shared text |
+| Ctrl+Alt+B | Create or review a Saved Pages backup, restore sources and undo the last restore |
+
+See the [illustrated guide](docs/comparing-tabs.md),
+[validation results](docs/validation/3.9.md) and
+[preview notes](RELEASE_NOTES_v3.9.md). The published
+[3.8 release](https://github.com/kai9987kai/Octo-browse/releases/tag/v3.8)
+remains available.
+
 ## New in 3.8
 
 Save the readable text of a page, find an older passage after the site
@@ -41,6 +71,20 @@ and [3.8 release notes](RELEASE_NOTES_v3.8.md).
 
 - Tabbed browsing with movable/closable tabs, dynamic page titles, Ctrl+Tab /
   Ctrl+1-9 tab navigation, and per-tab audio mute.
+- Pair tabs in the same profile. Drag, stack, swap or balance the panes.
+  Right-click a web link, bookmark, reading-list item or history entry to
+  open it alongside an unpaired tab. Optional linked scrolling follows the
+  relative vertical position on each page until navigation.
+- Standard sessions and workspaces remember complete pairs, layout, pane
+  order and divider position. Private pairs stay in the current window.
+- **Find across tabs** scans readable text on request without waking
+  sleeping tabs. Preview matching passages and select two results to pair.
+  **Compare pane text** aligns two independently loaded pages. It can find
+  the opening words of a selected row in each page.
+- **Saved Pages backup** writes an unencrypted `.octopages` file with all
+  readable versions, source details and dates. Inspect the text, preview
+  differences, merge missing copies and undo the last restore. Existing
+  sources keep their current version by default.
 - A searchable tab switcher groups open tabs by the current profile. Find
   duplicates, playing or muted tabs, pinned tabs and sleeping tabs. Reopen
   one of the last 20 standard tabs with its position, pin, mute and zoom.
@@ -259,12 +303,12 @@ python alpha.py
 ## Building the Windows release
 
 The one-command release pipeline compiles and tests the source, builds both
-application formats, creates the Inno Setup installer, and checks embedded
-versions, modules, icons and QtWebEngine resources. It compares each packaged
-application code object with the current source, checks the deferred imports
-and verifies the bundled assets byte for byte. Both frozen applications
-also run startup and offline workflow tests in temporary profiles. The
-pipeline writes SHA-256 checksums and a JSON build manifest.
+application formats and checks versions, modules, icons and QtWebEngine
+resources. It compares each application code object with the current source
+and verifies the bundled assets, runtime files and Python library members.
+Both frozen applications run startup and offline workflow tests in temporary
+profiles. The pipeline then builds the Inno Setup installer and writes
+SHA-256 checksums and a JSON build manifest.
 
 ```powershell
 # Requires Inno Setup: winget install --id JRSoftware.InnoSetup
@@ -285,15 +329,46 @@ Individual stages remain available as `build_app.ps1`, `build_portable.ps1`,
 `build_inno.ps1`, and `verify_release.ps1`. The IExpress builder is retained as
 a clearly named fallback package when Inno Setup is unavailable.
 
+Run `verify_release.ps1 -BuildInstaller` to finish a build from both frozen
+application formats. Omit `-BuildInstaller` to check an existing installer.
+The portable EXE unpacks the runtime on each launch. The verification script
+checks available space on the temporary drive before each portable test.
+If necessary, point `TEMP` and `TMP` to a folder with room for the extracted
+files and a temporary browser profile.
+
+For parallel local versions, `-VersionedReports` on the build or verification
+script prefixes the two reports with `OctoBrowse-<version>-`. This leaves
+earlier release reports intact. To produce an additional source ZIP and
+checksum from a clean Git checkout, run the following after verification.
+
+```powershell
+python packaging\build_source.py --manifest release\build-manifest.json
+```
+
+Pass the prefixed manifest path when using versioned reports. For a local
+preview, review `git status` first and add `--preview` to include untracked
+project files. The builder checks paths, archive bytes, and the application
+file hashes in the supplied manifest. Add `--verify` to compare an existing
+ZIP and its checksum with the same source tree without writing either file.
+
+Before publishing, check the two executable hashes, versions and byte counts
+against the reports. Add `-IncludeSource` to check and include the source ZIP
+and its companion checksum. Supply `-VersionedReports` for prefixed reports.
+The following command only reads local files.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\publish_release.ps1 -CheckOnly -IncludeSource
+```
+
 To publish a GitHub release (requires an authenticated `gh auth login`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\publish_release.ps1
 ```
 
-The generated binaries are unsigned unless a code-signing certificate is added
-to the local release process, so Windows SmartScreen may warn on first run. The
-manifest records the Authenticode status rather than implying a signed build.
+The publication command accepts the same `-IncludeSource` and
+`-VersionedReports` options. The binaries are unsigned unless the build
+uses a code-signing certificate. The manifest records the Authenticode status.
 
 ## Configuration
 
@@ -372,6 +447,14 @@ a secure vault on that system.
   versions and optional source notes as self-contained HTML.
 - `octobrowse_ui/` contains the native browser controls, dashboard, search,
   tab switcher, offline reader, workspace review and packaged runtime probe.
+- `octobrowse_ui/split.py` manages the two live views. `link_split.py` adds
+  link menus and `linked_scroll.py` synchronizes vertical scroll fractions.
+  `tab_search.py` and `pane_compare.py` bind each read to its original
+  document and profile. `octobrowse/passages.py` maps folded hits to
+  original text, and `page_changes.py` aligns paragraphs.
+- `octobrowse/page_archive.py` reads, verifies and plans a backup merge.
+  `saved_pages.py` applies it in SQLite. `octobrowse_ui/backups.py` runs
+  the file and database work in a separate thread.
 - `octobrowse/research.py`: versioned research-note migration, validation, and
   Markdown/workspace research-pack export.
 - `octobrowse/readability.py`: bounded semantic DOM scoring, text-only article
@@ -395,13 +478,13 @@ a secure vault on that system.
 
 ## Roadmap
 
-- Add backup and restore for the full Saved Pages collection with a preview
-  of duplicate sources and potential conflicts.
+- Explore an encrypted option for Saved Pages backups with a clear recovery
+  workflow. Current backup files contain plain text.
 - Procedural cosmetic filters (`#?#`) and scriptlet compatibility.
 - Revisit native extension execution after Qt/PyQt provides a stable Windows
   enablement path; retain provenance and permission review before activation.
 
-See [3.8 workflow and validation](docs/saved-pages.md) for current behavior and
+See the [3.9 guide](docs/comparing-tabs.md), [3.8 workflow and validation](docs/saved-pages.md) and
 [3.7 research notes](docs/research-advance.md) for the earlier design work.
 
 ## Tests
@@ -411,8 +494,11 @@ python -m unittest discover -s tests -v
 python -m compileall -q main.py alpha.py octobrowse octobrowse_ui tests
 python tests/live_ui_smoke.py
 python tests/live_workflow_smoke.py
+python tests/live_39_smoke.py
+python examples/compare_tabs.py --check
 python main.py --workflow-smoke
 python tests/benchmark_search.py
+python tests/benchmark_saved_pages.py
 ```
 
 Lint and coverage use the settings in `pyproject.toml`:
@@ -439,3 +525,7 @@ per-tab Find, storage consent, revision routing, quote changes, workspace
 coverage and cancellation. It opens an exported reader at desktop and phone
 widths, counts external requests and prints a PDF. It writes synthetic
 examples to `build/qa/`.
+The 3.9 live suite also checks both Chromium surfaces, profile isolation,
+linked scrolling, comparison jumps, backups and layout restoration.
+See [3.9 validation](docs/validation/3.9.md) for paired benchmarks, coverage,
+older-profile tests and Windows packaging checks.

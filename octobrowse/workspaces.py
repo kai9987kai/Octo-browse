@@ -10,6 +10,8 @@ from collections.abc import Iterable
 from typing import Any
 from urllib.parse import quote, urlsplit
 
+from .session import attach_split_layouts
+
 
 MAX_WORKSPACES = 40
 MAX_WORKSPACE_TABS = 50
@@ -36,6 +38,7 @@ def _clean_tabs(values: Any, active_index: Any = 0) -> tuple[list[dict[str, Any]
     except (TypeError, ValueError, OverflowError):
         source_active = 0
     tabs: list[dict[str, Any]] = []
+    indexed: list[tuple[int, dict[str, Any]]] = []
     clean_active = 0
     for source_index, value in enumerate(values):
         if len(tabs) >= MAX_WORKSPACE_TABS:
@@ -64,6 +67,8 @@ def _clean_tabs(values: Any, active_index: Any = 0) -> tuple[list[dict[str, Any]
                 "pinned": value.get("pinned") is True if isinstance(value, dict) else False,
             }
         )
+        indexed.append((source_index, tabs[-1]))
+    attach_split_layouts(values, indexed)
     return tabs, clean_active
 
 

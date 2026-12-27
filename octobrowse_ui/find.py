@@ -41,6 +41,10 @@ class PageFindBar(QToolBar):
         self.case = QCheckBox("Match case")
         self.case.toggled.connect(self.search)
         self.addWidget(self.case)
+        across = QAction("All tabs", self)
+        across.setToolTip("Find across loaded tabs (Ctrl+Alt+F)")
+        across.triggered.connect(lambda: browser.open_tab_search())
+        self.addAction(across)
         self._action("Close", "Esc", self.toggle)
         self.hide()
 
@@ -76,6 +80,17 @@ class PageFindBar(QToolBar):
             self.case.setChecked(bool(view.property("find_case")))
         self.count.setText(view.property("find_result") or "")
         self.setVisible(bool(view.property("find_open")))
+
+    def show_match(self, view: QWebEngineView, text: str, case: bool) -> None:
+        """Route an explicit cross-tab result through the ordinary per-tab Find."""
+        view.setProperty("find_open", True)
+        view.setProperty("find_text", text)
+        view.setProperty("find_case", case)
+        view.setProperty("find_result", "")
+        if view is self.window_owner.current_browser():
+            self.sync(view)
+        flags = QWebEnginePage.FindFlag.FindCaseSensitively if case else QWebEnginePage.FindFlag(0)
+        view.page().findText(text, flags)
 
     def search(self, *_args, backward: bool = False) -> None:
         view = self.window_owner.current_browser()
