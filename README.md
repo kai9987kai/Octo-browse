@@ -523,6 +523,8 @@ coverage report --include="octobrowse_ui/*" --fail-under=80
 GitHub Actions runs ruff, the unit regression suite on Python 3.10 and 3.13
 under coverage floors, and a Windows job covering the tests, both isolated
 application probes, the live suites and packaging-script analysis. The
+packaged workflow saves and verifies a local MHTML archive and checks
+that the download completes even during Python garbage collection. The
 live smoke additionally constructs both profile types, exercises isolated
 semantic extraction and the encoded Reader View budget, saves overlapping
 standard/private verified snapshots, checks private-history isolation, and

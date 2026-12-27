@@ -65,8 +65,13 @@ OctoBrowse cannot interpret the custom order of restored versions.
 
 ## Compatibility and performance
 
-The local checks retained all 370 tests from 3.8 and added 66. Both tested
-Python and Qt combinations passed the 436 tests and the synthetic upgrades
+OctoBrowse now keeps each download active until its own completion event.
+This fixes a case where an offline snapshot finished writing but its
+verification file was missing. The browser checks concurrent standard and
+private saves in an isolated test profile.
+
+The local checks retained all 370 tests from 3.8 and added 70. Both tested
+Python and Qt combinations passed the 440 tests and the synthetic upgrades
 from 3.7 and 3.8. A full backup of 250 versions and 12 million characters
 survived restore and reopen exactly. Repeating the restore added zero copies.
 

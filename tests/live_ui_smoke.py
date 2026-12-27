@@ -350,6 +350,8 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
         if not bounded_reader_tab.property("loading"):
             break
         time.sleep(0.01)
+    else:
+        raise AssertionError("Timed out loading the bounded Reader View.")
     if not bounded_reader_tab.property("load_ok"):
         raise AssertionError("Bounded Reader View exceeded Qt's setHtml limit.")
     bounded_reader_state: dict[str, str] = {}
@@ -360,7 +362,9 @@ def _run_checks(app: QApplication, browser: OctoBrowse) -> int:
     while time.monotonic() < deadline and "text" not in bounded_reader_state:
         app.processEvents()
         time.sleep(0.01)
-    if "display safely shortened" not in bounded_reader_state.get("text", ""):
+    if "text" not in bounded_reader_state:
+        raise AssertionError("Timed out waiting for Reader View to return its rendered text.")
+    if "display safely shortened" not in bounded_reader_state["text"]:
         raise AssertionError("Reader View did not enforce its encoded HTML budget.")
     browser.close_tab(browser.tabs.indexOf(bounded_reader_tab))
     browser.tabs.setCurrentWidget(dashboard)
