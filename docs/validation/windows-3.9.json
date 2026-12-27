@@ -4,7 +4,7 @@
   "target": "Windows x64",
   "python": "Python 3.12.10",
   "architecture": "win-amd64:64",
-  "generated_utc": "2026-12-27T22:44:44.6281296Z",
+  "generated_utc": "2026-12-27T23:14:06.9779837Z",
   "application_inputs": {
     "application_input_sha256": {
       "assets/chevron-down.svg": "0e03c70d4710a0a877f41d837276f02e2f3b3f225ad3eca07e2755dcc62db7cb",
@@ -13,7 +13,7 @@
       "assets/tab-close.svg": "8a1e8181559742beeb2c0c21f4b8008e582d8223f9fe15927a59a6ed12385c3c",
       "examples/mv3_hello/manifest.json": "52bc8f19d621d05b1211a77d12797410c1b32ca261b22efa67eeba78241b7d49",
       "examples/mv3_hello/popup.html": "ddd33c76d51047416f3794368e6d3ab26fdcf13ccf52ca4178f0c83e0dec0b40",
-      "main.py": "d9a0396b8fcda586db478ac5e8605a9fc86d70eced36c3927d3ee3b33dd82e56",
+      "main.py": "06eaa58f931df85b86f49198d5b3e26252e85549b9f5c99545da6b2ed33e9e78",
       "octobrowse/__init__.py": "b0e38fb6ad453f385afc1267587fea86b7eb3365ba4e123a73d0c7cbe3b46326",
       "octobrowse/ai_context.py": "17ce150b675a7661c6983caa4c9c13f43cb5685460e7bc1b30cbd07bd790b693",
       "octobrowse/blockstats.py": "2366295947388b538744bd89f08508003627049dd976c16988009e077f59cdc6",
@@ -54,7 +54,7 @@
       "octobrowse_ui/split.py": "c2b180dee733d03c58fe80f2ba5ed9e881be0c235579fe4fc61e58fc93390004",
       "octobrowse_ui/tab_search.py": "8bbe34929fbde2c4802223c3cfba792f354c1e293aa5b882f762b35aaba7b777",
       "octobrowse_ui/tabs.py": "4967fd1b1277078996347e2f1f5b0202171dc327b753f5f146f0213248d504ff",
-      "octobrowse_ui/verification.py": "46e2bb8cf54672e2ecfa32458c56785fc457bcd8637d2cfd4d4cdba5d3106394",
+      "octobrowse_ui/verification.py": "9ad67711bc268135b75da9214a7cf998d5460e696c01cb337665b5829639b5f0",
       "octobrowse_ui/widgets.py": "d0edb0139545c5c7ce2a2496bea9c0dfc0b786554d1aea4329353e475efcbd23",
       "octobrowse_ui/workspaces.py": "84123c4bea7106693f544da215d1bb755ea8a95d334923c2163da9d45dd67e2d"
     },
@@ -87,22 +87,22 @@
   },
   "onedir": {
     "files": 2653,
-    "bytes": 490958488.0,
-    "executable_sha256": "ADF6F1F7BC8239481EA825B6DA6A6827C8A7B7AE13081033C9D4545A79E5D88B"
+    "bytes": 490959506.0,
+    "executable_sha256": "EDACB019D192B45AA56F9478EED6ACD74D93BF4CF22BB99B7DB381350828DC22"
   },
   "artifacts": [
     {
       "file": "OctoBrowse-3.9.exe",
-      "bytes": 202396827,
-      "sha256": "6C79C759F30F8A241C51D5A2FC23152F96C9B2D6EE373678691436EF46ED9B8D",
+      "bytes": 202396945,
+      "sha256": "93969606792B20DE6A59499A39AB5C8F3124CE45AD6EC0AAD53BFC0EE8A447F1",
       "file_version": "3.9.0.0",
       "product_version": "3.9.0.0",
       "authenticode": "NotSigned"
     },
     {
       "file": "OctoBrowse-3.9-Setup.exe",
-      "bytes": 145611621,
-      "sha256": "808D9F1D3C8DCD307501A02A5D59F8ECAD5C5E86E8202FFF77AFB4DE39775068",
+      "bytes": 145504406,
+      "sha256": "5735E40E18EAFB54043699B5F9F735BD03069BEF21B283241520DC88CCFA4F47",
       "file_version": "3.9.0.0",
       "product_version": "3.9.0.0",
       "authenticode": "NotSigned"

@@ -1,8 +1,8 @@
 {
   "baseline_revision": "bdd51bbde7de908290fc0c7efc1eaedcc8ff58d5",
   "unchanged_original_test_methods": 370,
-  "added_test_methods": 66,
-  "syntax_checked_python_310": 97,
+  "added_test_methods": 70,
+  "syntax_checked_python_310": 98,
   "runs": [
     {
       "environment": {
@@ -18,28 +18,28 @@
         "sqlite": "3.49.1",
         "coverage": "7.18.0"
       },
-      "passed": 436,
-      "seconds": 7.454,
+      "passed": 440,
+      "seconds": 11.976,
       "unit_statement_coverage": {
         "all": {
-          "statements": 11132,
-          "missed": 4119,
-          "percent": 63
+          "statements": 11148,
+          "missed": 4054,
+          "percent": 64
         },
         "octobrowse": {
           "statements": 3413,
-          "missed": 182,
+          "missed": 181,
           "percent": 95
         },
         "octobrowse_ui": {
-          "statements": 3153,
-          "missed": 288,
-          "percent": 91
+          "statements": 3169,
+          "missed": 254,
+          "percent": 92
         }
       },
       "combined_statement_coverage": {
-        "statements": 11132,
-        "missed": 2497,
+        "statements": 11148,
+        "missed": 2483,
         "percent": 78
       }
     },
@@ -57,28 +57,28 @@
         "sqlite": "3.50.4",
         "coverage": "7.18.0"
       },
-      "passed": 436,
-      "seconds": 6.947,
+      "passed": 440,
+      "seconds": 14.447,
       "unit_statement_coverage": {
         "all": {
-          "statements": 11132,
-          "missed": 4119,
-          "percent": 63
+          "statements": 11148,
+          "missed": 4054,
+          "percent": 64
         },
         "octobrowse": {
           "statements": 3413,
-          "missed": 182,
+          "missed": 181,
           "percent": 95
         },
         "octobrowse_ui": {
-          "statements": 3153,
-          "missed": 288,
-          "percent": 91
+          "statements": 3169,
+          "missed": 254,
+          "percent": 92
         }
       },
       "combined_statement_coverage": {
-        "statements": 11132,
-        "missed": 2498,
+        "statements": 11148,
+        "missed": 2483,
         "percent": 78
       }
     }

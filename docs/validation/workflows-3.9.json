@@ -23,7 +23,7 @@
         "mode": "console",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 0.83
+        "seconds": 0.95
       },
       {
         "command": [
@@ -33,7 +33,7 @@
         "mode": "offscreen",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 1.57
+        "seconds": 2.0
       },
       {
         "command": [
@@ -43,7 +43,7 @@
         "mode": "offscreen",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 1.52
+        "seconds": 2.03
       },
       {
         "command": [
@@ -52,7 +52,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 3.79
+        "seconds": 5.03
       },
       {
         "command": [
@@ -61,7 +61,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 6.84
+        "seconds": 10.66
       },
       {
         "command": [
@@ -70,7 +70,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 6.66
+        "seconds": 8.53
       },
       {
         "command": [
@@ -80,7 +80,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 2.17
+        "seconds": 3.02
       },
       {
         "command": [
@@ -90,7 +90,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 2.3
+        "seconds": 4.23
       },
       {
         "command": [
@@ -100,7 +100,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 4.45
+        "seconds": 5.16
       },
       {
         "command": [
@@ -110,7 +110,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 4.56
+        "seconds": 5.59
       },
       {
         "command": [
@@ -120,7 +120,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 3.58
+        "seconds": 4.48
       },
       {
         "command": [
@@ -130,7 +130,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 10.2
+        "seconds": 12.37
       },
       {
         "command": [
@@ -139,7 +139,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 4.06
+        "seconds": 7.49
       },
       {
         "command": [
@@ -148,7 +148,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 9.3
+        "seconds": 11.41
       },
       {
         "command": [
@@ -157,7 +157,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 7.73
+        "seconds": 13.57
       },
       {
         "command": [
@@ -167,7 +167,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 2.91
+        "seconds": 4.95
       }
     ]
   },
@@ -195,7 +195,7 @@
         "mode": "console",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 0.84
+        "seconds": 0.87
       },
       {
         "command": [
@@ -205,7 +205,7 @@
         "mode": "offscreen",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 1.78
+        "seconds": 2.34
       },
       {
         "command": [
@@ -215,7 +215,7 @@
         "mode": "offscreen",
         "coverage": false,
         "exit_code": 0,
-        "seconds": 1.79
+        "seconds": 2.86
       },
       {
         "command": [
@@ -224,7 +224,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 3.3
+        "seconds": 4.95
       },
       {
         "command": [
@@ -233,7 +233,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 6.53
+        "seconds": 10.35
       },
       {
         "command": [
@@ -242,7 +242,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 6.06
+        "seconds": 11.22
       },
       {
         "command": [
@@ -252,7 +252,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 2.01
+        "seconds": 4.06
       },
       {
         "command": [
@@ -262,7 +262,7 @@
         "mode": "offscreen",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 2.45
+        "seconds": 3.92
       },
       {
         "command": [
@@ -272,7 +272,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 5.13
+        "seconds": 6.81
       },
       {
         "command": [
@@ -282,7 +282,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 5.77
+        "seconds": 6.61
       },
       {
         "command": [
@@ -292,7 +292,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 3.95
+        "seconds": 6.82
       },
       {
         "command": [
@@ -302,7 +302,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 9.68
+        "seconds": 14.03
       },
       {
         "command": [
@@ -311,7 +311,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 4.54
+        "seconds": 7.41
       },
       {
         "command": [
@@ -320,7 +320,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 9.86
+        "seconds": 10.99
       },
       {
         "command": [
@@ -329,7 +329,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 8.15
+        "seconds": 10.05
       },
       {
         "command": [
@@ -339,7 +339,7 @@
         "mode": "windows",
         "coverage": true,
         "exit_code": 0,
-        "seconds": 3.82
+        "seconds": 4.68
       }
     ]
   }
