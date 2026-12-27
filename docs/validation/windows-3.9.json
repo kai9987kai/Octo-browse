@@ -1,11 +1,10 @@
 {
   "product": "OctoBrowse",
   "version": "3.9",
-  "preview": true,
   "target": "Windows x64",
-  "python": "3.12.10",
-  "architecture": "win-amd64",
-  "generated_utc": "2026-12-27T00:22:09.429420+00:00",
+  "python": "Python 3.12.10",
+  "architecture": "win-amd64:64",
+  "generated_utc": "2026-12-27T22:44:44.6281296Z",
   "application_inputs": {
     "application_input_sha256": {
       "assets/chevron-down.svg": "0e03c70d4710a0a877f41d837276f02e2f3b3f225ad3eca07e2755dcc62db7cb",
@@ -77,48 +76,36 @@
     }
   },
   "validation": {
-    "embedded_application_versions": "passed",
+    "embedded_versions": "passed",
+    "qt_resources": "passed",
+    "python_archives": "passed",
     "compiled_code_and_assets": "passed",
     "runtime_files_and_embedded_entries": "passed",
-    "onedir_startup": "passed",
-    "onedir_offline_workflow": "passed",
-    "additional_folder_checks": [
-      {
-        "mode": "--smoke-test",
-        "exit_code": 0,
-        "seconds": 4.69
-      },
-      {
-        "mode": "--workflow-smoke",
-        "exit_code": 0,
-        "seconds": 3.19
-      }
-    ],
-    "onefile_startup": "extraction stopped due to insufficient disk space before application startup",
-    "onefile_offline_workflow": "not run",
-    "installer": "not built"
+    "browser_assets": "passed",
+    "startup_smoke_tests": "passed",
+    "offline_workflow_both_formats": "passed"
   },
   "onedir": {
     "files": 2653,
-    "bytes": 490958488,
-    "qt_files_hardlinked_in_local_staging": 124,
-    "executable": {
-      "file": "OctoBrowse.exe",
-      "bytes": 11333494,
-      "file_version": "3.9.0.0",
-      "product_version": "3.9.0.0",
-      "authenticode": "NotSigned",
-      "sha256": "ADF6F1F7BC8239481EA825B6DA6A6827C8A7B7AE13081033C9D4545A79E5D88B"
-    }
+    "bytes": 490958488.0,
+    "executable_sha256": "ADF6F1F7BC8239481EA825B6DA6A6827C8A7B7AE13081033C9D4545A79E5D88B"
   },
   "artifacts": [
     {
       "file": "OctoBrowse-3.9.exe",
       "bytes": 202396827,
+      "sha256": "6C79C759F30F8A241C51D5A2FC23152F96C9B2D6EE373678691436EF46ED9B8D",
       "file_version": "3.9.0.0",
       "product_version": "3.9.0.0",
-      "authenticode": "NotSigned",
-      "sha256": "6C79C759F30F8A241C51D5A2FC23152F96C9B2D6EE373678691436EF46ED9B8D"
+      "authenticode": "NotSigned"
+    },
+    {
+      "file": "OctoBrowse-3.9-Setup.exe",
+      "bytes": 145611621,
+      "sha256": "808D9F1D3C8DCD307501A02A5D59F8ECAD5C5E86E8202FFF77AFB4DE39775068",
+      "file_version": "3.9.0.0",
+      "product_version": "3.9.0.0",
+      "authenticode": "NotSigned"
     }
   ],
   "signed": false

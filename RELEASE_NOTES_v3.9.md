@@ -1,7 +1,21 @@
-# OctoBrowse 3.9 development preview
+# OctoBrowse 3.9
 
 Find two pages, put them side by side and see where their wording differs.
 You can do this with live tabs without adding either page to Saved Pages.
+
+## Choose a download
+
+| Download | When to use it |
+| --- | --- |
+| [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-Setup.exe) | Install or upgrade OctoBrowse for your Windows account. Save open drafts and close OctoBrowse before upgrading. |
+| [Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9.exe) | Run the browser without installation. Allow about 480 MB of free temporary space plus room for the browser profile. |
+| [Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-source.zip) | Run from Python, try the temporary demo, or review the code and tests. |
+
+Both Windows applications use your normal OctoBrowse profile and are
+unsigned. Check the download against the [SHA-256 list](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/SHA256SUMS.txt)
+with `Get-FileHash -Algorithm SHA256` in PowerShell. The
+[build manifest](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/build-manifest.json)
+records the application inputs, binary hashes and Windows verification results.
 
 The [sample workspace](docs/comparing-tabs.md#try-the-sample-workspace)
 opens two reports and a practice backup in a temporary profile. Run
@@ -55,6 +69,10 @@ The local checks retained all 370 tests from 3.8 and added 66. Both tested
 Python and Qt combinations passed the 436 tests and the synthetic upgrades
 from 3.7 and 3.8. A full backup of 250 versions and 12 million characters
 survived restore and reopen exactly. Repeating the restore added zero copies.
+
+The portable EXE and the application extracted from the installer both
+passed startup and the offline browser workflow. All 2,653 application
+files in the installer matched the tested folder build.
 
 The text cleaner produced identical output on the comparison set. Median
 time on the 120,000-character multilingual fixture fell from 63.383 to

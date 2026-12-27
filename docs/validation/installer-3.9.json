@@ -1,0 +1,27 @@
+{
+  "installer_sha256": "808D9F1D3C8DCD307501A02A5D59F8ECAD5C5E86E8202FFF77AFB4DE39775068",
+  "installer_bytes": 145611621,
+  "archive_integrity": "passed",
+  "version": "3.9",
+  "payload_file_count": 2653,
+  "payload_bytes": 490958488,
+  "matching_names_and_sha256": 2653,
+  "hardlinks_to_staging": 0,
+  "sorted_utf8_path_nul_binary_sha256_digest": "35d6f0ab8f09ed56dd79c43ff3e6798e64dc3e0e172e60a285f973118156894b",
+  "app_executable_sha256": "ADF6F1F7BC8239481EA825B6DA6A6827C8A7B7AE13081033C9D4545A79E5D88B",
+  "unpacker": "Inno Unpacker 2.67.11",
+  "unpacker_archive_sha256": "851772538a041229102ad9964542d49dc00c74002e3091a70469c079ae368f52",
+  "extracted_application_tests": [
+    {
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 12.64
+    },
+    {
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 7.36
+    }
+  ],
+  "windows_installation": "Not performed. The complete application was tested after isolated extraction."
+}

@@ -7,7 +7,16 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
-## 3.9 development preview
+## OctoBrowse 3.9
+
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-Setup.exe) ·
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/SHA256SUMS.txt)
+
+Both Windows downloads are unsigned. The installer sets up OctoBrowse for
+the current user. The single-file EXE unpacks about 480 MB into temporary
+storage on each launch. Both use your normal OctoBrowse profile.
 
 Find a phrase across open pages and read two of the results side by side.
 Compare the exact wording, then jump from a difference to the passage in
@@ -33,7 +42,7 @@ See the [demo walkthrough](docs/comparing-tabs.md#try-the-sample-workspace).
 
 See the [illustrated guide](docs/comparing-tabs.md),
 [validation results](docs/validation/3.9.md) and
-[preview notes](RELEASE_NOTES_v3.9.md). The published
+[3.9 release notes](RELEASE_NOTES_v3.9.md). The earlier
 [3.8 release](https://github.com/kai9987kai/Octo-browse/releases/tag/v3.8)
 remains available.
 
