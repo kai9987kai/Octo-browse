@@ -59,8 +59,8 @@ exclude_lines = [
     "raise NotImplementedError",
     "if __name__ == .__main__.:",
 ]
-# Unit tests measured 64% overall, 95% for octobrowse and 92% for octobrowse_ui
-# on both local Windows runtimes. CI also enforces each package separately.
+# See docs/validation/4.0.md for measured unit and workflow coverage.
+# CI also enforces each package separately.
 fail_under = 50
 
 [tool.mypy]

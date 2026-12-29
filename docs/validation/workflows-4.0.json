@@ -1,0 +1,1148 @@
+{
+  "version": "4.0",
+  "test_profiles": "Temporary with synthetic data",
+  "runs_by_runtime": [
+    {
+      "environment": {
+        "python": "3.10.22",
+        "os": "Windows-10-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.53.1",
+        "coverage": "7.16.2"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 4.69
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.7"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.28
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.8"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.4
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.9"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.51
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.09
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.09
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.96
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.32
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 21.64
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.47
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.33
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.5
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.86
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.88
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.4
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.39
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.58
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.51
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.86
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.91
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.32
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.0
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.73
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.52
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.98
+        }
+      ]
+    },
+    {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.49.1",
+        "coverage": "7.18.0"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.35
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.7"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.82
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.8"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.04
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.9"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.64
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.32
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.04
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.06
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.43
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.98
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.79
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.75
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.15
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.45
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.57
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.38
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.24
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.61
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.94
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.22
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.37
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.72
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.88
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.71
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.5
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.93
+        }
+      ]
+    },
+    {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.08
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.7"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.74
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.8"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.98
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.9"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.82
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.14
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.43
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.41
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.69
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.72
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.48
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.65
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.4
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 12.65
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.06
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.77
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.81
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 13.44
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.98
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.94
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 12.37
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 21.76
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.28
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.15
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.75
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.13
+        }
+      ]
+    },
+    {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.8.2",
+        "qt_compiled": "6.8.2",
+        "pyqt": "6.8.1",
+        "webengine": "6.8.2",
+        "webengine_binding": "6.8.0",
+        "chromium": "122.0.6261.171",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 4.72
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.7"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.01
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.8"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.14
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "../OctoBrowse-3.9"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.8
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 36.15
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.97
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 24.44
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.94
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 31.33
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.71
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.65
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.93
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.44
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.83
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.23
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.3
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.42
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 16.07
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.01
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 22.62
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 29.34
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 14.9
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.58
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.36
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.26
+        }
+      ]
+    }
+  ],
+  "earlier_attempt": {
+    "runtime": "3.10.22 / Qt 6.12.1",
+    "passed": 24,
+    "failed": [
+      {
+        "command": [
+          "tests/live_ui_smoke.py"
+        ],
+        "mode": "windows",
+        "coverage": true,
+        "exit_code": 1,
+        "seconds": 18.52
+      }
+    ],
+    "reason": "The initial generated dashboard was still loading at the 10 second deadline during simultaneous builds and tests. The original timeout and identity checks were retained.",
+    "standalone_retries": [
+      {
+        "attempt": 1,
+        "exit_code": 0,
+        "seconds": 12.624
+      },
+      {
+        "attempt": 2,
+        "exit_code": 0,
+        "seconds": 5.787
+      },
+      {
+        "attempt": 3,
+        "exit_code": 0,
+        "seconds": 5.942
+      }
+    ],
+    "complete_serial_rerun": "25 passed"
+  },
+  "native_desktop_scale": {
+    "python": "3.12.10",
+    "qt_runtime": "6.12.1",
+    "mode": "windows",
+    "device_pixel_ratio": 1.5,
+    "runs": [
+      {
+        "command": [
+          "tests/live_40_smoke.py"
+        ],
+        "exit_code": 0,
+        "seconds": 22.4
+      },
+      {
+        "command": [
+          "tests/live_reader_smoke.py"
+        ],
+        "exit_code": 0,
+        "seconds": 7.01
+      }
+    ]
+  },
+  "protected_transfers": [
+    {
+      "pages_first": false,
+      "runtimes": {
+        "export": {
+          "python": "3.10.22",
+          "qt": "6.12.1"
+        },
+        "import": {
+          "python": "3.13.14",
+          "qt": "6.8.2"
+        },
+        "reopen": {
+          "python": "3.13.14",
+          "qt": "6.8.2"
+        }
+      },
+      "verified_after_reopen": {
+        "boards": 2,
+        "card_links": 5,
+        "notes": 4,
+        "versions": 4,
+        "present": 3,
+        "lost": 1,
+        "content_sha256": "be5a6c7a16094976127da74af9a36e25382583bf9e0844d195c8824d20141a4b"
+      }
+    },
+    {
+      "pages_first": true,
+      "runtimes": {
+        "export": {
+          "python": "3.13.14",
+          "qt": "6.8.2"
+        },
+        "import": {
+          "python": "3.10.22",
+          "qt": "6.12.1"
+        },
+        "reopen": {
+          "python": "3.10.22",
+          "qt": "6.12.1"
+        }
+      },
+      "verified_after_reopen": {
+        "boards": 2,
+        "card_links": 5,
+        "notes": 4,
+        "versions": 4,
+        "present": 3,
+        "lost": 1,
+        "content_sha256": "75f39bfd9f2a3ada2a57eb5e635b16a8b84cbd7aee392a1f48f30713cb3d8ccb"
+      }
+    }
+  ]
+}

@@ -12,14 +12,13 @@ from PyQt6.QtWidgets import (
 )
 
 from octobrowse.saved_pages import SavedPage
-from octobrowse.workspace_review import QuoteTally, ReviewSource, WorkspaceReview, build_review
 
-from .reader_export import ReaderExportDialog
 from .saved import STORAGE_ERRORS
 from .widgets import SearchField, ToolDialog, button, label
 
 if TYPE_CHECKING:
     from main import OctoBrowse
+    from octobrowse.workspace_review import QuoteTally, ReviewSource, WorkspaceReview
 
 
 class _Signals(QObject):
@@ -155,6 +154,8 @@ class WorkspaceDialog(ToolDialog):
         self._select()
 
     def _select(self) -> None:
+        from octobrowse.workspace_review import build_review
+
         self._stop()
         self.review = None
         self.tallies.clear()
@@ -227,6 +228,8 @@ class WorkspaceDialog(ToolDialog):
             self.sources.setCurrentRow(row)
 
     def _export_reader(self) -> None:
+        from .reader_export import ReaderExportDialog
+
         if self.running or not self.review or not any(source.versions for source in self.review.sources):
             return
         dialog = ReaderExportDialog(
@@ -290,6 +293,8 @@ class WorkspaceDialog(ToolDialog):
 
     @pyqtSlot(int, object)
     def _received(self, ticket: int, result: object) -> None:
+        from octobrowse.workspace_review import QuoteTally
+
         if ticket != self.ticket or not self.running:
             return
         if not isinstance(result, QuoteTally):

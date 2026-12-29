@@ -162,6 +162,7 @@ function Get-OctoPyInstallerArguments {
         "--version-file", $VersionFile,
         "--add-data", ((Join-Path $Root "assets") + ";assets"),
         "--add-data", ((Join-Path $Root "examples\mv3_hello") + ";examples\mv3_hello"),
+        "--add-data", ((Join-Path $Root "examples\estuary.html") + ";examples"),
         "--additional-hooks-dir", (Join-Path $Root "packaging\hooks"),
         # These are imported at runtime by octobrowse/optional_deps.py so they
         # stay off the cold-start path. PyInstaller cannot see a runtime import,

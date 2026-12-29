@@ -1,0 +1,71 @@
+{
+  "version": "4.0",
+  "installer_sha256": "19669B8B9787736D45C8A50C95BB85EF8E6B3DC964C567B27842CB1431557878",
+  "installer_bytes": 145674437,
+  "archive_integrity": "passed",
+  "payload_file_count": 2654,
+  "payload_bytes": 491143704,
+  "matching_names_and_sha256": 2654,
+  "hardlinks_to_staging": 0,
+  "sorted_utf8_path_nul_binary_sha256_digest": "5b5740c8a7eb4c0f66d18d8d31005991343c660965924fe80fb86ba0aa995631",
+  "app_executable_sha256": "92F8F1BABF8BA67F8F6BD316FF8F22112DFFFD98712F25C66F4246EB863103B5",
+  "unpacker": "Inno Unpacker 2.67.11",
+  "unpacker_archive_sha256": "851772538a041229102ad9964542d49dc00c74002e3091a70469c079ae368f52",
+  "windows_installation": "Payload extracted into a new directory. Windows installer actions were not executed.",
+  "native_windows_checks": [
+    {
+      "app": "extracted",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 7.903
+    },
+    {
+      "app": "extracted",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 13.026
+    },
+    {
+      "app": "extracted",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 2.82
+    },
+    {
+      "app": "folder",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 5.182
+    },
+    {
+      "app": "folder",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 8.65
+    },
+    {
+      "app": "folder",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 2.856
+    },
+    {
+      "app": "portable",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 21.706
+    },
+    {
+      "app": "portable",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 31.355
+    },
+    {
+      "app": "portable",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 22.361
+    }
+  ]
+}

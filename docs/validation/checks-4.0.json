@@ -1,0 +1,262 @@
+{
+  "version": "4.0",
+  "baseline": "3.9",
+  "test_methods": {
+    "original_tests": 440,
+    "all_tests": 519,
+    "added": 79,
+    "changed_or_missing": []
+  },
+  "python_files_parsed_with_310_grammar": 138,
+  "runtime_results": [
+    {
+      "runtime": "3.10.22 / Qt 6.12.1",
+      "unit_passed": 519,
+      "unit_seconds": 35.046,
+      "workflow_passed": 25,
+      "unit_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 189,
+          "percent": 95.46
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 448,
+          "percent": 92.34
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 3585,
+          "percent": 23.35
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 4222,
+          "percent": 71.27
+        }
+      },
+      "combined_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 184,
+          "percent": 95.58
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 172,
+          "percent": 97.06
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 2082,
+          "percent": 55.48
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 2438,
+          "percent": 83.41
+        }
+      }
+    },
+    {
+      "runtime": "3.12.10 / Qt 6.12.1",
+      "unit_passed": 519,
+      "unit_seconds": 32.068,
+      "workflow_passed": 25,
+      "unit_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 189,
+          "percent": 95.46
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 448,
+          "percent": 92.34
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 3585,
+          "percent": 23.35
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 4222,
+          "percent": 71.27
+        }
+      },
+      "combined_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 184,
+          "percent": 95.58
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 169,
+          "percent": 97.11
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 2082,
+          "percent": 55.48
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 2435,
+          "percent": 83.43
+        }
+      }
+    },
+    {
+      "runtime": "3.13.14 / Qt 6.12.1",
+      "unit_passed": 519,
+      "unit_seconds": 30.886,
+      "workflow_passed": 25,
+      "unit_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 189,
+          "percent": 95.46
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 448,
+          "percent": 92.34
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 3585,
+          "percent": 23.35
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 4222,
+          "percent": 71.27
+        }
+      },
+      "combined_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 184,
+          "percent": 95.58
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 169,
+          "percent": 97.11
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 2082,
+          "percent": 55.48
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 2435,
+          "percent": 83.43
+        }
+      }
+    },
+    {
+      "runtime": "3.13.14 / Qt 6.8.2",
+      "unit_passed": 519,
+      "unit_seconds": 37.225,
+      "workflow_passed": 25,
+      "unit_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 189,
+          "percent": 95.46
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 448,
+          "percent": 92.34
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 3585,
+          "percent": 23.35
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 4222,
+          "percent": 71.27
+        }
+      },
+      "combined_coverage": {
+        "core": {
+          "statements": 4167,
+          "missing": 184,
+          "percent": 95.58
+        },
+        "ui": {
+          "statements": 5851,
+          "missing": 169,
+          "percent": 97.11
+        },
+        "main": {
+          "statements": 4677,
+          "missing": 2082,
+          "percent": 55.48
+        },
+        "all": {
+          "statements": 14695,
+          "missing": 2435,
+          "percent": 83.43
+        }
+      }
+    }
+  ],
+  "call_signatures": {
+    "runtime_count": 4,
+    "baseline": "3.9",
+    "version": "4.0",
+    "modules": 45,
+    "signatures_checked": 615,
+    "unchanged": 604,
+    "appended_optional_parameters": {
+      "main.BrowserSettings.__init__": [
+        "boards",
+        "reader_style",
+        "pinned_commands",
+        "board_highlights"
+      ],
+      "main.CommandPalette.__init__": [
+        "shortcuts"
+      ],
+      "main.CommandPalette.filter_commands": [
+        "keep"
+      ],
+      "main.OctoBrowse.add_html_tab": [
+        "reader"
+      ],
+      "main.OctoBrowse.show_reader_tab": [
+        "saved"
+      ],
+      "main.OctoBrowse.save_research_note": [
+        "add_to_board"
+      ],
+      "main.OctoBrowse.open_research_capture_dialog": [
+        "from_board"
+      ],
+      "octobrowse.evidence.QuoteCheck.__init__": [
+        "start",
+        "end"
+      ],
+      "octobrowse.page_archive.read_backup": [
+        "password"
+      ],
+      "octobrowse.page_archive.write_backup": [
+        "password"
+      ],
+      "octobrowse_ui.dashboard.Dashboard.__init__": [
+        "board",
+        "cards"
+      ]
+    },
+    "incompatible": {}
+  }
+}

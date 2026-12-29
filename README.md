@@ -7,7 +7,39 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
-## OctoBrowse 3.9
+## OctoBrowse 4.0 development preview
+
+Collect passages from different tabs on one board, then check which quotes
+still appear in your saved copies. Open an earlier version at the passage,
+read it offline and export the cards you want to share.
+
+![Research board with three highlighted passages and a fourth card from another report](docs/images/research-boards-4.0.png)
+
+**Try it in a temporary profile.** Run `python main.py --research-demo`
+after [installing the dependencies](#install), or open
+[try_boards.cmd](packaging/try_boards.cmd) on Windows. The sample starts
+with two local field reports and four cards. Choose **Review** and find
+the lost match. **Quote history** shows where the passage was last saved.
+Files you choose to download or export will remain on disk.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Alt+R | Open Research Boards beside the page |
+| Ctrl+Alt+H | Save the selected passage as a linked note on the current board |
+| Ctrl+Alt+N | Write a note with a quote and optionally add it to a board |
+| F9 | Read the current page with a paragraph guide and searchable passages |
+| Alt+Up / Alt+Down | Move between passages in Reader View |
+| Ctrl+K | Find a command by name, keyword or shortcut. Use Ctrl+D in the palette to pin it |
+| F1 | Search, run or copy the current keyboard shortcuts |
+| Ctrl+Alt+B | Back up Saved Pages with optional password protection |
+
+Use **Data > Research Backup** to protect notes and boards separately.
+See the [illustrated guide](docs/research-boards.md), an exported
+[HTML board](docs/examples/sample-board-4.0.html) or
+[print sample](docs/examples/sample-board-4.0.pdf), the
+[4.0 changes](RELEASE_NOTES_v4.0.md) and [local checks](docs/validation/4.0.md).
+
+## Published Windows release 3.9
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-Setup.exe) ·
 [Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9.exe) ·
@@ -90,10 +122,19 @@ and [3.8 release notes](RELEASE_NOTES_v3.8.md).
   sleeping tabs. Preview matching passages and select two results to pair.
   **Compare pane text** aligns two independently loaded pages. It can find
   the opening words of a selected row in each page.
-- **Saved Pages backup** writes an unencrypted `.octopages` file with all
-  readable versions, source details and dates. Inspect the text, preview
+- **Saved Pages backup** writes all readable versions, source details and
+  dates in the original plain `.octopages` format or, in 4.0, a
+  password-protected `.octopagesx` file. Inspect the text, preview
   differences, merge missing copies and undo the last restore. Existing
   sources keep their current version by default.
+- **Research Boards** arrange notes into evidence, questions, ideas and
+  follow-ups. The same note can appear on several boards. Locate a quote
+  on a live source, check changes across local versions and export selected
+  cards as Markdown or printable HTML. Research Backup saves boards and notes
+  together in a password-protected `.octoresearch` file.
+- **Reader View** opens readable text from the current tab or any saved
+  version. Adjust type, spacing, width and colors, follow a paragraph at a
+  time and use a highlighted passage to make a note with the source address.
 - A searchable tab switcher groups open tabs by the current profile. Find
   duplicates, playing or muted tabs, pinned tabs and sleeping tabs. Reopen
   one of the last 20 standard tabs with its position, pin, mute and zoom.
@@ -315,8 +356,8 @@ The one-command release pipeline compiles and tests the source, builds both
 application formats and checks versions, modules, icons and QtWebEngine
 resources. It compares each application code object with the current source
 and verifies the bundled assets, runtime files and Python library members.
-Both frozen applications run startup and offline workflow tests in temporary
-profiles. The pipeline then builds the Inno Setup installer and writes
+Both frozen applications run startup, offline workflow and research demo
+tests in temporary profiles. The pipeline then builds the Inno Setup installer and writes
 SHA-256 checksums and a JSON build manifest.
 
 ```powershell
@@ -398,6 +439,12 @@ a secure vault on that system.
 
 ## Security notes
 
+- Local research data remains readable in the profile. Use the
+  [4.0 backup guide](docs/research-boards.md#move-your-research-to-another-profile)
+  to create protected copies. A site may detect highlights. Close the board
+  or turn off **Show highlights** before opening a sensitive page. The
+  profile remembers this choice. **Locate once** temporarily marks only
+  the selected card on the current page.
 - Python plugins and the extension lab run in-process as trusted automation.
   They are disabled by default behind Developer Mode. Manifest permissions and
   reduced builtins are usability guardrails, not a security boundary.
@@ -464,6 +511,14 @@ a secure vault on that system.
 - `octobrowse/page_archive.py` reads, verifies and plans a backup merge.
   `saved_pages.py` applies it in SQLite. `octobrowse_ui/backups.py` runs
   the file and database work in a separate thread.
+- `octobrowse/boards.py` stores ordered links to notes. `board_review.py`
+  checks current and previous copies, `evidence.py` matches quotations
+  and `board_export.py` builds selected-card documents.
+- `octobrowse/research_archive.py` validates and merges boards and notes.
+  Both kinds of protected backup use `protected_backup.py`.
+- `octobrowse/reader.py` renders bounded article text. `octobrowse_ui/reader.py`
+  manages per-tab controls. `octobrowse/commands.py` ranks commands and
+  `octobrowse_ui/commands.py` builds the searchable shortcut list.
 - `octobrowse/research.py`: versioned research-note migration, validation, and
   Markdown/workspace research-pack export.
 - `octobrowse/readability.py`: bounded semantic DOM scoring, text-only article
@@ -487,8 +542,8 @@ a secure vault on that system.
 
 ## Roadmap
 
-- Explore an encrypted option for Saved Pages backups with a clear recovery
-  workflow. Current backup files contain plain text.
+- Explore a guided transfer that checks page copies and note sources together
+  when moving both backups to a new profile.
 - Procedural cosmetic filters (`#?#`) and scriptlet compatibility.
 - Revisit native extension execution after Qt/PyQt provides a stable Windows
   enablement path; retain provenance and permission review before activation.
@@ -504,10 +559,16 @@ python -m compileall -q main.py alpha.py octobrowse octobrowse_ui tests
 python tests/live_ui_smoke.py
 python tests/live_workflow_smoke.py
 python tests/live_39_smoke.py
+python tests/live_40_smoke.py
+python tests/live_reader_smoke.py
 python examples/compare_tabs.py --check
+python examples/research_boards.py --check
 python main.py --workflow-smoke
+python main.py --demo-smoke
 python tests/benchmark_search.py
 python tests/benchmark_saved_pages.py
+python tests/benchmark_saved_pages.py --protected
+python tests/benchmark_research.py
 ```
 
 Lint and coverage use the settings in `pyproject.toml`:
@@ -521,7 +582,7 @@ coverage report --include="octobrowse_ui/*" --fail-under=80
 ```
 
 GitHub Actions runs ruff, the unit regression suite on Python 3.10 and 3.13
-under coverage floors, and a Windows job covering the tests, both isolated
+under coverage floors, and a Windows job covering the tests, isolated
 application probes, the live suites and packaging-script analysis. The
 packaged workflow saves and verifies a local MHTML archive and checks
 that the download completes even during Python garbage collection. The
@@ -538,5 +599,8 @@ widths, counts external requests and prints a PDF. It writes synthetic
 examples to `build/qa/`.
 The 3.9 live suite also checks both Chromium surfaces, profile isolation,
 linked scrolling, comparison jumps, backups and layout restoration.
+The 4.0 suites add highlights, quote review, selective document export,
+protected restores, commands, shortcuts and Reader View from live and
+saved pages. See [4.0 validation](docs/validation/4.0.md) for results.
 See [3.9 validation](docs/validation/3.9.md) for paired benchmarks, coverage,
 older-profile tests and Windows packaging checks.

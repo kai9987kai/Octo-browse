@@ -33,6 +33,20 @@ Please include:
   environments and reports this limitation in the README.
 - Private tabs use an off-the-record Qt profile, but the application has not
   undergone a full privacy/security audit.
+- Board highlights can reveal which passages you marked to a site. Turn off
+  **Show highlights** before visiting a sensitive source. The profile
+  remembers the setting. **Locate once** temporarily reveals the selected
+  card's marks on the current page. Clear **Only this card**, leave the
+  page or close the board to remove them. Highlighting keeps note bodies
+  in the desktop application. Review web addresses and quoted content
+  before you share a document or paste a copied report.
+- Local notes, settings and saved text are unencrypted. In 4.0, only the
+  exported `.octopagesx` and `.octoresearch` files receive password
+  protection. The original `.octopages` files, HTML and Markdown are plain
+  text. Keep a separate copy of your password. There is no reset option.
+- Open backups only from trusted sources. Review addresses before opening
+  them. A restored note can refer to a website or a local file. The sample
+  profile is temporary, but exports and downloads made from it persist.
 - Read Aloud uses the cloud-based Google Text-to-Speech service. Private-page
   text requires confirmation on each use; generated audio is temporary.
 - Release binaries are not Authenticode-signed by default. Verify published

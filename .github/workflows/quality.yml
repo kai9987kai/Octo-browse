@@ -128,6 +128,20 @@ jobs:
           python tests/live_39_smoke.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python examples/compare_tabs.py --check
+      - name: Live research boards, protected restore and Reader View
+        timeout-minutes: 6
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python tests/live_40_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_reader_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python main.py --demo-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python examples/research_boards.py --check
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

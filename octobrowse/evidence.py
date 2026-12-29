@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from bisect import bisect_left
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -20,6 +21,7 @@ MAX_SOURCE_URL_CHARS = 8_192
 MAX_EXCERPT_CHARS = 480
 MAX_QUOTE_CHECKS = 100
 _SPACE_RE = re.compile(r"\s+")
+_NONSTANDARD_SPACES = re.compile(r"\s{2,}|[^\S ]")
 _BAD_PERCENT_RE = re.compile(r"%(?![0-9A-Fa-f]{2})")
 
 
@@ -32,14 +34,20 @@ class QuoteCheck:
     excerpt: str = ""
     message: str = ""
     matched_text: str = ""
+    start: int = -1
+    end: int = -1
 
 
 @dataclass(frozen=True, slots=True)
 class _PreparedText:
     text: str
     folded: str
-    starts: list[int]
-    ends: list[int]
+    breaks: list[int]
+    removed: list[int]
+
+    def original(self, boundary: int) -> int:
+        """Translate a folded Python code-point boundary to the input text."""
+        return boundary + self.removed[bisect_left(self.breaks, boundary)]
 
 
 def _fold(value: str) -> str:
@@ -47,41 +55,84 @@ def _fold(value: str) -> str:
 
 
 def _fold_with_spans(text: str) -> tuple[str, list[int], list[int]]:
-    """Collapse whitespace while retaining each character's original range."""
-    characters: list[str] = []
-    starts: list[int] = []
-    ends: list[int] = []
-    for index, character in enumerate(text):
-        if character.isspace():
-            if characters and characters[-1] == " ":
-                ends[-1] = index + 1
-                continue
-            character = " "
-        characters.append(character)
-        starts.append(index)
-        ends.append(index + 1)
-    return "".join(characters), starts, ends
+    """Store offsets only where the folded and original lengths diverge."""
+    breaks: list[int] = []
+    removed = [0]
+
+    def collapse(match: re.Match[str]) -> str:
+        extra = match.end() - match.start() - 1
+        if extra:
+            breaks.append(match.start() - removed[-1])
+            removed.append(removed[-1] + extra)
+        return " "
+
+    return _NONSTANDARD_SPACES.sub(collapse, text), breaks, removed
 
 
 def _prepare_text(text: str) -> _PreparedText:
     bounded = text[:MAX_READABLE_CHARS] if isinstance(text, str) else ""
-    folded, starts, ends = _fold_with_spans(bounded)
-    return _PreparedText(bounded, folded, starts, ends)
+    return _PreparedText(bounded, *_fold_with_spans(bounded))
 
 
-def _positions(text: str, quote: str) -> list[int]:
-    matches: list[int] = []
-    position = text.find(quote)
-    while position >= 0:
-        matches.append(position)
+def _occurrences(text: str, quote: str) -> tuple[int, int]:
+    """Count overlapping matches without allocating an entry for each one."""
+    first = text.find(quote)
+    if first < 0:
+        return 0, first
+    if len(quote) == 1:
+        return text.count(quote), first
+    if text.find(quote, first + 1) < 0:
+        return 1, first
+    # Without a common prefix/suffix, non-overlapping count is exact.
+    if quote[0] not in quote[1:] or quote[-1] not in quote[:-1]:
+        return text.count(quote), first
+    # A short list of genuinely separate occurrences is common even with
+    # self-overlapping words. Avoid a Python scan in that case.
+    position = first
+    for count in range(1, 17):
         position = text.find(quote, position + 1)
-    return matches
+        if position < 0:
+            return count, first
+    if text.count(quote[0]) == len(text):
+        return len(text) - len(quote) + 1, first
+    # Repetitive sources with long overlapping quotes can make repeated
+    # find() calls rescan gigabytes. Count these in one linear KMP pass.
+    prefix = [0] * len(quote)
+    matched = 0
+    for i in range(1, len(quote)):
+        while matched and quote[matched] != quote[i]:
+            matched = prefix[matched - 1]
+        if quote[matched] == quote[i]:
+            matched += 1
+        prefix[i] = matched
+    if not prefix[-1]:
+        return text.count(quote), first
+    count = matched = 0
+    for char in text:
+        while matched and quote[matched] != char:
+            matched = prefix[matched - 1]
+        if quote[matched] == char:
+            matched += 1
+            if matched == len(quote):
+                count += 1
+                matched = prefix[-1]
+    return count, first
 
 
 def _excerpt(text: str, start: int, end: int) -> str:
     left = max(0, start - 96)
     right = min(len(text), end + 96, left + MAX_EXCERPT_CHARS)
     return ("…" if left else "") + text[left:right] + ("…" if right < len(text) else "")
+
+
+class QuoteMatcher:
+    """Reuse one bounded text index during an incremental, cancellable review."""
+
+    def __init__(self, text: str) -> None:
+        self._source = _prepare_text(text)
+
+    def check(self, quote: str, anchor: QuoteAnchor | None = None) -> QuoteCheck:
+        return _check_prepared(self._source, quote, anchor)
 
 
 def check_quote(
@@ -95,7 +146,7 @@ def check_quote(
     The saved position hint never grants a match. Only the first
     ``MAX_READABLE_CHARS`` of the supplied text are inspected.
     """
-    return _check_prepared(_prepare_text(text), quote, anchor)
+    return QuoteMatcher(text).check(quote, anchor)
 
 
 def check_quotes(
@@ -109,8 +160,8 @@ def check_quotes(
     """
     if not items:
         return []
-    prepared = _prepare_text(text)
-    return [_check_prepared(prepared, quote, anchor) for quote, anchor in items[:MAX_QUOTE_CHECKS]]
+    matcher = QuoteMatcher(text)
+    return [matcher.check(quote, anchor) for quote, anchor in items[:MAX_QUOTE_CHECKS]]
 
 
 def _check_prepared(
@@ -124,15 +175,14 @@ def _check_prepared(
     if not text:
         return QuoteCheck("missing", message="The quote was not found in the extracted page text.")
     quote = quote.strip()
-    folded, starts, ends = prepared.folded, prepared.starts, prepared.ends
+    folded = prepared.folded
     needle = _fold(quote)
-    candidates = _positions(folded, needle)
-    count = len(candidates)
+    count, position = _occurrences(folded, needle)
     if not count:
         return QuoteCheck("missing", message="The full quote was not found in the extracted page text.")
 
-    eligible = candidates
     if count > 1:
+        eligible = 0
         context_valid = (
             isinstance(anchor, QuoteAnchor)
             and isinstance(anchor.exact, str)
@@ -145,24 +195,16 @@ def _check_prepared(
         )
         if context_valid and anchor is not None and (anchor.prefix or anchor.suffix):
             prefix, suffix = _fold(anchor.prefix), _fold(anchor.suffix)
-            eligible = [
-                position
-                for position in candidates
-                if (not prefix or folded[max(0, position - len(prefix)) : position] == prefix)
-                and (
-                    not suffix
-                    or folded[position + len(needle) : position + len(needle) + len(suffix)] == suffix
-                )
-            ]
-        if len(eligible) != 1:
+            eligible, context_start = _occurrences(folded, prefix + needle + suffix)
+            position = context_start + len(prefix)
+        if eligible != 1:
             return QuoteCheck(
                 "ambiguous",
                 count,
                 message=f"The full quote occurs {count} times; its saved context does not identify one occurrence.",
             )
 
-    position = eligible[0]
-    start, end = starts[position], ends[position + len(needle) - 1]
+    start, end = prepared.original(position), prepared.original(position + len(needle))
     matched = text[start:end]
     status = "exact" if matched == quote else "normalized"
     detail = (
@@ -172,7 +214,7 @@ def _check_prepared(
     )
     if count > 1:
         detail += f" Saved context identifies one of {count} occurrences."
-    return QuoteCheck(status, count, _excerpt(text, start, end), detail, matched)
+    return QuoteCheck(status, count, _excerpt(text, start, end), detail, matched, start, end)
 
 
 def capture_quote_anchor(text: str, quote: str, *, offset: int | None = None) -> QuoteAnchor | None:
@@ -194,13 +236,12 @@ def capture_quote_anchor(text: str, quote: str, *, offset: int | None = None) ->
             exact=quote, prefix=text[max(0, offset - CONTEXT_CHARS):offset],
             suffix=text[end:end + CONTEXT_CHARS], offset_hint=offset,
         )
-    folded, starts, ends = _fold_with_spans(text)
+    prepared = _prepare_text(text)
     needle = _fold(quote)
-    positions = _positions(folded, needle)
-    if len(positions) != 1:
+    position = prepared.folded.find(needle)
+    if position < 0 or prepared.folded.find(needle, position + 1) >= 0:
         return fallback
-    position = positions[0]
-    start, end = starts[position], ends[position + len(needle) - 1]
+    start, end = prepared.original(position), prepared.original(position + len(needle))
     return QuoteAnchor(
         exact=quote,
         prefix=text[max(0, start - CONTEXT_CHARS) : start],

@@ -10,14 +10,14 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMainWindow, QPushButton
 
 from octobrowse.page_archive import plan_restore, read_backup, write_backup
 from octobrowse.readability import ReadablePage
 from octobrowse.saved_pages import SavedPages
-from octobrowse_ui.backups import BackupDialog
+from octobrowse_ui.backups import BackupDialog, BackupPasswordDialog
 from octobrowse_ui.saved import SavedPagesDialog
 
 PAGE = ReadablePage("An old count of birds.", "Survey", "https://north.test/")
@@ -127,6 +127,67 @@ class BackupDialogTests(unittest.TestCase):
         self.wait()
         self.assertEqual(self.store.snapshot(), baseline)
         self.assertFalse(d.undo.isVisible())
+        self.assertIn("undone", d.start.text())
+
+    def test_password_is_masked_confirmed_and_cleared_on_close(self):
+        dialog = BackupPasswordDialog(self.dialog, True)
+        dialog.password.setText("too short")
+        self.assertFalse(dialog.proceed.isEnabled())
+        dialog.password.setText("water lilies in spring")
+        self.assertIn("match", dialog.message.text())
+        dialog.confirm.setText(dialog.password.text())
+        self.assertTrue(dialog.proceed.isEnabled())
+        self.assertNotIn("lilies", dialog.password.displayText())
+        self.assertNotIn("lilies", dialog.confirm.displayText())
+        dialog.deleteLater()
+        prompts = []
+
+        def fill():
+            active = self.app.activeModalWidget()
+            prompts.append(active)
+            active.password.setText("water lilies in spring")
+            active.confirm.setText(active.password.text())
+            active.proceed.click()
+
+        QTimer.singleShot(0, fill)
+        self.assertEqual(BackupPasswordDialog.ask(self.dialog, creating=True), "water lilies in spring")
+        dialog = prompts[0]
+        self.assertFalse(dialog.password.text())
+        self.assertFalse(dialog.confirm.text())
+
+    def test_password_protected_export_cancel_wrong_password_and_undo(self):
+        d = self.dialog
+        self.file = self.file.with_suffix(".octopagesx")
+        d.protect.click()
+        self.assertIn(".octopagesx", d.format_hint.text())
+        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(self.file), "")), \
+                patch.object(BackupPasswordDialog, "ask", side_effect=[None, "water lilies in spring"]):
+            d.save.click()
+            self.assertIsNone(d.job)
+            self.assertFalse(self.file.exists())
+            d.save.click()
+            self.assertFalse(d.protect.isEnabled())
+            job = d.job
+            self.wait()
+            self.assertIsNone(job.operation)
+            self.assertIn("Password-protected", d.status.text())
+        self.store.clear()
+        d.protect.click()  # Open is determined by the file, independent of save options.
+        with patch.object(BackupPasswordDialog, "ask", side_effect=[None, "wrong password", "water lilies in spring"]):
+            self.choose()
+            self.assertIsNone(d.plan)
+            self.choose()
+            self.assertIn("password", d.status.text())
+            self.assertFalse(d.restore.isVisible())
+            self.assertFalse(self.store.snapshot())
+            self.choose()
+        self.assertEqual(len(d.plan.incoming), 3)
+        d.restore.click()
+        self.wait()
+        self.assertEqual(self.store.usage().copies, 3)
+        d.undo.click()
+        self.wait()
+        self.assertFalse(self.store.snapshot())
         self.assertIn("undone", d.start.text())
 
     def test_capacity_stale_preview_and_failed_undo_do_not_lose_data(self):

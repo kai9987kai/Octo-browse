@@ -307,6 +307,9 @@ class SavedPagesDialog(ToolDialog):
         self.versions.setAccessibleName("Saved version")
         self.versions.currentIndexChanged.connect(self._display_version)
         revision_row.addWidget(self.versions, 1)
+        self.reader_button = button("Reader View", self.open_reader)
+        self.reader_button.setToolTip("Open this version in a new Reader tab without fetching the page")
+        revision_row.addWidget(self.reader_button)
         self.compare_button = button("Compare with previous", self.compare)
         revision_row.addWidget(self.compare_button)
         layout.addLayout(revision_row)
@@ -537,6 +540,13 @@ class SavedPagesDialog(ToolDialog):
     def summarize(self) -> None:
         if self.current:
             self.browser.show_local_summary(self.current.page, source_private=False, saved_copy=self.current)
+
+    def open_reader(self) -> None:
+        if self.current:
+            copy = self.current
+            self.accept()
+            origin = f"Offline copy #{copy.id} saved {copy.timestamp}"
+            self.browser.show_reader_tab(copy.page, private=self.private, saved=origin)
 
     def open_live(self) -> None:
         if self.current:

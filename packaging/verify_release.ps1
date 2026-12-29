@@ -77,8 +77,13 @@ if (($portableListing -join "`n") -match '(?i)pocketsphinx-data') {
     throw "Standalone executable still contains unused PocketSphinx model data."
 }
 foreach ($module in @(
+    "examples.field_reports",
     "octobrowse.ai_context",
     "octobrowse.blockstats",
+    "octobrowse.board_export",
+    "octobrowse.board_review",
+    "octobrowse.boards",
+    "octobrowse.commands",
     "octobrowse.evidence",
     "octobrowse.extensions",
     "octobrowse.filtering",
@@ -90,10 +95,13 @@ foreach ($module in @(
     "octobrowse.page_archive",
     "octobrowse.page_changes",
     "octobrowse.passages",
+    "octobrowse.protected_backup",
     "octobrowse.public_suffix",
     "octobrowse.quote_anchor",
     "octobrowse.readability",
+    "octobrowse.reader",
     "octobrowse.research",
+    "octobrowse.research_archive",
     "octobrowse.saved_pages",
     "octobrowse.session",
     "octobrowse.snapshots",
@@ -102,15 +110,28 @@ foreach ($module in @(
     "octobrowse.workspace_review",
     "octobrowse.workspaces",
     "octobrowse_ui.backups",
+    "octobrowse_ui.board_cards",
+    "octobrowse_ui.board_dialogs",
+    "octobrowse_ui.board_marks",
+    "octobrowse_ui.board_review",
+    "octobrowse_ui.boards",
     "octobrowse_ui.chrome",
+    "octobrowse_ui.commands",
     "octobrowse_ui.dashboard",
+    "octobrowse_ui.demo",
     "octobrowse_ui.find",
+    "octobrowse_ui.highlights",
     "octobrowse_ui.icons",
     "octobrowse_ui.library",
     "octobrowse_ui.link_split",
     "octobrowse_ui.linked_scroll",
     "octobrowse_ui.pane_compare",
+    "octobrowse_ui.quote_history",
+    "octobrowse_ui.reader",
+    "octobrowse_ui.reader_dialogs",
     "octobrowse_ui.reader_export",
+    "octobrowse_ui.reader_script",
+    "octobrowse_ui.research_backup",
     "octobrowse_ui.saved",
     "octobrowse_ui.split",
     "octobrowse_ui.tab_search",
@@ -144,7 +165,7 @@ foreach ($name in @("octobrowse.png", "tab-close.svg", "chevron-down.svg")) {
 function Invoke-SmokeTest {
     param(
         [Parameter(Mandatory = $true)][string]$Executable,
-        [ValidateSet("--smoke-test", "--workflow-smoke")][string]$Mode = "--smoke-test",
+        [ValidateSet("--smoke-test", "--workflow-smoke", "--demo-smoke")][string]$Mode = "--smoke-test",
         [ValidateRange(1, 10)][int]$Attempts = 1,
         [ValidateRange(30, 300)][int]$TimeoutSeconds = 90
     )
@@ -182,6 +203,8 @@ if (-not $SkipSmokeTests) {
     Invoke-SmokeTest -Executable $portableExe -TimeoutSeconds 180
     Invoke-SmokeTest -Executable $onedirExe -Mode "--workflow-smoke"
     Invoke-SmokeTest -Executable $portableExe -Mode "--workflow-smoke" -TimeoutSeconds 180
+    Invoke-SmokeTest -Executable $onedirExe -Mode "--demo-smoke"
+    Invoke-SmokeTest -Executable $portableExe -Mode "--demo-smoke" -TimeoutSeconds 180
 }
 
 # Defer installer compression until both applications pass and the temporary
@@ -229,6 +252,7 @@ $manifest = [ordered]@{
         browser_assets = "passed"
         startup_smoke_tests = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         offline_workflow_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
+        isolated_demo_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
     }
     onedir = [ordered]@{
         files = $onedirFiles.Count

@@ -1,0 +1,117 @@
+{
+  "version": "4.0",
+  "runtime_count": 4,
+  "identical_upgrade_results": {
+    "3.7": {
+      "reference_commit": "e81e226b8636659fb87cbaa0addd03e154b68e41",
+      "baseline": "3.7",
+      "label_inventory": {
+        "features": {
+          "before": 73,
+          "after": 92,
+          "missing": []
+        },
+        "menus": {
+          "before": 76,
+          "after": 92,
+          "missing": []
+        },
+        "commands": {
+          "before": 59,
+          "after": 83,
+          "missing": []
+        },
+        "shortcuts": {
+          "before": 21,
+          "after": 39,
+          "missing": []
+        }
+      },
+      "profile": {
+        "unchanged_legacy_settings_fields": 28,
+        "preserved_saved_versions": 0,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      }
+    },
+    "3.8": {
+      "reference_commit": "bdd51bbde7de908290fc0c7efc1eaedcc8ff58d5",
+      "baseline": "3.8",
+      "label_inventory": {
+        "features": {
+          "before": 77,
+          "after": 92,
+          "missing": []
+        },
+        "menus": {
+          "before": 82,
+          "after": 92,
+          "missing": []
+        },
+        "commands": {
+          "before": 63,
+          "after": 83,
+          "missing": []
+        },
+        "shortcuts": {
+          "before": 30,
+          "after": 39,
+          "missing": []
+        }
+      },
+      "profile": {
+        "unchanged_legacy_settings_fields": 29,
+        "preserved_saved_versions": 3,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      }
+    },
+    "3.9": {
+      "reference_commit": "e33b60de9a8f723e07b833c3fdd8a802f575753a",
+      "baseline": "3.9",
+      "label_inventory": {
+        "features": {
+          "before": 83,
+          "after": 92,
+          "missing": []
+        },
+        "menus": {
+          "before": 87,
+          "after": 92,
+          "missing": []
+        },
+        "commands": {
+          "before": 68,
+          "after": 83,
+          "missing": []
+        },
+        "shortcuts": {
+          "before": 35,
+          "after": 39,
+          "missing": []
+        }
+      },
+      "profile": {
+        "unchanged_legacy_settings_fields": 29,
+        "preserved_saved_versions": 3,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      }
+    }
+  }
+}

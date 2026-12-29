@@ -53,9 +53,12 @@ class SearchField(QLineEdit):
             count = self.results.count()
             if count:
                 offset = 1 if event.key() == Qt.Key.Key_Down else -1
-                self.results.setCurrentRow(
-                    (self.results.currentRow() + offset) % count, QItemSelectionModel.SelectionFlag.ClearAndSelect
-                )
+                row = self.results.currentRow()
+                for _ in range(count):
+                    row = (row + offset) % count
+                    if not self.results.isRowHidden(row):
+                        self.results.setCurrentRow(row, QItemSelectionModel.SelectionFlag.ClearAndSelect)
+                        break
             event.accept()
         else:
             super().keyPressEvent(event)

@@ -19,6 +19,7 @@ COLLECTIONS = (
     ("All collections", ""), ("Tabs", "Tab"), ("Saved pages", "Saved"), ("Notes", "Note"),
     ("Workspaces", "Workspace"), ("Bookmarks", "Bookmark"), ("Reading list", "Reading"),
     ("Tasks", "Task"), ("History", "History"),
+    ("Research boards", "Board"),
 )
 DISPLAY_LIMIT = 60
 
@@ -55,6 +56,10 @@ class LibrarySearchDialog(ToolDialog):
         self.hint = label("↑ ↓  Navigate    ·    Enter  Open    ·    Esc  Close")
         self.hint.setWordWrap(True)
         footer.addWidget(self.hint, 1)
+        self.board = button("Add to board", self.toggle_card)
+        self.board.hide()
+        footer.addWidget(self.board)
+        self.results.currentItemChanged.connect(self.card_actions)
         footer.addWidget(button("Cancel", self.reject))
         self.open_button = button("Open", self.open_selected, "Primary")
         footer.addWidget(self.open_button)
@@ -148,6 +153,34 @@ class LibrarySearchDialog(ToolDialog):
     def _flush(self) -> None:
         if self.timer.isActive():
             self.filter_entries(self.search.text())
+
+    def _note_id(self) -> str:
+        item = self.results.currentItem()
+        entry = item.data(Qt.ItemDataRole.UserRole) if item else None
+        return str(entry.get("note_id") or "") if isinstance(entry, dict) else ""
+
+    def card_actions(self) -> None:
+        note_id = self._note_id()
+        self.board.setVisible(bool(note_id))
+        if note_id:
+            board = self.browser.settings.boards.current
+            linked = any(c.note_id == note_id for c in board.cards)
+            self.board.setText("Show on board" if linked else "Add to board")
+            self.board.setToolTip("Current board · " + html.escape(board.name))
+
+    def toggle_card(self) -> None:
+        self._flush()
+        note_id = self._note_id()
+        if not note_id or not self.browser.research_note_by_id(note_id):
+            self.hint.setText("The note is no longer available.")
+            return
+        panel = self.browser.board_panel
+        if any(c.note_id == note_id for c in panel.board.cards):
+            self.accept()
+            panel.reveal(note_id)
+        elif panel.change(panel.library.update(panel.board.add([note_id])), note_id):
+            self.card_actions()
+            self.hint.setText(f"Added to {panel.board.name}. You can keep searching.")
 
     def open_selected(self) -> None:
         self._flush()

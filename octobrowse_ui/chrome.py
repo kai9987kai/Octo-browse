@@ -61,14 +61,14 @@ def stylesheet(p: Colors, close_icon: str) -> str:
     QMenu::separator {{ height: 1px; background: {p.line}; margin: 4px; }}
     QMenuBar::item:selected, QMenu::item:selected {{ background: {p.tint}; color: {p.accent}; }}
     QMenu::item:disabled {{ color: {p.subtle}; }}
-    QToolBar#BrowserToolbar, QToolBar#PageFind {{
+    QToolBar#BrowserToolbar, QToolBar#PageFind, QToolBar#ReaderBar {{
         spacing: 3px; padding: 6px 10px; border: none;
         border-bottom: 1px solid {p.line}; background: {p.panel};
     }}
-    QToolBar#BrowserToolbar::separator {{
+    QToolBar#BrowserToolbar::separator, QToolBar#ReaderBar::separator {{
         background: {p.line}; width: 1px; margin: 6px 5px;
     }}
-    QToolBar#BrowserToolbar QToolButton, QToolBar#PageFind QToolButton,
+    QToolBar#BrowserToolbar QToolButton, QToolBar#PageFind QToolButton, QToolBar#ReaderBar QToolButton,
     QToolButton#SwitchTabs {{
         min-width: 22px; min-height: 23px; padding: 4px 5px; border: 1px solid transparent;
         border-radius: 7px; color: {p.text}; background: transparent;
@@ -86,25 +86,29 @@ def stylesheet(p: Colors, close_icon: str) -> str:
         min-width: 22px; max-width: 26px; padding: 4px 6px; text-align: center;
     }}
     QToolBar#BrowserToolbar QToolButton:hover, QToolBar#WorkspaceRail QToolButton:hover,
-    QToolBar#PageFind QToolButton:hover, QToolButton#SwitchTabs:hover {{
+    QToolBar#PageFind QToolButton:hover, QToolBar#ReaderBar QToolButton:hover, QToolButton#SwitchTabs:hover {{
         background: {p.hover}; color: {p.text};
     }}
     QToolBar#WorkspaceRail QToolButton:checked, QToolBar#BrowserToolbar QToolButton:checked,
-    QToolBar#WorkspaceRail QToolButton:pressed {{
+    QToolBar#WorkspaceRail QToolButton:pressed, QToolBar#ReaderBar QToolButton:checked {{
         background: {p.tint}; color: {p.accent}; font-weight: 600;
     }}
     QToolBar QToolButton:focus, QToolButton#SwitchTabs:focus {{ border-color: {p.accent}; }}
-    QLineEdit, QDialog QComboBox, QDialog QSpinBox {{
+    QLineEdit, QDialog QComboBox, QDialog QSpinBox, QWidget#ResearchBoard QComboBox {{
         padding: 6px 9px; border: 1px solid {p.line}; border-radius: 6px;
         background: {p.field}; color: {p.text}; selection-background-color: {p.primary};
         selection-color: white;
     }}
-    QDialog QComboBox QAbstractItemView {{
+    QDialog QComboBox QAbstractItemView, QWidget#ResearchBoard QComboBox QAbstractItemView {{
         color: {p.text}; background: {p.panel}; selection-color: white; selection-background-color: {p.primary};
     }}
-    QDialog QComboBox {{ padding-right: 22px; }}
-    QDialog QComboBox::drop-down {{ subcontrol-origin: padding; border: none; width: 24px; }}
-    QDialog QComboBox::down-arrow {{ image: url("{down_icon}"); width: 14px; height: 14px; }}
+    QDialog QComboBox, QWidget#ResearchBoard QComboBox {{ padding-right: 22px; }}
+    QDialog QComboBox::drop-down, QWidget#ResearchBoard QComboBox::drop-down {{
+        subcontrol-origin: padding; border: none; width: 24px;
+    }}
+    QDialog QComboBox::down-arrow, QWidget#ResearchBoard QComboBox::down-arrow {{
+        image: url("{down_icon}"); width: 14px; height: 14px;
+    }}
     QLineEdit#AddressBar {{
         padding: 7px 11px; border-radius: 9px; background: {p.base}; font-size: 14px;
     }}
@@ -133,6 +137,14 @@ def stylesheet(p: Colors, close_icon: str) -> str:
     }}
     QPushButton#SecurityBadge:hover {{ border-color: {p.accent}; }}
     QLabel#FindCount {{ min-width: 52px; color: {p.subtle}; }}
+    QLabel#ReaderTitle {{
+        padding: 5px 9px; font-weight: 600; color: {p.accent}; background: {p.tint}; border-radius: 6px;
+    }}
+    QLabel#ReaderSize {{ min-width: 40px; color: {p.subtle}; }}
+    QToolBar#ReaderBar QToolButton:disabled {{ color: {p.subtle}; }}
+    QListView#Passages {{ border: 1px solid {p.line}; color: {p.text}; background: {p.field}; border-radius: 8px; }}
+    QListView#Passages::item {{ padding: 9px; border-bottom: 1px solid {p.line}; }}
+    QListView#Passages::item:selected {{ color: {p.accent}; background: {p.tint}; }}
     QTabWidget::pane {{ border: none; border-top: 1px solid {p.line}; background: {p.panel}; }}
     QTabBar::tab {{
         min-width: 94px; max-width: 218px; padding: 8px 12px; margin: 3px 1px 0 1px;
@@ -169,6 +181,26 @@ def stylesheet(p: Colors, close_icon: str) -> str:
     QListWidget::item:selected {{ background: {p.tint}; color: {p.accent}; }}
     QListWidget#SearchResults {{ outline: none; padding: 3px; }}
     QListWidget#SearchResults::item {{ padding: 9px 10px; margin: 1px; border-radius: 5px; }}
+    QTableView#Review {{
+        border: 1px solid {p.line}; border-radius: 6px; background: {p.field}; color: {p.text};
+        selection-color: {p.accent}; selection-background-color: {p.tint}; outline: none;
+    }}
+    QTableView#Review::item {{ padding: 6px; border-bottom: 1px solid {p.line}; }}
+    QTableView#Review::item:hover {{ background: {p.hover}; }}
+    QTableView#Review::item:selected {{ background: {p.tint}; color: {p.accent}; }}
+    QTableView#Review QHeaderView::section {{
+        padding: 9px 5px; color: {p.subtle}; background: {p.base}; font-weight: 600;
+        border: none; border-bottom: 1px solid {p.line};
+    }}
+    QLabel#ReviewTotals {{ padding: 10px 12px; background: {p.tint}; color: {p.accent}; border-radius: 7px; }}
+    QWidget#ResearchBoard {{ background: {p.base}; }}
+    QWidget#ResearchBoard QPushButton {{ padding: 6px 9px; }}
+    QWidget#ResearchBoard QPushButton#BoardTool {{ padding: 5px; min-width: 18px; min-height: 18px; }}
+    QWidget#ResearchBoard QComboBox#BoardPicker {{ font-size: 14px; font-weight: 600; }}
+    QWidget#ResearchBoard QListWidget#BoardCards {{ background: transparent; border: none; padding: 0; outline: none; }}
+    QWidget#ResearchBoard QLabel#BoardHint {{ color: {p.subtle}; font-size: 12px; }}
+    QWidget#ResearchBoard QLabel#BoardEmpty {{ background: {p.panel}; border: 1px solid {p.line};
+        border-radius: 10px; color: {p.subtle}; font-size: 14px; padding: 16px; }}
     QPlainTextEdit#ReadingText, QTextEdit#ReadingText {{ font-size: 15px; }}
     QDialog#BrowserTool {{ font-size: 13px; }}
     QLabel#PaletteTitle {{ font-size: 21px; font-weight: 600; color: {p.text}; }}

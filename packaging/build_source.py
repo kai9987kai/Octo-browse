@@ -72,7 +72,8 @@ def verify(files: dict[str, Path], source: Path, manifest: Path | None = None, *
         hashes = report["application_inputs"]["application_input_sha256"]
         required = {
             name for name in files
-            if name == "main.py" or name.startswith(("octobrowse/", "octobrowse_ui/", "assets/", "examples/mv3_hello/"))
+            if name in {"main.py", "examples/__init__.py", "examples/field_reports.py", "examples/estuary.html"}
+            or name.startswith(("octobrowse/", "octobrowse_ui/", "assets/", "examples/mv3_hello/"))
         }
         if report["version"] != __version__ or set(hashes) != required:
             raise ValueError("Build version or application input list differs from the checkout.")

@@ -137,6 +137,9 @@ The report compares text and cannot establish which account is correct.
 
 ## Protect Saved Pages
 
+This section describes the original 3.9 format. The [4.0 backup guide](research-boards.md#move-your-research-to-another-profile)
+covers optional password protection and separate research backups.
+
 Open **Data → Saved Pages Backup**, press **Ctrl+Alt+B**, or choose
 **Backup and restore** from Saved Pages. Only deliberately saved readable
 copies participate. Create one first with **Ctrl+Alt+S** in a standard tab.

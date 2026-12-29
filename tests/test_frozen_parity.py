@@ -12,6 +12,17 @@ VERIFY = runpy.run_path(str(ROOT / "packaging" / "verify_frozen.py"))
 
 
 class FrozenParityTests(unittest.TestCase):
+    def test_research_demo_is_bundled_and_backup_files_are_rejected(self) -> None:
+        sources, assets = VERIFY["project_inputs"]()
+        for name in ("examples.field_reports", "octobrowse.research_archive", "octobrowse_ui.commands",
+                     "octobrowse_ui.demo", "octobrowse_ui.research_backup"):
+            self.assertIn(name, sources)
+        self.assertIn("examples/estuary.html", assets)
+        for name in ("tmp/octobrowse_settings.json", "Research.OCTOPAGESX", r"x\backup.octoresearch",
+                     "assets/private.octopages", "x/.octoresearch-123", "x/.octopages-abc"):
+            self.assertTrue(VERIFY["profile_file"](name))
+        self.assertFalse(any(VERIFY["profile_file"](name) for name in assets))
+
     def test_bytecode_comparison_accepts_relocated_code_and_rejects_stale_nested_functions(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.py"

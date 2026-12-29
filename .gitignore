@@ -4,7 +4,10 @@ __pycache__/
 venv/
 octobrowse_settings.json
 *.octopages
+*.octopagesx
+*.octoresearch
 .octopages-*
+.octoresearch-*
 octobrowse.*.log
 .env
 build/

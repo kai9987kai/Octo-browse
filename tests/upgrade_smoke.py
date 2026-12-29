@@ -1,4 +1,4 @@
-"""Verify an in-place upgrade of *synthetic* data from a trusted 3.7 or 3.8 checkout.
+"""Verify an in-place upgrade of *synthetic* data from a trusted 3.7, 3.8 or 3.9 checkout.
 
 The only argument is the trusted old source directory. The child interpreter
 imports it to write fresh data under a temporary directory. Neither launch
@@ -30,7 +30,7 @@ def seed(folder: Path) -> None:
     from octobrowse.version import __version__
     from octobrowse.workspaces import make_workspace
 
-    assert __version__ in {"3.7", "3.8"}, __version__
+    assert __version__ in {"3.7", "3.8", "3.9"}, __version__
     (folder / "baseline.txt").write_text(__version__, encoding="ascii")
     settings = BrowserSettings(
         theme="dark", search_engine="duckduckgo", homepage=URL, https_only=True, gpc_enabled=False,
@@ -45,7 +45,7 @@ def seed(folder: Path) -> None:
     ]
     workspace = make_workspace("Field work", tabs, 2, now=250)
     store = IsolatedSettingsStore(folder)
-    if __version__ == "3.8":
+    if __version__ in {"3.8", "3.9"}:
         from octobrowse.readability import ReadablePage
         from octobrowse.saved_pages import SavedPages
 
@@ -53,6 +53,10 @@ def seed(folder: Path) -> None:
         with SavedPages(folder / "saved-pages.sqlite") as pages:
             for when, text in ((90, QUOTE), (40, "Sandpipers returned."), (10, QUOTE)):
                 pages.save(ReadablePage(text, TITLE, URL), private=False, now=when)
+            if __version__ == "3.9":
+                from octobrowse.page_archive import write_backup
+
+                assert write_backup(pages, folder / "legacy.octopages") == 3
     store.save(
         settings, [URL], [note], ["Review counts"], make_session_snapshot(tabs, 2),
         [URL + "#new"], {"https://migration.example.test": {"Geolocation": False}},
@@ -109,7 +113,7 @@ def verify(folder: Path, baseline: str) -> dict:
     store = IsolatedSettingsStore(folder)
     previous = json.loads(store.path.read_text(encoding="utf-8"))
     settings, _history, *collections = store.load()
-    assert settings.compact_rail is (baseline == "3.8")
+    assert settings.compact_rail is (baseline in {"3.8", "3.9"})
     assert settings.theme == "dark" and settings.homepage == URL
     notes, session, workspaces = collections[1], collections[3], collections[-1]
     assert notes[0]["anchors"][0]["exact"] == QUOTE
@@ -126,10 +130,10 @@ def verify(folder: Path, baseline: str) -> dict:
         index.rebuild(notes=notes, history=visits, workspaces=workspaces)
         assert index._connection.total_changes == before
         assert index.search("flooded")[0].source_id == notes[0]["id"]
-    assert (folder / "saved-pages.sqlite").exists() is (baseline == "3.8")
+    assert (folder / "saved-pages.sqlite").exists() is (baseline in {"3.8", "3.9"})
     with SavedPages(folder / "saved-pages.sqlite") as pages:
         original_copies = pages.usage().copies
-        if baseline == "3.8":
+        if baseline in {"3.8", "3.9"}:
             from octobrowse.page_archive import plan_restore, read_backup, write_backup
 
             assert original_copies == 3
@@ -139,6 +143,10 @@ def verify(folder: Path, baseline: str) -> dict:
             assert pages.latest(URL) == original[-1] and pages.search("sandpipers")[0].id == 2
             backup = folder / "old.octopages"
             assert write_backup(pages, backup) == 3
+            if baseline == "3.9":
+                legacy = folder / "legacy.octopages"
+                assert read_backup(legacy) == read_backup(backup)
+                assert legacy.read_bytes() == backup.read_bytes()
             plan = plan_restore(original, read_backup(backup))
             assert plan.sources[0].missing == 0
             assert pages.snapshot() == original

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import secrets
 import sys
 import tempfile
 import time
@@ -13,15 +14,18 @@ from typing import TYPE_CHECKING
 from PyQt6.QtCore import QObject, QTimer, QUrl, Qt
 from PyQt6.QtWebEngineCore import QWebEngineScript
 
+from octobrowse.board_export import BoardDocument
 from octobrowse.offline_reader import Chapter
 from octobrowse.page_archive import plan_restore, read_backup, write_backup
 from octobrowse.page_changes import compare_pages
 from octobrowse.readability import ReadablePage
+from octobrowse.research_archive import ResearchLibrary, plan_research, read_research, write_research
 from octobrowse.saved_pages import SavedPages
 from octobrowse.snapshots import verify_snapshot_bundle
 
 from .library import LibrarySearchDialog
 from .pane_compare import PaneComparison
+from .quote_history import QuoteHistoryDialog
 from .reader_export import write_reader
 from .saved import SavedPagesDialog
 from .tab_search import TabSearch
@@ -59,6 +63,8 @@ class WorkflowProbe(QObject):
         if sys.stdout is not None and not error:
             print("Dashboard, WebEngine, extraction, offline revisions and library routing passed.", flush=True)
             print("Backup, restore, undo, passage search, split layout and pane comparison passed.", flush=True)
+            print("Board highlights, quote history, board export and both protected backup formats passed.", flush=True)
+            print("Reader View, typography and paragraph guide passed.", flush=True)
             print("Offline snapshot, provenance and download cleanup passed.", flush=True)
         # A WebEngine callback must unwind before its view is destroyed.
         QTimer.singleShot(0, self.browser.close)
@@ -80,13 +86,49 @@ class WorkflowProbe(QObject):
                 self.stage = "dashboard DOM"
                 self.view.page().runJavaScript(
                     """document.querySelector('h1')?.innerText === 'OctoBrowse'
-                       && Boolean(document.querySelector('a[href="octo:saved"]')?.offsetWidth)""",
+                       && Boolean(document.querySelector('a[href="octo:saved"]')?.offsetWidth)
+                       && Boolean(document.querySelector('a[href="octo:boards"]')?.offsetWidth)""",
                     QWebEngineScript.ScriptWorldId.ApplicationWorld.value,
                     self._dashboard_ready,
                 )
             elif self.stage == "local fixture" and self.view.url() == QUrl(_URL):
                 self.stage = "article extraction"
                 self.browser.extract_readable_page(self.view, self._verify)
+            elif self.stage == "research board" and not self.history.timer.isActive():
+                panel = self.browser.board_panel
+                if [r.status if r else "" for r in self.history.results] != ["missing", "exact"]:
+                    raise ValueError("The quote history did not distinguish the two versions.")
+                if panel.cards.delegate.labels.get(self.note_id) != "Marked":
+                    return
+                self.history.reject()
+                self.history.deleteLater()
+                self.browser.toggle_panel(panel)
+                store = self.browser.saved_pages
+                if store.clear() != 2 or store.search("tidepools"):
+                    raise ValueError("Saved copies were not cleared.")
+                self.stage = "reader"
+                self.browser.show_reader_tab(self.article, private=False)
+                self.view = self.browser.current_browser()
+            elif self.stage == "reader":
+                bar = self.browser.reader_bar
+                if bar.isHidden() or not self.view.property("reader"):
+                    raise ValueError("Reader controls did not appear.")
+                self.stage = "reader guide"
+                bar.larger.trigger()
+                bar.guide.trigger()
+                self.view.page().runJavaScript(
+                    """!!document.querySelector('article > p.current')
+                       && document.body.innerText.includes('tidepools')
+                       && getComputedStyle(document.querySelector('p')).fontSize === '20px'
+                       && !document.querySelector('script,img,iframe')""",
+                    QWebEngineScript.ScriptWorldId.ApplicationWorld.value,
+                    self._reader_ready,
+                )
+            elif self.stage == "reader verified":
+                self.browser.close_tab(self.browser.tabs.indexOf(self.view))
+                self.stage = "second fixture"
+                self.view = self.browser.add_tab(QUrl("about:blank"), "Second fixture", private=False)
+                self.view.setHtml(_HTML.replace("Field log", "Second survey"), QUrl(_URL + "/other"))
             elif self.stage == "second fixture" and self.view.url() == QUrl(_URL + "/other"):
                 self.stage = "passage search"
                 self.search = TabSearch(self.browser)
@@ -145,6 +187,12 @@ class WorkflowProbe(QObject):
         except Exception as exc:
             self._finish(str(exc) or type(exc).__name__)
 
+    def _reader_ready(self, ready: object) -> None:
+        if ready is True:
+            self.stage = "reader verified"
+        else:
+            self._finish("The Reader text or guide did not render.")
+
     def _dashboard_ready(self, loaded: object) -> None:
         if self.browser.shutting_down:
             return
@@ -165,6 +213,7 @@ class WorkflowProbe(QObject):
             if article.url != _URL or "tidepools" not in article.text:
                 raise ValueError("The synthetic article was not extracted.")
             self.stage = "offline storage"
+            self.article = article
             store = self.browser.saved_pages
             original, _ = store.save(article, private=False)
             updated, _ = store.save(replace(article, text="A revised report."), private=False)
@@ -201,11 +250,33 @@ class WorkflowProbe(QObject):
                         raise ValueError("The restored copies did not match.")
                     if target.undo_restore(receipt) != 2 or target.snapshot():
                         raise ValueError("Restore undo failed.")
-            if store.clear() != 2 or store.search("tidepools"):
-                raise ValueError("Saved copies were not cleared.")
-            self.stage = "second fixture"
-            self.view = self.browser.add_tab(QUrl("about:blank"), "Second fixture", private=False)
-            self.view.setHtml(_HTML.replace("Field log", "Second survey"), QUrl(_URL + "/other"))
+                self.stage = "password-protected backup"
+                locked = Path(directory) / "check.octopagesx"
+                password = secrets.token_urlsafe(24)
+                write_backup(store, locked, password=password)
+                if read_backup(locked, password=password) != read_backup(archive):
+                    raise ValueError("The protected and plain archives differ.")
+            self.stage = "research board"
+            note = self.browser.save_research_note(
+                url=_URL, title="Field log", quote="tidepools", body="Local comment", add_to_board=True,
+            )
+            if not note:
+                raise ValueError("Could not create the research note.")
+            self.stage = "encrypted research transfer"
+            library_copy = ResearchLibrary(tuple(self.browser.notes), self.browser.settings.boards)
+            target_path = self.browser.store.directory / "fixture.octoresearch"
+            write_research(library_copy, target_path, password)
+            imported = read_research(target_path, password)
+            if plan_research(ResearchLibrary(), imported).merge({0}) != library_copy:
+                raise ValueError("The research archive lost a note or board.")
+            self.stage = "research board"
+            self.note_id = note["id"]
+            panel = self.browser.board_panel
+            self.browser.open_panel(panel)
+            doc = BoardDocument.build(panel.board, self.browser.notes, {self.note_id})
+            if "tidepools" not in doc.markdown() or "Local comment" in "".join(doc.html()):
+                raise ValueError("Unexpected content in the board export.")
+            self.history = QuoteHistoryDialog(self.browser, note)
         except Exception as exc:
             self._finish(str(exc) or type(exc).__name__)
             return

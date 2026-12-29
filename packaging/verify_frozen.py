@@ -22,8 +22,20 @@ PROFILE_FILES = {".env", "octobrowse_settings.json", "settings.json", "library.s
                  "saved-pages.sqlite"}
 
 
+def profile_file(name: str) -> bool:
+    filename = name.replace("\\", "/").rsplit("/", 1)[-1].lower()
+    return (
+        filename in PROFILE_FILES
+        or filename.endswith((".octopages", ".octopagesx", ".octoresearch"))
+        or filename.startswith((".octopages-", ".octoresearch-"))
+    )
+
+
 def project_inputs() -> tuple[dict[str, Path], dict[str, Path]]:
-    sources = {"main": ROOT / "main.py"}
+    sources = {
+        "main": ROOT / "main.py", "examples": ROOT / "examples/__init__.py",
+        "examples.field_reports": ROOT / "examples/field_reports.py",
+    }
     for package in PACKAGES:
         for path in sorted((ROOT / package).rglob("*.py")):
             relative = path.relative_to(ROOT).with_suffix("")
@@ -35,6 +47,7 @@ def project_inputs() -> tuple[dict[str, Path], dict[str, Path]]:
         for path in sorted((ROOT / folder).rglob("*"))
         if path.is_file() and "__pycache__" not in path.parts
     }
+    assets["examples/estuary.html"] = ROOT / "examples/estuary.html"
     return sources, assets
 
 
@@ -109,8 +122,7 @@ def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Pa
         payload.update(path.relative_to(internal).as_posix() for path in internal.rglob("*") if path.is_file())
     errors = []
     for name in payload:
-        filename = name.rsplit("/", 1)[-1].lower()
-        if filename in PROFILE_FILES or filename.endswith(".octopages") or filename.startswith(".octopages-"):
+        if profile_file(name):
             errors.append(f"unexpected profile file {name}")
     for name in DEFERRED:
         if name not in modules.toc:

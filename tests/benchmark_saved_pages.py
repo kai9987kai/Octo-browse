@@ -1,4 +1,4 @@
-"""Exercise a full 3.9 backup and pair saved-text searches with a trusted 3.8 checkout.
+"""Exercise full plain and optional protected backups and compare searches with a trusted 3.8 checkout.
 
 Each trial uses temporary databases. The optional checkout is imported as
 Python code. Use only a locally verified source tree.
@@ -12,6 +12,7 @@ import importlib
 import importlib.util
 import json
 import platform
+import secrets
 import sqlite3
 import statistics
 import sys
@@ -26,7 +27,7 @@ from octobrowse.readability import ReadablePage
 from octobrowse.saved_pages import MAX_COPIES, MAX_TOTAL_CHARS, SavedPages
 
 
-def capacity(root: Path) -> dict:
+def capacity(root: Path, *, protected: bool = False) -> dict:
     elapsed = {}
 
     def measure(label, operation, *args):
@@ -48,6 +49,15 @@ def capacity(root: Path) -> dict:
         assert (usage.copies, usage.sources, usage.characters) == (MAX_COPIES, 50, MAX_TOTAL_CHARS)
         measure("write_and_verify", write_backup, original, archive)
         pages = measure("read", read_backup, archive)
+        extra = {}
+        if protected:
+            password = secrets.token_urlsafe(32)
+            secure = root / "pages.octopagesx"
+            measure("protected_write_and_verify", lambda: write_backup(original, secure, password=password))
+            unlocked = measure("protected_read", lambda: read_backup(secure, password=password))
+            assert unlocked == pages
+            extra = {"protected_bytes": secure.stat().st_size, "protected_equals_plain": True}
+            pages = unlocked
         plan = plan_restore(fresh.snapshot(), pages)
         order = plan.order({s.key for s in plan.sources})
         receipt = measure("restore", fresh.restore, plan.local, order)
@@ -61,6 +71,7 @@ def capacity(root: Path) -> dict:
         assert measure("undo", fresh.undo_restore, receipt) == 250
         assert fresh.usage().copies == 0 and not fresh.search("route")
         return {
+            **extra,
             "seconds": elapsed, "copies": usage.copies, "sources": usage.sources, "characters": usage.characters,
             "archive_bytes": archive.stat().st_size, "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
             "exact_roundtrip_after_reopen": True, "repeat_additions": additions,
@@ -132,10 +143,11 @@ if __name__ == "__main__":
         raise SystemExit("Use a regular Python interpreter with assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trusted_38_source", type=Path, nargs="?")
+    parser.add_argument("--protected", action="store_true", help="Also round-trip the password-protected format.")
     args = parser.parse_args()
     result = {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version}
     with tempfile.TemporaryDirectory(prefix="octobrowse-backup-") as scratch:
-        result["capacity"] = capacity(Path(scratch))
+        result["capacity"] = capacity(Path(scratch), protected=args.protected)
     if args.trusted_38_source:
         with tempfile.TemporaryDirectory(prefix="octobrowse-search-") as scratch:
             previous = load_previous(args.trusted_38_source)

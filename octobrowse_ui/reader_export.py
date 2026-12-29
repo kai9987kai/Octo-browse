@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 
 from PyQt6.QtCore import QIODevice, QSaveFile, QSignalBlocker, Qt
@@ -22,12 +23,17 @@ def write_reader(path: str, name: str, chapters: list[Chapter]) -> None:
     """Commit only a complete, explicitly named HTML document."""
     if Path(path).suffix.lower() not in (".htm", ".html"):
         raise ValueError("Choose a file name ending in .html or .htm.")
+    write_document(path, reader_html(name, chapters))
+
+
+def write_document(path: str, sections: Iterable[str]) -> None:
+    """Atomically write text chunks already reviewed in a native export tool."""
     output = QSaveFile(path)
     output.setDirectWriteFallback(False)
     if not output.open(QIODevice.OpenModeFlag.WriteOnly):
         raise OSError(output.errorString())
     try:
-        for section in reader_html(name, chapters):
+        for section in sections:
             data = section.encode("utf-8")
             if output.write(data) != len(data):
                 raise OSError(output.errorString())

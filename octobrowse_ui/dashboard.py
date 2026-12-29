@@ -31,6 +31,30 @@ class Dashboard:
     chromium: str
     open_web_tabs: int | None = None
     split_pairs: int = 0
+    board: str = ""
+    cards: int = 0
+
+
+def _board(data: Dashboard) -> str:
+    if not data.board:
+        return ""
+    name = html.escape(data.board)
+    heading = "Research boards"
+    if data.cards:
+        detail = f'<bdi>{name}</bdi> · {data.cards} card{"" if data.cards == 1 else "s"}'
+    else:
+        detail = "Select text and press Ctrl+Alt+H."
+    return f"""
+    <a href="octo:boards" class="board">
+      <svg viewBox="0 0 62 46" width="62" height="46" fill="none" aria-hidden="true">
+        <rect x="2" y="9" width="29" height="33" rx="5" fill="#87e6c7" transform="rotate(-10 2 9)"/>
+        <rect x="29" y="5" width="29" height="33" rx="5" fill="#c4bcff" transform="rotate(9 29 5)"/>
+        <rect x="13" y="3" width="34" height="39" rx="6" fill="#ffdf82" stroke="#fff" stroke-width="2"/>
+        <path d="M21 15h18m-18 6h13m-13 6h16" stroke="#795119" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><strong>{heading}</strong><small>{detail}</small></div>
+      <kbd>Ctrl+Alt+R</kbd>{svg("arrow")}
+    </a>"""
 
 
 def _links(entries: Sequence[Any], empty: str, icon: str) -> str:
@@ -141,6 +165,7 @@ def render_dashboard(data: Dashboard, colors: Colors, *, dark: bool) -> str:
             ("Find in page", "Ctrl+F"), ("Bookmark", "Ctrl+D"), ("Downloads", "Ctrl+J"),
             ("Reopen tab", "Ctrl+Shift+T"), ("Save page text", "Ctrl+Alt+S"), ("Capture quote", "Ctrl+Alt+N"),
             ("Split view", "Ctrl+Shift+E"), ("Find across tabs", "Ctrl+Alt+F"), ("Page backup", "Ctrl+Alt+B"),
+            ("Research boards", "Ctrl+Alt+R"), ("Highlight on board", "Ctrl+Alt+H"), ("Command palette", "Ctrl+K"),
         )
     )
     today = html.escape(date.today().strftime("%A, %d %B"))
@@ -203,6 +228,21 @@ kbd {{ display:inline-block; white-space:nowrap; font:12px 'Segoe UI',sans-serif
             background:{p.tint}; color:{p.accent}; border-radius:10px; padding:4px }}
 .actions .tool {{ justify-content:center; font-weight:550 }}
 .actions .tool:hover {{ background:{p.panel} }}
+.board {{ display:flex; align-items:center; gap:12px; padding:11px 16px; border-radius:12px;
+          border:1px solid {p.line}; background:{p.panel} }}
+.board:hover {{ border-color:{p.accent} }}
+.board div {{ flex:1; min-width:0 }}
+.board strong {{ font-size:15px; font-weight:600 }}
+.board small {{ display:block; color:{p.subtle}; font-size:13px; overflow:hidden;
+                white-space:nowrap; text-overflow:ellipsis }}
+.board svg:last-child {{ color:{p.accent} }}
+@media(min-width:736px) {{
+ .with-board {{ grid-template-rows:auto 1fr }}
+ .with-board section:first-child {{ grid-row:span 2 }}
+}}
+@media(max-width:1050px) {{
+ .board kbd {{ display:none }}
+}}
 .shortcuts {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:14px 20px; gap:12px 30px }}
 .shortcuts div {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
                   color:{p.subtle}; font-size:13px; gap:4px }}
@@ -216,6 +256,8 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
  .chart {{ right:-55px }}
 }}
 @media(max-width:735px) {{
+ .board {{ padding:10px 12px; gap:10px }}
+ .board small {{ white-space:normal; overflow-wrap:anywhere }}
  .chart {{ opacity:.56; right:-115px }}
  .hero {{ max-width:90% }}
  .search {{ font-size:14px }}
@@ -227,6 +269,7 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
  header {{ padding:22px }}
 }}
 @media(max-width:540px) {{
+ .board svg:first-child {{ width:42px }}
  .search kbd,.chart {{ display:none }}
  .hero {{ max-width:100% }}
  .shortcuts {{ grid-template-columns:1fr }}
@@ -242,11 +285,12 @@ footer {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; 
 </div></header>
 <nav class="stats" aria-label="Collections">{stats}</nav>
 {actions}
-<div class="columns">
+<div class="columns{' with-board' if data.board else ''}">
  <section class="panel">
    <div class="heading"><h2>Recent <small>{len(data.history):,}</small></h2><a href="octo:history">History →</a></div>
    {history}
  </section>
+ {_board(data)}
  <section class="panel">
    <div class="heading"><h2>Bookmarks <small>{len(data.bookmarks):,}</small></h2>
      <a href="octo:bookmarks">View all →</a></div>

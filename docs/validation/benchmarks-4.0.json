@@ -1,0 +1,97 @@
+{
+  "version": "4.0",
+  "quote_matching": {
+    "python": "3.12.10",
+    "paired_rounds": 11,
+    "matching_cases": {
+      "missing": 286,
+      "normalized": 548,
+      "exact": 680,
+      "ambiguous": 449,
+      "empty": 37
+    },
+    "overlap_count_cases": 8356,
+    "checks": {
+      "one_quote": {
+        "3.9": {
+          "median_ms": 70.595,
+          "peak_python_bytes": 10706256
+        },
+        "4.0": {
+          "median_ms": 12.545,
+          "peak_python_bytes": 1269896
+        }
+      },
+      "100_quotes": {
+        "3.9": {
+          "median_ms": 76.991,
+          "peak_python_bytes": 10706016
+        },
+        "4.0": {
+          "median_ms": 20.501,
+          "peak_python_bytes": 1254070
+        }
+      },
+      "overlapping": {
+        "3.9": {
+          "median_ms": 169.464,
+          "peak_python_bytes": 13698257
+        },
+        "4.0": {
+          "median_ms": 8.137,
+          "peak_python_bytes": 1454
+        }
+      }
+    }
+  },
+  "saved_pages": {
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "capacity": {
+      "protected_bytes": 12041696,
+      "protected_equals_plain": true,
+      "seconds": {
+        "seed": 5.0908,
+        "write_and_verify": 0.6972,
+        "read": 0.4876,
+        "protected_write_and_verify": 2.5283,
+        "protected_read": 0.9875,
+        "restore": 0.3001,
+        "undo": 0.3373
+      },
+      "copies": 250,
+      "sources": 50,
+      "characters": 12000000,
+      "archive_bytes": 12041641,
+      "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+      "exact_roundtrip_after_reopen": true,
+      "repeat_additions": 0,
+      "remaining_after_undo": 0,
+      "fts5": true
+    }
+  },
+  "research": {
+    "python": "3.12.10",
+    "merges": {
+      "cases": 500,
+      "seed": 400,
+      "different_edits_encountered": 1652,
+      "repeat_changes": 0
+    },
+    "capacity": {
+      "notes": 500,
+      "boards": 32,
+      "card_references": 16000,
+      "quote_and_body_characters": 8000000,
+      "anchors": 500,
+      "encrypted_bytes": 12690834,
+      "exact_round_trip": true,
+      "repeat_additions": 0,
+      "seconds": {
+        "write_and_verify": 5.3889,
+        "read": 4.2707,
+        "merge_and_repeat": 0.0987
+      }
+    }
+  }
+}

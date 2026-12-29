@@ -11,6 +11,8 @@ from PyQt6.QtWidgets import QMenu
 
 from octobrowse.urls import INTERNAL_HTTPS_HOST
 
+from .highlights import LiveSource
+
 if TYPE_CHECKING:
     from main import OctoBrowse
 
@@ -63,10 +65,11 @@ class BrowserView(QWebEngineView):
     def contextMenuEvent(self, event: QContextMenuEvent) -> None:
         request = self.lastContextMenuRequest()
         url = request.linkUrl() if request else QUrl()
-        if (
-            not eligible_link(url) or self.browser.current_browser() is not self
-            or self.browser.tabs.partner(self) or self.browser.tabs.page_fullscreen
-        ):
+        active = self.browser.current_browser() is self and not self.browser.tabs.page_fullscreen
+        split = active and eligible_link(url) and not self.browser.tabs.partner(self)
+        selection = request.selectedText() if request and not request.isContentEditable() else ""
+        source = LiveSource.active(self.browser) if active and selection.strip() else None
+        if not split and not source:
             super().contextMenuEvent(event)
             return
         menu = self.createStandardContextMenu()
@@ -74,7 +77,16 @@ class BrowserView(QWebEngineView):
             # popup() is non-blocking. Retain the menu until it closes.
             menu.setParent(self, menu.windowFlags())
         menu.addSeparator()
-        add_beside_action(menu, self.browser, url)
+        if split:
+            add_beside_action(menu, self.browser, url)
+        if source:
+            def highlight() -> None:
+                if source == LiveSource.active(self.browser) and source.page.selectedText() in ("", selection):
+                    self.browser.highlight_to_board()
+                else:
+                    self.browser.set_status("The selection changed. Highlight the passage again.")
+
+            menu.addAction("Highlight on Research Board\tCtrl+Alt+H", highlight)
         menu.aboutToHide.connect(menu.deleteLater)
         menu.popup(event.globalPos())
         event.accept()

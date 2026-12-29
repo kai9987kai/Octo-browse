@@ -1,6 +1,6 @@
 """Portable Saved Pages backups and a non-destructive, reviewable merge.
 
-The file is UTF-8 JSON Lines. It contains a header, one complete copy per
+The payload is UTF-8 JSON Lines. It contains a header, one complete copy per
 line (oldest first) and the SHA-256 of those bytes including newlines. No
 paths, SQL, plugins, settings, index data, cookies or local row IDs are read.
 """
@@ -8,14 +8,18 @@ paths, SQL, plugins, settings, index data, cookies or local row IDs are read.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import tempfile
 from collections import defaultdict, deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import BinaryIO
 
+from . import protected_backup
 from .readability import ReadablePage
 from .saved_pages import MAX_COPIES, MAX_TOTAL_CHARS, SavedPage, SavedPages, source_key, validate_stored_page
 
@@ -63,12 +67,32 @@ def _read_copy(raw: bytes) -> SavedPage:
     return SavedPage(0, float(when), page)
 
 
-def read_backup(path: Path, *, check: Check | None = None) -> tuple[SavedPage, ...]:
-    """Decode a bounded, plain-data file. Never treat a backup as a database."""
-    if not path.is_file() or path.stat().st_size > MAX_BYTES:
+@contextmanager
+def _payload(path: Path, password: str | None, check: Check | None) -> Iterator[BinaryIO]:
+    limit = MAX_BYTES + (protected_backup.OVERHEAD if password is not None else 0)
+    if not path.is_file() or path.stat().st_size > limit:
         raise ValueError("Choose a regular Saved Pages backup up to 64 MiB.")
-    digest = hashlib.sha256()
     with path.open("rb") as stream:
+        if password is None:
+            if path.suffix.lower() == protected_backup.SUFFIX or stream.peek(16).startswith(protected_backup.MAGIC):
+                raise ValueError("This backup requires a password.")
+            yield stream
+            return
+        data = stream.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("Backup exceeds the size limit.")
+    # No plaintext on disk, and no parsing before authentication.
+    with io.BytesIO(protected_backup.unlock(data, password, check)) as clear:
+        del data
+        yield clear
+
+
+def read_backup(
+    path: Path, *, check: Check | None = None, password: str | None = None
+) -> tuple[SavedPage, ...]:
+    """Decode a bounded, plain-data file. Never treat a backup as a database."""
+    digest = hashlib.sha256()
+    with _payload(path, password, check) as stream:
         raw = stream.readline(4097)
         header = _object(raw, {"format", "version", "copies", "characters"})
         if header["format"] != FORMAT or type(header["version"]) is not int or header["version"] != VERSION:
@@ -99,34 +123,45 @@ def read_backup(path: Path, *, check: Check | None = None) -> tuple[SavedPage, .
     return tuple(copies)
 
 
-def write_backup(store: SavedPages, path: Path, *, check: Check | None = None) -> int:
+def _records(copies: tuple[SavedPage, ...], check: Check | None) -> Iterator[bytes]:
+    size = sum(len(item.page.text) for item in copies)
+    digest = hashlib.sha256()
+    header = _line({"format": FORMAT, "version": VERSION, "copies": len(copies), "characters": size})
+    digest.update(header)
+    yield header
+    for item in copies:
+        if check:
+            check()
+        raw = _line({"saved_at": item.saved_at, **{key: getattr(item.page, key) for key in _FIELDS}})
+        digest.update(raw)
+        yield raw
+    yield _line({"sha256": digest.hexdigest()})
+
+
+def write_backup(
+    store: SavedPages, path: Path, *, check: Check | None = None, password: str | None = None
+) -> int:
     """Verify a temporary sibling before replacing the user-selected file."""
-    if path.suffix.lower() != SUFFIX or path.is_symlink():
-        raise ValueError(f"Choose a regular file ending in {SUFFIX}.")
+    suffix = SUFFIX if password is None else protected_backup.SUFFIX
+    if path.suffix.lower() != suffix or path.is_symlink():
+        raise ValueError(f"Choose a regular file ending in {suffix}.")
     if path.exists() and store.path != ":memory:" and path.samefile(store.path):
         raise ValueError("Choose a file outside the live Saved Pages database.")
     copies = store.snapshot()
     if not copies:
         raise ValueError("There are no saved pages to back up.")
-    size = sum(len(item.page.text) for item in copies)
-    digest = hashlib.sha256()
     temp = tempfile.NamedTemporaryFile(dir=path.parent, prefix=".octopages-", delete=False)
     candidate = Path(temp.name)
     try:
         with temp:
-            header = _line({"format": FORMAT, "version": VERSION, "copies": len(copies), "characters": size})
-            digest.update(header)
-            temp.write(header)
-            for item in copies:
-                if check:
-                    check()
-                raw = _line({"saved_at": item.saved_at, **{key: getattr(item.page, key) for key in _FIELDS}})
-                digest.update(raw)
-                temp.write(raw)
-            temp.write(_line({"sha256": digest.hexdigest()}))
+            records = _records(copies, check)
+            if password is None:
+                temp.writelines(records)
+            else:
+                temp.write(protected_backup.seal(b"".join(records), password, check))
             temp.flush()
             os.fsync(temp.fileno())
-        verified = read_backup(candidate, check=check)
+        verified = read_backup(candidate, check=check, password=password)
         if verified != tuple(replace(copy, id=0) for copy in copies):
             raise ValueError("The backup failed its read-back check.")
         if check:

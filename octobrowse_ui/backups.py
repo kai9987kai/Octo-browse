@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QProgressBar, QSplitter, QStackedWidget, QTextEdit, QVBoxLayout, QWidget,
 )
 
+from octobrowse import protected_backup
 from octobrowse.page_archive import SUFFIX, Check, RestorePlan, plan_restore, read_backup, write_backup
 from octobrowse.saved_pages import MAX_COPIES, MAX_TOTAL_CHARS, RestoreReceipt, SavedPages
 
@@ -24,6 +25,8 @@ if TYPE_CHECKING:
     from main import OctoBrowse
 
 _FILTER = f"OctoBrowse Saved Pages (*{SUFFIX})"
+_PROTECTED = f"Password-protected Saved Pages (*{protected_backup.SUFFIX})"
+_BOTH = f"All Saved Pages backups (*{SUFFIX} *{protected_backup.SUFFIX});;{_PROTECTED};;{_FILTER}"
 Result = int | RestorePlan | RestoreReceipt
 Operation = Callable[[SavedPages, Check], Result]
 
@@ -32,16 +35,78 @@ def _copies(count: int) -> str:
     return f"{count} {'copy' if count == 1 else 'copies'}"
 
 
-class BackupJob(QThread):
-    """Keep file validation, indexing and bulk writes off the browser thread."""
+class BackupPasswordDialog(ToolDialog):
+    """A one-use passphrase. Never copy this into settings or a restore plan."""
 
-    def __init__(self, path: str, operation: Operation, parent: QWidget) -> None:
+    def __init__(self, parent: QWidget, creating: bool) -> None:
+        title = "Protect this backup" if creating else "Unlock backup"
+        super().__init__(parent, title, 480, 306 if creating else 230)
+        box = QVBoxLayout(self)
+        box.setContentsMargins(22, 18, 22, 18)
+        box.setSpacing(10)
+        box.addWidget(label(title, "PaletteTitle"))
+        hint = label(
+            "Choose a long, unique passphrase and keep it somewhere safe. "
+            "If you forget it, OctoBrowse cannot recover this backup."
+            if creating else "Enter the password used to create this file. Spaces and case matter."
+        )
+        hint.setWordWrap(True)
+        box.addWidget(hint)
+        self.password = QLineEdit()
+        self.confirm = QLineEdit() if creating else None
+        for entry, text in ((self.password, "Password"), (self.confirm, "Repeat password")):
+            if entry is not None:
+                entry.setPlaceholderText(text)
+                entry.setAccessibleName(text)
+                entry.setEchoMode(QLineEdit.EchoMode.Password)
+                entry.setInputMethodHints(Qt.InputMethodHint.ImhHiddenText | Qt.InputMethodHint.ImhSensitiveData)
+                entry.textChanged.connect(self._validate)
+                box.addWidget(entry)
+        self.message = label("")
+        self.message.setWordWrap(True)
+        box.addWidget(self.message)
+        bar = QHBoxLayout()
+        bar.addStretch()
+        bar.addWidget(button("Cancel", self.reject))
+        self.proceed = button("Create protected backup" if creating else "Unlock", self.accept, "Primary")
+        self.proceed.setDefault(True)
+        bar.addWidget(self.proceed)
+        box.addLayout(bar)
+        self._validate()
+
+    def _validate(self) -> None:
+        problem = ""
+        try:
+            protected_backup.validate_password(self.password.text())
+        except ValueError as exc:
+            problem = str(exc)
+        if not problem and self.confirm is not None and self.password.text() != self.confirm.text():
+            problem = "Passwords must match."
+        self.message.setText(problem or "This password will not be saved.")
+        self.proceed.setEnabled(not problem)
+
+    @classmethod
+    def ask(cls, parent: QWidget, *, creating: bool) -> str | None:
+        dialog = cls(parent, creating)
+        try:
+            if dialog.exec() and dialog.proceed.isEnabled():
+                return dialog.password.text()
+            return None
+        finally:
+            dialog.password.clear()
+            if dialog.confirm is not None:
+                dialog.confirm.clear()
+            dialog.deleteLater()
+
+
+class ArchiveJob(QThread):
+    """Run an interruptible file operation with no access to live widgets."""
+
+    def __init__(self, operation: Callable[[Check], object], parent: QWidget) -> None:
         super().__init__(parent)
-        self.path = path
-        self.operation = operation
-        self.result: Result | None = None
+        self.operation: Callable[[Check], object] | None = operation
+        self.result: object = None
         self.problem = ""
-        self.undo = False
 
     def check(self) -> None:
         if self.isInterruptionRequested():
@@ -49,11 +114,28 @@ class BackupJob(QThread):
 
     def run(self) -> None:
         try:
-            with SavedPages(self.path) as store:
-                self.check()
-                self.result = self.operation(store, self.check)
+            self.check()
+            if self.operation:
+                self.result = self.operation(self.check)
         except (OSError, ValueError, sqlite3.Error, OverflowError) as exc:
             self.problem = str(exc) or "Could not complete the operation."
+        except MemoryError:
+            self.problem = "Not enough memory to complete this operation."
+        finally:
+            self.operation = None  # release any passphrase captured by the worker
+
+
+class BackupJob(ArchiveJob):
+    """Open Saved Pages on the worker thread, with its own SQLite connection."""
+
+    def __init__(self, path: str, operation: Operation, parent: QWidget) -> None:
+        def work(check: Check) -> Result:
+            with SavedPages(path) as store:
+                check()
+                return operation(store, check)
+
+        super().__init__(work, parent)
+        self.undo = False
 
 
 class BackupDialog(ToolDialog):
@@ -76,15 +158,20 @@ class BackupDialog(ToolDialog):
         header.addWidget(self.save)
         header.addWidget(self.choose)
         layout.addLayout(header)
-        explanation = label(
-            "These files are unencrypted. Saved addresses and text may contain sensitive information. "
-            "Notes, settings, passwords and browsing history stay out."
-        )
-        explanation.setWordWrap(True)
-        layout.addWidget(explanation)
+        options = QHBoxLayout()
+        self.protect = QCheckBox("Protect with a password")
+        self.protect.setToolTip("Applies to new backups only. Protected files require OctoBrowse 4.0 or later.")
+        options.addWidget(self.protect)
+        self.format_hint = label("")
+        self.format_hint.setWordWrap(True)
+        options.addWidget(self.format_hint, 1)
+        layout.addLayout(options)
+        self.protect.toggled.connect(self._format)
+        self._format()
         self.stack = QStackedWidget()
         self.start = label(
-            "Create a backup or open one to review it.\n\n"
+            "Create a backup or open one to review it.\n"
+            "Notes, settings, passwords and browsing history stay out.\n\n"
             "Choose which sources to add. Copies already here will be skipped.\n"
             "No page will be visited, replaced or deleted when restoring.",
             "EmptyState",
@@ -101,7 +188,7 @@ class BackupDialog(ToolDialog):
         self.progress.setMaximumHeight(6)
         self.progress.hide()
         layout.addWidget(self.progress)
-        self.status = label("Use backups from a trusted source. The checksum only detects file changes.")
+        self.status = label("Only open backups you trust. Local copies remain unencrypted.")
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
         bottom = QHBoxLayout()
@@ -122,6 +209,13 @@ class BackupDialog(ToolDialog):
         shortcut(self, "Ctrl+F", self.search.setFocus)
         self.save.setToolTip("Write all saved versions to a verified file (Ctrl+S)")
         self.choose.setToolTip("Preview a backup before restoring (Ctrl+O)")
+
+    def _format(self) -> None:
+        self.format_hint.setText(
+            "New backups use .octopagesx (4.0+). Only the exported file is encrypted."
+            if self.protect.isChecked() else
+            "New backups use .octopages (3.9+). Addresses and page text are unencrypted."
+        )
 
     def _build_preview(self) -> None:
         layout = QVBoxLayout(self.preview)
@@ -197,7 +291,7 @@ class BackupDialog(ToolDialog):
         self.status.setText(description)
         self.job = job = BackupJob(self.browser.saved_pages.path, operation, self)
         job.undo = undo
-        for control in (self.stack, self.undo, self.restore, self.save, self.choose):
+        for control in (self.stack, self.undo, self.restore, self.save, self.choose, self.protect):
             control.setEnabled(False)
         self.close_button.setText("Cancel" if cancellable else "Close")
         self.close_button.setEnabled(cancellable)
@@ -222,7 +316,7 @@ class BackupDialog(ToolDialog):
         job.deleteLater()
         self.progress.hide()
         self.close_button.setText("Close")
-        for control in (self.stack, self.undo, self.close_button, self.save, self.choose):
+        for control in (self.stack, self.undo, self.close_button, self.save, self.choose, self.protect):
             control.setEnabled(True)
         self._totals()
         if job.problem:
@@ -246,7 +340,8 @@ class BackupDialog(ToolDialog):
             self.start.setText(f"Restore undone. Removed only the {_copies(result)} added by that restore.")
             self.status.setText("Your previous versions are unchanged.")
         else:
-            self.status.setText(f"Backed up and verified {_copies(result)}. Keep the file private.")
+            detail = "Password-protected." if self.protect.isChecked() else "Unencrypted. Keep the file private."
+            self.status.setText(f"Backed up and verified {_copies(result)}. {detail}")
 
     def _reset_preview(self) -> None:
         self.plan = None
@@ -259,21 +354,32 @@ class BackupDialog(ToolDialog):
         self.restore.hide()
 
     def export(self) -> None:
-        name = f"OctoBrowse-{date.today().isoformat()}{SUFFIX}"
-        path, _ = QFileDialog.getSaveFileName(self, "Create Saved Pages backup", name, _FILTER)
+        protected = self.protect.isChecked()
+        suffix = protected_backup.SUFFIX if protected else SUFFIX
+        name = f"OctoBrowse-{date.today().isoformat()}{suffix}"
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Create Saved Pages backup", name, _PROTECTED if protected else _FILTER
+        )
         if path:
+            password = BackupPasswordDialog.ask(self, creating=True) if protected else None
+            if protected and password is None:
+                return
             self._run(
                 "Writing and verifying all saved versions…",
-                lambda store, check: write_backup(store, Path(path), check=check), cancellable=True,
+                lambda store, check: write_backup(store, Path(path), password=password, check=check), cancellable=True,
             )
 
     def choose_file(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "Open Saved Pages backup", "", _FILTER)
+        path, _ = QFileDialog.getOpenFileName(self, "Open Saved Pages backup", "", _BOTH)
         if not path:
+            return
+        protected = Path(path).suffix.lower() == protected_backup.SUFFIX
+        password = BackupPasswordDialog.ask(self, creating=False) if protected else None
+        if protected and password is None:
             return
 
         def preview(store: SavedPages, check: Check) -> RestorePlan:
-            incoming = read_backup(Path(path), check=check)
+            incoming = read_backup(Path(path), password=password, check=check)
             check()
             return plan_restore(store.snapshot(), incoming)
 
