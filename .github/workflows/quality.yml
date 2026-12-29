@@ -57,7 +57,7 @@ jobs:
           # Python 3.10 has no built-in tomllib for the pyproject.toml settings.
           python -m pip install "coverage[toml]>=7.6"
       - name: Compile sources
-        run: python -m compileall -q main.py alpha.py octobrowse octobrowse_ui examples tests packaging
+        run: python -m compileall -q main.py alpha.py octobrowse octobrowse_ui examples tests packaging research native
       - name: Run regression tests with coverage
         env:
           QT_QPA_PLATFORM: offscreen
@@ -71,6 +71,26 @@ jobs:
         run: coverage report --include="octobrowse/*" --fail-under=90
       - name: Coverage floor for octobrowse_ui/
         run: coverage report --include="octobrowse_ui/*" --fail-under=80
+      - name: Verify frozen research inputs, receipts and the standard-library lesson
+        run: |
+          python -m research.cortex.reproduce
+          python -S -B -m research.cortex.check_payload
+          python -S -B -m research.cortex.serving --check
+          python -S -B -m research.cortex.serving_checks --full
+          python -S -B -m research.cortex.check_reprints
+          python -S -B -m research.cortex.reprints --verify docs/cortex/validation
+          python -S -B -m research.cortex.check_two
+          python -S -B -m research.cortex.two_questions --verify docs/cortex/validation
+          python -S -B -m research.cortex.review_checks --output "$RUNNER_TEMP/review.json"
+          python -S -B - "$RUNNER_TEMP/review.json" <<'PY'
+          import json, pathlib, sys
+          replay = json.loads(pathlib.Path(sys.argv[1]).read_bytes())
+          prior = json.loads(pathlib.Path("docs/cortex/validation/review-fallback.json").read_bytes())
+          if replay != {key: value for key, value in prior.items() if key != "public"}:
+              raise SystemExit("Synthetic comparison changed without the native adapter.")
+          PY
+          python -m research.cortex.report --check
+          python -I -S -B examples/cortex_lab.py --check
 
   windows:
     name: Windows smoke
@@ -142,6 +162,26 @@ jobs:
           python main.py --demo-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python examples/research_boards.py --check
+      - name: Local Cortex with the optional adapter absent
+        timeout-minutes: 6
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python -I -B packaging/verify_frozen.py --cortex-inputs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python main.py --cortex-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_cortex_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_cortex_lesson.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_cortex_bridge.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_cortex_lifecycle.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/cortex_privacy_smoke.py
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

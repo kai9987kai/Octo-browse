@@ -1,0 +1,22 @@
+{
+  "research_lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "native": true,
+  "weights": "afbc0d47956a1b38c3e916c7aa7bc3554ee797b49ed643bb5779f0eef653136d",
+  "scope": "Exploratory UI parity and abstention, no new efficacy claim.",
+  "test": {
+    "queries": 192,
+    "decisions": 768,
+    "eligible_inspections": 768,
+    "coverage_fallbacks": 178,
+    "action_digest": "7fc20183685d71abf25b06fea08ced699b7ada2548671503e286fa4ff4346a62",
+    "mismatches": 0
+  },
+  "confirmation": {
+    "queries": 192,
+    "decisions": 768,
+    "eligible_inspections": 512,
+    "abstained_queries": 64,
+    "action_digest": "b9ccc85a0de20a4d188c510fdf04119309c36a82a67d2998beb34596d252eb3a",
+    "mismatches": 0
+  }
+}

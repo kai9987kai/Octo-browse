@@ -1,0 +1,375 @@
+{
+  "python": "3.12.10",
+  "platform": "win-amd64",
+  "qt": "6.12.1",
+  "pyqt": "6.12.2",
+  "webengine": "6.140.1",
+  "chromium": "140.0.7339.264",
+  "native_adapter_required": false,
+  "platform_settings": {
+    "offscreen": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QT_QUICK_BACKEND": "software",
+      "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+    },
+    "windows": {
+      "QT_QPA_PLATFORM": "windows",
+      "QT_SCALE_FACTOR": "0.666667"
+    }
+  },
+  "cases": [
+    {
+      "name": "stdlib",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.284,
+      "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+    },
+    {
+      "name": "receipts",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.271,
+      "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+    },
+    {
+      "name": "tables",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.335,
+      "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+    },
+    {
+      "name": "assets",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.33,
+      "log_sha256": "b72a34ead8271c7bf42187942f68f5042a730110792dba142a9aee25f9320b64"
+    },
+    {
+      "name": "signatures",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 4.711,
+      "log_sha256": "6eeff616a9393bac467381ae1fe736b3860bf2cf13bacb3ca37390b3c48951dc"
+    },
+    {
+      "name": "migration",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 37.751,
+      "log_sha256": "b5c33817213ed7720c849ff56e86e7f1057f2cd891425ed6ae8ae77d7e43c5e0"
+    },
+    {
+      "name": "probe",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 3.526,
+      "log_sha256": "a3248dfc07393986b15478c40fc6d42288c58e3476694502e28b550e28262803"
+    },
+    {
+      "name": "sources",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 9.878,
+      "log_sha256": "dbe7fb54ddcbff6e7d96abb1d3d5b8a8c8613200e1eb84beee41d280aa76f217"
+    },
+    {
+      "name": "lesson",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 8.495,
+      "log_sha256": "05439069333af95740e30c37c0223cbd4cf924cf6548c9af40a589e27c06948f"
+    },
+    {
+      "name": "boards-bridge",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 7.94,
+      "log_sha256": "2b8ad31030e2306d8452d8605bd4cd8c4157b42c46c68954d3fb44bfecb5c209"
+    },
+    {
+      "name": "lifecycle",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 6.891,
+      "log_sha256": "dd8bbcc4867b3d6060a2bb0f21d9b36458c12e407647ec6363bcdd9192902083"
+    },
+    {
+      "name": "privacy",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 8.403,
+      "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+    },
+    {
+      "name": "probe",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.803,
+      "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+    },
+    {
+      "name": "sources",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 12.755,
+      "log_sha256": "6549d6dedaf4e63b68da8bad0ca98713d33f0f2ef327e6cfffc6912596d5facf"
+    },
+    {
+      "name": "lesson",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 10.839,
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136"
+    },
+    {
+      "name": "boards-bridge",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 8.72,
+      "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+    },
+    {
+      "name": "lifecycle",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 9.912,
+      "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+    },
+    {
+      "name": "privacy",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 10.734,
+      "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+    },
+    {
+      "name": "dependencies",
+      "suite": "legacy",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 2.547,
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    {
+      "name": "upgrade-37",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 1.633,
+      "log_sha256": "ef53666ad2a96b6343f2fbabc236ba570eb1c785d72b3ffed2249702b2d93f3a"
+    },
+    {
+      "name": "upgrade-38",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 1.666,
+      "log_sha256": "2591cae90b8a5e69bade69562d07ee467aba357a4f08c3676bf74fb8c4f84817"
+    },
+    {
+      "name": "upgrade-39",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 1.659,
+      "log_sha256": "9a42b813538f68d0a118b04fc291fedd2f60b78bcefcc42b5574df03b00bf6fb"
+    },
+    {
+      "name": "ui",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 9.32,
+      "log_sha256": "b5b3bd3b14394b1ea85a028919c4a183b1ac0542c0827604ca6bc8e7c180e580"
+    },
+    {
+      "name": "workflows",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 11.869,
+      "log_sha256": "763ea5cf68d15b519741a40de7e882bd99a4236bd3024dbb092e6d15330de417"
+    },
+    {
+      "name": "split",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 13.419,
+      "log_sha256": "00c851688ff0c2e62d261b9f71807ace8c4d681b2c7fb78451fb8056928a9dde"
+    },
+    {
+      "name": "tour",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 2.954,
+      "log_sha256": "ba479f7ea2c6c51579a4c1b76d9eef6538b13debac5c1d3e19af9bc9b7b22095"
+    },
+    {
+      "name": "boards",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 17.95,
+      "log_sha256": "d29a3d14cf7c4d71a25acbb6d2cf770ca94eda93852145cb0844443448ad33ce"
+    },
+    {
+      "name": "reader",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 9.33,
+      "log_sha256": "58b5bb511274194d9a7fe48ad5253268187fe8a159a590e56b537b69c4887eec"
+    },
+    {
+      "name": "demo",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 3.227,
+      "log_sha256": "f14141d30c2de023c884348486899e2d2b0f788726a1dee28561dd7d0d67af5c"
+    },
+    {
+      "name": "board-probe",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 2.826,
+      "log_sha256": "70d95c328185e7727c16e2d19a601b2572e0b4cd2ea4512695ec992484fd0299"
+    },
+    {
+      "name": "flow-probe",
+      "suite": "legacy",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 8.324,
+      "log_sha256": "53425e3a5127c26234b9c92b107710b5173a98112934ecb9a55dd4a14ae9bb04"
+    },
+    {
+      "name": "ui",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 9.38,
+      "log_sha256": "ff63a180e541e2309d92b5a8e0a03f83fa4fc4e8839ebd4973eae1906ab27997"
+    },
+    {
+      "name": "workflows",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 14.633,
+      "log_sha256": "5efda66b82b5da4850238a91c727d48daef4e0a996413382f87e6639bbc0e44d"
+    },
+    {
+      "name": "split",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 15.138,
+      "log_sha256": "6aff986ba52ae10523cd86115f3466d3c2cc1e1f74370fbbbc3d9c8139dd7aff"
+    },
+    {
+      "name": "tour",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.22,
+      "log_sha256": "76bca115e0aee74ce3e08abc2e9ef25b1be62aa7abac134f93beb985084c7381"
+    },
+    {
+      "name": "boards",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 21.101,
+      "log_sha256": "64e9191fe03c614aac5eb499168d5afdccdf53d50f63ead2db298e8dac95ede2"
+    },
+    {
+      "name": "reader",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 11.001,
+      "log_sha256": "4ef3eb1fa9b7bb6a3a443096a0a4cdb90794037e3f1519d91dc1727c43d20485"
+    },
+    {
+      "name": "demo",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.889,
+      "log_sha256": "656f522a54dd12ff1ca5d76308383d775c5fc210246c87ccebd0ce83e2d2900a"
+    },
+    {
+      "name": "board-probe",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 3.959,
+      "log_sha256": "8c38b4c60a0c2ffe90f1a852f5e1685383ad8526769adc78aab87e56d2d25866"
+    },
+    {
+      "name": "flow-probe",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 11.96,
+      "log_sha256": "454d891e03f5d76294bdf1930e8a75cfae27ec58794b7e623cf86020a1ea0cef"
+    },
+    {
+      "name": "alpha",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.825,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.773,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "recovery",
+      "suite": "legacy",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 14.79,
+      "log_sha256": "e9e9620dce376ed08a25cad6851c391e51985ea6d6979bd4d5deb8c09c2cb2c4"
+    }
+  ],
+  "archive_stage": "First full source candidate without later validation-only records",
+  "tested_sha256": "62a3035dba5f72a7a4c456fa478ff41811ec948233014f154eae1f1d3ca1f970",
+  "units": {
+    "count": 706,
+    "passed": 706,
+    "seconds": 30.09,
+    "log_sha256": "d032905afc806a2f6f13af36114295476d7da9e0630b42ce3a3012e04fc0c91b"
+  },
+  "source_files": 466
+}

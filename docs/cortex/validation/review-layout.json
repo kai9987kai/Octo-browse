@@ -1,0 +1,300 @@
+{
+  "scope": "Additional keyboard and geometry checks of the temporary lesson. The compact capture is a 980 x 700 Qt window. Controls also checked at a narrower width. No pixel baseline or universal accessibility claim.",
+  "lesson_lf_sha256": "a43e99886804684e58cfab6531b0f1c74bb5aa472cb7dd8484ef220a5e8a55fe",
+  "fonts": [
+    {
+      "qt": "6.12.1",
+      "platform": "windows",
+      "font_family": "Segoe UI",
+      "families": 339
+    },
+    {
+      "qt": "6.12.1",
+      "platform": "offscreen",
+      "font_family": "",
+      "families": 0
+    },
+    {
+      "qt": "6.8.2",
+      "platform": "windows",
+      "font_family": "Segoe UI",
+      "families": 226
+    },
+    {
+      "qt": "6.8.2",
+      "platform": "offscreen",
+      "font_family": "",
+      "families": 0
+    }
+  ],
+  "limitation": "Offscreen runs with an empty catalog rendered missing glyph boxes. All four were repeated after loading the existing local Windows Segoe UI font into the offscreen test process. Windows desktop runs use the system catalog. No fonts distributed or installed.",
+  "method": "Each capture digest hashes a compact sorted JSON map from PNG name to SHA-256. Images and logs stay in the private build directory. The Windows scale multipliers were 5/6, system default, and 4/3 on a 150% display. Offscreen 1.25 and 2.0. All 14 logs report all four success lines and no assertion failure.",
+  "checks": [
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "empty catalog",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        720,
+        700
+      ],
+      "log_sha256": "dfb3bbd1c4d60ffe203d50ebbe73e250aef73807196828a3b5a00aedda1aecdb",
+      "captures_sha256": "553fec9c65335b9c851140c9ad7c79964f4194a42c43ee485e53a66d52581e24"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "percent": 150,
+      "native_pico_required": true,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1470,
+        1050
+      ],
+      "dialog_px": [
+        1388,
+        1005
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "c29fcc2de80dc0e7765a63fc3ccfe23e57844fbb97eebb52d97e7d95bdf25244"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "empty catalog",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        960,
+        800
+      ],
+      "log_sha256": "d44a6f7277d82bfa4b1a311f7a603f6cbf801d104b1e32f7e60375c14b7db833",
+      "captures_sha256": "f728f2d339aa2cfd870fc1a8e8a655eeb43a75ecca1ce3394e1a5f436dee0026"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        1156,
+        838
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "87d869529aab8a2fc86e041d2414b912ad0f231972be938e132499bfe5d8a9b5"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        1850,
+        1232
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "abe9af7fbb05b565cb48161c3854bc0e478580dc2bab78d596be74ae28e8a4f0"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "process-only Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        720,
+        700
+      ],
+      "log_sha256": "2cd4a81bc1c55df20ea8466ec26b4f3e530a6fc92919787f4e5b0bd3bd50d68d",
+      "captures_sha256": "1a75dbebbd92dc66614773830c74b1cc7170dd888623645c50e50adaa45df740"
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "process-only Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        960,
+        800
+      ],
+      "log_sha256": "cfa48b843938d22d8aa20a52b67c04415a4e3ae245161eab2a0ad1a08a0903f3",
+      "captures_sha256": "41db745c08fa34ce52f859e3c0441b6ec3a97f31fad6c2ada563b0b7b3fd3642"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "empty catalog",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        720,
+        700
+      ],
+      "log_sha256": "0b53c95fc7281d1847c694c877ca07d79b43bcecbe2554d8eedab0a50d45850c",
+      "captures_sha256": "2a5887e0417ac7f4539e7ad928a3e64567e8400691ef3f721f8e8317093b401b"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "windows",
+      "percent": 150,
+      "native_pico_required": true,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1470,
+        1050
+      ],
+      "dialog_px": [
+        1388,
+        1005
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "d4d284e2700789ee881c92184c93161d0455235c7e382228b9585fc7fd982fb2"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "empty catalog",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        960,
+        800
+      ],
+      "log_sha256": "052abac889042a9993f1236759a96544e28065c68085cf2f1efefc82b453ff40",
+      "captures_sha256": "1e786b2c8db76bd8911dc57007f7ebcef9090c9b14614400452466eaf7141bba"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "windows",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        1156,
+        838
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "b92d3cab487efbc1acea7c1862c6d572dfced169b522a3e5fb5aca7f6dcd5483"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "windows",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        1850,
+        1232
+      ],
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "captures_sha256": "48e506bcc8d15bd957d1ed13888d3aeb58d519ba3e0968d764df7d246f2ef460"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "percent": 125,
+      "native_pico_required": false,
+      "font": "process-only Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1225,
+        875
+      ],
+      "dialog_px": [
+        720,
+        700
+      ],
+      "log_sha256": "584139d4d13075629a3a105499826deecb20f4a686cbefdcf0be52e9faa2141b",
+      "captures_sha256": "fa09c20e99d75f8c3c3e76ef8834365450621391f7cd72055fcc01971f663e95"
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "percent": 200,
+      "native_pico_required": false,
+      "font": "process-only Segoe UI",
+      "captures": 16,
+      "compact_px": [
+        1960,
+        1400
+      ],
+      "dialog_px": [
+        960,
+        800
+      ],
+      "log_sha256": "092f8444a7b4db698312acb649c2abf1001d72932ece4af1284b50f16ce40a11",
+      "captures_sha256": "4c9c9360fd5624f1326ae0b733f1ddc8f21190edf939cb15bc482865e5c43ed3"
+    }
+  ]
+}

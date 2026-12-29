@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor watch · Offline lesson</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f4;color:#173044;font:16px/1.55 "Segoe UI",sans-serif}
+header{position:relative;isolation:isolate;background:#0b2840;color:#f7faf5;overflow:hidden}
+.cover{max-width:1360px;margin:auto;display:grid;grid-template-columns:55% 45%;align-items:center}
+.intro{padding:clamp(16px,3.2vh,42px) 0 clamp(16px,3.2vh,42px) 5.5%;z-index:1}
+.kicker,small{font:700 11px/1.5 "Segoe UI",sans-serif;letter-spacing:.16em}
+.kicker{display:flex;align-items:center;gap:12px;color:#97ddda;text-transform:uppercase}
+.kicker b{font:inherit;color:#ffcb80}.kicker span{width:30px;border-top:1px solid #7698ad}
+h1,h2{font-family:Georgia,serif;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(30px,3.55vw,55px);letter-spacing:-.035em;line-height:1.09;margin:10px 0}
+h1 em{color:#ffd38d;font-style:normal}
+.intro p{max-width:61ch;font-size:clamp(14px,1.35vw,18px);margin:0;color:#d3e5f0;text-wrap:pretty}
+strong{font-weight:600;color:#fff}
+.chart{display:block;height:100%;width:100%;min-height:164px;max-height:315px}
+.chart text{font:bold 11px "Segoe UI",sans-serif;letter-spacing:1.5px}
+.chart .number{font:32px Georgia,serif;letter-spacing:0}
+.strip{border-bottom:1px solid #d6dcd9;background:#e1f0ec;color:#123d43}
+.strip p{max-width:1360px;margin:auto;padding:10px 3%;font-size:14px}
+.strip b{font-weight:650}
+main{margin:auto;max-width:1080px;padding:32px 4%}
+main>small{color:#336b6b}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:16px 0}
+article{border-top:2px solid #306574;padding:16px 0}
+h2{font-size:clamp(24px,2.25vw,34px);margin:7px 0;line-height:1.12}
+article p{white-space:pre-wrap;font-family:Georgia,serif;line-height:1.7}
+article small{color:#426568}
+footer{border-top:1px solid #becac7;padding:16px 0;font-size:14px;color:#405967}
+@media(max-height:235px) and (min-width:720px){
+.intro{padding-block:12px}.chart{max-height:177px;min-height:138px}
+h1{font-size:clamp(26px,3.3vw,38px);margin:5px 0}.intro p,.strip p{font-size:14px}
+}
+@media(max-width:719px){
+.cover,.sources{display:block}.intro{padding:21px}
+.chart{height:185px}.strip p{padding-inline:21px}
+}
+@media(forced-colors:active){.chart{display:none}.cover{display:block}.intro{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="cover">
+<div class="intro">
+<div class="kicker"><b>Harbor watch</b><span></span>Offline lesson &nbsp; / &nbsp; May 2026</div>
+<h1>Did they count <em>37 or 42?</em></h1>
+<p>Two reports describe the same survey. Open <strong>Compare</strong> below to check where each count stops. Which report did the bulletin repeat?</p>
+</div>
+<svg class="chart" viewBox="0 0 510 218" role="img" aria-labelledby="map-label" xmlns="http://www.w3.org/2000/svg">
+<title id="map-label">A schematic harbor map. The newsletter reports 37 nests on the jetty. The register reports 42 including the outer rocks.</title>
+<defs>
+<pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse">
+<path d="M0 45V0H45" fill="none" stroke="#6c9db9" stroke-width=".65" opacity=".35"/>
+</pattern>
+<linearGradient id="sea"><stop stop-color="#0b2840"/><stop offset=".36" stop-color="#0f354e"/><stop offset=".9" stop-color="#0a2c45"/><stop offset="1" stop-color="#0b2840"/></linearGradient>
+<path id="coast" d="M530 6 Q464 21 450 12 T383 16 Q329 24 313 43 L295 73 263 84 257 73 197 98 200 112 175 127 169 122 139 134 146 154 202 128 223 133 297 104 Q350 107 366 136 T426 168 Q478 179 504 218 L530 232Z"/>
+</defs>
+<path fill="url(#sea)" d="M0 0H510V218H0z"/>
+<path fill="url(#grid)" d="M38 0H509V218H38z"/>
+<g fill="none" stroke="#427993" stroke-width="1">
+<path d="M330 -12Q301 -4 280 29T224 61L137 99Q92 117 115 162T169 181L236 155Q294 123 334 176T414 200Q440 200 459 229"/>
+<path d="M315 -17Q284 0 268 22T216 50L124 89Q83 111 96 159T167 198L229 171Q291 143 316 181T372 226"/>
+<path d="M287 -15Q265 24 211 37L107 83Q70 99 80 142L80 160Q85 207 138 219"/>
+<path d="M207 211Q266 162 300 213M490 -8Q470 -4 447 -12"/>
+<path d="M-9 81Q36 65 59 96T47 163Q37 161 -12 186M-4 94Q28 82 44 103T39 151L-5 172"/>
+<path d="M300 40Q275 73 242 72L135 120Q113 132 133 164T197 151L249 132Q327 109 348 148T414 179Q472 188 491 226"/>
+</g>
+<use href="#coast" fill="#195056" stroke="#7bc0bc" stroke-width="1.5"/>
+<path d="M510 17Q464 37 448 27T371 34Q334 44 329 70L309 92Q360 90 380 126T418 141Q472 152 510 196" stroke="#327774" fill="none"/>
+<path d="M504 35Q453 47 425 42T368 53Q331 64 374 88T414 119Q460 128 493 149" stroke="#327774" fill="none"/>
+<path d="M10 120L21 108 32 109 31 122 17 128ZM49 136L54 128 62 128 63 136 55 142ZM5 145L16 138 26 142 18 150Z" fill="#628789" stroke="#9acac1"/>
+<path d="M69 119Q95 70 164 120" fill="none" stroke="#f8c579" stroke-width="2" stroke-dasharray="4 5"/>
+<g stroke="#ffe1aa" fill="#09243b"><circle cx="43" cy="119" r="23" fill-opacity=".35" stroke-dasharray="3 3"/><circle cx="165" cy="136" r="24" fill-opacity=".35" stroke-dasharray="3 3"/></g>
+<g fill="#ffcb80"><circle cx="43" cy="119" r="5"/><circle cx="165" cy="136" r="5"/></g>
+<g fill="none" stroke="#ffcb80"><path d="M43 110V57H62"/><path d="M165 145V187H206"/></g>
+<g fill="#fff8e8"><text class="number" x="69" y="64">42</text><text x="113" y="60">WITH OUTER ROCKS</text>
+<text class="number" x="212" y="196">37</text><text x="256" y="191">JETTY ONLY</text></g>
+<g transform="translate(455 90)" fill="none" stroke="#a0d6c9"><circle r="20"/><path d="M-25 0H25M0 -24V24"/><path fill="#f9db9d" d="M0 -16L5 7 0 3 -5 7Z"/></g>
+<text x="451" y="59" fill="#c0eae0">N</text>
+</svg>
+</div>
+</header>
+<div class="strip"><p><b>Try Next evidence</b> &nbsp; Inspect two passages. Then open <b>Visual preview</b> to change the reading layout and undo it.</p></div>
+<main>
+<small>ORIGINAL FICTION &nbsp; / &nbsp; TWO REPORTS AND A REPRINT</small>
+<div class="sources">
+<article><small>01 &nbsp; / &nbsp; FIELD NOTES</small><h2>Harbor field register</h2><p>{{REPORT_A}}</p></article>
+<article><small>02 &nbsp; / &nbsp; LOCAL PRESS</small><h2>The jetty newsletter</h2><p>{{REPORT_B}}</p></article>
+</div>
+<footer>The regional bulletin reproduces the newsletter word for word. Both totals could be correct if the observers used different boundaries. Check the original field sheets before combining them. The map is illustrative. All articles and the question are built in. Close this window to discard its temporary profile.</footer>
+</main>
+</body></html>

@@ -1,0 +1,84 @@
+{
+  "source": "Protected 4.0 folder digest inventory vs staged 4.1 folder. File records are bytes and SHA-256. ZIP entries compared by name and uncompressed contents.",
+  "before": {
+    "files": 2654,
+    "bytes": 491143704,
+    "sorted_utf8_path_nul_binary_sha256_digest": "5b5740c8a7eb4c0f66d18d8d31005991343c660965924fe80fb86ba0aa995631"
+  },
+  "after": {
+    "files": 2660,
+    "bytes": 491524080,
+    "sorted_utf8_path_nul_binary_sha256_digest": "f1914961e584bed65c8d05f3579621811e6562360b46faac86af95dbdcac640b"
+  },
+  "removed": [],
+  "unchanged_raw_files": 2652,
+  "changed": {
+    "OctoBrowse.exe": {
+      "before": [
+        11513054,
+        "92f8f1babf8ba67f8f6bd316ff8f22112dfffd98712f25c66f4246eb863103b5"
+      ],
+      "after": [
+        11760071,
+        "76183925c4aeb91e3ac2e68170bfd9becc0b183c47481614d3ced59c50492922"
+      ]
+    },
+    "_internal/base_library.zip": {
+      "before": [
+        1333717,
+        "f6438370a597bac3bf16da4161cee07adc904b44941f4f5def7a188824d7f49d"
+      ],
+      "after": [
+        1333717,
+        "7168f07512b1cafbd3497f01381a881ef789f7eb4938371d4e6f08888ca0125d"
+      ]
+    }
+  },
+  "added": {
+    "_internal/cortex_native/octo_pico.dll": [
+      107520,
+      "81bb539f27f53a4481e8bda3c63f44ec50df4d2a55c5863a1cb236316118846c"
+    ],
+    "_internal/examples/harbor.html": [
+      6685,
+      "49dde05245202ac1bde9d985b8c18f11aa43000f5eb295900221c6e7edc9bde5"
+    ],
+    "_internal/native/cortex/upstream/LICENSE": [
+      1325,
+      "6ee2ac0e4064be3965da8485edace91a34d2165951c1c859cb49e35a53933ec1"
+    ],
+    "_internal/octobrowse/cortex/data/browser.pico": [
+      3756,
+      "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46"
+    ],
+    "_internal/octobrowse/cortex/data/golden.json": [
+      12722,
+      "84169e5d77d2adc7fb883743fb5f1d6859bf4cd27522af713915c403ce05fbb0"
+    ],
+    "_internal/research/cortex/weights/selector.json": [
+      1351,
+      "afbc0d47956a1b38c3e916c7aa7bc3554ee797b49ed643bb5779f0eef653136d"
+    ]
+  },
+  "base_library_identical_entries": 155,
+  "portable": {
+    "before": [
+      202578317,
+      "253c3a0754f08441ec557039bf72eefcf9c4af2d09e57375080aa3a1fed0e9a8"
+    ],
+    "after": [
+      202887170,
+      "8000e23b4924d182262334fe3678bd65c5939ca23b93e96c2d778d353432983e"
+    ]
+  },
+  "installer": {
+    "before": [
+      145674437,
+      "19669b8b9787736d45c8a50c95bb85ef8e6b3dc964c567b27842cb1431557878"
+    ],
+    "after": [
+      145948029,
+      "fe1faeb3af7c6f6b00274cb0e4c7c202b776f74d5ee518c5e7c9a1ae3239f364"
+    ]
+  }
+}

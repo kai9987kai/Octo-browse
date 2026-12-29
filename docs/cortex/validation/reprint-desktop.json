@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "trace_sha256": "36c49f06afbda3e2ad084407569e893fb56d707c243377ae4f91bdf23b2c3bb9",
+  "implementation_lf": {
+    "octobrowse/cortex_distinct.py": "c6c6a9590db96c8c264954f608b53d612dc0675b9cfa80a320778793f184af35",
+    "research/cortex/reprint_desktop.py": "fb41642028ce8d05b347514b985764feafc667cbf0ffb0f29fcefe402bda2469"
+  },
+  "deterministic": {
+    "citations": 36288,
+    "states": 2096,
+    "grouped_pairs": 1672,
+    "sequences": 756,
+    "steps": 1340,
+    "blocked": 6
+  },
+  "exploratory_native": {
+    "backend": "PICO v1 \u00b7 C99 ROM \u00b7 experimental",
+    "paths": {
+      "citations": 36288,
+      "states": 2096,
+      "grouped_pairs": 1672,
+      "sequences": 756,
+      "steps": 1340
+    },
+    "panels": {
+      "first": {
+        "cases": 192,
+        "once": {
+          "abstained": 106,
+          "scored": 80,
+          "both_rank": 56,
+          "selector_fallbacks": 25,
+          "both_distinct": 56,
+          "both_coverage": 62,
+          "both_selector": 43
+        },
+        "twice": {
+          "abstained": 106,
+          "scored": 80,
+          "both_rank": 25,
+          "selector_fallbacks": 104,
+          "both_distinct": 51,
+          "both_coverage": 55,
+          "both_selector": 44
+        }
+      },
+      "confirmation": {
+        "cases": 192,
+        "once": {
+          "abstained": 104,
+          "scored": 88,
+          "both_rank": 64,
+          "selector_fallbacks": 27,
+          "both_distinct": 64,
+          "both_coverage": 67,
+          "both_selector": 51
+        },
+        "twice": {
+          "abstained": 104,
+          "scored": 88,
+          "both_rank": 35,
+          "selector_fallbacks": 104,
+          "both_distinct": 60,
+          "both_coverage": 61,
+          "both_selector": 50
+        }
+      }
+    }
+  }
+}

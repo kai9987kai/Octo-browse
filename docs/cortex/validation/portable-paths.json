@@ -1,0 +1,144 @@
+{
+  "method": "Trusted x64 portable copies, Windows Qt, redirected environment and fresh temporary profiles per call. Time under unrelated work is descriptive only. Count of files in these folders immediately after each exit. Graphics is the D3DSCache directory. No installer or launch script executed.",
+  "probe_lf_sha256": "801b803f469619d18cc2c3d8fef83c7bfdf46fcc183aa1e4ac4fe510103e60bd",
+  "runs": {
+    "4.0": {
+      "version": "4.0",
+      "portable_sha256": "253c3a0754f08441ec557039bf72eefcf9c4af2d09e57375080aa3a1fed0e9a8",
+      "folder": "Portable (Été 42) • 港 Δ",
+      "required_native": false,
+      "scale": "0.666667",
+      "checks": [
+        {
+          "arguments": [
+            "--smoke-test"
+          ],
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 22.25,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        },
+        {
+          "arguments": [
+            "--workflow-smoke"
+          ],
+          "exit_code": 0,
+          "log_sha256": "454d891e03f5d76294bdf1930e8a75cfae27ec58794b7e623cf86020a1ea0cef",
+          "seconds": 24.343,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        },
+        {
+          "arguments": [
+            "--research-demo",
+            "--demo-smoke"
+          ],
+          "exit_code": 0,
+          "log_sha256": "8c38b4c60a0c2ffe90f1a852f5e1685383ad8526769adc78aab87e56d2d25866",
+          "seconds": 18.593,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        }
+      ]
+    },
+    "4.1": {
+      "version": "4.1",
+      "portable_sha256": "8000e23b4924d182262334fe3678bd65c5939ca23b93e96c2d778d353432983e",
+      "folder": "Portable (Été 42) • 港 Δ",
+      "required_native": true,
+      "scale": "0.666667",
+      "checks": [
+        {
+          "arguments": [
+            "--smoke-test"
+          ],
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 15.906,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        },
+        {
+          "arguments": [
+            "--workflow-smoke"
+          ],
+          "exit_code": 0,
+          "log_sha256": "454d891e03f5d76294bdf1930e8a75cfae27ec58794b7e623cf86020a1ea0cef",
+          "seconds": 24.391,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        },
+        {
+          "arguments": [
+            "--research-demo",
+            "--demo-smoke"
+          ],
+          "exit_code": 0,
+          "log_sha256": "8c38b4c60a0c2ffe90f1a852f5e1685383ad8526769adc78aab87e56d2d25866",
+          "seconds": 13.375,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        },
+        {
+          "arguments": [
+            "--cortex-demo",
+            "--cortex-smoke"
+          ],
+          "exit_code": 0,
+          "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+          "seconds": 14.469,
+          "files_after_exit": {
+            "temp": 0,
+            "graphics": 5,
+            "other": 0
+          },
+          "profile_or_preferences_left": false
+        }
+      ]
+    }
+  },
+  "same_legacy_logs": true,
+  "legacy_workflow_messages": 5,
+  "initial_pass": {
+    "note": "Preliminary test on 4.0 after reboot. Same exit status and all three logs match the repeatable probe. Excluded from totals.",
+    "sha256": "19e48f24deceb21c10bf9c15cfbba76467a3ba8f0eaf956e34109c7049578d44",
+    "tests": 3
+  },
+  "interruption": {
+    "cause": "Host reboot. No archived executable or completed path trial from the interrupted attempt.",
+    "pack_log_sha256": "0d150001ca6f844376e9f10fdd04b4c72f847b7835d25dc00a8ead6294847a20",
+    "passed_before_interruption": 706,
+    "packaging_completed": false,
+    "baseline_probe_started": 2,
+    "baseline_probe_complete": false,
+    "counted_in_totals": false,
+    "after_reboot": "Verified M6AppProof and protected 4.0 files. Clean rebuild and fresh disposable folders.",
+    "source_tree_sha256": "e37c2413bfbd1b0a87a581c3013561d26bd68779838b29e27a0319bb336502e8",
+    "new_pack_log_sha256": "a8b524edc6ef2303522b082ba2cd3890c7793d8f83a74e42e40381e944c168a4"
+  }
+}

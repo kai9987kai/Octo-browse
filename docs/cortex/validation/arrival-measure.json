@@ -1,0 +1,894 @@
+{
+  "protocol_sha256": "6c59b829e8f3b3da2d5224296598e4dab19e723a4fb3d5b503a8bb096d646eb7",
+  "probe_sha256": "b81df250514d55ad30e8bf234b14af0bfa89efe6243cafee43eabf02fbbb3aae",
+  "scale": "0.666667",
+  "pairs": [
+    {
+      "order": [
+        "earlier",
+        "deferred"
+      ],
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 288092160,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 699.3917,
+            "activation_ms": 19.1909,
+            "lesson_ms": 60.6741,
+            "total_ms": 779.2567,
+            "welcome_bytes": 26759168,
+            "descendants": 824,
+            "closed_bytes": 35721216,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 170.4017,
+            "activation_ms": 0.0,
+            "lesson_ms": 63.2492,
+            "total_ms": 233.6509,
+            "welcome_bytes": 35946496,
+            "descendants": 822,
+            "closed_bytes": 36487168,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 180.4535,
+            "activation_ms": 19.1095,
+            "lesson_ms": 48.1311,
+            "total_ms": 247.6941,
+            "welcome_bytes": 37031936,
+            "descendants": 822,
+            "closed_bytes": 37076992,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      },
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 294473728,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 324.0257,
+            "activation_ms": 200.9175,
+            "lesson_ms": 71.1615,
+            "total_ms": 596.1047,
+            "welcome_bytes": 9609216,
+            "descendants": 141,
+            "closed_bytes": 24469504,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 5.8056,
+            "activation_ms": 0.0,
+            "lesson_ms": 48.8767,
+            "total_ms": 54.6823,
+            "welcome_bytes": 24481792,
+            "descendants": 822,
+            "closed_bytes": 24801280,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 10.2294,
+            "activation_ms": 13.8284,
+            "lesson_ms": 42.0225,
+            "total_ms": 66.0803,
+            "welcome_bytes": 24834048,
+            "descendants": 822,
+            "closed_bytes": 24834048,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      }
+    },
+    {
+      "order": [
+        "deferred",
+        "earlier"
+      ],
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 295346176,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 327.9774,
+            "activation_ms": 199.2785,
+            "lesson_ms": 60.3042,
+            "total_ms": 587.5601,
+            "welcome_bytes": 11091968,
+            "descendants": 141,
+            "closed_bytes": 23871488,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 6.0406,
+            "activation_ms": 0.0,
+            "lesson_ms": 57.285,
+            "total_ms": 63.3256,
+            "welcome_bytes": 23879680,
+            "descendants": 822,
+            "closed_bytes": 24170496,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 6.0098,
+            "activation_ms": 18.8983,
+            "lesson_ms": 42.8493,
+            "total_ms": 67.7574,
+            "welcome_bytes": 24170496,
+            "descendants": 822,
+            "closed_bytes": 24166400,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      },
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 295927808,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 689.8898,
+            "activation_ms": 17.1536,
+            "lesson_ms": 66.4482,
+            "total_ms": 773.4916,
+            "welcome_bytes": 21893120,
+            "descendants": 824,
+            "closed_bytes": 24662016,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 138.429,
+            "activation_ms": 0.0,
+            "lesson_ms": 58.7705,
+            "total_ms": 197.1995,
+            "welcome_bytes": 24924160,
+            "descendants": 822,
+            "closed_bytes": 25030656,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 133.4668,
+            "activation_ms": 18.3812,
+            "lesson_ms": 35.9103,
+            "total_ms": 187.7583,
+            "welcome_bytes": 25034752,
+            "descendants": 822,
+            "closed_bytes": 25104384,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      }
+    },
+    {
+      "order": [
+        "earlier",
+        "deferred"
+      ],
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 291364864,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 844.6769,
+            "activation_ms": 24.8664,
+            "lesson_ms": 84.5783,
+            "total_ms": 954.1216,
+            "welcome_bytes": 24743936,
+            "descendants": 824,
+            "closed_bytes": 27906048,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 181.0525,
+            "activation_ms": 0.0,
+            "lesson_ms": 68.2997,
+            "total_ms": 249.3522,
+            "welcome_bytes": 28471296,
+            "descendants": 822,
+            "closed_bytes": 28831744,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 143.2473,
+            "activation_ms": 16.9826,
+            "lesson_ms": 36.7802,
+            "total_ms": 197.0101,
+            "welcome_bytes": 28835840,
+            "descendants": 822,
+            "closed_bytes": 28950528,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      },
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 294891520,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 318.0026,
+            "activation_ms": 210.0747,
+            "lesson_ms": 77.4214,
+            "total_ms": 605.4987,
+            "welcome_bytes": 14872576,
+            "descendants": 141,
+            "closed_bytes": 24932352,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 7.5055,
+            "activation_ms": 0.0,
+            "lesson_ms": 67.0879,
+            "total_ms": 74.5934,
+            "welcome_bytes": 24936448,
+            "descendants": 822,
+            "closed_bytes": 25202688,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 6.4061,
+            "activation_ms": 17.6354,
+            "lesson_ms": 40.4822,
+            "total_ms": 64.5237,
+            "welcome_bytes": 25235456,
+            "descendants": 822,
+            "closed_bytes": 25251840,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      }
+    },
+    {
+      "order": [
+        "deferred",
+        "earlier"
+      ],
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 293101568,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 328.7376,
+            "activation_ms": 189.1001,
+            "lesson_ms": 78.1998,
+            "total_ms": 596.0375,
+            "welcome_bytes": 17125376,
+            "descendants": 141,
+            "closed_bytes": 26238976,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 14.3666,
+            "activation_ms": 0.0,
+            "lesson_ms": 46.2941,
+            "total_ms": 60.6607,
+            "welcome_bytes": 26275840,
+            "descendants": 822,
+            "closed_bytes": 26513408,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 6.5866,
+            "activation_ms": 15.5519,
+            "lesson_ms": 40.1587,
+            "total_ms": 62.2972,
+            "welcome_bytes": 26546176,
+            "descendants": 822,
+            "closed_bytes": 30138368,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      },
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 292876288,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 712.223,
+            "activation_ms": 16.8798,
+            "lesson_ms": 63.5776,
+            "total_ms": 792.6804,
+            "welcome_bytes": 22011904,
+            "descendants": 824,
+            "closed_bytes": 24846336,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 162.8226,
+            "activation_ms": 0.0,
+            "lesson_ms": 54.4105,
+            "total_ms": 217.2331,
+            "welcome_bytes": 25001984,
+            "descendants": 822,
+            "closed_bytes": 25186304,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 147.1473,
+            "activation_ms": 13.8118,
+            "lesson_ms": 44.3561,
+            "total_ms": 205.3152,
+            "welcome_bytes": 26796032,
+            "descendants": 822,
+            "closed_bytes": 27193344,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      }
+    },
+    {
+      "order": [
+        "earlier",
+        "deferred"
+      ],
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 296468480,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 693.9531,
+            "activation_ms": 15.9539,
+            "lesson_ms": 56.3616,
+            "total_ms": 766.2686,
+            "welcome_bytes": 21389312,
+            "descendants": 824,
+            "closed_bytes": 24141824,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 136.6152,
+            "activation_ms": 0.0,
+            "lesson_ms": 51.3092,
+            "total_ms": 187.9244,
+            "welcome_bytes": 24629248,
+            "descendants": 822,
+            "closed_bytes": 24719360,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 139.6828,
+            "activation_ms": 15.513,
+            "lesson_ms": 35.0711,
+            "total_ms": 190.2669,
+            "welcome_bytes": 24920064,
+            "descendants": 822,
+            "closed_bytes": 28717056,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      },
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 293756928,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 328.4894,
+            "activation_ms": 197.4352,
+            "lesson_ms": 58.3397,
+            "total_ms": 584.2643,
+            "welcome_bytes": 11857920,
+            "descendants": 141,
+            "closed_bytes": 23179264,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 6.215,
+            "activation_ms": 0.0,
+            "lesson_ms": 54.6698,
+            "total_ms": 60.8848,
+            "welcome_bytes": 23314432,
+            "descendants": 822,
+            "closed_bytes": 23646208,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 6.7856,
+            "activation_ms": 14.6767,
+            "lesson_ms": 44.9906,
+            "total_ms": 66.4529,
+            "welcome_bytes": 23646208,
+            "descendants": 822,
+            "closed_bytes": 23789568,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      }
+    },
+    {
+      "order": [
+        "deferred",
+        "earlier"
+      ],
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 293883904,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 316.4623,
+            "activation_ms": 193.2261,
+            "lesson_ms": 70.5984,
+            "total_ms": 580.2868,
+            "welcome_bytes": 10084352,
+            "descendants": 141,
+            "closed_bytes": 25198592,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 6.6505,
+            "activation_ms": 0.0,
+            "lesson_ms": 54.6005,
+            "total_ms": 61.251,
+            "welcome_bytes": 25337856,
+            "descendants": 822,
+            "closed_bytes": 25608192,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 7.1596,
+            "activation_ms": 20.1143,
+            "lesson_ms": 45.3487,
+            "total_ms": 72.6226,
+            "welcome_bytes": 25608192,
+            "descendants": 822,
+            "closed_bytes": 26120192,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      },
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 292569088,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 691.5156,
+            "activation_ms": 18.3743,
+            "lesson_ms": 73.8829,
+            "total_ms": 783.7728,
+            "welcome_bytes": 23085056,
+            "descendants": 824,
+            "closed_bytes": 25743360,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 137.1404,
+            "activation_ms": 0.0,
+            "lesson_ms": 49.1175,
+            "total_ms": 186.2579,
+            "welcome_bytes": 26374144,
+            "descendants": 822,
+            "closed_bytes": 26697728,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 135.3705,
+            "activation_ms": 15.3943,
+            "lesson_ms": 36.4908,
+            "total_ms": 187.2556,
+            "welcome_bytes": 26718208,
+            "descendants": 822,
+            "closed_bytes": 26968064,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      }
+    },
+    {
+      "order": [
+        "earlier",
+        "deferred"
+      ],
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 294211584,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 696.2257,
+            "activation_ms": 17.3516,
+            "lesson_ms": 64.0635,
+            "total_ms": 777.6408,
+            "welcome_bytes": 20398080,
+            "descendants": 824,
+            "closed_bytes": 24047616,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 128.5999,
+            "activation_ms": 0.0,
+            "lesson_ms": 57.4353,
+            "total_ms": 186.0352,
+            "welcome_bytes": 24211456,
+            "descendants": 822,
+            "closed_bytes": 24600576,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 137.1641,
+            "activation_ms": 15.0344,
+            "lesson_ms": 35.8742,
+            "total_ms": 188.0727,
+            "welcome_bytes": 24883200,
+            "descendants": 822,
+            "closed_bytes": 24985600,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      },
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 293687296,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 326.9386,
+            "activation_ms": 252.4586,
+            "lesson_ms": 84.9148,
+            "total_ms": 664.312,
+            "welcome_bytes": 13410304,
+            "descendants": 141,
+            "closed_bytes": 25010176,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 8.675,
+            "activation_ms": 0.0,
+            "lesson_ms": 75.4871,
+            "total_ms": 84.1621,
+            "welcome_bytes": 25149440,
+            "descendants": 822,
+            "closed_bytes": 25423872,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 14.4487,
+            "activation_ms": 21.8645,
+            "lesson_ms": 50.2539,
+            "total_ms": 86.5671,
+            "welcome_bytes": 25423872,
+            "descendants": 822,
+            "closed_bytes": 25595904,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      }
+    },
+    {
+      "order": [
+        "deferred",
+        "earlier"
+      ],
+      "deferred": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 294584320,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 328.2673,
+            "activation_ms": 203.9493,
+            "lesson_ms": 56.9009,
+            "total_ms": 589.1175,
+            "welcome_bytes": 17174528,
+            "descendants": 141,
+            "closed_bytes": 24657920,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 10.6745,
+            "activation_ms": 0.0,
+            "lesson_ms": 52.235,
+            "total_ms": 62.9095,
+            "welcome_bytes": 24797184,
+            "descendants": 822,
+            "closed_bytes": 28311552,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 12.3775,
+            "activation_ms": 15.8264,
+            "lesson_ms": 42.957,
+            "total_ms": 71.1609,
+            "welcome_bytes": 28315648,
+            "descendants": 822,
+            "closed_bytes": 29913088,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "ac0c525eb3f089005c6699c6645c19390ec5deb3578619c958a3178b02065255",
+        "learning_lf_sha256": "29a5efec97a7eb302974ad6eb80c18a6ac4d7b98ef2f119e7d9a802bda62b853"
+      },
+      "earlier": {
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "dashboard": 293449728,
+        "rounds": [
+          {
+            "action": "enable",
+            "welcome_ms": 734.9429,
+            "activation_ms": 19.325,
+            "lesson_ms": 69.9571,
+            "total_ms": 824.225,
+            "welcome_bytes": 22794240,
+            "descendants": 824,
+            "closed_bytes": 25788416,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "lesson",
+            "welcome_ms": 141.4534,
+            "activation_ms": 0.0,
+            "lesson_ms": 50.5423,
+            "total_ms": 191.9957,
+            "welcome_bytes": 25710592,
+            "descendants": 822,
+            "closed_bytes": 26091520,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          },
+          {
+            "action": "enable",
+            "welcome_ms": 141.6163,
+            "activation_ms": 18.5451,
+            "lesson_ms": 45.6675,
+            "total_ms": 205.8289,
+            "welcome_bytes": 26128384,
+            "descendants": 822,
+            "closed_bytes": 29794304,
+            "citations": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+          }
+        ],
+        "lab_lf_sha256": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+        "learning_lf_sha256": "9cb0daa5c12fc86df2ede71d1094ab4143bf082f509328f696de864d4686e782"
+      }
+    }
+  ],
+  "summary": {
+    "statistics": [
+      {
+        "welcome_ms": {
+          "earlier": 697.8087,
+          "deferred": 327.45799999999997,
+          "paired_median": -375.20965,
+          "lower": 8,
+          "max_deferred": 328.7376
+        },
+        "activation_ms": {
+          "earlier": 17.86295,
+          "deferred": 200.098,
+          "paired_median": 181.92575,
+          "lower": 0,
+          "max_deferred": 252.4586
+        },
+        "lesson_ms": {
+          "earlier": 65.25585000000001,
+          "deferred": 70.87995000000001,
+          "paired_median": -0.6532,
+          "lower": 4,
+          "max_deferred": 84.9148
+        },
+        "total_ms": {
+          "earlier": 781.51475,
+          "deferred": 592.5775,
+          "paired_median": -191.2872,
+          "lower": 8,
+          "max_deferred": 664.312
+        },
+        "welcome_bytes": {
+          "earlier": 22403072.0,
+          "deferred": 12634112.0,
+          "paired_median": -9701376.0,
+          "lower": 8,
+          "max_deferred": 17174528
+        },
+        "closed_bytes": {
+          "earlier": 25294848.0,
+          "deferred": 24795136.0,
+          "paired_median": -876544.0,
+          "lower": 6,
+          "max_deferred": 26238976
+        },
+        "descendants": {
+          "earlier": 824.0,
+          "deferred": 141.0,
+          "paired_median": -683.0,
+          "lower": 8,
+          "max_deferred": 141
+        }
+      },
+      {
+        "welcome_ms": {
+          "earlier": 139.94119999999998,
+          "deferred": 7.077999999999999,
+          "paired_median": -131.58365,
+          "lower": 8,
+          "max_deferred": 14.3666
+        },
+        "activation_ms": {
+          "earlier": 0.0,
+          "deferred": 0.0,
+          "paired_median": 0.0,
+          "lower": 0,
+          "max_deferred": 0.0
+        },
+        "lesson_ms": {
+          "earlier": 55.9229,
+          "deferred": 54.635149999999996,
+          "paired_median": 0.24045,
+          "lower": 4,
+          "max_deferred": 75.4871
+        },
+        "total_ms": {
+          "earlier": 194.5976,
+          "deferred": 62.08025,
+          "paired_median": -131.48005,
+          "lower": 8,
+          "max_deferred": 84.1621
+        },
+        "welcome_bytes": {
+          "earlier": 25356288.0,
+          "deferred": 24866816.0,
+          "paired_median": -1040384.0,
+          "lower": 6,
+          "max_deferred": 26275840
+        },
+        "closed_bytes": {
+          "earlier": 25638912.0,
+          "deferred": 25313280.0,
+          "paired_median": -966656.0,
+          "lower": 5,
+          "max_deferred": 28311552
+        },
+        "descendants": {
+          "earlier": 822.0,
+          "deferred": 822.0,
+          "paired_median": 0.0,
+          "lower": 0,
+          "max_deferred": 822
+        }
+      },
+      {
+        "welcome_ms": {
+          "earlier": 140.64954999999998,
+          "deferred": 6.9726,
+          "paired_median": -131.068,
+          "lower": 8,
+          "max_deferred": 14.4487
+        },
+        "activation_ms": {
+          "earlier": 16.2478,
+          "deferred": 16.7309,
+          "paired_median": 0.58495,
+          "lower": 3,
+          "max_deferred": 21.8645
+        },
+        "lesson_ms": {
+          "earlier": 36.6355,
+          "deferred": 42.90315,
+          "paired_median": 5.3205,
+          "lower": 3,
+          "max_deferred": 50.2539
+        },
+        "total_ms": {
+          "earlier": 193.6385,
+          "deferred": 67.10515000000001,
+          "paired_median": -128.1502,
+          "lower": 8,
+          "max_deferred": 86.5671
+        },
+        "welcome_bytes": {
+          "earlier": 26423296.0,
+          "deferred": 25329664.0,
+          "paired_median": -987136.0,
+          "lower": 6,
+          "max_deferred": 28315648
+        },
+        "closed_bytes": {
+          "earlier": 27955200.0,
+          "deferred": 25423872.0,
+          "paired_median": -892928.0,
+          "lower": 5,
+          "max_deferred": 30138368
+        },
+        "descendants": {
+          "earlier": 822.0,
+          "deferred": 822.0,
+          "paired_median": 0.0,
+          "lower": 0,
+          "max_deferred": 822
+        }
+      }
+    ],
+    "gates": {
+      "memory": true,
+      "widgets": true,
+      "welcome": true,
+      "activation": false,
+      "through_result": true,
+      "last_close": true
+    },
+    "passed": false,
+    "citation_sha256": "45061afa40cace9fe403797b1f4061b28f842b46e1e7f0573217d3f3b42f0314"
+  }
+}

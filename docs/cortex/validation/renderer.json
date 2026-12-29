@@ -1,0 +1,47 @@
+{
+  "method": "Explicit exit of an identified child of a disposable process",
+  "initial_fixture": "A single HTML paragraph could not create a pair. The corrected fixture uses three paragraph elements.",
+  "first_fixture_log_sha256": "14421a5c36b78516cc2cc37181afc391597f586072365bb8cfb15ae6f631ed7c",
+  "cases": [
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0
+    }
+  ]
+}

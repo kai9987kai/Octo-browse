@@ -1,0 +1,98 @@
+{
+  "version": "4.1",
+  "installer_sha256": "fe1faeb3af7c6f6b00274cb0e4c7c202b776f74d5ee518c5e7c9a1ae3239f364",
+  "installer_bytes": 145948029,
+  "archive_integrity": {
+    "exit_code": 0,
+    "seconds": 13.417
+  },
+  "extraction": {
+    "exit_code": 0,
+    "seconds": 14.476
+  },
+  "payload_file_count": 2660,
+  "payload_bytes": 491524080,
+  "matching_names_and_sha256": 2660,
+  "hardlinks_to_staging": 0,
+  "sorted_utf8_path_nul_binary_sha256_digest": "f1914961e584bed65c8d05f3579621811e6562360b46faac86af95dbdcac640b",
+  "app_executable_sha256": "76183925c4aeb91e3ac2e68170bfd9becc0b183c47481614d3ced59c50492922",
+  "unpacker": "Inno Unpacker 2.67.11",
+  "unpacker_archive_sha256": "851772538a041229102ad9964542d49dc00c74002e3091a70469c079ae368f52",
+  "adapter_sha256": "81bb539f27f53a4481e8bda3c63f44ec50df4d2a55c5863a1cb236316118846c",
+  "windows_installation": "Payload extracted into a new directory. Windows installer actions were not executed.",
+  "qt_platform": "windows",
+  "checks": [
+    {
+      "app": "extracted",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 6.016
+    },
+    {
+      "app": "extracted",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 10.278
+    },
+    {
+      "app": "extracted",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 2.231
+    },
+    {
+      "app": "extracted",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 2.622
+    },
+    {
+      "app": "folder",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 4.135
+    },
+    {
+      "app": "folder",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 6.985
+    },
+    {
+      "app": "folder",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 1.842
+    },
+    {
+      "app": "folder",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 2.578
+    },
+    {
+      "app": "portable",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 14.242
+    },
+    {
+      "app": "portable",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 22.656
+    },
+    {
+      "app": "portable",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 14.604
+    },
+    {
+      "app": "portable",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 14.947
+    }
+  ]
+}

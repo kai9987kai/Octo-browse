@@ -16,7 +16,10 @@ Homepage = "https://github.com/kai9987kai/Octo-browse"
 [tool.setuptools]
 # The wheel exposes the UI-independent helper package. The desktop releases
 # bundle main.py and octobrowse_ui alongside it.
-packages = ["octobrowse"]
+packages = ["octobrowse", "octobrowse.cortex"]
+
+[tool.setuptools.package-data]
+"octobrowse.cortex" = ["data/*.pico", "data/golden.json"]
 
 [tool.setuptools.dynamic]
 version = { attr = "octobrowse.version.__version__" }

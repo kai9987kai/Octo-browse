@@ -1,0 +1,3407 @@
+{
+  "reference": "e33b60de9a8f723e07b833c3fdd8a802f575753a",
+  "protected_v4_tree": "63eeedc5f987758deb387f8cec110c965f497f42db24406694e3d518be0a820d",
+  "survey": {
+    "version": "4.1",
+    "python": "3.12.10",
+    "qt": "6.12.1",
+    "profile": "synthetic",
+    "elapsed_ms": [
+      557.32,
+      1474.58,
+      1712.76
+    ],
+    "command_labels": [
+      "Open dashboard",
+      "Keyboard shortcuts",
+      "Toggle compact rail",
+      "Feature audit",
+      "Library search",
+      "Save page text",
+      "Saved pages",
+      "Saved pages backup",
+      "Research boards",
+      "Cortex Research Lab",
+      "Research backup",
+      "Review research board",
+      "Highlight on board",
+      "Research workspaces",
+      "Save tabs as workspace",
+      "Restore saved tabs",
+      "New tab",
+      "Private tab",
+      "Go home",
+      "Find in page",
+      "Find across tabs",
+      "Reader view",
+      "Page insights",
+      "Save screenshot",
+      "Save verified offline snapshot",
+      "Verify offline snapshot",
+      "Save page as PDF",
+      "Duplicate tab",
+      "Reopen closed tab",
+      "Copy current URL",
+      "Copy markdown link",
+      "Site info",
+      "Tab overview",
+      "Switch tabs",
+      "Toggle split view",
+      "Focus other pane",
+      "Compare pane text",
+      "Browser identity",
+      "Test browser identity online",
+      "Summarize page on device",
+      "Summarize page",
+      "Ask about page",
+      "Toggle ad block",
+      "Privacy report",
+      "Site permissions",
+      "Site controls",
+      "Inspect MV3 extension package",
+      "Update EasyList",
+      "Load filter list",
+      "Hibernate background tabs",
+      "Mute tab",
+      "Pin tab",
+      "Next tab",
+      "Previous tab",
+      "Add bookmark",
+      "Add to reading list",
+      "Capture selection as note",
+      "Show bookmarks",
+      "Show history",
+      "Show notes",
+      "Check saved quotes",
+      "Show todos",
+      "Show news",
+      "Show downloads",
+      "Show reading list",
+      "Show extensions",
+      "Plugin manager",
+      "Run trusted extension",
+      "Add note",
+      "Add task",
+      "Read aloud",
+      "Upscale page",
+      "Settings",
+      "Clear browser data",
+      "Back",
+      "Forward",
+      "Reload",
+      "Focus address bar",
+      "Close tab",
+      "Zoom in",
+      "Zoom out",
+      "Fullscreen",
+      "Save page HTML",
+      "View source"
+    ],
+    "shortcut_actions": [
+      [
+        "Alt+Down",
+        "Next"
+      ],
+      [
+        "Alt+Left",
+        "Back"
+      ],
+      [
+        "Alt+Right",
+        "Forward"
+      ],
+      [
+        "Alt+Up",
+        "Previous"
+      ],
+      [
+        "Ctrl++",
+        "Zoom In"
+      ],
+      [
+        "Ctrl+-",
+        "Zoom Out"
+      ],
+      [
+        "Ctrl+1",
+        "Tab 1"
+      ],
+      [
+        "Ctrl+2",
+        "Tab 2"
+      ],
+      [
+        "Ctrl+3",
+        "Tab 3"
+      ],
+      [
+        "Ctrl+4",
+        "Tab 4"
+      ],
+      [
+        "Ctrl+5",
+        "Tab 5"
+      ],
+      [
+        "Ctrl+6",
+        "Tab 6"
+      ],
+      [
+        "Ctrl+7",
+        "Tab 7"
+      ],
+      [
+        "Ctrl+8",
+        "Tab 8"
+      ],
+      [
+        "Ctrl+9",
+        "Tab 9"
+      ],
+      [
+        "Ctrl+Alt+B",
+        "Saved Pages Backup…"
+      ],
+      [
+        "Ctrl+Alt+F",
+        "Find Across Tabs"
+      ],
+      [
+        "Ctrl+Alt+H",
+        "Highlight on Board"
+      ],
+      [
+        "Ctrl+Alt+N",
+        "Capture Selection as Note"
+      ],
+      [
+        "Ctrl+Alt+R",
+        "Research Boards"
+      ],
+      [
+        "Ctrl+Alt+S",
+        "Save Page Text…"
+      ],
+      [
+        "Ctrl+D",
+        "Bookmark"
+      ],
+      [
+        "Ctrl+F",
+        "Find"
+      ],
+      [
+        "Ctrl+H",
+        "History"
+      ],
+      [
+        "Ctrl+J",
+        "Downloads"
+      ],
+      [
+        "Ctrl+K",
+        "Commands"
+      ],
+      [
+        "Ctrl+L",
+        "Focus Address Bar"
+      ],
+      [
+        "Ctrl+M",
+        "Mute/Unmute Tab"
+      ],
+      [
+        "Ctrl+Shift+A",
+        "Switch Tabs"
+      ],
+      [
+        "Ctrl+Shift+B",
+        "Toggle Compact Rail"
+      ],
+      [
+        "Ctrl+Shift+E",
+        "Toggle Split View"
+      ],
+      [
+        "Ctrl+Shift+F",
+        "Library Search"
+      ],
+      [
+        "Ctrl+Shift+N",
+        "Private"
+      ],
+      [
+        "Ctrl+Shift+P",
+        "Save as PDF"
+      ],
+      [
+        "Ctrl+Shift+S",
+        "Save Verified Offline Snapshot..."
+      ],
+      [
+        "Ctrl+Shift+Space",
+        "Focus Other Pane"
+      ],
+      [
+        "Ctrl+Shift+T",
+        "Reopen Closed Tab"
+      ],
+      [
+        "Ctrl+Shift+Tab",
+        "Previous Tab"
+      ],
+      [
+        "Ctrl+Shift+X",
+        "Compare Pane Text"
+      ],
+      [
+        "Ctrl+Shift+Y",
+        "Saved Pages"
+      ],
+      [
+        "Ctrl+T",
+        "New tab"
+      ],
+      [
+        "Ctrl+Tab",
+        "Next Tab"
+      ],
+      [
+        "Ctrl+W",
+        "Close Tab"
+      ],
+      [
+        "Esc",
+        "Close"
+      ],
+      [
+        "F1",
+        "Keyboard Shortcuts"
+      ],
+      [
+        "F11",
+        "Fullscreen"
+      ],
+      [
+        "F3",
+        "Next"
+      ],
+      [
+        "F5",
+        "Reload"
+      ],
+      [
+        "F9",
+        "Reader View"
+      ],
+      [
+        "Shift+F3",
+        "Previous"
+      ]
+    ],
+    "stored_fields": [
+      "ad_block_enabled",
+      "block_third_party_cookies",
+      "bookmarks",
+      "compact_rail",
+      "custom_theme",
+      "dnt_enabled",
+      "downloads_history",
+      "gpc_enabled",
+      "hibernation_minutes",
+      "homepage",
+      "https_only",
+      "news_api_key",
+      "notes",
+      "openai_api_key",
+      "openai_model",
+      "plugin_grants",
+      "python_automation_enabled",
+      "reading_list",
+      "search_engine",
+      "session",
+      "site_content",
+      "site_permissions",
+      "tab_hibernation_enabled",
+      "theme",
+      "todos",
+      "user_agent",
+      "weather_api_key",
+      "weather_location",
+      "workspaces"
+    ],
+    "settings_without_api_keys": {
+      "homepage": "https://www.google.com",
+      "openai_model": "gpt-5.6-luna",
+      "weather_location": "London",
+      "theme": "default",
+      "custom_theme": null,
+      "ad_block_enabled": false,
+      "user_agent": "",
+      "search_engine": "google",
+      "https_only": false,
+      "gpc_enabled": true,
+      "dnt_enabled": false,
+      "block_third_party_cookies": false,
+      "tab_hibernation_enabled": true,
+      "hibernation_minutes": 15,
+      "python_automation_enabled": false,
+      "compact_rail": false,
+      "boards": {
+        "boards": [
+          {
+            "name": "My research",
+            "cards": []
+          }
+        ],
+        "selected": 0
+      },
+      "reader_style": {
+        "paper": "auto",
+        "font": "serif",
+        "width": "medium",
+        "spacing": "normal",
+        "size": 19
+      },
+      "pinned_commands": [],
+      "board_highlights": true
+    },
+    "loaded_cortex_modules": [],
+    "trace": [
+      [
+        1,
+        168,
+        "5b1d3fed54412853cb7cc179f0b6b9e7587630fb70bece10ac6af65609710677"
+      ],
+      [
+        2,
+        0,
+        "43e495fa8b1a67ce1236528501fffd4cf86cb42e8ab932c65d4f2c268113d882"
+      ],
+      [
+        3,
+        0,
+        "8592dc4e6d867a9c57600c87ca1653174107851a8f8ff974421ec83641c3ce6c"
+      ],
+      [
+        4,
+        33,
+        "4865969f7023aabfb8e6ab6cc24452a6cbb4c98e7638abad80ae9750a65a6e88"
+      ]
+    ]
+  },
+  "matrix": {
+    "base40-310": {
+      "environment": {
+        "python": "3.10.22",
+        "os": "Windows-10-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.53.1",
+        "coverage": "7.16.2"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 1.37
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.17
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.25
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.21
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.71
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.5
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.94
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.2
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.21
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.45
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.27
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 2.59
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.98
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.01
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.86
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.47
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.91
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.54
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.93
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 13.85
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.17
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.24
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.87
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.56
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.93
+        }
+      ],
+      "workflow_sha256": "deac32ce221b4a0843a087f0e98d27652b3e17891ae74c2aa0218c1ec8476cc0",
+      "unit": {
+        "count": 706,
+        "passed": 706,
+        "seconds": 53.026,
+        "sha256": "272733ef6071f7af19138fb988735ed8b1de7a10dc04350238671fc5eb394151"
+      },
+      "coverage": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 223,
+          "percent": 96.347
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 708,
+          "percent": 92.023
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 3603,
+          "percent": 23.34
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 4534,
+          "percent": 76.961
+        }
+      },
+      "combined": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 218,
+          "percent": 96.429
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 430,
+          "percent": 95.155
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 2096,
+          "percent": 55.404
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 2744,
+          "percent": 86.057
+        }
+      },
+      "supplemental": {
+        "python": "3.10.22",
+        "platform": "win-amd64",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "native_adapter_required": true,
+        "platform_settings": {
+          "offscreen": {
+            "QT_QPA_PLATFORM": "offscreen",
+            "QT_QUICK_BACKEND": "software",
+            "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+          },
+          "windows": {
+            "QT_QPA_PLATFORM": "windows",
+            "QT_SCALE_FACTOR": "0.666667"
+          }
+        },
+        "cases": [
+          {
+            "name": "stdlib",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.527,
+            "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+          },
+          {
+            "name": "receipts",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.508,
+            "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+          },
+          {
+            "name": "tables",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.531,
+            "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+          },
+          {
+            "name": "assets",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.644,
+            "log_sha256": "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65"
+          },
+          {
+            "name": "signatures",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 5.765,
+            "log_sha256": "6eeff616a9393bac467381ae1fe736b3860bf2cf13bacb3ca37390b3c48951dc"
+          },
+          {
+            "name": "migration",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 50.447,
+            "log_sha256": "5a6f31924bc232d9cc975e36877267dcb2bf4adebdab989c0814f79b058176a9"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 3.711,
+            "log_sha256": "f34d69d66efa89f5d8386f9d41e035219680423977a116d9a37fdfa32c2ca917"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 9.753,
+            "log_sha256": "01ea09fbaba2d85b8f4587c809c847ae620d0e2e112e8cb24610fbc1d5187ea2"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 9.757,
+            "log_sha256": "fbba1cd93dd302218e711efb6db8038cbbfc434b571d3b5b737f5da249ef3fc5"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 7.794,
+            "log_sha256": "6311c32cc9e82c7a24a70054900b0c46ff8b1909f55137529376a90484cf32cd"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 6.611,
+            "log_sha256": "ee697e11e8752939daa307bec94516d9ab78cab0da0c417a6a73087bec526d3c"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 8.58,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 4.866,
+            "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 11.781,
+            "log_sha256": "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 11.691,
+            "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 8.106,
+            "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 8.4,
+            "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 10.453,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          }
+        ]
+      },
+      "migration": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "195129de8d11d374f67462f2d2fedd3d6d89a2ee42d34168b6aae4767727e237"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "593fd25cf6b4535dbfa4ce1c3b2012f1cf28ca52bed934e2118de305defebfa9"
+          }
+        }
+      },
+      "earlier_profiles": {
+        "37": {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "38": {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "39": {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      },
+      "private_scan": {
+        "offscreen": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ],
+        "windows": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ]
+      }
+    },
+    "base40-312": {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.49.1",
+        "coverage": "7.18.0"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 1.11
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.71
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.7
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.69
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.5
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.65
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.12
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 2.77
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.01
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.53
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 2.84
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 2.55
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.51
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.27
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.13
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.05
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.34
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.14
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.42
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.81
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.35
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.34
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.33
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.38
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.41
+        }
+      ],
+      "workflow_sha256": "4d7f943eebe01bdf0dbad8aa5290389797bcc58e48fb3d684b97ad63ca29620a",
+      "unit": {
+        "count": 706,
+        "passed": 706,
+        "seconds": 52.144,
+        "sha256": "8c0636da4d5bdadde11d0ed60a09bcd8034d0ffa45e9331832c426ea9f4a23ae"
+      },
+      "coverage": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 223,
+          "percent": 96.347
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 708,
+          "percent": 92.023
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 3603,
+          "percent": 23.34
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 4534,
+          "percent": 76.961
+        }
+      },
+      "combined": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 218,
+          "percent": 96.429
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 432,
+          "percent": 95.133
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 2096,
+          "percent": 55.404
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 2746,
+          "percent": 86.047
+        }
+      },
+      "supplemental": {
+        "python": "3.12.10",
+        "platform": "win-amd64",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "native_adapter_required": true,
+        "platform_settings": {
+          "offscreen": {
+            "QT_QPA_PLATFORM": "offscreen",
+            "QT_QUICK_BACKEND": "software",
+            "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+          },
+          "windows": {
+            "QT_QPA_PLATFORM": "windows",
+            "QT_SCALE_FACTOR": "0.666667"
+          }
+        },
+        "cases": [
+          {
+            "name": "stdlib",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.376,
+            "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+          },
+          {
+            "name": "receipts",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.384,
+            "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+          },
+          {
+            "name": "tables",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.428,
+            "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+          },
+          {
+            "name": "assets",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.485,
+            "log_sha256": "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65"
+          },
+          {
+            "name": "signatures",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 4.501,
+            "log_sha256": "6eeff616a9393bac467381ae1fe736b3860bf2cf13bacb3ca37390b3c48951dc"
+          },
+          {
+            "name": "migration",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 36.793,
+            "log_sha256": "72674cee46d26b2f13b8ea31b347d06bc2821fa86337418efaef3aecbffb0ee6"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 2.853,
+            "log_sha256": "7f5bac22932b9ac547387528dc14824598ec8b35a0eb111d33a2ea7b0f8e5694"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 8.011,
+            "log_sha256": "e29a859eaea4fbb1ea4caf2a8a7c78c3bbd1ed1c7d0e43c2dfb3dae64284e4c2"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 8.5,
+            "log_sha256": "3fa61ba878fb4a0ee2038bb457d072a22ef70fffb53e69ed1e7409bb5cd9d58f"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 6.942,
+            "log_sha256": "5f4119e4c92465bcfd7d8d34dfbb245c690a7358255f460d28f2485dadc289e7"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 5.324,
+            "log_sha256": "7f9f331fe4da9881a9a07f206916053d08473c5c6ab87d6141fd4ae152b4c066"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 6.812,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 3.887,
+            "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 10.257,
+            "log_sha256": "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 10.451,
+            "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 7.155,
+            "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 6.237,
+            "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 9.074,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          }
+        ]
+      },
+      "migration": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "d1ef3be0b164dd2760427c7c575aea1151bb02d48648bdfd184a558d8d87d364"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "567ad40f38739dda9f02e39489687ce6df124f322e928f313087f7c9b27a4be9"
+          }
+        }
+      },
+      "earlier_profiles": {
+        "37": {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "38": {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "39": {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      },
+      "private_scan": {
+        "offscreen": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ],
+        "windows": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ]
+      }
+    },
+    "base40-313": {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 1.42
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.66
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.65
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.51
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.24
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.49
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.74
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.45
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.51
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.54
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.6
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.41
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.09
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.94
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.87
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.2
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.05
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.65
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.41
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.98
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.92
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.21
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.75
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.67
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.01
+        }
+      ],
+      "workflow_sha256": "e8734c0ce942046be9df995a11b29b16ebd74c3975f3d20ccd9438c34d6ee5c4",
+      "unit": {
+        "count": 706,
+        "passed": 706,
+        "seconds": 47.873,
+        "sha256": "b20c6375b34a70380822e41e52de484833835ff24006e4f1135203751cc8efdb"
+      },
+      "coverage": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 223,
+          "percent": 96.347
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 708,
+          "percent": 92.023
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 3603,
+          "percent": 23.34
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 4534,
+          "percent": 76.961
+        }
+      },
+      "combined": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 218,
+          "percent": 96.429
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 429,
+          "percent": 95.167
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 2096,
+          "percent": 55.404
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 2743,
+          "percent": 86.062
+        }
+      },
+      "supplemental": {
+        "python": "3.13.14",
+        "platform": "win-amd64",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "native_adapter_required": true,
+        "platform_settings": {
+          "offscreen": {
+            "QT_QPA_PLATFORM": "offscreen",
+            "QT_QUICK_BACKEND": "software",
+            "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+          },
+          "windows": {
+            "QT_QPA_PLATFORM": "windows",
+            "QT_SCALE_FACTOR": "0.666667"
+          }
+        },
+        "cases": [
+          {
+            "name": "stdlib",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.573,
+            "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+          },
+          {
+            "name": "receipts",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.569,
+            "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+          },
+          {
+            "name": "tables",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.572,
+            "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+          },
+          {
+            "name": "assets",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.663,
+            "log_sha256": "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65"
+          },
+          {
+            "name": "signatures",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 6.35,
+            "log_sha256": "6eeff616a9393bac467381ae1fe736b3860bf2cf13bacb3ca37390b3c48951dc"
+          },
+          {
+            "name": "migration",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 52.307,
+            "log_sha256": "232979ae0817c200bbe0be3a0af778bb91996cff00c4f357ef599926a0a8f405"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 3.688,
+            "log_sha256": "8987ec9e770e07a3fa08257d77fe1171b8265cc9c6da9d624fc8ded785b2a6eb"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 9.703,
+            "log_sha256": "3d3eefdb636227e910206eb085e2d45a1331e918917fb89510ed8dee87321dce"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 9.569,
+            "log_sha256": "98623751214d6153d900caa29c763b732e8c69f63ba58fa29c53ebd0a025309e"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 7.714,
+            "log_sha256": "d35c7ec11801f489ba30623391dbce927f7a7e98a5a590b233789f65db8f5dbe"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 6.686,
+            "log_sha256": "78955869ee91a894d3c220ad58a68a6e5dae0da49014d7034f0bec1c963207ae"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 9.194,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 4.646,
+            "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 12.335,
+            "log_sha256": "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 12.144,
+            "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 7.95,
+            "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 8.19,
+            "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 11.099,
+            "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+          }
+        ]
+      },
+      "migration": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "0144cdc950b39e3751a8f8ec67d1a78d9e5354d060ead9bd4f19f3c52152c969"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "c48988d0bb84d151eafadecb63ef097758e7c008f9b7766d44a758dfe47d21d5"
+          }
+        }
+      },
+      "earlier_profiles": {
+        "37": {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "38": {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "39": {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      },
+      "private_scan": {
+        "offscreen": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ],
+        "windows": [
+          "seed 45 files checked after exit. No canary in files or child output.",
+          "restart 47 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ]
+      }
+    },
+    "compat40-313": {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.8.2",
+        "qt_compiled": "6.8.2",
+        "pyqt": "6.8.1",
+        "webengine": "6.8.2",
+        "webengine_binding": "6.8.0",
+        "chromium": "122.0.6261.171",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 1.22
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.52
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.42
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.53
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.74
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.31
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.95
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.03
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 17.23
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.71
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 3.2
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 2.72
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.2
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.92
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.4
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.54
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.69
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.61
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 11.54
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.97
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.66
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.01
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.56
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.51
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.64
+        }
+      ],
+      "workflow_sha256": "c09a8a935ea85b6420777baa4a6341344cdca19e7f1d44386e4baad97a9cb5e1",
+      "unit": {
+        "count": 706,
+        "passed": 706,
+        "seconds": 47.519,
+        "sha256": "2ec499f8cfb97b6452e5ff6e75556dbbd8e91f920e44940e443120da65b4eb84"
+      },
+      "coverage": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 223,
+          "percent": 96.347
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 708,
+          "percent": 92.023
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 3603,
+          "percent": 23.34
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 4534,
+          "percent": 76.961
+        }
+      },
+      "combined": {
+        "octobrowse/": {
+          "statements": 6104,
+          "missed": 218,
+          "percent": 96.429
+        },
+        "octobrowse_ui/": {
+          "statements": 8876,
+          "missed": 430,
+          "percent": 95.155
+        },
+        "octobrowse/cortex/": {
+          "statements": 1396,
+          "missed": 29,
+          "percent": 97.923
+        },
+        "octobrowse_ui/cortex/": {
+          "statements": 3021,
+          "missed": 260,
+          "percent": 91.394
+        },
+        "main.py": {
+          "statements": 4700,
+          "missed": 2096,
+          "percent": 55.404
+        },
+        "TOTAL": {
+          "statements": 19680,
+          "missed": 2744,
+          "percent": 86.057
+        }
+      },
+      "supplemental": {
+        "python": "3.13.14",
+        "platform": "win-amd64",
+        "qt": "6.8.2",
+        "pyqt": "6.8.1",
+        "webengine": "6.8.2",
+        "chromium": "122.0.6261.171",
+        "native_adapter_required": true,
+        "platform_settings": {
+          "offscreen": {
+            "QT_QPA_PLATFORM": "offscreen",
+            "QT_QUICK_BACKEND": "software",
+            "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+          },
+          "windows": {
+            "QT_QPA_PLATFORM": "windows",
+            "QT_SCALE_FACTOR": "0.666667"
+          }
+        },
+        "cases": [
+          {
+            "name": "stdlib",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.458,
+            "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+          },
+          {
+            "name": "receipts",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.475,
+            "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+          },
+          {
+            "name": "tables",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.472,
+            "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+          },
+          {
+            "name": "assets",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 0.569,
+            "log_sha256": "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65"
+          },
+          {
+            "name": "signatures",
+            "suite": "cortex",
+            "mode": "console",
+            "exit_code": 0,
+            "seconds": 5.073,
+            "log_sha256": "6eeff616a9393bac467381ae1fe736b3860bf2cf13bacb3ca37390b3c48951dc"
+          },
+          {
+            "name": "migration",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 42.045,
+            "log_sha256": "20416e3df8ab8ad29506186629e6a3d60966a149d2dfdae18da602c4008397d2"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 3.021,
+            "log_sha256": "4282e068ceebcd31660f6c1f7b6e4786e23888357a6906fb1b6b07e48bb9380e"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 8.288,
+            "log_sha256": "c2ed26a14e67bf73c98cdbf33596bc78b7034cfe393932d510609ea2b44a2104"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 8.939,
+            "log_sha256": "7d61359d92d53b74525dd45cc058be5d80ee5c5fe479efda69d1cd39c683db7c"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 7.178,
+            "log_sha256": "7a5206631668270e58daf193d68523a0153c0fe31b6d4f9cc1459464d1ca2d6f"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 5.695,
+            "log_sha256": "62f89e5f7b31850a51eecf1d1050164ed7a3b7601dfae2d3516c8c84894ed078"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "offscreen",
+            "exit_code": 0,
+            "seconds": 7.353,
+            "log_sha256": "35c0a311aa86bea5e4c0eb853a5419652142c6c113d116c25534f67815e9aca5"
+          },
+          {
+            "name": "probe",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 4.532,
+            "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+          },
+          {
+            "name": "sources",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 12.076,
+            "log_sha256": "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145"
+          },
+          {
+            "name": "lesson",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 13.192,
+            "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136"
+          },
+          {
+            "name": "boards-bridge",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 8.971,
+            "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+          },
+          {
+            "name": "lifecycle",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 9.279,
+            "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+          },
+          {
+            "name": "privacy",
+            "suite": "cortex",
+            "mode": "windows",
+            "exit_code": 0,
+            "seconds": 12.934,
+            "log_sha256": "35c0a311aa86bea5e4c0eb853a5419652142c6c113d116c25534f67815e9aca5"
+          }
+        ]
+      },
+      "migration": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.1",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "4200158487e33b67b411ecc6fbc22aa1375bbe9eae4e48df9819c87bb30cff2d"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "280d3598e9fa487fd2dae1ab9345eb39b721aa68c445f89d7fef04e71eb12b95"
+          }
+        }
+      },
+      "earlier_profiles": {
+        "37": {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "38": {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        "39": {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 93,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 93,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 84,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      },
+      "private_scan": {
+        "offscreen": [
+          "seed 40 files checked after exit. No canary in files or child output.",
+          "restart 42 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ],
+        "windows": [
+          "seed 40 files checked after exit. No canary in files or child output.",
+          "restart 42 files checked after exit. No canary in files or child output.",
+          "Private teardown, numeric-only votes, fresh-process restart and exact backup preservation passed."
+        ]
+      }
+    }
+  }
+}

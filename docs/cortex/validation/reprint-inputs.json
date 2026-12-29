@@ -1,0 +1,15 @@
+{
+  "study_lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "extra_lf": {
+    "docs/cortex/REPRINT_PROTOCOL.md": "e9304b5d40faa76e3d983499975ad1421139c2ecb5c8b7ca4d7cb65c82625055",
+    "research/cortex/reprints.py": "e2410b057d1c190991676d25090c04586fc11ddec418deacc2a0c943cc95b181",
+    "research/cortex/reprint_scores.py": "dee208cca4f4d9b40e226fc282e170af56a0192b06b86921dd1be991177c0923",
+    "octobrowse/cortex_serving.py": "d15bdab459b72b4f9f3fddb1b78f74a60f03275a78e0253d2f4905699866ed57",
+    "research/cortex/serving.py": "ac5aa6fc53ed5d9f406550bc22fcaebbc929a01c301ad6719619ac9e08eb2236",
+    "octobrowse_ui/cortex/advisor.py": "5f352c6991051a9b59c295a20fdffca276f238a32d4168a94331706850231e57"
+  },
+  "data_files": {
+    "train-v1.1.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+    "dev-v1.1.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "trace_sha256": "5b995557ff3aafae3583c4d5bd9d8ae0b343c94a93e0765e744b19a18d1a176b",
+  "seed": 401715,
+  "resamples": 4000,
+  "article_families": 120,
+  "question_ids": 360,
+  "panels": {
+    "first": {
+      "cases": 90,
+      "blocked": {},
+      "clipped_paragraphs": 5,
+      "replaced_breaks": 0,
+      "clipped_questions": 0,
+      "clipped_answer_positions": 2,
+      "once": {
+        "accepted": 90,
+        "citations": 2880,
+        "joint_abstentions": 53,
+        "a_offers": 76,
+        "b_offers": 75,
+        "both_offer": 64,
+        "policies": {
+          "original": {
+            "both": 24,
+            "both_at_two": 16,
+            "hits": 61,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 32
+          },
+          "rank": {
+            "both": 31,
+            "both_at_two": 23,
+            "hits": 68,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 36
+          },
+          "coverage": {
+            "both": 32,
+            "both_at_two": 28,
+            "hits": 69,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 35
+          },
+          "distinct": {
+            "both": 31,
+            "both_at_two": 23,
+            "hits": 68,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 36
+          },
+          "a_first": {
+            "both": 47,
+            "both_at_two": 27,
+            "hits": 133,
+            "repeats": 0,
+            "steps": 235,
+            "early_stops": 63,
+            "a_hits": 70
+          },
+          "alternating": {
+            "both": 56,
+            "both_at_two": 49,
+            "hits": 142,
+            "repeats": 0,
+            "steps": 235,
+            "early_stops": 63,
+            "a_hits": 69
+          },
+          "two_questions": {
+            "both": 56,
+            "both_at_two": 49,
+            "hits": 142,
+            "repeats": 0,
+            "steps": 235,
+            "early_stops": 63,
+            "a_hits": 69
+          }
+        },
+        "two_minus": {
+          "original": {
+            "delta": 0.3555556,
+            "interval": [
+              0.2555556,
+              0.4666667
+            ],
+            "wins": 14,
+            "ties": 1,
+            "losses": 0
+          },
+          "rank": {
+            "delta": 0.2777778,
+            "interval": [
+              0.1666667,
+              0.3888889
+            ],
+            "wins": 12,
+            "ties": 3,
+            "losses": 0
+          },
+          "coverage": {
+            "delta": 0.2666667,
+            "interval": [
+              0.1666667,
+              0.3777778
+            ],
+            "wins": 12,
+            "ties": 3,
+            "losses": 0
+          },
+          "distinct": {
+            "delta": 0.2777778,
+            "interval": [
+              0.1666667,
+              0.3888889
+            ],
+            "wins": 12,
+            "ties": 3,
+            "losses": 0
+          },
+          "a_first": {
+            "delta": 0.1,
+            "interval": [
+              0.0333333,
+              0.1666667
+            ],
+            "wins": 6,
+            "ties": 9,
+            "losses": 0
+          },
+          "alternating": {
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 15,
+            "losses": 0
+          }
+        }
+      },
+      "twice": {
+        "accepted": 90,
+        "citations": 5760,
+        "joint_abstentions": 53,
+        "a_offers": 76,
+        "b_offers": 75,
+        "both_offer": 64,
+        "policies": {
+          "original": {
+            "both": 16,
+            "both_at_two": 0,
+            "hits": 51,
+            "repeats": 73,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 25
+          },
+          "rank": {
+            "both": 23,
+            "both_at_two": 0,
+            "hits": 60,
+            "repeats": 74,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 30
+          },
+          "coverage": {
+            "both": 28,
+            "both_at_two": 15,
+            "hits": 65,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 33
+          },
+          "distinct": {
+            "both": 31,
+            "both_at_two": 23,
+            "hits": 68,
+            "repeats": 0,
+            "steps": 148,
+            "early_stops": 53,
+            "a_hits": 36
+          },
+          "a_first": {
+            "both": 47,
+            "both_at_two": 27,
+            "hits": 133,
+            "repeats": 0,
+            "steps": 235,
+            "early_stops": 63,
+            "a_hits": 70
+          },
+          "alternating": {
+            "both": 49,
+            "both_at_two": 49,
+            "hits": 133,
+            "repeats": 158,
+            "steps": 316,
+            "early_stops": 19,
+            "a_hits": 66
+          },
+          "two_questions": {
+            "both": 56,
+            "both_at_two": 49,
+            "hits": 142,
+            "repeats": 0,
+            "steps": 235,
+            "early_stops": 63,
+            "a_hits": 69
+          }
+        },
+        "two_minus": {
+          "original": {
+            "delta": 0.4444444,
+            "interval": [
+              0.3444444,
+              0.5666667
+            ],
+            "wins": 15,
+            "ties": 0,
+            "losses": 0
+          },
+          "rank": {
+            "delta": 0.3666667,
+            "interval": [
+              0.2777778,
+              0.4666667
+            ],
+            "wins": 15,
+            "ties": 0,
+            "losses": 0
+          },
+          "coverage": {
+            "delta": 0.3111111,
+            "interval": [
+              0.2111111,
+              0.4333333
+            ],
+            "wins": 13,
+            "ties": 2,
+            "losses": 0
+          },
+          "distinct": {
+            "delta": 0.2777778,
+            "interval": [
+              0.1666667,
+              0.3888889
+            ],
+            "wins": 12,
+            "ties": 3,
+            "losses": 0
+          },
+          "a_first": {
+            "delta": 0.1,
+            "interval": [
+              0.0333333,
+              0.1666667
+            ],
+            "wins": 6,
+            "ties": 9,
+            "losses": 0
+          },
+          "alternating": {
+            "delta": 0.0777778,
+            "interval": [
+              0.0222222,
+              0.1555556
+            ],
+            "wins": 5,
+            "ties": 10,
+            "losses": 0
+          }
+        }
+      },
+      "without_b": {
+        "accepted": 90,
+        "citations": 4320,
+        "joint_abstentions": 70,
+        "a_offers": 76,
+        "b_offers": 1,
+        "both_offer": 1,
+        "policies": {
+          "original": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 18,
+            "repeats": 39,
+            "steps": 80,
+            "early_stops": 70,
+            "a_hits": 18
+          },
+          "rank": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 20,
+            "repeats": 40,
+            "steps": 80,
+            "early_stops": 70,
+            "a_hits": 20
+          },
+          "coverage": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 20,
+            "repeats": 0,
+            "steps": 80,
+            "early_stops": 70,
+            "a_hits": 20
+          },
+          "distinct": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 20,
+            "repeats": 0,
+            "steps": 80,
+            "early_stops": 70,
+            "a_hits": 20
+          },
+          "a_first": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 70,
+            "repeats": 0,
+            "steps": 137,
+            "early_stops": 81,
+            "a_hits": 70
+          },
+          "alternating": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 69,
+            "repeats": 110,
+            "steps": 220,
+            "early_stops": 56,
+            "a_hits": 69
+          },
+          "two_questions": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 70,
+            "repeats": 0,
+            "steps": 137,
+            "early_stops": 81,
+            "a_hits": 70
+          }
+        }
+      },
+      "checks": {
+        "reprints": true,
+        "single": true,
+        "missing": true
+      }
+    },
+    "confirmation": {
+      "cases": 90,
+      "blocked": {},
+      "clipped_paragraphs": 7,
+      "replaced_breaks": 3,
+      "clipped_questions": 0,
+      "clipped_answer_positions": 0,
+      "once": {
+        "accepted": 90,
+        "citations": 2880,
+        "joint_abstentions": 54,
+        "a_offers": 71,
+        "b_offers": 77,
+        "both_offer": 62,
+        "policies": {
+          "original": {
+            "both": 21,
+            "both_at_two": 16,
+            "hits": 57,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 29
+          },
+          "rank": {
+            "both": 27,
+            "both_at_two": 20,
+            "hits": 63,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 33
+          },
+          "coverage": {
+            "both": 27,
+            "both_at_two": 21,
+            "hits": 62,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 33
+          },
+          "distinct": {
+            "both": 27,
+            "both_at_two": 20,
+            "hits": 63,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 33
+          },
+          "a_first": {
+            "both": 48,
+            "both_at_two": 29,
+            "hits": 132,
+            "repeats": 0,
+            "steps": 231,
+            "early_stops": 60,
+            "a_hits": 68
+          },
+          "alternating": {
+            "both": 55,
+            "both_at_two": 49,
+            "hits": 139,
+            "repeats": 0,
+            "steps": 231,
+            "early_stops": 60,
+            "a_hits": 68
+          },
+          "two_questions": {
+            "both": 55,
+            "both_at_two": 49,
+            "hits": 139,
+            "repeats": 0,
+            "steps": 231,
+            "early_stops": 60,
+            "a_hits": 68
+          }
+        },
+        "two_minus": {
+          "original": {
+            "delta": 0.3777778,
+            "interval": [
+              0.2444444,
+              0.5222222
+            ],
+            "wins": 14,
+            "ties": 0,
+            "losses": 1
+          },
+          "rank": {
+            "delta": 0.3111111,
+            "interval": [
+              0.2,
+              0.4333333
+            ],
+            "wins": 14,
+            "ties": 0,
+            "losses": 1
+          },
+          "coverage": {
+            "delta": 0.3111111,
+            "interval": [
+              0.1888889,
+              0.4444444
+            ],
+            "wins": 13,
+            "ties": 1,
+            "losses": 1
+          },
+          "distinct": {
+            "delta": 0.3111111,
+            "interval": [
+              0.2,
+              0.4333333
+            ],
+            "wins": 14,
+            "ties": 0,
+            "losses": 1
+          },
+          "a_first": {
+            "delta": 0.0777778,
+            "interval": [
+              0.0333333,
+              0.1222222
+            ],
+            "wins": 7,
+            "ties": 8,
+            "losses": 0
+          },
+          "alternating": {
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 15,
+            "losses": 0
+          }
+        }
+      },
+      "twice": {
+        "accepted": 90,
+        "citations": 5760,
+        "joint_abstentions": 54,
+        "a_offers": 71,
+        "b_offers": 77,
+        "both_offer": 62,
+        "policies": {
+          "original": {
+            "both": 16,
+            "both_at_two": 0,
+            "hits": 52,
+            "repeats": 72,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 28
+          },
+          "rank": {
+            "both": 20,
+            "both_at_two": 0,
+            "hits": 56,
+            "repeats": 72,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 31
+          },
+          "coverage": {
+            "both": 27,
+            "both_at_two": 15,
+            "hits": 63,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 31
+          },
+          "distinct": {
+            "both": 27,
+            "both_at_two": 20,
+            "hits": 63,
+            "repeats": 0,
+            "steps": 144,
+            "early_stops": 54,
+            "a_hits": 33
+          },
+          "a_first": {
+            "both": 48,
+            "both_at_two": 29,
+            "hits": 132,
+            "repeats": 0,
+            "steps": 231,
+            "early_stops": 60,
+            "a_hits": 68
+          },
+          "alternating": {
+            "both": 49,
+            "both_at_two": 49,
+            "hits": 132,
+            "repeats": 160,
+            "steps": 320,
+            "early_stops": 16,
+            "a_hits": 65
+          },
+          "two_questions": {
+            "both": 55,
+            "both_at_two": 49,
+            "hits": 139,
+            "repeats": 0,
+            "steps": 231,
+            "early_stops": 60,
+            "a_hits": 68
+          }
+        },
+        "two_minus": {
+          "original": {
+            "delta": 0.4333333,
+            "interval": [
+              0.3111111,
+              0.5777778
+            ],
+            "wins": 15,
+            "ties": 0,
+            "losses": 0
+          },
+          "rank": {
+            "delta": 0.3888889,
+            "interval": [
+              0.2777778,
+              0.5111111
+            ],
+            "wins": 14,
+            "ties": 1,
+            "losses": 0
+          },
+          "coverage": {
+            "delta": 0.3111111,
+            "interval": [
+              0.2,
+              0.4222222
+            ],
+            "wins": 14,
+            "ties": 0,
+            "losses": 1
+          },
+          "distinct": {
+            "delta": 0.3111111,
+            "interval": [
+              0.2,
+              0.4333333
+            ],
+            "wins": 14,
+            "ties": 0,
+            "losses": 1
+          },
+          "a_first": {
+            "delta": 0.0777778,
+            "interval": [
+              0.0333333,
+              0.1222222
+            ],
+            "wins": 7,
+            "ties": 8,
+            "losses": 0
+          },
+          "alternating": {
+            "delta": 0.0666667,
+            "interval": [
+              0.0222222,
+              0.1111111
+            ],
+            "wins": 6,
+            "ties": 9,
+            "losses": 0
+          }
+        }
+      },
+      "without_b": {
+        "accepted": 90,
+        "citations": 4320,
+        "joint_abstentions": 69,
+        "a_offers": 71,
+        "b_offers": 4,
+        "both_offer": 3,
+        "policies": {
+          "original": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 21,
+            "repeats": 41,
+            "steps": 82,
+            "early_stops": 70,
+            "a_hits": 21
+          },
+          "rank": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 21,
+            "repeats": 41,
+            "steps": 82,
+            "early_stops": 70,
+            "a_hits": 21
+          },
+          "coverage": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 21,
+            "repeats": 0,
+            "steps": 81,
+            "early_stops": 70,
+            "a_hits": 21
+          },
+          "distinct": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 21,
+            "repeats": 0,
+            "steps": 81,
+            "early_stops": 70,
+            "a_hits": 21
+          },
+          "a_first": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 68,
+            "repeats": 0,
+            "steps": 129,
+            "early_stops": 82,
+            "a_hits": 68
+          },
+          "alternating": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 67,
+            "repeats": 102,
+            "steps": 204,
+            "early_stops": 60,
+            "a_hits": 67
+          },
+          "two_questions": {
+            "both": 0,
+            "both_at_two": 0,
+            "hits": 68,
+            "repeats": 0,
+            "steps": 129,
+            "early_stops": 82,
+            "a_hits": 68
+          }
+        }
+      },
+      "checks": {
+        "reprints": true,
+        "single": true,
+        "missing": true
+      }
+    }
+  },
+  "passes_joint_criteria": true
+}

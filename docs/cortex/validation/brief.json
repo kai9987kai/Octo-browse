@@ -1,0 +1,538 @@
+{
+  "steps_per_mode": 24,
+  "initial_desktop_probe": "0.666667 * 1.5 reported 1361 CSS px for 1360 Qt px. Confirmed in second probe. Exact inverse multiplier restored a 1360 px viewport.",
+  "windows_multiplier": "0.6666666666666666",
+  "cases": [
+    {
+      "html_lf_sha256": "a5b0656511cb9b3a554a4e5e026bcae2fbea2aac7d972aebc133112f0c7eaf8b",
+      "qt": "6.12.1",
+      "platform": "offscreen",
+      "external_requests": 0,
+      "page_scripts": false,
+      "checked": [
+        {
+          "width": 1360,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 1360,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 1360,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 775,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 775,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 360,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 360,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        }
+      ],
+      "inspection": [
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        }
+      ]
+    },
+    {
+      "html_lf_sha256": "a5b0656511cb9b3a554a4e5e026bcae2fbea2aac7d972aebc133112f0c7eaf8b",
+      "qt": "6.12.1",
+      "platform": "windows",
+      "external_requests": 0,
+      "page_scripts": false,
+      "checked": [
+        {
+          "width": 1360,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 1360,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 1360,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 1360,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 775,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 775,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 775,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "public-confirmation",
+          "contrast": 0,
+          "families": 48
+        },
+        {
+          "width": 360,
+          "panel": "public-confirmation",
+          "contrast": 1,
+          "families": 48
+        },
+        {
+          "width": 360,
+          "panel": "public-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "public-test",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-confirmation",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-confirmation",
+          "contrast": 1,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-test",
+          "contrast": 0,
+          "families": 64
+        },
+        {
+          "width": 360,
+          "panel": "field-test",
+          "contrast": 1,
+          "families": 64
+        }
+      ],
+      "inspection": [
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 1360,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 775,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "confirmation",
+          "scenario": "without_b",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "twice",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "once",
+          "methods": 7
+        },
+        {
+          "width": 360,
+          "panel": "first",
+          "scenario": "without_b",
+          "methods": 7
+        }
+      ]
+    }
+  ],
+  "previous_sha256": "aef308d59c3266451c66faea54b3149b808c93020a84f8be559f3862ab31dbb7",
+  "followup": "Regenerated to remove four whitespace-only lines. All 48 cases rerun.",
+  "retrieval_sha256": "bfecaf38a7bdf2d360f17cffa34ef582bca6184750ed857bdd77798cefc1ae16",
+  "inspection_steps_per_mode": 18,
+  "new_followup": "Added reprints, single copies and withheld B controls. The original 48 views remained identical on data and 36 additional views passed."
+}

@@ -1,0 +1,29 @@
+{
+  "lock": "e67a137cc8d5615ca2ae63c170c32373eac2432ed08202e377d51ba10efd0c2f",
+  "native": true,
+  "stress": {
+    "plans": 180,
+    "ready": 182,
+    "positions": 11721,
+    "cases": 183,
+    "passages": 3907,
+    "offers": 5782,
+    "blocked_before_ranking": 9,
+    "declined": 1,
+    "both_declined_split": 3,
+    "decision_sha256": "39f8d0a320b5941d2a66d2380e779754f6e185edf1f7072d1d79185d826f45dc"
+  },
+  "seed": 411702,
+  "cancellations": 10,
+  "public": {
+    "plans": 540,
+    "archived": 540,
+    "declined": 353,
+    "positions": 77760,
+    "cases": 540,
+    "passages": 25920,
+    "offers": 2228,
+    "ready": 187,
+    "decision_sha256": "1428e0c82d539ec665bed5f630292170d08276f581c4817296c66af0ce2c4001"
+  }
+}

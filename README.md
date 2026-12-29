@@ -7,6 +7,68 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.1 · OCTO-CORTEX local candidate
+
+Two reports on one harbor survey disagree by five nests. A third repeats
+one of them. Find the quoted counts, see how the boundaries differ and
+decide what to check next. The new **Cortex Research Lab** runs offline
+on sources you select. It starts off and requires no API key.
+
+![The two reports side by side with their original source references](docs/images/harbor-compare.png)
+
+### Try
+
+After [installing dependencies](#install), run `python main.py --cortex-demo`
+or use [try_cortex.cmd](packaging/try_cortex.cmd) on Windows. This lesson
+has a temporary profile. For your own public articles use **Data → Cortex
+Research Lab** or **Ctrl+K**, then type `Cortex`. Choose **This page** or
+**Saved copy**. Explore the original order, switch to Cortex, inspect
+passages, compare versions and try a reversible reading preview.
+Closing the Lab clears the session. Votes and saved preferences need
+separate opt-ins.
+
+To see why a passage moved, choose [Compare rankings…](docs/cortex/REVIEW.md).
+Filter to changed positions, inspect the exact wording and jump back to that
+passage. Your question, comments and inspection history stay in place.
+
+For a question with two parts, try [Two questions](docs/cortex/TWO_QUESTIONS.md).
+Type both questions in **Explore**, choose **Review two questions…** and
+confirm the split. The Lab alternates matches for A and B on the same
+passages. Reprints stay available for side-by-side review.
+
+### Reproduce
+
+```powershell
+python -I -S -B examples/cortex_lab.py --check
+python -m research.cortex.reproduce
+python -S -B -m research.cortex.serving --check
+python -S -B -m research.cortex.reprints --verify docs/cortex/validation
+python -S -B -m research.cortex.two_questions --verify docs/cortex/validation
+python -m research.cortex.report --check
+python -m unittest discover -s tests
+```
+
+On [384 held-out SQuAD questions](docs/cortex/RESULTS.md) the deterministic
+Cortex order raised mean nDCG@10 from 0.823 to 0.894. Experimental PICO
+scored 0.874. This measures where a labeled paragraph appeared. The
+original order remains the default. Open the [interactive comparison](docs/cortex/REPORT.html)
+from the unpacked source. See [all results](docs/cortex/TABLES.md),
+[desktop CPU and memory checks](docs/cortex/WORKER.md),
+[finding two passages among reprints](docs/cortex/REPRINTS.md),
+[the missing-article control](docs/cortex/TWO_QUESTIONS.md),
+[Windows checks](docs/cortex/LEDGER.md) and [known limits](docs/cortex/MODEL_CARD.md).
+
+### Integrate
+
+[Use the pure Python API](docs/cortex/README.md#integrate) with immutable
+documents, bounded workers and exact source spans. The optional
+[C99 adapter](native/cortex/README.md) accepts only the pinned model.
+The desktop app and source work without a compiler, GPU or training tools.
+See [installation, privacy and rollback](docs/cortex/README.md),
+[reproduction instructions](docs/cortex/REPRODUCE.md) and
+[4.1 notes](RELEASE_NOTES_v4.1.md). These local Windows builds are unsigned.
+The published 3.9 downloads and the earlier preview are listed below.
+
 ## OctoBrowse 4.0 development preview
 
 Collect passages from different tabs on one board, then check which quotes
@@ -356,8 +418,8 @@ The one-command release pipeline compiles and tests the source, builds both
 application formats and checks versions, modules, icons and QtWebEngine
 resources. It compares each application code object with the current source
 and verifies the bundled assets, runtime files and Python library members.
-Both frozen applications run startup, offline workflow and research demo
-tests in temporary profiles. The pipeline then builds the Inno Setup installer and writes
+Both frozen applications run startup, offline workflow, research boards
+and Cortex lesson tests in temporary profiles. The pipeline then builds the Inno Setup installer and writes
 SHA-256 checksums and a JSON build manifest.
 
 ```powershell

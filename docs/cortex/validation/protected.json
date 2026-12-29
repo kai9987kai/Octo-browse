@@ -1,0 +1,25 @@
+{
+  "head": "e33b60de9a8f723e07b833c3fdd8a802f575753a",
+  "branch": "main",
+  "candidate_branch": "cortex-lab",
+  "candidate_staged": 0,
+  "status-v2.bin": "62a332a18ad174b01992b3ecdebff78777ec57f66d30ae3e1086bb5c06b02f26",
+  "index.txt": "1feb5cbbf20cec62c34cbb46e066a1f9eabb009149198889d40024bb3c860b79",
+  "main.patch": "f247b0227539e141eac68482370af7559d29784f9f5023ac25d37d6d23789fcc",
+  "identical_source_files": 235,
+  "source_sha256": "63eeedc5f987758deb387f8cec110c965f497f42db24406694e3d518be0a820d",
+  "identical_packaged_files": 5329,
+  "packaged_sha256": "48295240454b2621d0200f63926556a238ee853c47bf7f722f72a64172362bf0",
+  "artifacts": {
+    "build/preview40/release/OctoBrowse-4.0-Setup.exe": "19669b8b9787736d45c8a50c95bb85ef8e6b3dc964c567b27842cb1431557878",
+    "build/preview40/release/OctoBrowse-4.0-source.zip": "d8f3920ff778cc9b1862169579171618666f43f97c484cfb5e8afbb3ac9dcfb6",
+    "build/preview40/release/OctoBrowse-4.0.exe": "253c3a0754f08441ec557039bf72eefcf9c4af2d09e57375080aa3a1fed0e9a8",
+    "release/OctoBrowse-3.8-Setup.exe": "933a1d1c57766e90c9ac0802445b2a1f536d0a2ac6cb35cbfcef95e8e128ac4b",
+    "release/OctoBrowse-3.8-source.zip": "ae7aca81b8205c58d9a780250959ef2b68b631faf528bccc00d2721c473b22cd",
+    "release/OctoBrowse-3.8.exe": "b59a092b69a0eb31c7d0aef750a85249d27f3bb338ba839b3592f7d009165ddb",
+    "release/OctoBrowse-3.9-Setup.exe": "5735e40e18eafb54043699b5f9f735bd03069bef21b283241520dc88ccfa4f47",
+    "release/OctoBrowse-3.9-source.zip": "2dc6aaae7cf298c2cab48313d99e6e368b153027c12177a9d1ff08602ee2b016",
+    "release/OctoBrowse-3.9.exe": "93969606792b20de6a59499a39ab5c8f3124ce45ad6ec0aad53bfc0ee8a447f1"
+  },
+  "checked_utc": "2026-12-28T21:01:44.499848+00:00"
+}

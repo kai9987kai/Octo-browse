@@ -2039,6 +2039,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
         self._add_menu_action(data_menu, "Saved Pages Backup…", "Back up or restore saved pages", self.open_page_backups, "Ctrl+Alt+B")
         self._add_menu_action(data_menu, "Research Boards", "Arrange notes and highlights beside a page", self.toggle_boards, "Ctrl+Alt+R")
+        self._add_menu_action(data_menu, "Cortex Research Lab", "Explore selected sources locally", self.open_cortex)
         self._add_menu_action(data_menu, "Research Backup…", "Protect and restore notes and boards", self.open_research_backup)
         self._add_menu_action(data_menu, "Review Research Board", "Check board quotes against saved text", self.review_research_board)
         self._add_menu_action(data_menu, "Highlight on Board", "Save a selected passage as a linked research note", self.highlight_to_board, "Ctrl+Alt+H")
@@ -2116,6 +2117,8 @@ class OctoBrowse(QMainWindow):
         self.tabs.ink = self.colors.text
         if (panel := vars(self).get("board_panel")) is not None:
             panel.apply_colors(self.colors)
+        if (dock := vars(self).get("_cortex_dock")) is not None:
+            dock.apply_colors()
         self.tabs.refresh_split()
         for index in range(self.tabs.count()):
             self._update_tab_icon(self.tabs.widget(index))
@@ -2162,6 +2165,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
             BrowserCommand("Saved pages backup", "restore merge copies archive undo Ctrl+Alt+B", self.open_page_backups),
             BrowserCommand("Research boards", "arrange notes highlights cards quote history export Ctrl+Alt+R", self.toggle_boards),
+            BrowserCommand("Cortex Research Lab", "local question evidence passages compare visual preview PICO", self.open_cortex),
             BrowserCommand("Research backup", "restore merge boards notes encrypted password", self.open_research_backup),
             BrowserCommand("Review research board", "check saved quotes versions changed missing", self.review_research_board),
             BrowserCommand("Highlight on board", "save selected passage research note Ctrl+Alt+H", self.highlight_to_board),
@@ -2260,6 +2264,20 @@ class OctoBrowse(QMainWindow):
         dialog = CommandPalette(self, shortcuts=True)
         dialog.exec()
         dialog.deleteLater()
+
+    def open_cortex(self) -> None:
+        view = self.current_browser()
+        if self.shutting_down or view is None or view.property("private") is not False:
+            self.set_status("Cortex Research Lab is available in a standard tab.")
+            return
+        dock = vars(self).get("_cortex_dock")
+        if dock is None:
+            from octobrowse_ui.cortex.lab import ResearchLab
+
+            dock = ResearchLab(self)
+            self._cortex_dock = dock
+            self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, dock)
+        dock.present()
 
     def open_command_palette(self) -> None:
         dialog = CommandPalette(self)
@@ -2817,6 +2835,7 @@ li {{ margin: 7px 0; }}
                 "Explicit searchable page text with version comparison, local summaries and offline quote checks",
                 "Versioned selection-anchored research notes with Markdown export",
                 "Ordered research boards with linked notes, color categories, search and undo",
+                "Opt-in Cortex Research Lab for locally selected articles and exact passage citations",
                 "Pinned commands, ranked search, spelling suggestions and a live keyboard shortcut guide",
                 "Encrypted research backup with selective restore, conflict preview and undo",
                 "Live page highlights with selected-passage capture and contextual relocation",
@@ -7605,6 +7624,9 @@ code, pre {{
     def closeEvent(self, event: Any) -> None:
         first_shutdown_request = not self.shutting_down
         self.shutting_down = True
+        dock = vars(self).get("_cortex_dock")
+        if dock is not None:
+            dock.shutdown()
         self.hibernation_timer.stop()
         self.session_autosave_timer.stop()
         workers = (
@@ -7616,6 +7638,8 @@ code, pre {{
             + list(self.archive_workers)
         )
         running = [worker for worker in workers if worker.isRunning()]
+        if dock is not None and dock.queue.active and dock.queue.active.isRunning():
+            running.append(dock.queue.active)
         if running:
             event.ignore()
             if first_shutdown_request:
@@ -7642,10 +7666,11 @@ def main() -> int:
         return 0
     workflow_test = "--workflow-smoke" in sys.argv
     demo = not workflow_test and ("--research-demo" in sys.argv or "--demo-smoke" in sys.argv)
-    smoke_test = "--smoke-test" in sys.argv or "--demo-smoke" in sys.argv or workflow_test
-    if smoke_test or demo:
+    cortex_demo = not workflow_test and not demo and ("--cortex-demo" in sys.argv or "--cortex-smoke" in sys.argv)
+    smoke_test = "--smoke-test" in sys.argv or "--demo-smoke" in sys.argv or "--cortex-smoke" in sys.argv or workflow_test
+    if smoke_test or demo or cortex_demo:
         QStandardPaths.setTestModeEnabled(True)
-    controls = ("--smoke-test", "--workflow-smoke", "--research-demo", "--demo-smoke")
+    controls = ("--smoke-test", "--workflow-smoke", "--research-demo", "--demo-smoke", "--cortex-demo", "--cortex-smoke")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7657,7 +7682,7 @@ def main() -> int:
         app.setWindowIcon(QIcon(str(icon_path)))
     smoke_state = (
         tempfile.TemporaryDirectory(prefix="octobrowse-smoke-", ignore_cleanup_errors=True)
-        if smoke_test or demo else None
+        if smoke_test or demo or cortex_demo else None
     )
     browser: OctoBrowse | None = None
     try:
@@ -7667,8 +7692,11 @@ def main() -> int:
         if smoke_test:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
-        if demo:
-            from octobrowse_ui.demo import DemoProbe, start
+        if demo or cortex_demo:
+            if cortex_demo:
+                from octobrowse_ui.cortex.demo import DemoProbe, start
+            else:
+                from octobrowse_ui.demo import DemoProbe, start
 
             screen = browser.screen().availableGeometry()
             browser.resize(min(1320, screen.width() - 40), min(866, screen.height() - 70))
@@ -7684,7 +7712,7 @@ def main() -> int:
                 from octobrowse_ui.verification import WorkflowProbe
 
                 probe = WorkflowProbe(browser)
-            elif demo:
+            elif demo or cortex_demo:
                 probe = DemoProbe(browser)
             else:
                 QTimer.singleShot(3_000, browser.close)

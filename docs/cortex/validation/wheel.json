@@ -1,0 +1,90 @@
+{
+  "scope": "Python helper wheel only. Does not install the desktop UI, Qt, or the optional C library.",
+  "isolated_options": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "wheel": {
+    "python": "3.12.10",
+    "model_sha256": "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46",
+    "vectors": 12,
+    "ordered_passages": 9,
+    "verified_citations": 9,
+    "candidate_links": 2,
+    "fallback_equals_simple": true,
+    "stdlib_only": true,
+    "name": "octobrowse-4.1-py3-none-any.whl",
+    "bytes": 174748,
+    "sha256": "250620f32c5fef00dd26873e6d31193972a348d6981e915598f06208e341e868",
+    "matching_files": 54
+  },
+  "runs": [
+    {
+      "review_positions": 27,
+      "split_parity": true,
+      "python": "3.10.22",
+      "vectors": 12,
+      "orders": 3,
+      "citations": 27,
+      "site_disabled": true,
+      "pico_equals_cortex": true,
+      "distinct_all_orders": true,
+      "two_questions": [
+        [
+          "A",
+          "station"
+        ],
+        [
+          "B",
+          "journal"
+        ]
+      ],
+      "desktop_reference_equal": true
+    },
+    {
+      "review_positions": 27,
+      "split_parity": true,
+      "python": "3.12.10",
+      "vectors": 12,
+      "orders": 3,
+      "citations": 27,
+      "site_disabled": true,
+      "pico_equals_cortex": true,
+      "distinct_all_orders": true,
+      "two_questions": [
+        [
+          "A",
+          "station"
+        ],
+        [
+          "B",
+          "journal"
+        ]
+      ],
+      "desktop_reference_equal": true
+    },
+    {
+      "review_positions": 27,
+      "split_parity": true,
+      "python": "3.13.14",
+      "vectors": 12,
+      "orders": 3,
+      "citations": 27,
+      "site_disabled": true,
+      "pico_equals_cortex": true,
+      "distinct_all_orders": true,
+      "two_questions": [
+        [
+          "A",
+          "station"
+        ],
+        [
+          "B",
+          "journal"
+        ]
+      ],
+      "desktop_reference_equal": true
+    }
+  ]
+}

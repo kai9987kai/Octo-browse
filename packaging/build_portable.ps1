@@ -34,7 +34,7 @@ New-Item -ItemType Directory -Path $specPath -Force | Out-Null
 
 $arguments = @(
     "-m", "PyInstaller"
-) + (Get-OctoPyInstallerArguments -Root $root -VersionFile $versionFile) + @(
+) + (Get-OctoPyInstallerArguments -Root $root -VersionFile $versionFile -Python $Python) + @(
     "--onefile",
     "--name", "OctoBrowse-$Version",
     "--distpath", $releaseDir,

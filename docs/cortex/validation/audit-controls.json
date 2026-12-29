@@ -1,0 +1,387 @@
+{
+  "unchanged_passes": 2,
+  "rejected": [
+    {
+      "input": "tests",
+      "location": [
+        "files_lf",
+        "tests/test_cortex_ui.py"
+      ],
+      "guard": "Different test files"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "unit",
+        "passed"
+      ],
+      "guard": "incomplete"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "runs",
+        0,
+        "exit_code"
+      ],
+      "guard": "legacy workflow"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "supplemental",
+        "cases",
+        0,
+        "name"
+      ],
+      "guard": "supplementary run"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "migration",
+        "roundtrip",
+        2,
+        "sidecar"
+      ],
+      "guard": "migration omitted"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "migration",
+        "roundtrip",
+        3,
+        "index_writes"
+      ],
+      "guard": "migration drift"
+    },
+    {
+      "input": "final",
+      "location": [
+        "matrix",
+        "base40-310",
+        "private_scan",
+        "offscreen",
+        0
+      ],
+      "guard": "Incomplete privacy"
+    },
+    {
+      "input": "protected",
+      "location": [
+        "identical_source_files"
+      ],
+      "guard": "Preservation receipts"
+    },
+    {
+      "input": "cycles",
+      "location": [
+        "runs",
+        0,
+        "lingering_after_every_drain",
+        "Document"
+      ],
+      "guard": "Session retention"
+    },
+    {
+      "input": "cycles",
+      "location": [
+        "runs",
+        0,
+        "lingering_after_every_drain",
+        "PairPlan"
+      ],
+      "guard": "Session retention"
+    },
+    {
+      "input": "cycles",
+      "location": [
+        "runs",
+        0,
+        "qt_descendants",
+        23
+      ],
+      "guard": "Session retention"
+    },
+    {
+      "input": "cycles",
+      "location": [
+        "runs",
+        1,
+        "ranking_dialogs",
+        "cancel_policy"
+      ],
+      "guard": "Session retention"
+    },
+    {
+      "input": "retention-windows",
+      "location": [
+        "residual_markers"
+      ],
+      "guard": "Unverified control teardown."
+    },
+    {
+      "input": "brief",
+      "location": [
+        "cases",
+        0,
+        "inspection",
+        0,
+        "methods"
+      ],
+      "guard": "Missing inspection views."
+    },
+    {
+      "input": "wheel",
+      "location": [
+        "runs",
+        0,
+        "pico_equals_cortex"
+      ],
+      "guard": "Helper wheel"
+    },
+    {
+      "input": "review-recovery",
+      "location": [
+        "checks",
+        1,
+        "stale_resolves"
+      ],
+      "guard": "Renderer recovery mismatch."
+    },
+    {
+      "input": "review-recovery",
+      "location": [
+        "fallback_synthetic",
+        "versions",
+        0,
+        "output_sha256"
+      ],
+      "guard": "Fallback stress replay"
+    },
+    {
+      "input": "review-layout",
+      "location": [
+        "checks",
+        0,
+        "compact_px",
+        0
+      ],
+      "guard": "Scaled lesson mismatch."
+    },
+    {
+      "input": "policy-integrity",
+      "location": [
+        "runs",
+        "native",
+        "results",
+        "native_rejected_without_changing_output",
+        "bit"
+      ],
+      "guard": "Incomplete model integrity probe."
+    },
+    {
+      "input": "wheel",
+      "location": [
+        "runs",
+        1,
+        "two_questions",
+        0,
+        1
+      ],
+      "guard": "Helper wheel"
+    },
+    {
+      "input": "compatibility-final",
+      "location": [
+        "cortex_modules_loaded"
+      ],
+      "guard": "Disabled outputs"
+    },
+    {
+      "input": "compatibility-desktop",
+      "location": [
+        "median",
+        "warm",
+        "4.0",
+        "total_ms"
+      ],
+      "guard": "Paired compatibility medians"
+    },
+    {
+      "input": "capacity",
+      "location": [
+        "medians_before_after",
+        "fts_disabled",
+        "search_dispatch_ms",
+        1
+      ],
+      "guard": "Capacity medians"
+    },
+    {
+      "input": "fallback",
+      "location": [
+        "nominal",
+        "input_sha256"
+      ],
+      "guard": "Expected matched"
+    },
+    {
+      "input": "serving-decision",
+      "location": [
+        "lf",
+        "tasks.py"
+      ],
+      "guard": "Different serving inputs."
+    },
+    {
+      "input": "serving-dispatch",
+      "location": [
+        "lf_after"
+      ],
+      "guard": "Different dispatch delta."
+    },
+    {
+      "input": "review-dispatch",
+      "location": [
+        "lf_after"
+      ],
+      "guard": "Different ranking dispatch delta."
+    },
+    {
+      "input": "review-native",
+      "location": [
+        "public",
+        "positions"
+      ],
+      "guard": "Different review parity panel."
+    },
+    {
+      "input": "review-cost",
+      "location": [
+        "workloads",
+        "mixed",
+        "times",
+        "shared",
+        "p95_ms"
+      ],
+      "guard": "Review timings disagree."
+    },
+    {
+      "input": "serving-native",
+      "location": [
+        "worker",
+        "cancelled_pairs"
+      ],
+      "guard": "Incomplete desktop parity."
+    },
+    {
+      "input": "serving-fallback",
+      "location": [
+        "public",
+        "confirmation",
+        "row_sha256"
+      ],
+      "guard": "Different parity panels."
+    },
+    {
+      "input": "serving-cost-native",
+      "location": [
+        "workloads",
+        "long",
+        "runs",
+        "simple",
+        "desktop",
+        "p95_ms"
+      ],
+      "guard": "Inconsistent serving timings."
+    },
+    {
+      "input": "serving-cost-fallback",
+      "location": [
+        "workloads",
+        "mixed",
+        "input_sha256"
+      ],
+      "guard": "Unexpected serving workload."
+    },
+    {
+      "input": "reprint-results",
+      "location": [
+        "panels",
+        "first",
+        "guarded",
+        "rates",
+        "twice",
+        "distinct",
+        "joint_count"
+      ],
+      "guard": "Reprint scores differ."
+    },
+    {
+      "input": "reprint-desktop",
+      "location": [
+        "deterministic",
+        "steps"
+      ],
+      "guard": "Unverified desktop decisions."
+    },
+    {
+      "input": "two-results",
+      "location": [
+        "panels",
+        "confirmation",
+        "without_b",
+        "b_offers"
+      ],
+      "guard": "Two-question scores differ."
+    },
+    {
+      "input": "two-traces",
+      "location": [
+        "inputs"
+      ],
+      "guard": "Different inspection inputs."
+    },
+    {
+      "input": "two-cost",
+      "location": [
+        "workloads",
+        "long",
+        "extra_ms",
+        "p95_ms"
+      ],
+      "guard": "Different separate-check timings."
+    },
+    {
+      "input": "windows",
+      "location": [
+        "application_inputs",
+        "application_input_sha256",
+        "main.py"
+      ],
+      "guard": "Different Windows input"
+    },
+    {
+      "input": "installer",
+      "location": [
+        "checks",
+        0,
+        "exit_code"
+      ],
+      "guard": "Windows smoke"
+    }
+  ],
+  "total": 40
+}

@@ -1,0 +1,2019 @@
+{
+  "taken": "2026-12-28T17:20:28.355910+00:00",
+  "commit": "e33b60de9a8f723e07b833c3fdd8a802f575753a",
+  "branch": "main",
+  "tree_sha256": "63eeedc5f987758deb387f8cec110c965f497f42db24406694e3d518be0a820d",
+  "preview_source_sha256": "d8f3920ff778cc9b1862169579171618666f43f97c484cfb5e8afbb3ac9dcfb6",
+  "protected_sha256": "48295240454b2621d0200f63926556a238ee853c47bf7f722f72a64172362bf0",
+  "source_files": 235,
+  "protected_files": 5329,
+  "inventory": {
+    "features": [
+      "Ad-block interceptor with fast suffix matching and privacy report",
+      "Address/search bar with URL normalization, bang search, Octo commands, and suggestions",
+      "Automatic weekly EasyList refresh",
+      "Back, forward, reload, home, zoom, fullscreen, and user-agent controls",
+      "Board-wide text checks across the current and previous saved versions",
+      "Bookmarks with context actions",
+      "Bounded ZIP validation with unsafe-path and oversized-package rejection",
+      "Bounded semantic article extraction in an isolated JavaScript world",
+      "Built-in PDF viewer",
+      "Citation-grounded OpenAI summaries over article-focused text with privacy-aware save-to-note",
+      "Command palette",
+      "Compare wording and shared passages across two live web pages without saving either",
+      "Complete offline MHTML snapshots with SHA-256 provenance and verification",
+      "Configurable default search engine (Google, DuckDuckGo, Bing, Brave, Startpage)",
+      "Connection security badge in the toolbar",
+      "Copy URL and Markdown link",
+      "Cosmetic element-hiding rules injected per page",
+      "Crash-resilient 30-second session autosave",
+      "Dashboard first screen",
+      "Deterministic on-device extractive summaries that need no API key and send nothing",
+      "Download manager with pause/resume/cancel and persistent download history",
+      "EasyList-compatible filters with resource-type, third-party, and exception semantics",
+      "Encrypted research backup with selective restore, conflict preview and undo",
+      "Expanded clear-browser-data controls",
+      "Explicit searchable page text with version comparison, local summaries and offline quote checks",
+      "Find passages across loaded tabs, preview excerpts and compare results side by side",
+      "Find-in-page with live match counter",
+      "Frecency-ranked address suggestions from titled, visit-counted history",
+      "Gesture-aware popup handling that blocks automatic script windows",
+      "Global Privacy Control through Sec-GPC and navigator.globalPrivacyControl",
+      "Global private mode history pause",
+      "HTML5 fullscreen support for video players",
+      "HTTPS-only mode with automatic page upgrades",
+      "Independent split pairs with same-profile tabs, adjustable panes, swap and keyboard focus",
+      "Internal Octo command bridge restricted to generated application pages",
+      "Left workspace rail and focused side panels",
+      "Live page highlights with selected-passage capture and contextual relocation",
+      "Lock-guarded blocking telemetry safe to read from the UI while the IO thread writes",
+      "Named research workspaces with restore, pinned state, Markdown, and research-pack export",
+      "Native PDF export with completion reporting",
+      "Native Qt Chromium identity with runtime and security-patch reporting",
+      "Native Qt upscaled screenshot preview with automatic temporary-file cleanup",
+      "Non-blocking article-focused cloud text-to-speech with per-use private-tab consent",
+      "Non-executing Manifest V3 package and permission inspector",
+      "Open web links, bookmarks, reading list and history entries beside the current tab",
+      "Optional legacy DNT and strict third-party cookie/storage blocking",
+      "Optional password-protected Saved Pages backups with verified read-back",
+      "Optional proportional scrolling between visible split panes until navigation",
+      "Ordered research boards with linked notes, color categories, search and undo",
+      "Per-site content controls (JavaScript and image toggles)",
+      "Per-site permission prompts for camera, microphone, location, and notifications",
+      "Per-tab load, progress, and failure state across tab switches",
+      "Persistent named standard profile with durable logins, cache, and site storage",
+      "Persistent reading list",
+      "Persistent settings with atomic writes and OS-keyring secrets",
+      "Pinned commands, ranked search, spelling suggestions and a live keyboard shortcut guide",
+      "Pinned tabs and true background-age hibernation using Qt's recommended lifecycle state",
+      "Printable offline reader with selected workspace versions and optional notes per source",
+      "Private URLs redacted from standard overview and download history",
+      "Private and internal-page note persistence blocked across every write path",
+      "Private download provenance supplied directly by the off-record profile",
+      "Private/off-the-record tabs",
+      "Prompt-injection-aware context boundaries, store=False, and private-tab consent",
+      "Public-suffix-aware site identity so third-party rules fire on shared hosting platforms",
+      "Python automation disabled by default behind explicit Developer Mode",
+      "Qt-native permission lifetimes with private decisions kept off disk",
+      "Query-relevant cited page assistant over shared readable content",
+      "Quote history across local Saved Pages versions",
+      "Reader typography, passage search, progress and a paragraph guide for live and saved text",
+      "Reader view and page insights use article-focused text with safe fallback",
+      "Reduced-builtins and full-access trusted extension execution paths",
+      "Relocatable quote anchors that survive page edits, with honest failure when a quote is gone",
+      "Render-process crash detection with automatic reload",
+      "SQLite-backed history with titles, visit counts, and context actions",
+      "Save page HTML",
+      "Saved Pages backup, duplicate detection, selective restore and guarded undo",
+      "Screenshot saving",
+      "Search and manage tabs by profile, activity, duplicate address and recently closed status",
+      "Selected board cards as printable offline HTML or Markdown with optional commentary",
+      "Session password scratchpad",
+      "SpeechRecognition voice commands",
+      "Tab navigation shortcuts (Ctrl+Tab, Ctrl+1-9) and per-tab audio mute",
+      "Tab overview",
+      "Tabbed browsing with close, duplicate, restore, and target-blank support",
+      "Todos",
+      "Transactional SQLite/FTS5 library search with safe fallback",
+      "Trusted Python plugin API with manifest-declared intended capabilities",
+      "Verbatim summary sentences carrying source offsets, so no bullet can be invented",
+      "Versioned selection-anchored research notes with Markdown export",
+      "Versioned session restore with tab order, duplicates, titles, pins, and active position",
+      "View source",
+      "Workspace coverage and on-device quote checks across the latest saved copies"
+    ],
+    "menus": [
+      "'Add Bookmark'",
+      "'Add Note'",
+      "'Add Task'",
+      "'Add to Reading List'",
+      "'Ask About Page'",
+      "'Blue'",
+      "'Bookmarks'",
+      "'Browser Identity'",
+      "'Calendar'",
+      "'Capture Selection as Note'",
+      "'Change User Agent'",
+      "'Check Saved Quotes'",
+      "'Clear Browser Data'",
+      "'Clear History'",
+      "'Close Tab'",
+      "'Command Palette'",
+      "'Compare Pane Text'",
+      "'Copy Markdown Link'",
+      "'Copy URL'",
+      "'Custom'",
+      "'Dark'",
+      "'Dashboard'",
+      "'Default'",
+      "'Downloads'",
+      "'Duplicate Tab'",
+      "'Extensions'",
+      "'Feature Audit'",
+      "'Find Across Tabs'",
+      "'Find in Page'",
+      "'Focus Address Bar'",
+      "'Focus Other Pane'",
+      "'Fullscreen'",
+      "'Hibernate Background Tabs'",
+      "'Highlight on Board'",
+      "'History'",
+      "'Inspect MV3 Extension...'",
+      "'Inspect Manifest V3 Package'",
+      "'Keyboard Shortcuts'",
+      "'Library Search'",
+      "'Load Filter List...'",
+      "'Mute/Unmute Tab'",
+      "'New Tab'",
+      "'News'",
+      "'Next Tab'",
+      "'Page Insights'",
+      "'Plugin Manager'",
+      "'Previous Tab'",
+      "'Privacy Report'",
+      "'Private Tab'",
+      "'Read Aloud'",
+      "'Reader View'",
+      "'Reading List'",
+      "'Reopen Closed Tab'",
+      "'Research Backup…'",
+      "'Research Boards'",
+      "'Research Notes'",
+      "'Research Workspaces'",
+      "'Restore Saved Tabs'",
+      "'Review Research Board'",
+      "'Run Extension'",
+      "'Run Trusted Extension'",
+      "'Save Page HTML...'",
+      "'Save Page Text…'",
+      "'Save Screenshot'",
+      "'Save Tabs as Workspace'",
+      "'Save Verified Offline Snapshot'",
+      "'Save Verified Offline Snapshot...'",
+      "'Save as PDF'",
+      "'Save as PDF...'",
+      "'Saved Pages Backup…'",
+      "'Saved Pages'",
+      "'Session Passwords'",
+      "'Site Controls'",
+      "'Site Info'",
+      "'Site Permissions'",
+      "'Summarize Page (On-Device)'",
+      "'Summarize Page'",
+      "'Switch Tabs'",
+      "'Tab Overview'",
+      "'Test Browser Identity Online'",
+      "'Todo'",
+      "'Toggle Compact Rail'",
+      "'Toggle Split View'",
+      "'Trusted Python Plugins'",
+      "'Update EasyList'",
+      "'Upscale Page'",
+      "'Verify Offline Snapshot'",
+      "'Verify Offline Snapshot...'",
+      "'View Source'",
+      "'Voice Command'",
+      "'Zoom In'",
+      "'Zoom Out'"
+    ],
+    "commands": [
+      "'Add bookmark'",
+      "'Add note'",
+      "'Add task'",
+      "'Add to reading list'",
+      "'Ask about page'",
+      "'Back'",
+      "'Browser identity'",
+      "'Capture selection as note'",
+      "'Check saved quotes'",
+      "'Clear browser data'",
+      "'Close tab'",
+      "'Compare pane text'",
+      "'Copy current URL'",
+      "'Copy markdown link'",
+      "'Duplicate tab'",
+      "'Feature audit'",
+      "'Find across tabs'",
+      "'Find in page'",
+      "'Focus address bar'",
+      "'Focus other pane'",
+      "'Forward'",
+      "'Fullscreen'",
+      "'Go home'",
+      "'Hibernate background tabs'",
+      "'Highlight on board'",
+      "'Inspect MV3 extension package'",
+      "'Keyboard shortcuts'",
+      "'Library search'",
+      "'Load filter list'",
+      "'Mute tab'",
+      "'New tab'",
+      "'Next tab'",
+      "'Open dashboard'",
+      "'Page insights'",
+      "'Pin tab'",
+      "'Plugin manager'",
+      "'Previous tab'",
+      "'Privacy report'",
+      "'Private tab'",
+      "'Read aloud'",
+      "'Reader view'",
+      "'Reload'",
+      "'Reopen closed tab'",
+      "'Research backup'",
+      "'Research boards'",
+      "'Research workspaces'",
+      "'Restore saved tabs'",
+      "'Review research board'",
+      "'Run trusted extension'",
+      "'Save page HTML'",
+      "'Save page as PDF'",
+      "'Save page text'",
+      "'Save screenshot'",
+      "'Save tabs as workspace'",
+      "'Save verified offline snapshot'",
+      "'Saved pages backup'",
+      "'Saved pages'",
+      "'Settings'",
+      "'Show bookmarks'",
+      "'Show downloads'",
+      "'Show extensions'",
+      "'Show history'",
+      "'Show news'",
+      "'Show notes'",
+      "'Show reading list'",
+      "'Show todos'",
+      "'Site controls'",
+      "'Site info'",
+      "'Site permissions'",
+      "'Summarize page on device'",
+      "'Summarize page'",
+      "'Switch tabs'",
+      "'Tab overview'",
+      "'Test browser identity online'",
+      "'Toggle ad block'",
+      "'Toggle compact rail'",
+      "'Toggle split view'",
+      "'Update EasyList'",
+      "'Upscale page'",
+      "'Verify offline snapshot'",
+      "'View source'",
+      "'Zoom in'",
+      "'Zoom out'"
+    ],
+    "shortcuts": [
+      "Alt+Left",
+      "Alt+Right",
+      "Ctrl++",
+      "Ctrl+-",
+      "Ctrl+Alt+B",
+      "Ctrl+Alt+F",
+      "Ctrl+Alt+H",
+      "Ctrl+Alt+N",
+      "Ctrl+Alt+R",
+      "Ctrl+Alt+S",
+      "Ctrl+D",
+      "Ctrl+F",
+      "Ctrl+H",
+      "Ctrl+J",
+      "Ctrl+K",
+      "Ctrl+L",
+      "Ctrl+M",
+      "Ctrl+Shift+A",
+      "Ctrl+Shift+B",
+      "Ctrl+Shift+E",
+      "Ctrl+Shift+F",
+      "Ctrl+Shift+N",
+      "Ctrl+Shift+P",
+      "Ctrl+Shift+S",
+      "Ctrl+Shift+Space",
+      "Ctrl+Shift+T",
+      "Ctrl+Shift+Tab",
+      "Ctrl+Shift+X",
+      "Ctrl+Shift+Y",
+      "Ctrl+T",
+      "Ctrl+Tab",
+      "Ctrl+W",
+      "Esc",
+      "F1",
+      "F11",
+      "F3",
+      "F5",
+      "F9",
+      "Shift+F3"
+    ]
+  },
+  "status_sha256": "62a332a18ad174b01992b3ecdebff78777ec57f66d30ae3e1086bb5c06b02f26",
+  "test_method_ast_sha256": "40c6b1c8c4b51eb165d5b6e949fd0e2acea74a8cec980540100e87f900318aad",
+  "files": {
+    ".github/workflows/quality.yml": "3437c9829333c463dfa022eec1981bd0129badb6f6da75495955cc77af6755aa",
+    ".gitignore": "42d02a8640b4352ad70a7fc1d967b7bd806e511848b5ff8de28e612f45618846",
+    "CODE_OF_CONDUCT.md": "549f79ae434b937c16887b54bfe4ea200cf1191426da3c0c6bf297931505a784",
+    "LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "README.md": "05a2edb77d515e2141e5e9275410e4eda7f3d6962008709ffc2a21f298b16d64",
+    "RELEASE_NOTES_v3.1.md": "5b4439f745084ca31d3bc02317e43d65c522d4bf080a412ab97f872d17a608f1",
+    "RELEASE_NOTES_v3.2.md": "eb578dfeed53661e4ff69935ac2dacb4901100d2f8291b03ae2a379383200eb1",
+    "RELEASE_NOTES_v3.3.md": "61c00cd83c6d51a19a9e0f37d5218f400e4284765abcf7fce35fb7f0cea16e28",
+    "RELEASE_NOTES_v3.4.md": "bd9aa9595bc843a69d1ef4305fcb4a8ff1aa9df79337fead4800f9e9e025ec34",
+    "RELEASE_NOTES_v3.5.md": "996cec1a195f3221cbb4e0e3550f31d6c10fc5dbeb981232448a038907d38d2c",
+    "RELEASE_NOTES_v3.6.md": "6a75d21ed9f6b0f9fb95198715ba2a4a79a41d5712ee24f654eff1cafa9b9e63",
+    "RELEASE_NOTES_v3.7.md": "73beb2c488c8faffe2c50e2916194d2c6beb75038dce83fd0614d5bbf9963223",
+    "RELEASE_NOTES_v3.8.md": "5b9947fa64f4545d7f00396609a0729c0bf8ed3f1b7b6b45a021a4983ef5bf58",
+    "RELEASE_NOTES_v3.9.md": "ff8d5b69c8d89056f873414bcd37383874ba9a38ffd635c6d6526f75c33fe7ba",
+    "RELEASE_NOTES_v4.0.md": "a5b4e69f542a1a3f9a9db29c3bd8a7bd2e8ed8cc89d9b3c9b8cf36162c5010e8",
+    "SECURITY.md": "bc0a3ef85263ac05deb6d31cf2280224ac0b0f214341cd4eef39fb2f48306d1c",
+    "alpha.py": "0e8277d38f8c96fa48004a08b987ac243703bf27cfc9b2b71116022b1ca7de71",
+    "assets/chevron-down.svg": "0e03c70d4710a0a877f41d837276f02e2f3b3f225ad3eca07e2755dcc62db7cb",
+    "assets/octobrowse.ico": "9440e043f826bcd1ae418349fef1a779bb7346736ace64fa523e0228684696b1",
+    "assets/octobrowse.png": "e6472cb420a72a95b8fd1d3c91b25b8ca09abfa52813c0c8e5d94048551d535b",
+    "assets/tab-close.svg": "8a1e8181559742beeb2c0c21f4b8008e582d8223f9fe15927a59a6ed12385c3c",
+    "docs/comparing-tabs.md": "5d773fe883729493fee9bc768991dc71c4141f7c515170a8ae60e4b6e0532024",
+    "docs/examples/sample-board-4.0.html": "50fd03b918614ddbe49e326012c7165673492c61b2296716758a01b435a9efb0",
+    "docs/examples/sample-board-4.0.pdf": "2ee417e2e7f29503ee190a018f07eb1dc8133c62c38afc9b8d2ba1620796b02c",
+    "docs/examples/shorebird-reader.html": "67bfa383e99dd2e9406b1976652f5a513cb15bdaacb0c14cd8d8f46512d335cb",
+    "docs/examples/shorebird-reader.pdf": "d81627f55117269f9d681508ff84da34bf770cf4ca07133ec3a1e35c18e63908",
+    "docs/images/backup-diff-3.9.png": "33dd114f601b2e53b9c8756b3cfafd8b0243f71dcdbb258ed433eb290c43e86b",
+    "docs/images/board-export-4.0.png": "9da3f2461e574b91d19cb4f80190ca2ae54be81b8432bb0e3ff97fc8be814a71",
+    "docs/images/board-review-4.0.png": "90dd61417bab30d4c747cea608a31b6ba8fdd1d52a058e831fb300748ad30007",
+    "docs/images/command-palette-4.0.png": "d5caa502c32711c5a7d7fe685685d8c14ffb9df79e6306cfa2f7f144315acac3",
+    "docs/images/compare-pages.png": "4b1f505bda0ae0301d4cf100ffff669c659ab54eb03a8a0427746368193133d8",
+    "docs/images/comparison-tour-3.9.png": "4b9e8de00b19e34bf2de9fd751ed632ae74bc631946d379795e4b6ef327257c3",
+    "docs/images/dashboard-3.9.png": "2f459bcdba3ca4e81ace4667b84c0d4fc03ac56fbad1aca149846f835391eea5",
+    "docs/images/dashboard.png": "c950998285b7ede9ba11f01f122f32c48b72d190d26425b40f6d230b9a14d0fd",
+    "docs/images/export-reader.png": "b602c7bb52373ffafbf806b0aca1868d37b47500e9776bfbfe802d90c4b0a431",
+    "docs/images/pane-comparison-3.9.png": "db39cf8f92748ea985d28a926f6cc73d864f149cd054497d1f82260727a1488f",
+    "docs/images/pane-comparison-dark-3.9.png": "049b8dc6272ba8865e508dfef9fb2b0fc7a82ad026cd8eb6f1d7c42108a8493a",
+    "docs/images/protected-backup-4.0.png": "6889e359f3c265497ea3670b6bfd5fcb2c62fdbbc8532e408fadf7e43b730e8f",
+    "docs/images/quote-history-4.0.png": "bf6b60a164cf805aba69f64bae6ba2446da78c3643c653d21751346ebcb40144",
+    "docs/images/reader-4.0.png": "a84237aeea2b3b9dafa18706a5754cb4ab9909fb5e3749a22d46842d697b6cfb",
+    "docs/images/reader-document.png": "5a212d657725ccc8dbdf179cd866de23b5683d375236fd35264a74c0ad510cf9",
+    "docs/images/reader-passages-4.0.png": "e1464fcf7d1f5df094c9860af0e243b460ebd596f634293468ca26a856ae8731",
+    "docs/images/research-backup-4.0.png": "5f6d91b86579c3daecc798afbceba36fbb8638352b8b302acc035936c1416a25",
+    "docs/images/research-boards-4.0.png": "4fb1952169ef0c46f71a1ec790a56d679fe6fb169112e418c1cb5ca5cedafbd1",
+    "docs/images/restore-preview-3.9.png": "9ab08533126029d8897cab69b26b824a4c56c9bec280b84813ca98211431e32f",
+    "docs/images/saved-pages.png": "0a9c24c5488339657d019a176cb611c9838eacc439a6f95013b46d211ca16956",
+    "docs/images/shortcut-guide-4.0.png": "63ac19dfb2f181cc9792144c6e425f915c42529bb7a74076a3e3c6444570a134",
+    "docs/images/split-view-3.9.png": "0ef0b19917144178f190d729e5df042d1ce1d854793c03f000659e560ab10f51",
+    "docs/images/tab-search-3.9.png": "dcd180a1f4e2983f4a2f58feeb28953b37a2e931dc0f351033a2b0c4d5778138",
+    "docs/images/tab-switcher.png": "6afecad79237322e708a6e01a9551dbe48f5ed65d8beae44ca204f142198bff9",
+    "docs/images/workspace-review.png": "1bb41ae47d5ba603cdd841830c3a8918ea964c98b36be7a36cded52bc7d5876d",
+    "docs/research-advance.md": "825603d150acc00652b7681d85a29b9e6fbbfc2c981026b12f06f914b1a565f8",
+    "docs/research-boards.md": "a4fafe04a538f6e5a3b5a0031ca8d3f9dfe83945b6b00479aec5019dde05d59b",
+    "docs/saved-pages.md": "01aa50a1326b3d4cebddb9b5a737e4c19280c404b2a3056c8ea7c98b51d26bdd",
+    "docs/validation/3.9.md": "5c4ea85ddf65e079f72b8df76911f81bf86053e40565d758921b6a716d336b70",
+    "docs/validation/4.0.md": "2de6fb694c6d7b6aad631e15b1ca91e0e35b0ef1aa0672133259026895ce0033",
+    "docs/validation/README.md": "684576fd1a2a73aee501c4ef06077df7dfa390054bca119decb55f7fbb3ecc20",
+    "docs/validation/benchmarks-4.0.json": "7e1e76239aa99cb5e55773228215bc537face61d7ded1f2682f1bb5055935617",
+    "docs/validation/checks-3.8.json": "bc5c9d3dd38bae0c5416df0e52a4add78a2e2aefc56c93cfc4ee684993df2cad",
+    "docs/validation/checks-3.9.json": "732f0e65a35cd60c758662b7d13816b6d735bdf7779cb25d63190f58c3d88324",
+    "docs/validation/checks-4.0.json": "6fb404460db957f4d39624a08cd694b492330f8f7f5f9ab888d72735b4204e80",
+    "docs/validation/installer-3.9.json": "ee8ada094a5769b688235fa6a631cb3c2b01afc3376c2c02ef5a8c5db8c0c3b8",
+    "docs/validation/installer-4.0.json": "ad3be2f16b4654ab6843bd5485e5f7578eddd2d8e4b0a6ea61c62be06508092c",
+    "docs/validation/parity-3.9.json": "c0f7c2844ca89d1219c59b054eb88259e4416d30b23ca7d0396fd5990ed8f9ce",
+    "docs/validation/qt-6.8.json": "ef377e7df55dc13e3c8f105653dc6ad56d797c6c090d8be79ed5b2ba349ce140",
+    "docs/validation/saved-3.9.json": "6fe5e5d59cb472358bd04be6b84be4564e7db1479e5b4833247e49a057b9a41f",
+    "docs/validation/search-3.7.json": "6a8a537c45c05ef4e9185e23341b9794319c7ce9627010d83a9e1b32c0f06ff5",
+    "docs/validation/search-3.8.json": "818faf3328762dd9e866e3dc2af02ecc74ea4b8b8a9fdca313e358d525e6990b",
+    "docs/validation/stage-3.9.json": "d00eb9974bed4ef28c433df770a5f85b3f9e37b01bbc8f6721fafa07c949d7a5",
+    "docs/validation/startup-4.0.json": "1795d0fb2e9cba12a8e795eb7fe4da02670ce0b7e3a56ef20061ee2a2ed290f0",
+    "docs/validation/text-3.9.json": "9ea2171efab296d952b3062fdc542b12b2ff41fd0dcaabbac7bb25db0939e5e7",
+    "docs/validation/upgrade-3.7.json": "307192c797f75992738554bf394ecef1286a7ded83ee6f03f1af560dcebb95c8",
+    "docs/validation/upgrade-3.9.json": "cc6be7b73938c38ff2ef6a2e2b71338ac5b4c10d13fa64b806aada083d75bec6",
+    "docs/validation/upgrade-4.0.json": "0369d27d004118225850230ffaf9e846d033755349ca554527f89e08ccd942b4",
+    "docs/validation/windows-3.8.json": "8f76b4570969e72d72d50d562911a38a82e989c6150ef1f3b4b08584e6e2959b",
+    "docs/validation/windows-3.9.json": "1f54ce5d68f0a33bfdb5abebb0fe2b2968e53cebfaf804d4d38097a40ff7e487",
+    "docs/validation/windows-4.0.json": "a553376c486061c84ae7b4f032ca6b9b468e0a0f3d4dcb84f4333d3ec13084e0",
+    "docs/validation/workflows-3.8.json": "e34b220f3fb77fb6314921ad0a4199b191d7d44c94d5d1ea436b536a2ea8e559",
+    "docs/validation/workflows-3.9.json": "4e9988018275c738e77f49e55235bc866f80e52da6e90d3d4ce5141a77a4b587",
+    "docs/validation/workflows-4.0.json": "9cbcdba5cb4d099f45c9c7f1d58312c75edf492e581c9eda505eebf9051670c4",
+    "examples/__init__.py": "d8cece236e89c9533d6a1b28fb450463dcf167ddc5631a0e2d660a055d4df212",
+    "examples/compare_tabs.py": "62b36d042fcc2c660ef88617627e86aefc8ba923982b206cd2560b6364b1a839",
+    "examples/estuary.html": "7d5067b562f27dc23f6fd5ea9ca019f03ba82099cfe13958aa140fe119c81d18",
+    "examples/field_reports.py": "1b4401bb95fa5c3a4e9f8d9dd6154a8605272fee4eb0d93b73f466329e448a9f",
+    "examples/mv3_hello/manifest.json": "52bc8f19d621d05b1211a77d12797410c1b32ca261b22efa67eeba78241b7d49",
+    "examples/mv3_hello/popup.html": "ddd33c76d51047416f3794368e6d3ab26fdcf13ccf52ca4178f0c83e0dec0b40",
+    "examples/page_word_count.py": "8ebd31afc72e1017d524007b945c497cfb6709933af48f233b642c52d07b5abf",
+    "examples/research_boards.py": "9289bbc15c9eac32fb2ab70fc4db441509f1395bcaadd36df8071807b2a94b20",
+    "main.py": "771a871ecd78ad971f012749c6261c4ce374bcdcce82f06f601400726fd54220",
+    "octobrowse/__init__.py": "b0e38fb6ad453f385afc1267587fea86b7eb3365ba4e123a73d0c7cbe3b46326",
+    "octobrowse/ai_context.py": "17ce150b675a7661c6983caa4c9c13f43cb5685460e7bc1b30cbd07bd790b693",
+    "octobrowse/blockstats.py": "2366295947388b538744bd89f08508003627049dd976c16988009e077f59cdc6",
+    "octobrowse/board_export.py": "c3931a101e8297e81c0b0e27cac0ea330e5afd2d33503871b57388b075f034f7",
+    "octobrowse/board_review.py": "e858eda292370b53cf29f527f2d2e4980995c726437b581ae9dde68c54583aeb",
+    "octobrowse/boards.py": "e5f585fa21a22ea82a1f4b39c16662d96daddd4942f8183e52f4fbc682ef07ae",
+    "octobrowse/commands.py": "5e7b35128d03083399cee438a9f91c323fbe194a56ba26c6d25a6aca7d881fd5",
+    "octobrowse/evidence.py": "4a374e3f6e90d5de717fed3b7f53c76b9fd17b6294e6da0f36fbcde54977ed8d",
+    "octobrowse/extensions.py": "9902b8f27dc6c69252b1aa1f54c30d9be6fbd71b3c50de4d2afb4bbf06e738ec",
+    "octobrowse/filtering.py": "babfbd39101e2cfb4f72c8d5cacccf83004cac4d50024e8f9ce2c857af543d14",
+    "octobrowse/frecency.py": "42fb5f6232abb16387ecd0b5a90834e5dc0c4a06acab40e7db7434b2b2b063ea",
+    "octobrowse/library_index.py": "575ed9518054fb2487d3bd5a9a95f401e82b614df0a3089245e16047e14652b6",
+    "octobrowse/local_summary.py": "43f96bb477ffc6d7ba6bfe94896de5371b88b71574db3692bf19c1827e10b742",
+    "octobrowse/offline_reader.py": "065872f60546137d3c45fc191e221a51b3cd59e1a1731af7a81c1367851a38d4",
+    "octobrowse/optional_deps.py": "a862e53c43281d5a295f46fea4afaff877a5e6a601bbd4d4095931160e1aa755",
+    "octobrowse/page_archive.py": "d12cf37b822308dcd500779419c5b0e5abfe58b4abea05fd0c3aaff37ff8ea22",
+    "octobrowse/page_changes.py": "5425ed1639fb78007d40df1c46d90ccd53abcf9fda7c978a219606020796d6c3",
+    "octobrowse/passages.py": "b6c12c3ec6e2a9e0bc1fde02820f1f2d0db5d2ee6a059acfef6766d5e830d105",
+    "octobrowse/protected_backup.py": "b1beabf36e994ff93f01b32ee451f165a19d50750091db5608becfff23b83cfa",
+    "octobrowse/public_suffix.py": "d8934e71a155e6bd73fb218f5cc4fd2526ac0607e63580fc24466d309dcf2a3c",
+    "octobrowse/quote_anchor.py": "1287b9ea6cef45e1b9282147a1461976fed2ed690193c2379c13ac6aefb97e78",
+    "octobrowse/readability.py": "d1dfae75721435068c95720271209ea06bca07bcbc7b625d34c0748065c75e7a",
+    "octobrowse/reader.py": "eb3aebc723bcde1140412ba0743745c2149d265cbb328ab3ef4c5a1a812c9778",
+    "octobrowse/research.py": "eccea38e53152565bcca758734bddd9955fe97c07f52905f04a575a22036aecb",
+    "octobrowse/research_archive.py": "6cb84435f8a3700069b7853827525f15c273c98b3607e30d8af053d96e3bd190",
+    "octobrowse/saved_pages.py": "3868f2a4656606ca44b7a7674616b66e5e6198d231b2f1b5386bbf64bcb3e486",
+    "octobrowse/session.py": "e106b3003aee361aef6d2414dc370beda38647bb83cba82721ecdff65c13688a",
+    "octobrowse/snapshots.py": "d11b1d1966f3facfab30fda7159b3d33edc382c8e0dd4982b079aa004339778f",
+    "octobrowse/urls.py": "5667eca66b3bfeb9bec2520bdcb100c19ff2b85804c6002f3f32b7ea9b6fef74",
+    "octobrowse/version.py": "2831441e87b1087d32dbe9b83ec34fa5392474ddf8e93590afbe1e04ff17f158",
+    "octobrowse/workspace_review.py": "7c20cb2e4a690f233152e637fc65003f49b4603c3e306ad2c424003a677f89fb",
+    "octobrowse/workspaces.py": "383500e7fedee1cbb534f36ae0fd86c53961a3c14e71c04238bf65d8fb591b2c",
+    "octobrowse_ui/__init__.py": "605e1c215a8609635464ce1de4fd568a4796f724bf51e2bff784d700659f3a1c",
+    "octobrowse_ui/backups.py": "21f4469d3d7b8d95e1c2026d3ea0c5653fb9663c1541a2897df66184d485497e",
+    "octobrowse_ui/board_cards.py": "53ae337e275ecc0a76550b4f4e6a0873f80f36974485aae2868a7247671465dd",
+    "octobrowse_ui/board_dialogs.py": "dc6e19b918e91893ddef7bd1e203bea6ae1b3fd9472cae4febcab809c7ee82f5",
+    "octobrowse_ui/board_marks.py": "e3d37aa23799682a3ed150adea15d8eb5985c6bb15e80b091f50a948a435b8d5",
+    "octobrowse_ui/board_review.py": "8b3edadb11ba490ed88d85ba4afd504450593a4c3c90bf7d57c2c2bc1a4ad119",
+    "octobrowse_ui/boards.py": "8c10568037cd68987565c71bbe5d50cba48b94a235840765fb3c5aae7bfb425f",
+    "octobrowse_ui/chrome.py": "d39e27548d2331d99eae8863be9c524d48ec95face6a23c5ae7515c3fce043dc",
+    "octobrowse_ui/commands.py": "d8a711f1d89d060b9e930db06cfda81368dd16a918d71c476af5fe03f01bd839",
+    "octobrowse_ui/dashboard.py": "9ae66bf8becf2f97db0cb1fa330a0bc4eb417e69a983bb9f33302d2f04019885",
+    "octobrowse_ui/demo.py": "40740b08358b857f0f86c9297b9388e3d877958fb22a2e66847368aaa14323d2",
+    "octobrowse_ui/find.py": "26cfc4477cd8ebc30e97a29c04fbe8b207e17332753695e8173767874714b5ab",
+    "octobrowse_ui/highlights.py": "1a1813e8ab32890ae90c1bbeb543f85fbb24ecc9df186eddef4bc2c9f6e8b8a5",
+    "octobrowse_ui/icons.py": "7546863d476032c5f67800849d096de4259760396c14d5ac8c1242154feba8c7",
+    "octobrowse_ui/library.py": "60893e540a5ed314a209ccc61ccf9fc264bfbd75c477c810d199538006bc265f",
+    "octobrowse_ui/link_split.py": "cba30f990a2c95eddb280889f931ff32ea98f1fd34eb1e8f6171bf27604b6638",
+    "octobrowse_ui/linked_scroll.py": "d58f50191643cd263562c35ded688b85b342c40364858a2b5a989a586bce9802",
+    "octobrowse_ui/pane_compare.py": "e7302e1764c77c5a8dcddd81ae38a950af525ea6ebc43c6b474d30e102f4e666",
+    "octobrowse_ui/quote_history.py": "289726814a2e23297ffadfa43d7a72a50e5785e2b686230f07597ab552b02043",
+    "octobrowse_ui/reader.py": "85f9d1b730f3ee4f8f552d36c11928592a05558dcdb9844ac65c32c5f5e0b40e",
+    "octobrowse_ui/reader_dialogs.py": "5bd28a9690e6cbd940b9c0812355b9ad83ad93ae5e2f4f509578ade8007426e1",
+    "octobrowse_ui/reader_export.py": "fa7b31146bff4e5d5df10b7a988417253f02c2cc6610797813301cbeac9c6ccd",
+    "octobrowse_ui/reader_script.py": "3e05afab3625a496b9a9012992069dd77d4235720a214d361a2339ba9269968e",
+    "octobrowse_ui/research_backup.py": "bf4ae79f03b65868ec3237b84a028d5c9a078ebd4c08ad7179136cae26cc716a",
+    "octobrowse_ui/saved.py": "c562833fa72f6e0613585177eaccb7eca35eefd8f769ef992102836cb60c4f4a",
+    "octobrowse_ui/split.py": "c2b180dee733d03c58fe80f2ba5ed9e881be0c235579fe4fc61e58fc93390004",
+    "octobrowse_ui/tab_search.py": "8bbe34929fbde2c4802223c3cfba792f354c1e293aa5b882f762b35aaba7b777",
+    "octobrowse_ui/tabs.py": "4967fd1b1277078996347e2f1f5b0202171dc327b753f5f146f0213248d504ff",
+    "octobrowse_ui/verification.py": "9ff4e6c1c141c60ba5c212e6501d0dc4ee646d120d3ff69995c171fd227c3d73",
+    "octobrowse_ui/widgets.py": "a419fc4d7e3050b001327ac345899b7ca80ff2c197b627dbfda405f7472bbe29",
+    "octobrowse_ui/workspaces.py": "4c8a3859a900f748822ec6e80a82d1f5ddf58f7299239297e3e0efb97fc42095",
+    "packaging/build_app.ps1": "5eaf845b7f67a85363aa508da5bd3aefb173e8018a759b8e7ce8fb5df34a0610",
+    "packaging/build_common.ps1": "4d6f6cded47a332d3161692fcee070883bfe6a971a721538bf6a40a3f6c9dd85",
+    "packaging/build_inno.ps1": "385a0d5b7f537bf83874300029029079d369a201bbc4450dc33216a6e7bf21d5",
+    "packaging/build_installer.ps1": "890001ec2132d61098449126ced7020897dc8be0aadaa7013af910cca7aa4711",
+    "packaging/build_portable.ps1": "2cb1fac4bac65833ffa5f392365e2cfdbfd720cbd2636a7b0c92abc86b9b84dd",
+    "packaging/build_release.ps1": "ef40a6560d9be19634bd02df3d81284cb00a1bb6d9b7fb221eabd072e0bf6248",
+    "packaging/build_source.py": "9dc3a0dca07da878be90b62660cc6f1edbd942dd6816c410c3e927522c659bc3",
+    "packaging/hooks/hook-PyQt6.QtWebEngineCore.py": "015df5b933c47f711092001223f3f3789c0384d409bddadaf06c338b5201f2c6",
+    "packaging/hooks/hook-speech_recognition.py": "7d422ecb03aca88dec5268fe970ca9c8a80f65ab4bff43d32809cb7c10f31583",
+    "packaging/install_octobrowse.cmd": "76a6f2afc7eed47bf03256bd749e5be3b9e33e8c5609cb9137b91fbf0fed4d5a",
+    "packaging/install_octobrowse.ps1": "a44b4dfeee676188bb3398baf65a326b74d793461498c336597f18547bc7059e",
+    "packaging/octobrowse.iss": "ee2f063f5020753635a8fd842f68a6d6e8c8d2b2b35d17df1d9d85835e3dd74a",
+    "packaging/publish_release.ps1": "d74d82c044e17dd27532a9dbd750752b5005f16d591e5496df268dff49ea199e",
+    "packaging/try_boards.cmd": "94cf7904e52011b89bbd7620be60788c6e3a316c3dda95cf067ca8ebd0b045b2",
+    "packaging/try_demo.cmd": "7fe0801ecaabfd1c44b0a2bb7d0bdca461674259cb38b21727cb95e41eafcd8f",
+    "packaging/verify_frozen.py": "bd1b68cc8186ee0adb8ed3953c69ea2d8e9cc96d12ce9c03bef3d1417c4bc3ff",
+    "packaging/verify_release.ps1": "8e98843b3a0fafa33ad3de182d3f3c6ff6c73ef9c4e601ec6d4e7fe98dcc21d9",
+    "pyproject.toml": "96e997e919cdeca75e364820b9c73899b2d335d97f4caa816a818912b7039ba3",
+    "requirements.txt": "f63c5f6d3cdaf5bf2c115aeb5d569941e5e42824377f63e7c2ead0bda3c74723",
+    "tests/__init__.py": "31fe436e98eab8eb366e27e43dcafbbdeb1ea38d890cf3a4d9709e32bc2cf14a",
+    "tests/benchmark_boards.py": "03be76b2cc4eea5960b288fad17509b8bf97cad0e181c2b71eb2da806893e5a6",
+    "tests/benchmark_research.py": "b8a65c0525e36b3651eb77f640baa27a16a361a68ea204eacb9d1543fedde962",
+    "tests/benchmark_saved_pages.py": "29483ceca9a2f70685bb46e7aae42d28259d165db4c75d6388b1d370365f605f",
+    "tests/benchmark_search.py": "d46bdc4cc80ce69f41fcac8a2f2ed0fca01ef645de948369a0f39ea46876b125",
+    "tests/benchmark_startup.py": "1e69754a76b7a0c3373694ff94a022accf4a773fe64b6e77777a63e92fef600b",
+    "tests/benchmark_text.py": "be78d3bbe89990d2cee9da0df77845b08532b73eed86fccb6229c0c56cc818f1",
+    "tests/compare_signatures.py": "e82faecc4d970009fc95a27fac3563c0ae30864b58456fa43201d92c70e86aa1",
+    "tests/live_39_smoke.py": "988bb655a84446043017229284a8915e1894b5c1424d0ae24e31211fc41df18a",
+    "tests/live_40_smoke.py": "1f94047390f17138bfd0b74e8d9403e0f53846dee92e73d3f761923ac0641612",
+    "tests/live_reader_smoke.py": "75adf09411beaee272f31c35f28cda2a8725801d4fca2b9012106e432f60c4fb",
+    "tests/live_ui_smoke.py": "b3d06390aa8e43ae16f7313f89c0b4456baed526d47f0a668312a6e2579b44d8",
+    "tests/live_workflow_smoke.py": "067e12c4ba8342c69da6971728cdd4d78b539dba666bd4f217bf2214b6372069",
+    "tests/test_ai_context.py": "c83c4a15ee645bfcfe2d2fd25b90fa0476da64b821fc285a26f4537b1f5d5cee",
+    "tests/test_backup_dialog.py": "034c5afa419dd2fc563b0824baf5506b4404f93e42742a3c0738976583fc16a5",
+    "tests/test_blockstats.py": "c110e71b59c55d388eedd45a72d15e3f3e1715d389a5f2b51a446496ffc86b4b",
+    "tests/test_board_documents.py": "6ae51fa4646c2cff0f5bdeeb767cb5eed884f5cb820a7db725fe193190948400",
+    "tests/test_board_panel.py": "7e2dc43955b139fe2fe96f98949f04ce2052c5099291254211024d1195ced8cf",
+    "tests/test_board_review.py": "f0819e1beac57043360ab9fc4dba2a0c97193ce135788e858ef9bee450e885e7",
+    "tests/test_boards.py": "36a3dbba970ecd7775d4b69928889c3434579ed79c0ff5d0958a29b663dd6951",
+    "tests/test_commands.py": "b82f632b231abdc9bfe3343dc2c26a94caab3f0302a2a2800e6d387b75e329cd",
+    "tests/test_demo_isolation.py": "873e3a1240ac329e92aef76f31a94c3bc65c24d0792888098ed030d18bcbdf66",
+    "tests/test_desktop_navigation.py": "e887a5c4bc5ce5c4dd54d89845881b8e28379ca84e509201d263922e93a526a1",
+    "tests/test_download_completion.py": "f5d4fc42de4071935a31d69a662bd9ab2129a28f9e6295e20eb6ba77c8943639",
+    "tests/test_evidence.py": "b3556a22717cc76b0f8384762f5c584da7ee8c3d69c172bc7edeb982e6288bff",
+    "tests/test_extensions.py": "6dda9ef231cf96c654bf3df130fdd07ad2694e5fbae864bf8723a94b12a18224",
+    "tests/test_filtering.py": "c50e09da7b10189a08362bff268e670223abb3c1352ef6adb35964d9fbe7fe0c",
+    "tests/test_frecency.py": "deb1cd6e4722653fef72ec5f6e8e5860b00d6eb33b58a57790dc482b1874d268",
+    "tests/test_frozen_parity.py": "98f6d3dda8c80be9946f940cea4421f38fa079fbda439f1af9ae001edba4dac7",
+    "tests/test_library_index.py": "7bb59821cf3a7288c75012918b4d15e0e4ffe9e9d7082e5ecd5a8598124b0ca0",
+    "tests/test_local_summary.py": "4ea881e132938b4c76fc6f9387563fa4fbf131c0cc8d15cbc126cdbc60ddf187",
+    "tests/test_offline_reader.py": "cf96491a981d7a2e5e7e70874e3b989110fe90b6aa7d0292ffc3f76683f680e4",
+    "tests/test_optional_deps.py": "dc8e29f73107bc9a70bec05411bad8d451e73fbc6b99b0a7cbe66590dd745412",
+    "tests/test_page_archive.py": "04eb2d6986a21d225a62fe5c5a35145a05068837b41bab020902b44d0561fea6",
+    "tests/test_page_changes.py": "1c1025e524ecf3539c6f82ba9ca06c737a6d59fa1951c2f501cc9a9b2ec1fa2c",
+    "tests/test_pane_compare.py": "93cfc39403cf822d58cbcc66d54317cc18be462e2d25b9a232d17f83eed0bc79",
+    "tests/test_permissions.py": "186eb753ca36e76eadc32ce0222a0deec75960a971eb3467d3745bc8f9f3aa8f",
+    "tests/test_protected_backup.py": "5f8ef7c84de83c7fa5fc2e5798c5e60e11ebcbaea644ff65671d50624e9a7f21",
+    "tests/test_public_suffix.py": "9d2213f06b646a444806fc6d67908598d678913ec8c9006970e15ae7d112112f",
+    "tests/test_quote_anchor.py": "65557cfa179bc9399e3a6ffc3fbe95138cf3417c2cdb836ef0b99505437f8dda",
+    "tests/test_quote_history.py": "25d5e4cc729f7c89f09795222ada250b6f720d969781253ef353356e7114cbcb",
+    "tests/test_readability.py": "48c4ec5586334cd418e5395663e714fb0380c4d3b5b58e0336ae21425bfe5b8e",
+    "tests/test_reader.py": "dce32fed0f61a5477f767bbd2b37afc51cd88f9d0890693a24358e8447942f2a",
+    "tests/test_reader_controls.py": "615dfd369946d1736882b1870a0bb441df94d6d09146cddad9cd4cbeed95f1db",
+    "tests/test_research.py": "7992d636fcfd42ff8d9d99fb8c5ead914e25eab44a3a820ee174ef0368bedf69",
+    "tests/test_research_archive.py": "f1f7b0be5adc2f967ac8f202ba2429170550503fdf6f9403ef7554a0408b085d",
+    "tests/test_research_backup_dialog.py": "bf8109ad5e63070ac8c2ae3cd1b35d6d2d3964f6bca5eef717f4c39735f816e2",
+    "tests/test_research_workflow.py": "546da5b0a352c2d6785787f9dc862e0c87f54761624b9068ae7bc9dd961336e4",
+    "tests/test_saved_pages.py": "90bbf566d4eac5d92ca777a2eca16a62e010a1db3c4810cf97a153f55a6c5dd7",
+    "tests/test_saved_workflow.py": "3f5d8d428f0140c6748fcc92a4bd9d6cf08f86c92b7d9be6cf17fe8c50faa42c",
+    "tests/test_session.py": "efd74747939ae47de8c4b59b346e85d72e8849c78f36dc025bf51089ae399fa8",
+    "tests/test_settings.py": "64e6c0f175aba8943396d0f597ecb34ade4b4821aa71ea96e18d8d00f6b57819",
+    "tests/test_shutdown.py": "644b9b17af4f7038d85940321f5a41ee2b4dc20e517b3e247a009f93c0e1079c",
+    "tests/test_smoke_isolation.py": "8a4d9c852036f23594fab46cd8d1afd7f60c7bdf20101ec131c153fd15884fb4",
+    "tests/test_snapshots.py": "6cb1f1160d621ce363951f0c9271229f99041fb6f354b34cffd79a7814913561",
+    "tests/test_source_package.py": "268b4ac5b4c3f07edcbcbecffd0f52f2dbc6fa5e7c816925832ae1235dae988c",
+    "tests/test_split.py": "8ceb0845d30ed10af67b74d9b8fb14893a92c00f3364bb00aa624fb8aab88d8a",
+    "tests/test_tab_search.py": "c8f40bf5333bd156653ea573716b62ec30f8ded37f456c27ab60a3a6d0fe116e",
+    "tests/test_urls.py": "04aa9ba8eb2687b7013a84919a40ff39119368a22f5d65bde7b884b8959f39af",
+    "tests/test_version.py": "7f059d3911b25dc6fb2f8be9e476ff7dacb911a726bf75470476a25396af24cb",
+    "tests/test_workspace_review.py": "3a49f8f3e449cd45d65a2384816d188b2ffb78223b2d85223788ea81ed8a7f02",
+    "tests/test_workspaces.py": "54f796996d103060998e3307ef1de4ba60d8cf62ec252ec1ed47719c9f15c9f4",
+    "tests/transfer_smoke.py": "b1eea8d6ba23432905b07f4062f6cbf164d14b78ff7efd5f8b7a3a16be75de3f",
+    "tests/upgrade_smoke.py": "698af68c212c76162cc647dfc587d0cf62e565167de98fcef01639e53ec4d051"
+  },
+  "survey": {
+    "version": "4.0",
+    "python": "3.12.10",
+    "qt": "6.12.1",
+    "profile": "synthetic",
+    "elapsed_ms": [
+      1371.41,
+      2252.41,
+      2710.7
+    ],
+    "command_labels": [
+      "Open dashboard",
+      "Keyboard shortcuts",
+      "Toggle compact rail",
+      "Feature audit",
+      "Library search",
+      "Save page text",
+      "Saved pages",
+      "Saved pages backup",
+      "Research boards",
+      "Research backup",
+      "Review research board",
+      "Highlight on board",
+      "Research workspaces",
+      "Save tabs as workspace",
+      "Restore saved tabs",
+      "New tab",
+      "Private tab",
+      "Go home",
+      "Find in page",
+      "Find across tabs",
+      "Reader view",
+      "Page insights",
+      "Save screenshot",
+      "Save verified offline snapshot",
+      "Verify offline snapshot",
+      "Save page as PDF",
+      "Duplicate tab",
+      "Reopen closed tab",
+      "Copy current URL",
+      "Copy markdown link",
+      "Site info",
+      "Tab overview",
+      "Switch tabs",
+      "Toggle split view",
+      "Focus other pane",
+      "Compare pane text",
+      "Browser identity",
+      "Test browser identity online",
+      "Summarize page on device",
+      "Summarize page",
+      "Ask about page",
+      "Toggle ad block",
+      "Privacy report",
+      "Site permissions",
+      "Site controls",
+      "Inspect MV3 extension package",
+      "Update EasyList",
+      "Load filter list",
+      "Hibernate background tabs",
+      "Mute tab",
+      "Pin tab",
+      "Next tab",
+      "Previous tab",
+      "Add bookmark",
+      "Add to reading list",
+      "Capture selection as note",
+      "Show bookmarks",
+      "Show history",
+      "Show notes",
+      "Check saved quotes",
+      "Show todos",
+      "Show news",
+      "Show downloads",
+      "Show reading list",
+      "Show extensions",
+      "Plugin manager",
+      "Run trusted extension",
+      "Add note",
+      "Add task",
+      "Read aloud",
+      "Upscale page",
+      "Settings",
+      "Clear browser data",
+      "Back",
+      "Forward",
+      "Reload",
+      "Focus address bar",
+      "Close tab",
+      "Zoom in",
+      "Zoom out",
+      "Fullscreen",
+      "Save page HTML",
+      "View source"
+    ],
+    "shortcut_actions": [
+      [
+        "Alt+Down",
+        "Next"
+      ],
+      [
+        "Alt+Left",
+        "Back"
+      ],
+      [
+        "Alt+Right",
+        "Forward"
+      ],
+      [
+        "Alt+Up",
+        "Previous"
+      ],
+      [
+        "Ctrl++",
+        "Zoom In"
+      ],
+      [
+        "Ctrl+-",
+        "Zoom Out"
+      ],
+      [
+        "Ctrl+1",
+        "Tab 1"
+      ],
+      [
+        "Ctrl+2",
+        "Tab 2"
+      ],
+      [
+        "Ctrl+3",
+        "Tab 3"
+      ],
+      [
+        "Ctrl+4",
+        "Tab 4"
+      ],
+      [
+        "Ctrl+5",
+        "Tab 5"
+      ],
+      [
+        "Ctrl+6",
+        "Tab 6"
+      ],
+      [
+        "Ctrl+7",
+        "Tab 7"
+      ],
+      [
+        "Ctrl+8",
+        "Tab 8"
+      ],
+      [
+        "Ctrl+9",
+        "Tab 9"
+      ],
+      [
+        "Ctrl+Alt+B",
+        "Saved Pages Backup…"
+      ],
+      [
+        "Ctrl+Alt+F",
+        "Find Across Tabs"
+      ],
+      [
+        "Ctrl+Alt+H",
+        "Highlight on Board"
+      ],
+      [
+        "Ctrl+Alt+N",
+        "Capture Selection as Note"
+      ],
+      [
+        "Ctrl+Alt+R",
+        "Research Boards"
+      ],
+      [
+        "Ctrl+Alt+S",
+        "Save Page Text…"
+      ],
+      [
+        "Ctrl+D",
+        "Bookmark"
+      ],
+      [
+        "Ctrl+F",
+        "Find"
+      ],
+      [
+        "Ctrl+H",
+        "History"
+      ],
+      [
+        "Ctrl+J",
+        "Downloads"
+      ],
+      [
+        "Ctrl+K",
+        "Commands"
+      ],
+      [
+        "Ctrl+L",
+        "Focus Address Bar"
+      ],
+      [
+        "Ctrl+M",
+        "Mute/Unmute Tab"
+      ],
+      [
+        "Ctrl+Shift+A",
+        "Switch Tabs"
+      ],
+      [
+        "Ctrl+Shift+B",
+        "Toggle Compact Rail"
+      ],
+      [
+        "Ctrl+Shift+E",
+        "Toggle Split View"
+      ],
+      [
+        "Ctrl+Shift+F",
+        "Library Search"
+      ],
+      [
+        "Ctrl+Shift+N",
+        "Private"
+      ],
+      [
+        "Ctrl+Shift+P",
+        "Save as PDF"
+      ],
+      [
+        "Ctrl+Shift+S",
+        "Save Verified Offline Snapshot..."
+      ],
+      [
+        "Ctrl+Shift+Space",
+        "Focus Other Pane"
+      ],
+      [
+        "Ctrl+Shift+T",
+        "Reopen Closed Tab"
+      ],
+      [
+        "Ctrl+Shift+Tab",
+        "Previous Tab"
+      ],
+      [
+        "Ctrl+Shift+X",
+        "Compare Pane Text"
+      ],
+      [
+        "Ctrl+Shift+Y",
+        "Saved Pages"
+      ],
+      [
+        "Ctrl+T",
+        "New tab"
+      ],
+      [
+        "Ctrl+Tab",
+        "Next Tab"
+      ],
+      [
+        "Ctrl+W",
+        "Close Tab"
+      ],
+      [
+        "Esc",
+        "Close"
+      ],
+      [
+        "F1",
+        "Keyboard Shortcuts"
+      ],
+      [
+        "F11",
+        "Fullscreen"
+      ],
+      [
+        "F3",
+        "Next"
+      ],
+      [
+        "F5",
+        "Reload"
+      ],
+      [
+        "F9",
+        "Reader View"
+      ],
+      [
+        "Shift+F3",
+        "Previous"
+      ]
+    ],
+    "stored_fields": [
+      "ad_block_enabled",
+      "block_third_party_cookies",
+      "bookmarks",
+      "compact_rail",
+      "custom_theme",
+      "dnt_enabled",
+      "downloads_history",
+      "gpc_enabled",
+      "hibernation_minutes",
+      "homepage",
+      "https_only",
+      "news_api_key",
+      "notes",
+      "openai_api_key",
+      "openai_model",
+      "plugin_grants",
+      "python_automation_enabled",
+      "reading_list",
+      "search_engine",
+      "session",
+      "site_content",
+      "site_permissions",
+      "tab_hibernation_enabled",
+      "theme",
+      "todos",
+      "user_agent",
+      "weather_api_key",
+      "weather_location",
+      "workspaces"
+    ],
+    "settings_without_api_keys": {
+      "homepage": "https://www.google.com",
+      "openai_model": "gpt-5.6-luna",
+      "weather_location": "London",
+      "theme": "default",
+      "custom_theme": null,
+      "ad_block_enabled": false,
+      "user_agent": "",
+      "search_engine": "google",
+      "https_only": false,
+      "gpc_enabled": true,
+      "dnt_enabled": false,
+      "block_third_party_cookies": false,
+      "tab_hibernation_enabled": true,
+      "hibernation_minutes": 15,
+      "python_automation_enabled": false,
+      "compact_rail": false,
+      "boards": {
+        "boards": [
+          {
+            "name": "My research",
+            "cards": []
+          }
+        ],
+        "selected": 0
+      },
+      "reader_style": {
+        "paper": "auto",
+        "font": "serif",
+        "width": "medium",
+        "spacing": "normal",
+        "size": 19
+      },
+      "pinned_commands": [],
+      "board_highlights": true
+    },
+    "loaded_cortex_modules": [],
+    "trace": [
+      [
+        1,
+        168,
+        "5b1d3fed54412853cb7cc179f0b6b9e7587630fb70bece10ac6af65609710677"
+      ],
+      [
+        2,
+        0,
+        "43e495fa8b1a67ce1236528501fffd4cf86cb42e8ab932c65d4f2c268113d882"
+      ],
+      [
+        3,
+        0,
+        "8592dc4e6d867a9c57600c87ca1653174107851a8f8ff974421ec83641c3ce6c"
+      ],
+      [
+        4,
+        33,
+        "4865969f7023aabfb8e6ab6cc24452a6cbb4c98e7638abad80ae9750a65a6e88"
+      ]
+    ]
+  },
+  "workflow_smoke": [
+    "Baseline dist\\OctoBrowse\\OctoBrowse.exe code 0",
+    "Baseline release\\OctoBrowse-4.0.exe code 0"
+  ],
+  "matrix": {
+    "base40-310": {
+      "environment": {
+        "python": "3.10.22",
+        "os": "Windows-10-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.53.1",
+        "coverage": "7.16.2"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.55
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.09
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.24
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.36
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 16.27
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 26.75
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 33.29
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.36
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 37.34
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 21.29
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.2
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.37
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.56
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.26
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.8
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.16
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.91
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.0
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.44
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 27.92
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 32.6
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.45
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.87
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.33
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.66
+        }
+      ],
+      "unit": {
+        "count": 519,
+        "passed": 519,
+        "seconds": 58.701,
+        "sha256": "78ed30a616f9442eef9818e7a59bbbac012180237235a66764df0f9436a97479"
+      },
+      "workflow_sha256": "89e4ac92e76923629f157395c99453d1568e6ec7ebe2d96a5bd14fd3b809932e"
+    },
+    "base40-312": {
+      "environment": {
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.49.1",
+        "coverage": "7.18.0"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.47
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.8
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.87
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.94
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.76
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 13.47
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 13.22
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.13
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 25.93
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.15
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.92
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.12
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 51.68
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 57.11
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 17.06
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 27.45
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 12.11
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.46
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 12.39
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 12.04
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 22.76
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.13
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 6.12
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 4.68
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 5.23
+        }
+      ],
+      "unit": {
+        "count": 519,
+        "passed": 519,
+        "seconds": 43.123,
+        "sha256": "0f87e1f5bd43d5eebcc427c54c47df5d1f8964b3d2d5147f96b24a869a22c274"
+      },
+      "workflow_sha256": "616c82ca493e157d047ca8804908a831668a14282f0ad39dae715ab6e978b2ad"
+    },
+    "base40-313": {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.12.1",
+        "qt_compiled": "6.12.0",
+        "pyqt": "6.12.2",
+        "webengine": "6.140.1",
+        "webengine_binding": "6.140.1",
+        "chromium": "140.0.7339.264",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 2.25
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 4.0
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 4.01
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 4.09
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.71
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 26.51
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 37.24
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.8
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 36.33
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.75
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.31
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.26
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 20.06
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.93
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.23
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.18
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.73
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.18
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.86
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 27.95
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 36.07
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.84
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.68
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.85
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.32
+        }
+      ],
+      "unit": {
+        "count": 519,
+        "passed": 519,
+        "seconds": 42.827,
+        "sha256": "15c26d1693dffa805783242580b831fab0db442dc0dd7a1565e48711817d71cf"
+      },
+      "workflow_sha256": "3223d0def025a897ed5b94b040940be30ecdc2c45dd0d76a907355b659f98bbf"
+    },
+    "compat40-313": {
+      "environment": {
+        "python": "3.13.14",
+        "os": "Windows-11-10.0.28120-SP0",
+        "platform": "win-amd64",
+        "qt_runtime": "6.8.2",
+        "qt_compiled": "6.8.2",
+        "pyqt": "6.8.1",
+        "webengine": "6.8.2",
+        "webengine_binding": "6.8.0",
+        "chromium": "122.0.6261.171",
+        "sqlite": "3.50.4",
+        "coverage": "7.18.1"
+      },
+      "runs": [
+        {
+          "command": [
+            "-m",
+            "pip",
+            "check"
+          ],
+          "mode": "console",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 1.95
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/original"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.91
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa/v38"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.42
+        },
+        {
+          "command": [
+            "tests/upgrade_smoke.py",
+            "<reference>/build/qa40/v39"
+          ],
+          "mode": "offscreen",
+          "coverage": false,
+          "exit_code": 0,
+          "seconds": 3.81
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 14.78
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 23.23
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 28.97
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.61
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 33.71
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 19.02
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 10.02
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 7.99
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "offscreen",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.69
+        },
+        {
+          "command": [
+            "alpha.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 15.5
+        },
+        {
+          "command": [
+            "main.py",
+            "--smoke-test"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.96
+        },
+        {
+          "command": [
+            "main.py",
+            "--workflow-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.55
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py",
+            "--damaged-cache"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 22.98
+        },
+        {
+          "command": [
+            "tests/live_ui_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 17.8
+        },
+        {
+          "command": [
+            "tests/live_workflow_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 24.1
+        },
+        {
+          "command": [
+            "tests/live_39_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 26.47
+        },
+        {
+          "command": [
+            "tests/live_40_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 33.53
+        },
+        {
+          "command": [
+            "tests/live_reader_smoke.py"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 18.9
+        },
+        {
+          "command": [
+            "examples/research_boards.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.08
+        },
+        {
+          "command": [
+            "main.py",
+            "--demo-smoke"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 8.92
+        },
+        {
+          "command": [
+            "examples/compare_tabs.py",
+            "--check"
+          ],
+          "mode": "windows",
+          "coverage": true,
+          "exit_code": 0,
+          "seconds": 9.33
+        }
+      ],
+      "unit": {
+        "count": 519,
+        "passed": 519,
+        "seconds": 43.207,
+        "sha256": "78c46400d064d1713216f613e53b6a62b6718f88f5ec37f5d44e9885dec87b46"
+      },
+      "workflow_sha256": "9dfcaedd76c2c8a89bc9f325a0a4f7c30bf7680caa4c0a80cf916d9c5930e26f"
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "period_seconds": 1.8,
+  "rounds": 8,
+  "scale_override": "0.666667",
+  "units": "Host working set bytes. Only post-close deltas subtract the paired idle change.",
+  "pairs": [
+    {
+      "order": [
+        "session",
+        "idle"
+      ],
+      "session": {
+        "mode": "session",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 291487744,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "dock": 313188352,
+            "native_rank": 315113472,
+            "preview": 315363328,
+            "after_period": 316854272,
+            "elapsed_ms": 1831.24
+          },
+          {
+            "dock": 317042688,
+            "native_rank": 317075456,
+            "preview": 317079552,
+            "after_period": 317132800,
+            "elapsed_ms": 1824.09
+          },
+          {
+            "dock": 317136896,
+            "native_rank": 317149184,
+            "preview": 317374464,
+            "after_period": 316735488,
+            "elapsed_ms": 1832.91
+          },
+          {
+            "dock": 316739584,
+            "native_rank": 316760064,
+            "preview": 316760064,
+            "after_period": 316796928,
+            "elapsed_ms": 1816.94
+          },
+          {
+            "dock": 316801024,
+            "native_rank": 316821504,
+            "preview": 316825600,
+            "after_period": 316256256,
+            "elapsed_ms": 1814.13
+          },
+          {
+            "dock": 316264448,
+            "native_rank": 316272640,
+            "preview": 315076608,
+            "after_period": 305651712,
+            "elapsed_ms": 1815.88
+          },
+          {
+            "dock": 305655808,
+            "native_rank": 305680384,
+            "preview": 305680384,
+            "after_period": 305360896,
+            "elapsed_ms": 1822.6
+          },
+          {
+            "dock": 305360896,
+            "native_rank": 305377280,
+            "preview": 305377280,
+            "after_period": 305274880,
+            "elapsed_ms": 1840.9
+          }
+        ],
+        "modules_at_end": 27
+      },
+      "idle": {
+        "mode": "idle",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 293076992,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "after_period": 301568000,
+            "elapsed_ms": 1820.99
+          },
+          {
+            "after_period": 301592576,
+            "elapsed_ms": 1825.07
+          },
+          {
+            "after_period": 300744704,
+            "elapsed_ms": 1821.6
+          },
+          {
+            "after_period": 299552768,
+            "elapsed_ms": 1818.32
+          },
+          {
+            "after_period": 282066944,
+            "elapsed_ms": 1819.44
+          },
+          {
+            "after_period": 282083328,
+            "elapsed_ms": 1821.27
+          },
+          {
+            "after_period": 282087424,
+            "elapsed_ms": 1824.95
+          },
+          {
+            "after_period": 282091520,
+            "elapsed_ms": 1814.81
+          }
+        ],
+        "modules_at_end": 0
+      }
+    },
+    {
+      "order": [
+        "idle",
+        "session"
+      ],
+      "idle": {
+        "mode": "idle",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 293224448,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "after_period": 300417024,
+            "elapsed_ms": 1825.69
+          },
+          {
+            "after_period": 300867584,
+            "elapsed_ms": 1818.42
+          },
+          {
+            "after_period": 300003328,
+            "elapsed_ms": 1814.65
+          },
+          {
+            "after_period": 298864640,
+            "elapsed_ms": 1816.19
+          },
+          {
+            "after_period": 298864640,
+            "elapsed_ms": 1826.38
+          },
+          {
+            "after_period": 281391104,
+            "elapsed_ms": 1825.61
+          },
+          {
+            "after_period": 281395200,
+            "elapsed_ms": 1826.18
+          },
+          {
+            "after_period": 281399296,
+            "elapsed_ms": 1814.67
+          }
+        ],
+        "modules_at_end": 0
+      },
+      "session": {
+        "mode": "session",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 291979264,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "dock": 314572800,
+            "native_rank": 315838464,
+            "preview": 316043264,
+            "after_period": 317444096,
+            "elapsed_ms": 1822.01
+          },
+          {
+            "dock": 317657088,
+            "native_rank": 317722624,
+            "preview": 318201856,
+            "after_period": 318373888,
+            "elapsed_ms": 1820.38
+          },
+          {
+            "dock": 318382080,
+            "native_rank": 318431232,
+            "preview": 318431232,
+            "after_period": 317677568,
+            "elapsed_ms": 1823.28
+          },
+          {
+            "dock": 317681664,
+            "native_rank": 317702144,
+            "preview": 317673472,
+            "after_period": 316784640,
+            "elapsed_ms": 1821.66
+          },
+          {
+            "dock": 316796928,
+            "native_rank": 316817408,
+            "preview": 316821504,
+            "after_period": 314277888,
+            "elapsed_ms": 1825.86
+          },
+          {
+            "dock": 314290176,
+            "native_rank": 314306560,
+            "preview": 314310656,
+            "after_period": 306970624,
+            "elapsed_ms": 1822.82
+          },
+          {
+            "dock": 306970624,
+            "native_rank": 306999296,
+            "preview": 306999296,
+            "after_period": 300609536,
+            "elapsed_ms": 1817.76
+          },
+          {
+            "dock": 300609536,
+            "native_rank": 300625920,
+            "preview": 300625920,
+            "after_period": 300621824,
+            "elapsed_ms": 1824.32
+          }
+        ],
+        "modules_at_end": 27
+      }
+    },
+    {
+      "order": [
+        "session",
+        "idle"
+      ],
+      "session": {
+        "mode": "session",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 291356672,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "dock": 314556416,
+            "native_rank": 316272640,
+            "preview": 316518400,
+            "after_period": 317878272,
+            "elapsed_ms": 1829.43
+          },
+          {
+            "dock": 317902848,
+            "native_rank": 317939712,
+            "preview": 317853696,
+            "after_period": 318009344,
+            "elapsed_ms": 1818.83
+          },
+          {
+            "dock": 318054400,
+            "native_rank": 318074880,
+            "preview": 318078976,
+            "after_period": 317231104,
+            "elapsed_ms": 1832.02
+          },
+          {
+            "dock": 317235200,
+            "native_rank": 317243392,
+            "preview": 317243392,
+            "after_period": 316370944,
+            "elapsed_ms": 1826.31
+          },
+          {
+            "dock": 316375040,
+            "native_rank": 316399616,
+            "preview": 316403712,
+            "after_period": 315785216,
+            "elapsed_ms": 1825.09
+          },
+          {
+            "dock": 312070144,
+            "native_rank": 312078336,
+            "preview": 312082432,
+            "after_period": 304771072,
+            "elapsed_ms": 1820.02
+          },
+          {
+            "dock": 304771072,
+            "native_rank": 304799744,
+            "preview": 304799744,
+            "after_period": 304803840,
+            "elapsed_ms": 1815.38
+          },
+          {
+            "dock": 304803840,
+            "native_rank": 304824320,
+            "preview": 304824320,
+            "after_period": 300306432,
+            "elapsed_ms": 1819.66
+          }
+        ],
+        "modules_at_end": 27
+      },
+      "idle": {
+        "mode": "idle",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 293720064,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "after_period": 303644672,
+            "elapsed_ms": 1813.23
+          },
+          {
+            "after_period": 303529984,
+            "elapsed_ms": 1822.88
+          },
+          {
+            "after_period": 302686208,
+            "elapsed_ms": 1813.45
+          },
+          {
+            "after_period": 302718976,
+            "elapsed_ms": 1816.48
+          },
+          {
+            "after_period": 281030656,
+            "elapsed_ms": 1825.59
+          },
+          {
+            "after_period": 281059328,
+            "elapsed_ms": 1843.13
+          },
+          {
+            "after_period": 281063424,
+            "elapsed_ms": 1820.82
+          },
+          {
+            "after_period": 281067520,
+            "elapsed_ms": 1821.19
+          }
+        ],
+        "modules_at_end": 0
+      }
+    },
+    {
+      "order": [
+        "idle",
+        "session"
+      ],
+      "idle": {
+        "mode": "idle",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 291774464,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "after_period": 301273088,
+            "elapsed_ms": 1823.06
+          },
+          {
+            "after_period": 301342720,
+            "elapsed_ms": 1827.82
+          },
+          {
+            "after_period": 300449792,
+            "elapsed_ms": 1815.19
+          },
+          {
+            "after_period": 299253760,
+            "elapsed_ms": 1815.02
+          },
+          {
+            "after_period": 281776128,
+            "elapsed_ms": 1828.83
+          },
+          {
+            "after_period": 281792512,
+            "elapsed_ms": 1819.93
+          },
+          {
+            "after_period": 281796608,
+            "elapsed_ms": 1823.47
+          },
+          {
+            "after_period": 281800704,
+            "elapsed_ms": 1824.8
+          }
+        ],
+        "modules_at_end": 0
+      },
+      "session": {
+        "mode": "session",
+        "python": "3.12.10",
+        "qt": "6.12.1",
+        "pyqt": "6.12.2",
+        "platform": "windows",
+        "dashboard": 291225600,
+        "modules_at_start": 0,
+        "rounds": [
+          {
+            "dock": 313298944,
+            "native_rank": 314941440,
+            "preview": 315142144,
+            "after_period": 316551168,
+            "elapsed_ms": 1838.14
+          },
+          {
+            "dock": 316706816,
+            "native_rank": 316764160,
+            "preview": 316772352,
+            "after_period": 316882944,
+            "elapsed_ms": 1849.17
+          },
+          {
+            "dock": 316887040,
+            "native_rank": 316928000,
+            "preview": 317136896,
+            "after_period": 316301312,
+            "elapsed_ms": 1845.89
+          },
+          {
+            "dock": 316358656,
+            "native_rank": 316350464,
+            "preview": 316555264,
+            "after_period": 316620800,
+            "elapsed_ms": 1834.85
+          },
+          {
+            "dock": 316682240,
+            "native_rank": 316702720,
+            "preview": 316706816,
+            "after_period": 313229312,
+            "elapsed_ms": 1819.71
+          },
+          {
+            "dock": 313241600,
+            "native_rank": 313249792,
+            "preview": 313257984,
+            "after_period": 312700928,
+            "elapsed_ms": 1820.32
+          },
+          {
+            "dock": 312709120,
+            "native_rank": 312737792,
+            "preview": 312737792,
+            "after_period": 304111616,
+            "elapsed_ms": 1826.09
+          },
+          {
+            "dock": 304115712,
+            "native_rank": 304128000,
+            "preview": 304128000,
+            "after_period": 304132096,
+            "elapsed_ms": 1822.52
+          }
+        ],
+        "modules_at_end": 27
+      }
+    }
+  ],
+  "summary": {
+    "opened": {
+      "deltas": [
+        21700608,
+        22593536,
+        23199744,
+        22073344
+      ],
+      "median_bytes": 22333440.0
+    },
+    "ranked": {
+      "deltas": [
+        23625728,
+        23859200,
+        24915968,
+        23715840
+      ],
+      "median_bytes": 23787520.0
+    },
+    "preview": {
+      "deltas": [
+        23875584,
+        24064000,
+        25161728,
+        23916544
+      ],
+      "median_bytes": 23990272.0
+    },
+    "first_close": {
+      "deltas": [
+        16875520,
+        18272256,
+        16596992,
+        15826944
+      ],
+      "median_bytes": 16736256.0
+    },
+    "last_close": {
+      "deltas": [
+        24772608,
+        20467712,
+        21602304,
+        22880256
+      ],
+      "median_bytes": 22241280.0
+    }
+  }
+}

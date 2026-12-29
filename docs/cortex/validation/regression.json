@@ -1,0 +1,44 @@
+{
+  "reference": "4.0",
+  "current": "4.1",
+  "modules": 65,
+  "legacy_tests": 519,
+  "current_tests": 706,
+  "lost_or_changed_tests": [],
+  "test_files_checked": 64,
+  "changed_test_files": [],
+  "signatures": 820,
+  "changed_signatures": [],
+  "inventory": {
+    "features": {
+      "before": 92,
+      "after": 93,
+      "added": [
+        "Opt-in Cortex Research Lab for locally selected articles and exact passage citations"
+      ],
+      "missing": []
+    },
+    "menus": {
+      "before": 92,
+      "after": 93,
+      "added": [
+        "'Cortex Research Lab'"
+      ],
+      "missing": []
+    },
+    "commands": {
+      "before": 83,
+      "after": 84,
+      "added": [
+        "'Cortex Research Lab'"
+      ],
+      "missing": []
+    },
+    "shortcuts": {
+      "before": 39,
+      "after": 39,
+      "added": [],
+      "missing": []
+    }
+  }
+}

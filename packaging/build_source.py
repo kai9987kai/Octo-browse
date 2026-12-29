@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from octobrowse.version import __version__  # noqa: E402
 
-ROOT_FILES = {".gitignore", "requirements.txt", "pyproject.toml", "LICENSE", "main.py", "alpha.py"}
+ROOT_FILES = {".gitattributes", ".gitignore", "requirements.txt", "pyproject.toml", "LICENSE", "main.py", "alpha.py"}
 EXTENSIONS = {
     ".github": {".yml", ".yaml"},
     "assets": {".ico", ".png", ".svg"},
@@ -28,6 +28,17 @@ EXTENSIONS = {
     "packaging": {".py", ".ps1", ".cmd", ".iss"},
     "tests": {".py"},
 }
+RESEARCH_FILES = {
+    "research/cortex/fixtures.json", "research/cortex/lock.json", "research/cortex/requirements.txt",
+    "research/cortex/weights/float.json", "research/cortex/weights/fit.json", "research/cortex/weights/selector.json",
+    "docs/cortex/protocol.sha256", "native/cortex/README.md", "native/cortex/adapter.c", "native/cortex/build.py",
+    "native/cortex/upstream/LICENSE", "native/cortex/upstream/pico_runtime.c", "native/cortex/upstream/pico_runtime.h",
+}
+RESEARCH_ASSETS = {
+    "examples/harbor.html", "octobrowse/cortex/data/browser.pico", "octobrowse/cortex/data/golden.json",
+    "native/cortex/upstream/LICENSE",
+    "research/cortex/weights/selector.json",
+}
 
 
 def validate_path(root: Path, name: str) -> Path:
@@ -35,12 +46,20 @@ def validate_path(root: Path, name: str) -> Path:
     if (
         not entry.parts or entry.is_absolute() or entry.as_posix() != name or "\\" in name or ":" in name
         or ".." in entry.parts or "__pycache__" in entry.parts
-        or any(p.startswith(".") and p not in {".github", ".gitignore"} for p in entry.parts)
+        or any(p.startswith(".") and p not in {".github", ".gitignore", ".gitattributes"} for p in entry.parts)
+        or any(p.startswith(".") for p in entry.parts[1:])
+        or (len(entry.parts) > 1 and entry.parts[0] in {".gitignore", ".gitattributes"})
         or entry.name.lower() in {"settings.json", "octobrowse_settings.json", "credentials.json", "secrets.json"}
+        or entry.name.lower() in {"train-v1.1.json", "dev-v1.1.json"}
+        or entry.name.lower().startswith(("cortex-preferences-", "octobrowse-cortex-diagnostics-"))
     ):
         raise ValueError(f"Unsafe source path {name!r}")
     if len(entry.parts) == 1:
         allowed = name in ROOT_FILES or entry.suffix == ".md"
+    elif name in RESEARCH_FILES or name in RESEARCH_ASSETS:
+        allowed = True
+    elif entry.parts[0] == "research":
+        allowed = entry.suffix == ".py" and (name == "research/__init__.py" or name.startswith("research/cortex/"))
     else:
         allowed = entry.suffix in EXTENSIONS.get(entry.parts[0], set())
     path = root / entry
@@ -73,6 +92,7 @@ def verify(files: dict[str, Path], source: Path, manifest: Path | None = None, *
         required = {
             name for name in files
             if name in {"main.py", "examples/__init__.py", "examples/field_reports.py", "examples/estuary.html"}
+            or name in RESEARCH_ASSETS
             or name.startswith(("octobrowse/", "octobrowse_ui/", "assets/", "examples/mv3_hello/"))
         }
         if report["version"] != __version__ or set(hashes) != required:

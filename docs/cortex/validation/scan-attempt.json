@@ -1,0 +1,168 @@
+{
+  "python": "3.12.10",
+  "platform": "win-amd64",
+  "qt": "6.12.1",
+  "pyqt": "6.12.2",
+  "webengine": "6.140.1",
+  "chromium": "140.0.7339.264",
+  "native_adapter_required": true,
+  "platform_settings": {
+    "offscreen": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QT_QUICK_BACKEND": "software",
+      "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"
+    },
+    "windows": {
+      "QT_QPA_PLATFORM": "windows",
+      "QT_SCALE_FACTOR": "0.666667"
+    }
+  },
+  "cases": [
+    {
+      "name": "stdlib",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.573,
+      "log_sha256": "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305"
+    },
+    {
+      "name": "receipts",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.562,
+      "log_sha256": "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073"
+    },
+    {
+      "name": "tables",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.588,
+      "log_sha256": "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa"
+    },
+    {
+      "name": "assets",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 0.608,
+      "log_sha256": "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65"
+    },
+    {
+      "name": "signatures",
+      "suite": "cortex",
+      "mode": "console",
+      "exit_code": 0,
+      "seconds": 6.921,
+      "log_sha256": "9baa346fd28736fa99525b3f5cbfcbf01729ca2ce634f292cd420c0763cbb48c"
+    },
+    {
+      "name": "migration",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 49.862,
+      "log_sha256": "3c4d0a33e6a00ff2ead7fd737f569fd2a5fa5a1f5a5e0eb40a1e81cd4094b9af"
+    },
+    {
+      "name": "probe",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 3.277,
+      "log_sha256": "366038c9154354213a0316f3c0463f660b3bbf7746e9d2daf297d27d80d57ccc"
+    },
+    {
+      "name": "sources",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 10.257,
+      "log_sha256": "46f3269050d65d9bcbfa64fb50fd745c6644b54e492524d958ebbf6c4a57de2e"
+    },
+    {
+      "name": "lesson",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 8.056,
+      "log_sha256": "7464a44911d55c5977b99b2818fca22ee278cecf5a7e2abaa8d1edbc9bd74320"
+    },
+    {
+      "name": "boards-bridge",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 8.004,
+      "log_sha256": "e00ea3bceca7249fa790391a4691c16c604ecda8f4db481178124215ae509195"
+    },
+    {
+      "name": "lifecycle",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 0,
+      "seconds": 7.103,
+      "log_sha256": "817034b6c0c9ca9aa2f02c812b561ab13a55fa39ff102f53f3776526b0277e0a"
+    },
+    {
+      "name": "privacy",
+      "suite": "cortex",
+      "mode": "offscreen",
+      "exit_code": 1,
+      "seconds": 4.918,
+      "log_sha256": "901032d2c91abb9cd6e85417f05f499a5306fa99d800fc8612ab112a4248822e"
+    },
+    {
+      "name": "probe",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 4.352,
+      "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96"
+    },
+    {
+      "name": "sources",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 11.085,
+      "log_sha256": "c265fb5be17de0cb6ccc71c051ef17920182b92fc9cc1f0647247dc66f581d3e"
+    },
+    {
+      "name": "lesson",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 8.753,
+      "log_sha256": "4860be5dba6b224d41f7c9c278a9d3e5f865d5ba2b2506a0ee05fca7e9fe8d04"
+    },
+    {
+      "name": "boards-bridge",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 8.013,
+      "log_sha256": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+    },
+    {
+      "name": "lifecycle",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 7.733,
+      "log_sha256": "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0"
+    },
+    {
+      "name": "privacy",
+      "suite": "cortex",
+      "mode": "windows",
+      "exit_code": 0,
+      "seconds": 9.396,
+      "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+    }
+  ],
+  "issue": "A temporary file was locked on inspection after the child exited. Errno 13 followed by WinError 32 during cleanup. No complete result for this scan.",
+  "response": "Bounded whole-scan retries on transient IO, compare inventories and fail if unreadable, check positive controls, rerun all four environments."
+}

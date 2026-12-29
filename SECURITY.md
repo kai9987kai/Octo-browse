@@ -8,6 +8,28 @@ details.
 
 Only the current `main` branch is supported for security fixes.
 
+## Local OCTO-CORTEX candidate
+
+The new Lab starts off. Select only public, non-sensitive text. The
+foreground reader omits forms, controls, private tabs and child frames,
+blocks common sign-in and payment indicators, and treats page instructions
+as text. Filters cannot identify every secret in a visible article or an
+imported saved copy. The Lab has no cloud action. Existing browser requests,
+extensions, explicit AI features and trusted scripts keep their own rules.
+
+The optional adapter and models have fixed locations and SHA-256 pins.
+Do not install replacement DLLs or point the research tools at untrusted
+Python checkouts. Build integrity checks do not establish publisher
+identity. Windows candidates are unsigned. The Lab uses an inert copy for
+style previews. A source jump is explicit and may cause the original site
+to observe scrolling.
+
+Saved feedback is opt-in and local, in an unencrypted numeric sidecar.
+To remove it, open **Learning → Reset all** and confirm. Keep all
+profile files, real queries, backups, screenshots and original pages out
+of public reports. Use the [fictional lesson](docs/cortex/README.md)
+to reproduce an issue. See the [privacy and lifecycle boundaries](docs/cortex/README.md#privacy).
+
 ## Reporting a Vulnerability
 
 Report suspected vulnerabilities to the repository owner using a private

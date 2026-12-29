@@ -1,0 +1,73 @@
+{
+  "python": "3.12.10",
+  "lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "backend": "PICO v1 · C99 ROM · experimental",
+  "module_sha256": "d15bdab459b72b4f9f3fddb1b78f74a60f03275a78e0253d2f4905699866ed57",
+  "seed": 417603,
+  "tokenizer_pairs": 22674,
+  "worker": {
+    "complete_requests": 36,
+    "observations": 2304,
+    "edges": 32256,
+    "cancelled_pairs": 9
+  },
+  "fixtures": {
+    "train": {
+      "questions": 512,
+      "accepted": 512,
+      "rows": 16384,
+      "edges": 31528,
+      "non_ascii_rows": 1024,
+      "families": 128,
+      "row_sha256": "2c394f8de1d4e16e9441b53d1a4789b5eadf7d775785c71b264973887b59ea54"
+    },
+    "development": {
+      "questions": 96,
+      "accepted": 96,
+      "rows": 3072,
+      "edges": 6009,
+      "non_ascii_rows": 192,
+      "families": 24,
+      "row_sha256": "1836afaed5b66d1b24adb9846967b96b21e68773bf48811345205d330802a06e"
+    },
+    "test": {
+      "questions": 256,
+      "accepted": 256,
+      "rows": 8192,
+      "edges": 15845,
+      "non_ascii_rows": 512,
+      "families": 64,
+      "row_sha256": "2e91d8b43c44aa83497ca7ae9d89277044d76666dedd914b5ff28e7e52edd20b"
+    },
+    "confirmation": {
+      "questions": 256,
+      "accepted": 256,
+      "rows": 8192,
+      "edges": 16636,
+      "non_ascii_rows": 512,
+      "families": 64,
+      "row_sha256": "e999286840ae162e1fe40271c63b03bd3f95a6a2a0cc40b9f60284824f2b3e9a"
+    }
+  },
+  "public": {
+    "test": {
+      "questions": 512,
+      "accepted": 504,
+      "rows": 21840,
+      "edges": 0,
+      "non_ascii_rows": 6896,
+      "rejected_at_source": 8,
+      "families": 64,
+      "row_sha256": "3b14a32948fb031bcc90708fd77cfa45746f7d6b9b59c7fc6ca5c8de2c645aff"
+    },
+    "confirmation": {
+      "questions": 384,
+      "accepted": 384,
+      "rows": 15768,
+      "edges": 0,
+      "non_ascii_rows": 5112,
+      "families": 48,
+      "row_sha256": "ef2f1905e0bd8e4281db41107223c06b3b998e34f62abad755b6c2808b866a7e"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "first": {
+    "hashes": {
+      "disagreements.json": "e0de11a306f2a4b9f332472b694fd1510af1a6f341f20113b942b6f891a4d4e5",
+      "feedback-test.json": "52ec179f93018381e68fd42dc4150054988227c3583c884f1cc5aac5ba00d92d",
+      "feedback-confirmation.json": "83dee4b30395f92eb338fb68022bffbdf464916b772a1df60370278fbffb44d7",
+      "field-test.json": "b650d9064f1c741d77aacc1e292de426fa37c06d1de6ea0f770a60a4ffb7601c",
+      "field-confirmation.json": "281c11af29b1dac56434f083cff83185288c20c160075e1e5630c54170003678",
+      "public-test.json": "499e3093ff1c5ba7208f650f632c59c0225a642dee4515a9b64d4446b8a513d0",
+      "public-confirmation.json": "3e613223e3caae75f1b84f838cfa8b6e6f3e8eacdd6c87dc013e380f59051836",
+      "study.json": "51160c4015f7d3c023c3e388f345f24a4e55baf7b7d288eea4f10d463d6120a7"
+    },
+    "citations": 355976,
+    "decisions": 53992,
+    "durations": {
+      "study": 64.18272730000012,
+      "feedback-test/immediate": 8.651878255208334,
+      "feedback-test/delayed": 8.286017628205128,
+      "feedback-test/reordered": 8.15718695031695,
+      "feedback-test/omitted": 9.195511136493433,
+      "feedback-test/bursts": 8.370166240833527,
+      "feedback-test/change": 8.545893431479824,
+      "feedback-confirmation/immediate": 8.417278645833333,
+      "feedback-confirmation/delayed": 8.741553151709402,
+      "feedback-confirmation/reordered": 8.390624170867603,
+      "feedback-confirmation/omitted": 8.510858183473708,
+      "feedback-confirmation/bursts": 8.38489664554232,
+      "feedback-confirmation/change": 8.302641709810167,
+      "field-test": 6.657610999999974,
+      "field-confirmation": 6.545107499999972,
+      "public-test": 19.346632699999986,
+      "public-confirmation": 13.650766499999918
+    }
+  },
+  "replay": {
+    "hashes": {
+      "disagreements.json": "e0de11a306f2a4b9f332472b694fd1510af1a6f341f20113b942b6f891a4d4e5",
+      "feedback-test.json": "2e9984cd7f2c9f5aed4327776195216df8c7f7dfd25b0b209ab6b7a16d7bdb11",
+      "feedback-confirmation.json": "e2b16033843dcf3359337c93a54859bc54bddd54c1c9fc8efab4fc41decba6bd",
+      "field-test.json": "5a9f30c680a26b2f9e3ddaf30477a0baec301f9efdcc31a8e4fd849295990751",
+      "field-confirmation.json": "877cb2532f51bf380d28eb309088b447b6a0fe924d7df2f09332dbab1647df2e",
+      "public-test.json": "d5461af114d615510420167e05a2d382457feaef835f3d0d16ab1cae10da0635",
+      "public-confirmation.json": "bdd843e776578097b45e934839bf5667da11edb91ad2f1ac922bec7015c1d544",
+      "study.json": "c1b262052dd36c1a37ea6c1ec69a0e94ef54ce3c3f54db69ec48803a166313f4"
+    },
+    "citations": 355976,
+    "decisions": 53992,
+    "durations": {
+      "study": 63.01870729999996,
+      "feedback-test/immediate": 7.970670572916667,
+      "feedback-test/delayed": 7.991466346153846,
+      "feedback-test/reordered": 8.369722213003218,
+      "feedback-test/omitted": 8.122061679040549,
+      "feedback-test/bursts": 8.349082523144308,
+      "feedback-test/change": 8.216509168075865,
+      "feedback-confirmation/immediate": 8.167548828125,
+      "feedback-confirmation/delayed": 8.186688701923076,
+      "feedback-confirmation/reordered": 8.21331918280711,
+      "feedback-confirmation/omitted": 8.447934213521512,
+      "feedback-confirmation/bursts": 8.271140382892598,
+      "feedback-confirmation/change": 8.21995552900571,
+      "field-test": 6.518116899999995,
+      "field-confirmation": 6.45444150000003,
+      "public-test": 18.754453199999944,
+      "public-confirmation": 13.67031709999992
+    }
+  },
+  "equal_non_timing_fields": true
+}

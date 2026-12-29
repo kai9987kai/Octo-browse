@@ -323,6 +323,11 @@ class SavedPages:
             raise ValueError("The stored text length is invalid.")
         return SavedPage(row["id"], row["saved_at"], page)
 
+    def revision_token(self) -> tuple[int, int, int] | None:
+        """A cheap process-local hint for readers tracking edits from any window."""
+        db = self._db
+        return (id(db), db.total_changes, db.execute("PRAGMA data_version").fetchone()[0]) if db else None
+
     def get(self, copy_id: int) -> SavedPage | None:
         db = self._connect()
         return self._unpack(db.execute("SELECT * FROM pages WHERE id=?", (copy_id,)).fetchone()) if db else None
@@ -458,6 +463,16 @@ class SavedPages:
             """SELECT id,title,url,saved_at,position,'' AS excerpt FROM ordered_pages
                WHERE source=? ORDER BY position DESC LIMIT ?""",
             (source_key(url), MAX_COPIES),
+        ))
+
+    def version_catalog(self) -> tuple[PageHit, ...]:
+        """List bounded metadata in stored version order, without reading any page text."""
+        db = self._connect()
+        if db is None:
+            return ()
+        return tuple(_hit(row) for row in db.execute(
+            """SELECT id,title,url,saved_at,position,'' AS excerpt FROM ordered_pages
+               ORDER BY position DESC LIMIT ?""", (MAX_COPIES,),
         ))
 
     def search(self, query: str = "", *, limit: int = MAX_COPIES) -> tuple[PageHit, ...]:

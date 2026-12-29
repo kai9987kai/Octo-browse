@@ -1,0 +1,419 @@
+{
+  "scope": "Clean source copy in Windows with no adapter, synthetic child processes only. No profile or process selected externally. All application and test bytes agree with M6ReplayHelp.",
+  "probe_lf_sha256": "525a5dc08644e2485fd8f796123152a473dd56d1286b66c6ea2f9d8af19a08f8",
+  "psutil": "7.2.2",
+  "checks": [
+    {
+      "mode": "original",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "7be9fb186703788435fc517d81b91711801b3dee840a705b6bcd6020a6afb3d2"
+    },
+    {
+      "mode": "review",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "023a22c342b9b7aeb992d0b44ede4e49774af680201b66b6663acfaf3ca90ab6"
+    },
+    {
+      "mode": "original",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "review",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "original",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "5b911bcaa452c6629b107da209fdd63c137a48b19fa68bc3fbd363f1d5636e35"
+    },
+    {
+      "mode": "review",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "d13613782f75cb9d165a9c447ba77e6c7556dd707649577447ab10aa51496da0"
+    },
+    {
+      "mode": "original",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "review",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "original",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "73e705e52480836e1511a0826f6e07832d39ea8fc7140579708abb18036f361e"
+    },
+    {
+      "mode": "review",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "077cab39a9b7e4050d311977b105d0adff5118114661de950bd1bbf8f695b7e1"
+    },
+    {
+      "mode": "original",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "review",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "original",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "c9aaa30f205726c1b4951e501ebca9e2237d30ed182cee833c1dccdc1472562f"
+    },
+    {
+      "mode": "review",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "offscreen",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "fc88730b738956902af81e88227b4a0f39548c6a5da66205f56e0f5597143c10"
+    },
+    {
+      "mode": "original",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    },
+    {
+      "mode": "review",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "qpa": "windows",
+      "owned_direct_renderer": true,
+      "exit": "CrashedTerminationStatus",
+      "automatic_retry": "repeat-failure guard",
+      "invalidated": [
+        "citations",
+        "manual pair",
+        "comments",
+        "preview",
+        "live binding",
+        "ranking comparison",
+        "two-question plan",
+        "inspection trail"
+      ],
+      "same_url_new_generation": true,
+      "recapture": "explicit",
+      "stale_resolves": false,
+      "external_requests": 0,
+      "preference_files": 0,
+      "log_sha256": "a2815a745a3947eea884e5de0ae0750fe0b1336fbe57ed1dbbcd677615a86155"
+    }
+  ],
+  "fallback_synthetic": {
+    "scope": "Local rehearsal of the new Linux CI comparison step under Windows. The first command lacked an output directory. The guide now creates it.",
+    "first_output_failure_sha256": "58c174bc29830dc825f9a3f7dfbe40bef29af90a575876ae1686578c673bb56e",
+    "versions": [
+      {
+        "python": "3.10.22",
+        "output_sha256": "5d3a42203dbda39db28b24f72b2ab829ea950d89568cd0eb96bcbb447600d215"
+      },
+      {
+        "python": "3.12.10",
+        "output_sha256": "5d3a42203dbda39db28b24f72b2ab829ea950d89568cd0eb96bcbb447600d215"
+      },
+      {
+        "python": "3.13.14",
+        "output_sha256": "5d3a42203dbda39db28b24f72b2ab829ea950d89568cd0eb96bcbb447600d215"
+      }
+    ],
+    "expected": {
+      "lock": "e67a137cc8d5615ca2ae63c170c32373eac2432ed08202e377d51ba10efd0c2f",
+      "native": false,
+      "stress": {
+        "plans": 180,
+        "unavailable": 182,
+        "positions": 11721,
+        "cases": 183,
+        "passages": 3907,
+        "offers": 5782,
+        "blocked_before_ranking": 9,
+        "declined": 1,
+        "both_declined_split": 3,
+        "decision_sha256": "abcfa2879dfc549a9e2bd052560fb9287e94ece0e26441c04175e12467e8d615"
+      },
+      "seed": 411702,
+      "cancellations": 10
+    }
+  }
+}

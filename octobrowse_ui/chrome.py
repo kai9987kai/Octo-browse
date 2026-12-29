@@ -94,19 +94,23 @@ def stylesheet(p: Colors, close_icon: str) -> str:
         background: {p.tint}; color: {p.accent}; font-weight: 600;
     }}
     QToolBar QToolButton:focus, QToolButton#SwitchTabs:focus {{ border-color: {p.accent}; }}
-    QLineEdit, QDialog QComboBox, QDialog QSpinBox, QWidget#ResearchBoard QComboBox {{
+    QLineEdit, QDialog QComboBox, QDialog QSpinBox, QWidget#ResearchBoard QComboBox,
+    QDockWidget#CortexLab QComboBox, QDockWidget#CortexLab QSpinBox {{
         padding: 6px 9px; border: 1px solid {p.line}; border-radius: 6px;
         background: {p.field}; color: {p.text}; selection-background-color: {p.primary};
         selection-color: white;
     }}
-    QDialog QComboBox QAbstractItemView, QWidget#ResearchBoard QComboBox QAbstractItemView {{
+    QDialog QComboBox QAbstractItemView, QWidget#ResearchBoard QComboBox QAbstractItemView,
+    QDockWidget#CortexLab QComboBox QAbstractItemView {{
         color: {p.text}; background: {p.panel}; selection-color: white; selection-background-color: {p.primary};
     }}
-    QDialog QComboBox, QWidget#ResearchBoard QComboBox {{ padding-right: 22px; }}
-    QDialog QComboBox::drop-down, QWidget#ResearchBoard QComboBox::drop-down {{
+    QDialog QComboBox, QWidget#ResearchBoard QComboBox, QDockWidget#CortexLab QComboBox {{ padding-right: 22px; }}
+    QDialog QComboBox::drop-down, QWidget#ResearchBoard QComboBox::drop-down,
+    QDockWidget#CortexLab QComboBox::drop-down {{
         subcontrol-origin: padding; border: none; width: 24px;
     }}
-    QDialog QComboBox::down-arrow, QWidget#ResearchBoard QComboBox::down-arrow {{
+    QDialog QComboBox::down-arrow, QWidget#ResearchBoard QComboBox::down-arrow,
+    QDockWidget#CortexLab QComboBox::down-arrow {{
         image: url("{down_icon}"); width: 14px; height: 14px;
     }}
     QLineEdit#AddressBar {{

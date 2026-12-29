@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-28T23:44:22.260491+00:00",
+  "protocol_sha256": "a2866124d06ab40fe8d7e76e52c7f0c740b3568beda98bcf53bd51ce845b36ea",
+  "lf": {
+    "octobrowse/cortex_positions.py": "829745b3d292c753a0a23f422bf22224937997a3911d37316b430ccc6b1c2a26",
+    "octobrowse/cortex_rescore.py": "c8feab5316d292314c2801101d4c3378198c6201b094eb5d6c09cdd63150eb23",
+    "research/cortex/review_checks.py": "aabfafacf0680571134a22076080fc697cd17856d2d0ee4228cde8f5cc00671d",
+    "research/cortex/review_cost.py": "8710952dbef652c383d2a8e873f8edacae3c1ff334c77828d22c979430b7ef42",
+    "docs/cortex/REVIEW_PROTOCOL.md": "a2866124d06ab40fe8d7e76e52c7f0c740b3568beda98bcf53bd51ce845b36ea"
+  },
+  "compared": {
+    "native": "abec5628a4d776d21638be8c4e8bfc0164f434791726f7b355b28e70bf3bdd8d",
+    "fallback": "82df9bff3d11b41b27305dc28c282643a968e22279bd09260e3441e4f6d79e65"
+  }
+}

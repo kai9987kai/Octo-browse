@@ -1,0 +1,263 @@
+{
+  "notes": "Selected development failures and follow-up checks. SHA-256 identifies local logs, which can contain workstation paths and are not part of the source archive.",
+  "development": [
+    {
+      "check": "Reference survey",
+      "observation": "The first native launch exited before a survey was written.",
+      "follow_up": "Use a named QApplication and confirm the temporary profile, then repeat.",
+      "local_log_sha256": {
+        "survey-before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "survey-before2": "604c0dd6fcfdd536a5b277d9e4be483996cd20573f910e8af695449148aad19a"
+      }
+    },
+    {
+      "check": "Signature inspection",
+      "observation": "The original inspector rejected cached_property in the 4.0 tree.",
+      "follow_up": "Inspect its getter in a new wrapper. Keep the original inspector intact.",
+      "local_log_sha256": {
+        "m1-legacy": "5fb44fb259ef6bbf283e70eaad6bd49ff27b1d2b98a77f5116f7b1d6925db76a",
+        "m1-legacyb": "0843a6fee30d15b4f20927945d0201e305fdb6ec409090804dc373d12ae285ea"
+      }
+    },
+    {
+      "check": "Pinned adapter",
+      "observation": "The first compilation did not match the provisional pin and installed nothing.",
+      "follow_up": "Review the output. Record its hash before scoring. Build again against that pin.",
+      "local_log_sha256": {
+        "zig-pin": "18898c5150748aaea2472095f1cd63d96300958ad5e1144dc2e058ccb3ed819f",
+        "zig-build": "13c1a4df076c0ab0a353ea20ec27c4797ed2dcefad86e0dd12c912533644944c"
+      }
+    },
+    {
+      "check": "Split comparison",
+      "observation": "The first native callback timed out entering a nested dialog.",
+      "follow_up": "Queue the dialog after returning to WebEngine.",
+      "local_log_sha256": {
+        "live-nativeM3": "5ad9e6f4756f22b9308012bae4dcd2faaf47f6e14c06f0afaab5ac73ab8b6637",
+        "live-nativeM3b": "f44e51453076a39e551ed1e5de6b6399833ddc923bfebe49acc27aae59fe7d46"
+      }
+    },
+    {
+      "check": "Privacy restart",
+      "observation": "The test expected a dashboard while a normal session was eligible for restoration.",
+      "follow_up": "Check restoration separately. Close the synthetic article in the setup phase.",
+      "local_log_sha256": {
+        "privacy-p1": "5bdee24141db7e96464d8a2b649630f2aa7b4105ab43906373e432ce28157d74",
+        "privacy-p2": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+      }
+    },
+    {
+      "check": "Coverage during development",
+      "observation": "The first log ended before a verdict. The next 578 tests passed but UI statement coverage was 71.31%, below 80%.",
+      "follow_up": "Add native control tests. The next 598 passed with 93.08% UI coverage.",
+      "local_log_sha256": {
+        "precheck-312": "4a72969bf2bd37379be7597e1e656fecd63452295393ac182361a5cdf7469e9a",
+        "precheckb-312": "50366b2681a075940fcc07929e8038dbcd4a40ad4d8149c7635e57c378f48841",
+        "precheckc-312": "2e6b02b9d07f5321277fda0dfe5804c1e565ec18202ac67d367551628f6c47ed"
+      }
+    },
+    {
+      "check": "Version",
+      "observation": "618 of 619 passed before the release notes for the new version existed.",
+      "follow_up": "Write the versioned notes. All 619 passed on the next run.",
+      "local_log_sha256": {
+        "candidate40-312": "acbad2e1e0a6a3c6dc20136d32ef389b216f4e2cb682ef46ac6f909b7e8f4b15",
+        "candidateB40-312": "b9b24d96372d1ef951c3392354192cee3a8ee8f3e54d1de3cd418d3dcca5ab71"
+      }
+    },
+    {
+      "check": "Compact layout",
+      "observation": "The offscreen window exceeded the 1000 pixel test bound on two attempts.",
+      "follow_up": "Use scrollable tab contents and check the six views at compact sizes.",
+      "local_log_sha256": {
+        "tour-offscreen3": "458888f8a833a94060fee9445dc3794bfabfac144a2d9b277852d46e1049dfcc",
+        "tour-off4": "344e9e9fe2951e6666eac6b88f37569fc193bbf680fe7f5d26667e8a82b5bf02",
+        "tour-native7": "4860be5dba6b224d41f7c9c278a9d3e5f865d5ba2b2506a0ee05fca7e9fe8d04"
+      }
+    },
+    {
+      "check": "Board duplicate",
+      "observation": "24 of 25 legacy workflow checks passed on the intermediate 619-test build. Native board status was stale.",
+      "follow_up": "Retain the observer on reselect. Repeat the original unmodified workflow and add an integration check.",
+      "local_log_sha256": {
+        "candidateB40-312-matrix": "4656574a00f9218f038e4ae0c2a663ad1d9ce8f5757273dd3db8b7720e94ee43",
+        "candidateB40-312-native-boards": "a0e457f8b03003af7f64d123aaa9dd71baa89baead1b7e1e3a6722cffa53c408",
+        "board-retest": "64e9191fe03c614aac5eb499168d5afdccdf53d50f63ead2db298e8dac95ede2",
+        "bridge-offscreen": "85419ac0c010441487d2f4c760b09ba572b5a1a0edbc9d32b9eddf381359fb1e",
+        "bridge-windows": "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958"
+      }
+    },
+    {
+      "check": "Delayed source identity",
+      "observation": "Two new assertions reproduced stale display and redundant extraction.",
+      "follow_up": "Validate exact fields after the live callback. Both new tests passed.",
+      "local_log_sha256": {
+        "capacity-beforetest": "ee53c163c3cd54fe989599e7bf00109f80184ce315d3f38e5476f71c01eb2ace",
+        "capacity-aftertest": "0ae587cd606746040a29638bbfb78e3c79471d1982e9e7a3a3a603fbace1badb"
+      }
+    },
+    {
+      "check": "Manual pairing filter",
+      "observation": "The test expected three matches. A reprint also named the newsletter.",
+      "follow_up": "Check all four matches including exactly one reprint.",
+      "local_log_sha256": {
+        "tour-pair1": "20744ba869702a57904e90c9104bbafaa77a02a7e7dd42ed7eb1bbb104f63e05",
+        "tour-pair2": "4860be5dba6b224d41f7c9c278a9d3e5f865d5ba2b2506a0ee05fca7e9fe8d04"
+      }
+    },
+    {
+      "check": "Manual pairing focus",
+      "observation": "Offscreen Qt selected the first candidate when the list received focus.",
+      "follow_up": "Start with filter focus. Confirm the empty second slot on three displays.",
+      "local_log_sha256": {
+        "tour-pair3": "18545539c0efb8b4688446512ffdd2a3b289e3cf4825ca9d56b1e09b600e4c52",
+        "tour-offpair4": "d00b6b0e275748139cc404c825597815924096a6cda1c96524d4d00dc9ac263a",
+        "tour-natpair4": "4860be5dba6b224d41f7c9c278a9d3e5f865d5ba2b2506a0ee05fca7e9fe8d04",
+        "tour-natscalepair4": "4860be5dba6b224d41f7c9c278a9d3e5f865d5ba2b2506a0ee05fca7e9fe8d04"
+      }
+    }
+  ],
+  "board_race": {
+    "race-40-initial": {
+      "sha256": "319ebb57295f76b111822a0a717f6637e9c904c780be98fd1c92650302de4a2d",
+      "runs": [
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1989
+        },
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1975
+        },
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1977
+        }
+      ]
+    },
+    "race-41-initial": {
+      "sha256": "22f63f5f5a53749d866c9b0142d807b92d059151ba9c871d72e0c560036769e9",
+      "runs": [
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1970
+        },
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1993
+        },
+        {
+          "watching": false,
+          "scan_pending": true,
+          "serial_change": 1,
+          "status": "No unique match",
+          "visible_marks": 0,
+          "ms": 1956
+        }
+      ]
+    },
+    "race-41-after": {
+      "sha256": "b843bfb4569860f7f4487c30927d73381b06280b490457d1b85c281eadc9d47d",
+      "runs": [
+        {
+          "watching": true,
+          "scan_pending": false,
+          "serial_change": 0,
+          "status": "Page changed. Refresh to check again.",
+          "visible_marks": 0,
+          "ms": 1988
+        },
+        {
+          "watching": true,
+          "scan_pending": false,
+          "serial_change": 0,
+          "status": "Page changed. Refresh to check again.",
+          "visible_marks": 0,
+          "ms": 1992
+        },
+        {
+          "watching": true,
+          "scan_pending": false,
+          "serial_change": 0,
+          "status": "Page changed. Refresh to check again.",
+          "visible_marks": 0,
+          "ms": 1990
+        }
+      ]
+    }
+  },
+  "prior_complete_matrix": {
+    "base40-310": {
+      "unit": {
+        "count": 622,
+        "passed": 622,
+        "seconds": 28.289,
+        "sha256": "9e84735df142204d2e08599e7016a9f8536a79d9a5b5de22ea60b76f69064c13"
+      },
+      "legacy_cases": 25,
+      "extra_cases": 18,
+      "legacy_failed": 0,
+      "extra_failed": 0,
+      "workflow_sha256": "e25a3ea47449bd6856dee3de8b54aa1a82251502247111f77c6b9dbf6e050e50"
+    },
+    "base40-312": {
+      "unit": {
+        "count": 622,
+        "passed": 622,
+        "seconds": 24.64,
+        "sha256": "1e3f7025c13d7852181e381fb3e19f4946bf1b05fdc612ecac118d32e6a416bc"
+      },
+      "legacy_cases": 25,
+      "extra_cases": 18,
+      "legacy_failed": 0,
+      "extra_failed": 0,
+      "workflow_sha256": "11718e938e0cb7435d8e9fd90817eb587c910098c1b59b6e167f6896951b7c44"
+    },
+    "base40-313": {
+      "unit": {
+        "count": 622,
+        "passed": 622,
+        "seconds": 27.147,
+        "sha256": "c1ea262f19036bfca6309d667ca6d5e5d946d360140c842a7d3d0496c9fcf309"
+      },
+      "legacy_cases": 25,
+      "extra_cases": 18,
+      "legacy_failed": 0,
+      "extra_failed": 0,
+      "workflow_sha256": "cae26c218b01376d40113fb750267015a555abdb7200371fbdfbada7d39d1375"
+    },
+    "compat40-313": {
+      "unit": {
+        "count": 622,
+        "passed": 622,
+        "seconds": 24.405,
+        "sha256": "83a28bf67616b15d11003dd196199b71831dfc0ec514115dfe7dd3417cb72647"
+      },
+      "legacy_cases": 25,
+      "extra_cases": 18,
+      "legacy_failed": 0,
+      "extra_failed": 0,
+      "workflow_sha256": "7d52cd898b148a5e9e894c220527c60226f8ea6d4bb8ecb72a344e8a3d7d0aa3"
+    }
+  }
+}

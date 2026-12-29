@@ -1,0 +1,11 @@
+# The pinned C99 sources and research receipts are hashed byte-for-byte.
+/native/cortex/upstream/* -text
+/octobrowse/cortex/data/*.pico binary
+/octobrowse/cortex/data/*.json text eol=lf
+/octobrowse/cortex/**.py text eol=lf
+/research/cortex/** text eol=lf
+/native/cortex/*.c text eol=lf
+/native/cortex/*.py text eol=lf
+/docs/cortex/**/*.md text eol=lf
+/docs/cortex/**/*.json text eol=lf
+/docs/cortex/**/*.sha256 text eol=lf

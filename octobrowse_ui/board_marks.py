@@ -170,7 +170,14 @@ class BoardMarks(QObject):
                 if web_key(note["url"]) == key and note["quote"] == anchor.exact and anchor.to_dict() in note.get(
                     "anchors", []
                 ):
-                    self.panel.reveal(card.note_id)
+                    # Clearing an already painted duplicate would drop its mutation observer
+                    # until the deferred scan, losing a page change in that interval.
+                    if (self.source == source and self.panel.isVisible() and not self.focus
+                            and not self.panel.preview_note and self.panel.visible_marks.isChecked()
+                            and self.panel.cards.delegate.labels.get(card.note_id) == "Marked"):
+                        self.panel.select_card(card.note_id)
+                    else:
+                        self.panel.reveal(card.note_id)
                     browser.set_status("Already highlighted on this board.")
                     return
             saved = browser.save_research_note(

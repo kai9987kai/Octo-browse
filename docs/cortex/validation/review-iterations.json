@@ -1,0 +1,261 @@
+{
+  "scope": "Development snapshots only. The final Windows runs are recorded in final.json.",
+  "pre_review": {
+    "tree_sha256": "d4fa8714e8b6606c022094c736fb3446a5fe79ae7ab87bc441bfbe715c1bffd6",
+    "matrices": {
+      "base40-310": {
+        "units": {
+          "count": 678,
+          "passed": 678,
+          "seconds": 33.95,
+          "sha256": "62b38328a8b3ee9eea8d5397f9e0bcd5ac5539d0562e30594e0d100ace173528"
+        },
+        "cases": 25,
+        "cases_log_sha256": "781548e15a8e2787edc4a5903678376a64652087d36c3738dcab60e7ce7064b7",
+        "lab_cases": 18,
+        "lab_log_hashes": [
+          "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305",
+          "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073",
+          "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa",
+          "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65",
+          "62250ae8c4f119888944060631a1bbac67ccfeded07ef42635a394b64ec948ab",
+          "5a961b8aeec97a034b9653dbae52b4ac478f9f97c48eb06a8459fbcd76b0560b",
+          "1db66be96dacc071e7a312646cd85a44026cceed64f78522ff468fdec4ba748a",
+          "b59bae0abb73aa24ac573fc080543398dba7ada2876e0ebe5299f17de6acc78f",
+          "a746c06ea8f6cf43edb1da31e591024cd4834518de1d994c1fdd55ff696a5549",
+          "cb5dae69e9f147641266b6e8121dc1699e7c12a375a0e5fa584c15791843d756",
+          "5b315e19b9770943e4524b0631420ce9fbbfb18d6cdd5117378cb1b075638baf",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc",
+          "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+          "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145",
+          "d4e347d54f58533258500da70911509a1d5af82e46c6a570d443b7eaa434e452",
+          "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958",
+          "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+        ]
+      },
+      "base40-312": {
+        "units": {
+          "count": 678,
+          "passed": 678,
+          "seconds": 31.101,
+          "sha256": "dc3e364b65b549b961654f642a8467dccba7e4bc1673e64744d56c186b890646"
+        },
+        "cases": 25,
+        "cases_log_sha256": "135452c11ee75e605b1361390301d85ea98f2fdaea905a323349fd3fb4648a9d",
+        "lab_cases": 18,
+        "lab_log_hashes": [
+          "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305",
+          "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073",
+          "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa",
+          "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65",
+          "62250ae8c4f119888944060631a1bbac67ccfeded07ef42635a394b64ec948ab",
+          "70e7ffc9c7508c4e1d12c29e70d4dcf5fcf73a26f49edce9486bfd32a32a66ba",
+          "7fa4894212b786a6ab2b4c88a361b997e44ff375bc387a0b7dcf550194bf8200",
+          "96634013c021d172cdfee12ca9dc668f7d207c87e3d89fa8ad6dde2304b20233",
+          "d19244fe709b61d7b42ca738e6fd79a3bb1b07831ccaf9623eafe14284ec13e1",
+          "59936ee3228982a05cc73856296d173c114136b504dddadac21a2fcb850ffc97",
+          "fa5b2bb18a191b5888f72e9ed47596266f64b72fee7ff7300fd79103f2be527c",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc",
+          "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+          "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145",
+          "d4e347d54f58533258500da70911509a1d5af82e46c6a570d443b7eaa434e452",
+          "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958",
+          "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+        ]
+      },
+      "base40-313": {
+        "units": {
+          "count": 678,
+          "passed": 678,
+          "seconds": 30.545,
+          "sha256": "047e04587df43ea76e96e98f8f314e538116173ec1809df397f75fd46fe55c18"
+        },
+        "cases": 25,
+        "cases_log_sha256": "bf82de84d59f7bbc409d41895ada71043b2d505fe3026e6729be7c52e9bf93b3",
+        "lab_cases": 18,
+        "lab_log_hashes": [
+          "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305",
+          "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073",
+          "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa",
+          "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65",
+          "62250ae8c4f119888944060631a1bbac67ccfeded07ef42635a394b64ec948ab",
+          "ffd3ecf5b93845625accbe19becabe20351d26bf4afd953c48f93eaa5ff7c051",
+          "0deea448a40f8b1dd9b71eacacaf075188bbd0ee4a552d93da9e49690fe32c4a",
+          "1955ebd9cc105a937153228f4387350ec5e04953490e60d2ab2cd9ece2560bdb",
+          "bae5de3ab17353412b5f8f7b14ec6c9ef488a5d4d5efa8ec7faa68be8c22d6ba",
+          "9bb87fe11c42e7f7357724eccf1fc6c40f9df64b4a916a423b59780efea8168c",
+          "7c58e175e49fa534a3e850a0ec74b5e394f220937f77b2390e9a037d3c6c6533",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc",
+          "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+          "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145",
+          "d4e347d54f58533258500da70911509a1d5af82e46c6a570d443b7eaa434e452",
+          "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958",
+          "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0",
+          "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc"
+        ]
+      },
+      "compat40-313": {
+        "units": {
+          "count": 678,
+          "passed": 678,
+          "seconds": 31.046,
+          "sha256": "a2e14a6a4c430ff80513617fe90a5a9a5b92128862a6f96115c4b2e5cba0d792"
+        },
+        "cases": 25,
+        "cases_log_sha256": "e25ac48e059179f950dde1cf7938e1f14325b2bb763eb431b2bafbcd2c69faeb",
+        "lab_cases": 18,
+        "lab_log_hashes": [
+          "dd16d3f02a9abe2968f4e1513dcc96cc326b2d66c9697f44840400aa0b5d7305",
+          "f1256f879d57bda41b016ea04b8da1eb07a3b870b8ecfb85a4459c46a666b073",
+          "53e1f4d55e07bb15ef11604c2cd32077ccc24df65812f4c75f6b5898fdff7efa",
+          "78197ad54a3596dab3f558a540a1c21359aae45846c23aa4bd5f40b45b8f5b65",
+          "62250ae8c4f119888944060631a1bbac67ccfeded07ef42635a394b64ec948ab",
+          "9762a74ff8aecbe932699e67041d50d352c3404bbb065015097e8640ce4733bc",
+          "310dae396a659d3416cf7fec39e8408464e5a7943dd1775321b3ae1dfbfafb3a",
+          "12adea3c359a2586e154f0a2c1f07dacaf9e97f83947186a18a4b2f9e8d9d5d8",
+          "542f915af4c62588acde75e9a2c6c4be18f991e03957330e10dc63d42498f64f",
+          "8243ca9e918a01483a17d553516f357084c860672f110ee19e24fce952a05074",
+          "51371530db47fd5b9c3fb428b540d2e07ce844c258533d775491cbda47bcbfa4",
+          "35c0a311aa86bea5e4c0eb853a5419652142c6c113d116c25534f67815e9aca5",
+          "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+          "a9bfe4ec232c972bac6b24507dd189b4342e4c4471e883240298e210c7223145",
+          "d4e347d54f58533258500da70911509a1d5af82e46c6a570d443b7eaa434e452",
+          "3e7632eaad6afaf960203fbafe2ae944b59be9eeefb46ea5d1b1108feb50b958",
+          "9927f38f42eebcda90c75ddfedb00880d270548176eaf497da36678aee761fc0",
+          "35c0a311aa86bea5e4c0eb853a5419652142c6c113d116c25534f67815e9aca5"
+        ]
+      }
+    }
+  },
+  "comparison_tree_sha256": "eabd507064ade1fed424a654d5505ac6c79cdbb12ad75579786052f24ba2718e",
+  "development": [
+    {
+      "log_sha256": "d875ec6e4e5090509cf005e0367bd263886b8d5e20b45a74e96a3df365444f30",
+      "name": "rescore-a",
+      "status": "failed",
+      "scope": "Eight added scan tests. Incorrect expectations for order and an unoffered distractor."
+    },
+    {
+      "log_sha256": "9937c777e22d8d4160817638b960ca2b0fdbaf0ca78d7692f8e89e474fafce0f",
+      "name": "rescore-b",
+      "status": "passed",
+      "scope": "Eight scan tests with corrected interleaving and lexical evidence."
+    },
+    {
+      "log_sha256": "a1956ac9e78320d76999cf484efa5f48353fc5d039c700e857fea7430e44e8c7",
+      "name": "rank-unit-a",
+      "status": "passed",
+      "scope": "Twenty comparison tests."
+    },
+    {
+      "log_sha256": "311bca7e5d4a7c3af6213ae83f3f8c2a37862f18732d0f28dfe99bb798c70641",
+      "name": "rank-lesson-a",
+      "status": "not run",
+      "scope": "Local runner passed a truncated script name. Corrected the command."
+    },
+    {
+      "log_sha256": "3dd55261e5f68541fcee4781906cb8f9f010545e54f891a4db7e41143d31d77a",
+      "name": "rank-lesson-b",
+      "status": "failed",
+      "scope": "The new lesson expected an active manual comparison before a pair had been selected."
+    },
+    {
+      "log_sha256": "155ad5ee4777240dcfb00ca57cd2c9c032bf67fda59855db267488fb3ef02bc9",
+      "name": "rank-lesson-c",
+      "status": "failed",
+      "scope": "The fixture used Home for the first row. Switched to Ctrl+Home."
+    },
+    {
+      "log_sha256": "ff4a9ef69c9639ea3d155aecc824f348ce80bb7fb4c9573157a23c6f1d5ab949",
+      "name": "rank-lesson-d",
+      "status": "passed",
+      "scope": "Keyboard and lesson smoke with explicit pair selection and first-row navigation."
+    },
+    {
+      "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc",
+      "name": "rank-privacy-d",
+      "status": "passed",
+      "scope": "Temporary profile and restart."
+    },
+    {
+      "log_sha256": "f2b4450b2e33f47176fc796c090e29c4f3b91a1a19d421b78b05de323d01b9ca",
+      "name": "rank-probe-d",
+      "status": "passed",
+      "scope": "Integrated lesson probe."
+    },
+    {
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "name": "rank-lesson-e",
+      "status": "passed",
+      "scope": "Keyboard and lesson smoke with explicit pair selection and first-row navigation."
+    },
+    {
+      "log_sha256": "aa06c61bc828e1035c778aa870de95c34d840617d7c1dabea2a4c835ac5d29cc",
+      "name": "rank-privacy-e",
+      "status": "passed",
+      "scope": "Temporary profile and restart."
+    },
+    {
+      "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+      "name": "rank-probe-e",
+      "status": "passed",
+      "scope": "Integrated lesson probe."
+    },
+    {
+      "log_sha256": "042ecfe837b2e722ecc323e32b23ddfcff8203b131cd314c1a54aad1564d3136",
+      "name": "rank-lesson-full",
+      "status": "passed",
+      "scope": "Keyboard and lesson smoke with explicit pair selection and first-row navigation."
+    },
+    {
+      "log_sha256": "35c0a311aa86bea5e4c0eb853a5419652142c6c113d116c25534f67815e9aca5",
+      "name": "rank-privacy-full",
+      "status": "passed",
+      "scope": "Temporary profile and restart."
+    },
+    {
+      "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+      "name": "rank-probe-full",
+      "status": "passed",
+      "scope": "Integrated lesson probe."
+    },
+    {
+      "log_sha256": "826dc423ccf8a580aed53c73ed80cd073bb5daa40684c4c081f74c4cdfbb0df5",
+      "name": "review-design-native",
+      "status": "stopped",
+      "scope": "A numeric stress item was refused before ranking. Count refused inputs in the replay."
+    },
+    {
+      "log_sha256": "f1e3042e734b857ba86659e0ad248c29f5c2abb83c8f064fee0f5420e94e3fb2",
+      "name": "review-matched-native",
+      "status": "stopped",
+      "scope": "A generated query had no usable split. Compare both refusals with the same seed."
+    },
+    {
+      "log_sha256": "43548a7114d9da00e5651085c5bb0abdf3c3fa59835b801aad39af7e668d6ed8",
+      "name": "review-cases-native",
+      "status": "passed",
+      "scope": "Exact position and split checks including ineligible cases."
+    },
+    {
+      "log_sha256": "23a2ba99719b2a6df0359b6b823e9241ef590b5106c4c2afb773da552f8179e2",
+      "name": "review-cases-fallback",
+      "status": "passed",
+      "scope": "Exact position and split checks including ineligible cases."
+    },
+    {
+      "log_sha256": "c3f5b9067a1c64ce0eafec1474509365348904f8e906c44c86b0465736c48137",
+      "name": "review-matched-cost",
+      "status": "passed",
+      "scope": "Incremental cost protocol, three required and one diagnostic workload."
+    },
+    {
+      "log_sha256": "ea0998603fc7f33d80aca27d3736839b60d933d324e3b566fe509cab01b7f2c3",
+      "name": "rank-integrated",
+      "status": "passed",
+      "scope": "All 187 Cortex tests."
+    }
+  ]
+}

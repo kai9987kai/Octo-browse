@@ -149,9 +149,20 @@ function Install-OctoBuildDependencies {
 function Get-OctoPyInstallerArguments {
     param(
         [Parameter(Mandatory = $true)][string]$Root,
-        [Parameter(Mandatory = $true)][string]$VersionFile
+        [Parameter(Mandatory = $true)][string]$VersionFile,
+        [string]$Python = ""
     )
 
+    $Python = Resolve-OctoPython -Root $Root -Python $Python
+    $inputReport = & $Python -I -B (Join-Path $Root "packaging\verify_frozen.py") --cortex-inputs
+    if ($LASTEXITCODE -ne 0) {
+        throw "Cortex model, runtime, or frozen evaluation input verification failed."
+    }
+    $verified = $inputReport | ConvertFrom-Json
+    $native = @()
+    if ($verified.adapter_sha256) {
+        $native = @("--add-binary", ((Join-Path $Root "build\cortex_native\octo_pico.dll") + ";cortex_native"))
+    }
     return @(
         "--noconfirm",
         "--clean",
@@ -163,6 +174,11 @@ function Get-OctoPyInstallerArguments {
         "--add-data", ((Join-Path $Root "assets") + ";assets"),
         "--add-data", ((Join-Path $Root "examples\mv3_hello") + ";examples\mv3_hello"),
         "--add-data", ((Join-Path $Root "examples\estuary.html") + ";examples"),
+        "--add-data", ((Join-Path $Root "examples\harbor.html") + ";examples"),
+        "--add-data", ((Join-Path $Root "native\cortex\upstream\LICENSE") + ";native\cortex\upstream"),
+        "--add-data", ((Join-Path $Root "octobrowse\cortex\data\browser.pico") + ";octobrowse\cortex\data"),
+        "--add-data", ((Join-Path $Root "octobrowse\cortex\data\golden.json") + ";octobrowse\cortex\data"),
+        "--add-data", ((Join-Path $Root "research\cortex\weights\selector.json") + ";research\cortex\weights"),
         "--additional-hooks-dir", (Join-Path $Root "packaging\hooks"),
         # These are imported at runtime by octobrowse/optional_deps.py so they
         # stay off the cold-start path. PyInstaller cannot see a runtime import,
@@ -177,7 +193,7 @@ function Get-OctoPyInstallerArguments {
         "--exclude-module", "cv2",
         "--exclude-module", "numpy",
         "--exclude-module", "pocketsphinx"
-    )
+    ) + $native
 }
 
 function Assert-OctoEmbeddedVersion {

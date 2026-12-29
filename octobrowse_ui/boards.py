@@ -390,10 +390,14 @@ class BoardPanel(QWidget):
     def reveal(self, identifier: str) -> None:
         if not self.isVisible():
             self.browser.open_panel(self)
+        self.select_card(identifier)
+        self.marks.refresh()
+
+    def select_card(self, identifier: str) -> None:
+        """Bring a card into view without interrupting a current document watch."""
         self.rebuild(identifier, clear_filters=True)
         if self.cards.currentItem():
             self.cards.scrollToItem(self.cards.currentItem())
-        self.marks.refresh()
 
     def review_board(self) -> None:
         from .board_review import BoardReviewDialog

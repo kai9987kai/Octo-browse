@@ -1,0 +1,10 @@
+{
+  "reprint_inputs": "120a305a0ed1a9d75ab67ca5f93320cc2f321cad760f4507a9859066123653ee",
+  "extra_lf": {
+    "docs/cortex/TWO_PROTOCOL.md": "3d77939565672341aa2671b5b26ced2f938eeac54f44523df59359e89bca743c",
+    "research/cortex/two_questions.py": "6ccadfb53a31c8ef843b26be99db2e8e866d9e57823d8bd12a2d225c4ff4e829",
+    "research/cortex/two_scores.py": "965c3f2d4b1ec0338b900ed9fc71c8253fd7d2d5fe9e513fe8f1b92277999de4",
+    "octobrowse/cortex_pair.py": "c1edd1109e36c023fabad049f941af7f3575e6f6643083cf34bbd70d678bb71e",
+    "octobrowse/cortex_distinct.py": "c6c6a9590db96c8c264954f608b53d612dc0675b9cfa80a320778793f184af35"
+  }
+}

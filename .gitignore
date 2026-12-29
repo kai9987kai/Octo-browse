@@ -8,6 +8,12 @@ octobrowse_settings.json
 *.octoresearch
 .octopages-*
 .octoresearch-*
+cortex-preferences-v*.json
+cortex-preferences-v*.lock
+.cortex-*
+OctoBrowse-Cortex-diagnostics-*.json
+train-v1.1.json
+dev-v1.1.json
 octobrowse.*.log
 .env
 build/

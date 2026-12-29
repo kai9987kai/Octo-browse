@@ -19,7 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ("octobrowse", "octobrowse_ui")
 DEFERRED = ("openai", "gtts", "speech_recognition", "requests", "cryptography.fernet", "keyring")
 PROFILE_FILES = {".env", "octobrowse_settings.json", "settings.json", "library.sqlite", "history.sqlite",
-                 "saved-pages.sqlite"}
+                 "saved-pages.sqlite", "train-v1.1.json", "dev-v1.1.json"}
+SELECTOR = "research/cortex/weights/selector.json"
+CORTEX_ASSETS = ("examples/harbor.html", SELECTOR, "octobrowse/cortex/data/browser.pico",
+                 "octobrowse/cortex/data/golden.json", "native/cortex/upstream/LICENSE")
+NATIVE_PATH = "cortex_native/octo_pico.dll"
 
 
 def profile_file(name: str) -> bool:
@@ -27,8 +31,42 @@ def profile_file(name: str) -> bool:
     return (
         filename in PROFILE_FILES
         or filename.endswith((".octopages", ".octopagesx", ".octoresearch"))
-        or filename.startswith((".octopages-", ".octoresearch-"))
+        or filename.startswith((".octopages-", ".octoresearch-", ".cortex-", "cortex-preferences-",
+                                "octobrowse-cortex-diagnostics-"))
     )
+
+
+def verify_adapter(data: bytes) -> str:
+    from octobrowse.cortex.pins import DLL_SHA256, DLL_SIZE
+
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != DLL_SHA256 or len(data) != DLL_SIZE:
+        raise ValueError("Unexpected PICO binary. Build from the pinned, reviewed sources.")
+    return digest
+
+
+def cortex_inputs() -> dict:
+    """Verify source pins before PyInstaller can inspect a native file. Never load the library here."""
+    from octobrowse.cortex.inference import checked_binary, library_path
+    from octobrowse.cortex.model import installed
+    from octobrowse.cortex.pins import GOLDEN_SHA256
+    from octobrowse_ui.cortex.advisor import SHA256, coefficients
+    from research.cortex.lock import verify
+    from research.cortex.serving import check as check_worker
+
+    lock = verify()
+    check_worker()
+    model = installed()
+    coefficients()
+    golden = ROOT / "octobrowse/cortex/data/golden.json"
+    if hashlib.sha256(golden.read_bytes()).hexdigest() != GOLDEN_SHA256:
+        raise ValueError("Cortex reference vector digest mismatch.")
+    path = library_path()
+    native = None
+    if path.exists() or path.is_symlink():
+        native = verify_adapter(checked_binary().read_bytes())
+    return {"lock": lock, "model_bytes": len(model), "model_sha256": hashlib.sha256(model).hexdigest(),
+            "golden_sha256": GOLDEN_SHA256, "selector_sha256": SHA256, "adapter_sha256": native}
 
 
 def project_inputs() -> tuple[dict[str, Path], dict[str, Path]]:
@@ -48,6 +86,7 @@ def project_inputs() -> tuple[dict[str, Path], dict[str, Path]]:
         if path.is_file() and "__pycache__" not in path.parts
     }
     assets["examples/estuary.html"] = ROOT / "examples/estuary.html"
+    assets.update({name: ROOT / name for name in CORTEX_ASSETS})
     return sources, assets
 
 
@@ -121,9 +160,20 @@ def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Pa
     if not standalone:
         payload.update(path.relative_to(internal).as_posix() for path in internal.rglob("*") if path.is_file())
     errors = []
+    native = cortex_inputs()["adapter_sha256"]
+    if bool(native) != (NATIVE_PATH in payload):
+        errors.append("wrong optional PICO backend configuration")
+    if NATIVE_PATH in payload:
+        data = archive.extract(files[NATIVE_PATH]) if standalone else (internal / NATIVE_PATH).read_bytes()
+        verify_adapter(data)
     for name in payload:
         if profile_file(name):
             errors.append(f"unexpected profile file {name}")
+        if name.casefold().startswith(("research/", "cortex_native/")) and name not in {NATIVE_PATH, SELECTOR}:
+            errors.append(f"unexpected research or native payload {name}")
+    for module in modules.toc:
+        if module.startswith(("research.cortex", "numpy.", "torch.")) or module in {"torch", "numpy"}:
+            errors.append(f"unexpected research dependency {module}")
     for name in DEFERRED:
         if name not in modules.toc:
             errors.append(f"missing optional module {name}")
@@ -149,6 +199,9 @@ def check_build(executable: Path, sources: dict[str, Path], assets: dict[str, Pa
 
 
 def main() -> None:
+    if sys.argv[1:] == ["--cortex-inputs"]:
+        print(json.dumps(cortex_inputs()))
+        return
     if len(sys.argv) != 3:
         raise SystemExit("Usage: verify_frozen.py <onedir executable> <portable executable>")
     sources, assets = project_inputs()
@@ -161,9 +214,11 @@ def main() -> None:
     print(json.dumps({
         "python_sources": len(sources), "assets": len(assets), "deferred_imports": DEFERRED,
         "application_input_sha256": hashes,
+        "cortex": cortex_inputs(),
         "runtime_comparison": compare_runtime(Path(sys.argv[1]), Path(sys.argv[2])),
     }, sort_keys=True))
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
     main()

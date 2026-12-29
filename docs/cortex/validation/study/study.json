@@ -1,0 +1,85 @@
+{
+  "lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "seed": 4017,
+  "paired_resamples": 2000,
+  "python": "3.12.10",
+  "numpy": "2.4.6",
+  "os": "Windows-11-10.0.28120-SP0",
+  "runtime": "PICO v1 \u00b7 C99 ROM \u00b7 experimental",
+  "model": "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46",
+  "golden": 12,
+  "max_error": 8.693874455900641e-07,
+  "panels": {
+    "field-test": {
+      "families": 64,
+      "queries": 256,
+      "mean_ndcg10": {
+        "B0": 0.5098103508883339,
+        "B1": 0.6316680708893798,
+        "C0": 0.8559883243327318,
+        "float": 0.8559784964941894,
+        "no_metadata": 0.6476584560418144
+      },
+      "strongest_simple": "B1",
+      "effect_gate": true,
+      "citations": 83968,
+      "native_decision_mismatches": 0
+    },
+    "public-test": {
+      "families": 64,
+      "queries": 512,
+      "mean_ndcg10": {
+        "B0": 0.8241043464654949,
+        "B1": 0.8657378059521066,
+        "C0": 0.8342792053710469,
+        "float": 0.8355172759414925,
+        "no_metadata": 0.8490551685911382
+      },
+      "strongest_simple": "B1",
+      "effect_gate": false,
+      "citations": 109200,
+      "native_decision_mismatches": 0
+    },
+    "field-confirmation": {
+      "families": 64,
+      "queries": 256,
+      "mean_ndcg10": {
+        "B0": 0.39301804502555654,
+        "B1": 0.5139215669308388,
+        "C0": 0.6725190293748183,
+        "float": 0.6725190293748183,
+        "no_metadata": 0.5319698756826914
+      },
+      "strongest_simple": "B1",
+      "effect_gate": true,
+      "citations": 83968,
+      "native_decision_mismatches": 0
+    },
+    "public-confirmation": {
+      "families": 48,
+      "queries": 384,
+      "mean_ndcg10": {
+        "B0": 0.8225324684171321,
+        "B1": 0.8944447473355454,
+        "C0": 0.8735248782229975,
+        "float": 0.8727131282911015,
+        "no_metadata": 0.8705928917322557
+      },
+      "strongest_simple": "B1",
+      "effect_gate": false,
+      "citations": 78840,
+      "native_decision_mismatches": 0
+    }
+  },
+  "seconds": 64.18272730000012,
+  "sha256": {
+    "disagreements.json": "e0de11a306f2a4b9f332472b694fd1510af1a6f341f20113b942b6f891a4d4e5",
+    "feedback-confirmation.json": "83dee4b30395f92eb338fb68022bffbdf464916b772a1df60370278fbffb44d7",
+    "feedback-test.json": "52ec179f93018381e68fd42dc4150054988227c3583c884f1cc5aac5ba00d92d",
+    "field-confirmation.json": "281c11af29b1dac56434f083cff83185288c20c160075e1e5630c54170003678",
+    "field-test.json": "b650d9064f1c741d77aacc1e292de426fa37c06d1de6ea0f770a60a4ffb7601c",
+    "public-confirmation.json": "3e613223e3caae75f1b84f838cfa8b6e6f3e8eacdd6c87dc013e380f59051836",
+    "public-test.json": "499e3093ff1c5ba7208f650f632c59c0225a642dee4515a9b64d4446b8a513d0"
+  },
+  "all_effect_gates": false
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "Single-file integrity and fail-closed conformance with fixed valid feature buffers. Separate Python-only and native-required checks. Valid controls use the same thresholds as Model lab. No timing or accuracy claim.",
+  "probe_lf_sha256": "60d8112cc55342751aec32ca0f1434a4ccf3d2f81b69ecdc7bcbfaeb6022670f",
+  "runs": {
+    "python": {
+      "results": {
+        "model_sha256": "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46",
+        "bytes": 3756,
+        "vectors_sha256": "84169e5d77d2adc7fb883743fb5f1d6859bf4cd27522af713915c403ce05fbb0",
+        "golden_per_control": 12,
+        "controls": [
+          "before",
+          "after"
+        ],
+        "python_rejected": {
+          "bit": 30048,
+          "short": 3756,
+          "extra": 256
+        },
+        "native_adapter_sha256": null,
+        "native_rejected_without_changing_output": null
+      },
+      "output_sha256": {
+        "3.10.22": "5d01e12e9667a8536d079973b33b844fadcf6008d4585a5ba51bd71d5da8b10d",
+        "3.12.10": "5d01e12e9667a8536d079973b33b844fadcf6008d4585a5ba51bd71d5da8b10d",
+        "3.13.14": "5d01e12e9667a8536d079973b33b844fadcf6008d4585a5ba51bd71d5da8b10d"
+      }
+    },
+    "native": {
+      "results": {
+        "model_sha256": "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46",
+        "bytes": 3756,
+        "vectors_sha256": "84169e5d77d2adc7fb883743fb5f1d6859bf4cd27522af713915c403ce05fbb0",
+        "golden_per_control": 12,
+        "controls": [
+          "before",
+          "after"
+        ],
+        "python_rejected": {
+          "bit": 30048,
+          "short": 3756,
+          "extra": 256
+        },
+        "native_adapter_sha256": "81bb539f27f53a4481e8bda3c63f44ec50df4d2a55c5863a1cb236316118846c",
+        "native_rejected_without_changing_output": {
+          "bit": 30048,
+          "short": 3756,
+          "extra": 256
+        }
+      },
+      "output_sha256": {
+        "3.10.22": "ce92dced3a998c7cd489ee632cc599faa28c2d6b46c1492a192f113a0e81ec9d",
+        "3.12.10": "ce92dced3a998c7cd489ee632cc599faa28c2d6b46c1492a192f113a0e81ec9d",
+        "3.13.14": "ce92dced3a998c7cd489ee632cc599faa28c2d6b46c1492a192f113a0e81ec9d"
+      }
+    }
+  }
+}

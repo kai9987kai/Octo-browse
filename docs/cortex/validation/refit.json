@@ -1,0 +1,10 @@
+{
+  "lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "fits": 3,
+  "identical_sha256": {
+    "browser.pico": "408e1f3543e19c7bc63032b99e14f199a62106a8264a4beb9c4487eeed4c7d46",
+    "golden.json": "84169e5d77d2adc7fb883743fb5f1d6859bf4cd27522af713915c403ce05fbb0",
+    "float.json": "1f96d9db614d998710141f3e960533c4c69839ff07a2346e00d8d19a1520a9d5",
+    "fit.json": "fdad7b07040c512889c732641d1371916b2709ad328eb38217dee8475d9ba2bc"
+  }
+}

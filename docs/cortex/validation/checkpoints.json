@@ -1,0 +1,456 @@
+{
+  "baseline": "63eeedc5f987758deb387f8cec110c965f497f42db24406694e3d518be0a820d",
+  "local_time_source": "UTC workstation clock",
+  "checkpoints": [
+    {
+      "stage": "M0",
+      "taken": "2026-12-28T17:30:52.325153+00:00",
+      "files": 237,
+      "delta": 2,
+      "sha256": "59b1b65c07e9780f4579967f335a816298fd2896898ce939b9867abded58e70b",
+      "delta_archive_sha256": "37830e004a2f498ffc89ef84948af53b0972c1be65107c0730b63e1542bc5453",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "M1",
+      "taken": "2026-12-28T17:46:48.165480+00:00",
+      "files": 250,
+      "delta": 19,
+      "sha256": "79fcd2ea9e596cd12f306e1f60fe62113e7886e2e09598f404ab90b9eeb9e106",
+      "delta_archive_sha256": "53d60692d0c40109b12d6609856bf889aff4a73702ad1410a991d26041dde520",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "M2",
+      "taken": "2026-12-28T17:59:38.084134+00:00",
+      "files": 275,
+      "delta": 45,
+      "sha256": "4a0abeec9e548b546cc6e1920e7ece1c78351057ad8e7c5e27a1b27645807f0c",
+      "delta_archive_sha256": "09f81de4b3697cbaf6e4c8f54d7c513ee491d26dc9f2fc8fb1b6ef59194bb198",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "M3",
+      "taken": "2026-12-28T18:08:57.046532+00:00",
+      "files": 283,
+      "delta": 53,
+      "sha256": "d706c1cef6ec2fb17626be19b07d8e51ef88d6198ae0c60371d9dabac9217f73",
+      "delta_archive_sha256": "6da673a07076da941937dcddb3c6845ffd78b1460b799bdb537740fdad1a8187",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "M4",
+      "taken": "2026-12-28T18:17:58.499359+00:00",
+      "files": 289,
+      "delta": 59,
+      "sha256": "4a7dcce35cdefc2dcb7466603b4a1ad3817127c619221c9ab51efd274df08d8a",
+      "delta_archive_sha256": "d362aec100b35ecc7d812b3cb20f3296b71b701a12f7448be1651c7ee1276459",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "M5",
+      "taken": "2026-12-28T18:21:45.342394+00:00",
+      "files": 292,
+      "delta": 62,
+      "sha256": "c0a44c73ab076f73fff4c4340c003b29420665b1c556b2b73b8e4b0a890a7e39",
+      "delta_archive_sha256": "b2eda02c00584c94947b0e4071baa24a502c299571f9663e9487e70ca3d39fd8",
+      "captured_inputs_match_lock": false
+    },
+    {
+      "stage": "Preregistered",
+      "taken": "2026-12-28T19:17:53.268933+00:00",
+      "files": 302,
+      "delta": 72,
+      "sha256": "b758d2aae1b45c998e72d5f869586f145f308a831725524c28b60b09679f1d37",
+      "delta_archive_sha256": "99a77e453ccbf4eaf83487eb562355ca0217ebb4deed9df399a502672b8ba1bc",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "Study",
+      "taken": "2026-12-28T19:22:52.342481+00:00",
+      "files": 312,
+      "delta": 82,
+      "sha256": "47ef818d0d2b46e5f6778df2f24e2bb9e8b8c11ebf2c24b57609273b8ccf41dd",
+      "delta_archive_sha256": "50ba578abd65e67f00c2c101a2039719d173b388464d918e4b7eb9995ab43930",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Demo",
+      "taken": "2026-12-28T19:33:44.642380+00:00",
+      "files": 321,
+      "delta": 91,
+      "sha256": "3a083484cca3afad7e5234ebb3ea541bcc1a4343468bd1b39da6fd0e0f696d1a",
+      "delta_archive_sha256": "56eb44bcf005e7b30188f38608d66e1c81809e18e4eae3a5b8bbbd7dddda4327",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Guard",
+      "taken": "2026-12-28T19:50:27.502191+00:00",
+      "files": 328,
+      "delta": 109,
+      "sha256": "13a685cc999a1313acb54ecdfcf8bacf23d4bb49ceb3f84aa1058bd28fffac4c",
+      "delta_archive_sha256": "524c00d8278468cb55fbbb3c59f1be81831237497763d66d285cde2026fc927c",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Layout",
+      "taken": "2026-12-28T19:58:05.689900+00:00",
+      "files": 328,
+      "delta": 109,
+      "sha256": "af0c7bbcca46c7f506356cb559a6f49360656331b79611882551bc11cc1865f7",
+      "delta_archive_sha256": "1fb1cad7c755201384108a6bf4e71461d9cc70afa5d41cf72b6e449f54d168a4",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Board",
+      "taken": "2026-12-28T20:05:28.884280+00:00",
+      "files": 334,
+      "delta": 117,
+      "sha256": "8f664f3dda67450acf24464e02a09edbc07bf46907c9ad40d65cc4d952c9e2d2",
+      "delta_archive_sha256": "7a5dcf8c431e16ff0c4dd37f2b440f0caa6f12c8fd932d9666552ae5de0fb637",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6MatrixC",
+      "taken": "2026-12-28T20:21:27.048384+00:00",
+      "files": 345,
+      "delta": 130,
+      "sha256": "af48bbd6200f8f35c29973f5f374c03239db4271844e372dc85daafeb3cf2d05",
+      "delta_archive_sha256": "1fa13be6423af274a27bb005632cff54ae05f33aaa19f2ffcea416fe26df8865",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Pairing",
+      "taken": "2026-12-28T20:36:36.556167+00:00",
+      "files": 351,
+      "delta": 136,
+      "sha256": "2a3fd5890df26de22da3d1d72915ae6d0a60aa056561dd83aa08818f3c30db2f",
+      "delta_archive_sha256": "9470cb457e332a85cb7973f20cb144a1afc67e6fa30bc575ff23bec20e8899a0",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Controls",
+      "taken": "2026-12-28T20:55:42.311692+00:00",
+      "files": 359,
+      "delta": 144,
+      "sha256": "952a940043700800a19d6c98c14fca4b80d5d64205c1c8b56d590e660e696dfc",
+      "delta_archive_sha256": "9f32e9c20be3a64c2c2b2047d16b56022ea360465603b6c4b15455b83e8e54fd",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Ready",
+      "taken": "2026-12-28T21:19:05.067700+00:00",
+      "files": 371,
+      "delta": 156,
+      "sha256": "646309bbe2bf9d3cfe12f5bb98424896ae03efb6771e812675b7794eaa71930f",
+      "delta_archive_sha256": "51fb7e391148af9152affe6d89429a146914c4d9eef296ec56470e86223d91b9",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Evidence",
+      "taken": "2026-12-28T21:53:22.165270+00:00",
+      "files": 381,
+      "delta": 166,
+      "sha256": "42cdf6b1e18928027236500a27ea352f7e9a0b06b6743d7dad5ab00af4ba6dbd",
+      "delta_archive_sha256": "14f272e1b1a70ae7b6ea96f7bf7ec42d98eb9e595f57b1be9d7d4678391eeaa9",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "Final",
+      "taken": "2026-12-28T22:00:55.207298+00:00",
+      "files": 383,
+      "delta": 168,
+      "sha256": "da839b6c37c2e44867fab7ae9ec279e85ee45996805df069d64b3913209e28cb",
+      "delta_archive_sha256": "6c86e92f04dc0c832a27a9f5d5cb23924e37010433515c4c7709d58751873259",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6Scans",
+      "taken": "2026-12-28T22:25:38.771161+00:00",
+      "files": 399,
+      "delta": 184,
+      "sha256": "9a4f5d455fe12b88b91b09764a5ccd83cd997e60e3635be470b764a1445c2068",
+      "delta_archive_sha256": "0d78868b81fa33b026031d0f7386cf5fa4e8ba9fa09bc93dcaabc11da9b88ef0",
+      "captured_inputs_match_lock": true
+    },
+    {
+      "stage": "M6ReprintPlan",
+      "taken": "2026-12-28T22:32:19.693429+00:00",
+      "files": 404,
+      "delta": 189,
+      "sha256": "c8e0be7c83b803488a7088f05cafec5e006a9c0b43d11dd2f156792ac3293008",
+      "delta_archive_sha256": "1bd558862954a59a51d075632b2fa82f45fa149abfb2357cf6ab3ec215d2b5c8",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint"
+      ]
+    },
+    {
+      "stage": "M6Distinct",
+      "taken": "2026-12-28T22:50:23.591798+00:00",
+      "files": 412,
+      "delta": 197,
+      "sha256": "60c222bb441bdf9d13258eaab22c6f2646da1a903843429745f1f66863563b0d",
+      "delta_archive_sha256": "a823cb1597110b6381356b4eb3f495f23bddf1bf18d8053d7ffc4c6829706580",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint"
+      ]
+    },
+    {
+      "stage": "M6TwoPlan",
+      "taken": "2026-12-28T22:50:52.091725+00:00",
+      "files": 418,
+      "delta": 203,
+      "sha256": "0c22dc408282ba250e6f158ac2086de36bba3e2a2c291dc6758f5b1be6f46ca2",
+      "delta_archive_sha256": "792a6022b18bca4e0dc660af82fc566b6c17f2561d5b0eee8415ce1f92e1d229",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6TwoDesktop",
+      "taken": "2026-12-28T22:59:07.911496+00:00",
+      "files": 425,
+      "delta": 210,
+      "sha256": "5373ddcb82cfe2bd6f511ee562462599b9a2e3c093568aaa78245d492a54c0c7",
+      "delta_archive_sha256": "50e83baf0fdaffbc8fa67813ea4d6208cdc8380c033d886ce9274a0af477afc0",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6SessionProof",
+      "taken": "2026-12-28T23:07:33.769573+00:00",
+      "files": 428,
+      "delta": 213,
+      "sha256": "887cd03d0ede732b8691a406445d2a8e7d3ab1c19907524512531bad97c7b360",
+      "delta_archive_sha256": "41200b512b24bcefa0cb17184b26fd0e19bf9678fa39394183b816dae49dbfa8",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6BeforeReader",
+      "taken": "2026-12-28T23:23:00.555623+00:00",
+      "files": 430,
+      "delta": 215,
+      "sha256": "d084d7e44d94238e97d1ae22f608c4514c09326b72ce4c61fbed600ceb50074b",
+      "delta_archive_sha256": "39e2fe62c8b02a4b5b6e6b75c7a8f53b992a2584b24ec624a0f62ae6ad16c5d2",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6Reader",
+      "taken": "2026-12-28T23:23:09.684815+00:00",
+      "files": 433,
+      "delta": 218,
+      "sha256": "93fac8d1cd8952836b376276af6709a90b4029645d32e1aa6501dc4f737b911d",
+      "delta_archive_sha256": "3c352609a712611078c85735c06bd0d04252d3381e3b626884446c55a26510d9",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6ReaderReady",
+      "taken": "2026-12-28T23:23:32.367755+00:00",
+      "files": 433,
+      "delta": 218,
+      "sha256": "d4fa8714e8b6606c022094c736fb3446a5fe79ae7ab87bc441bfbe715c1bffd6",
+      "delta_archive_sha256": "4a84efd865de0384996fde0c121eba97bcd0c230d222d8cec4e439c7516d6804",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6ReaderFinal",
+      "taken": "2026-12-28T23:44:46.225852+00:00",
+      "files": 433,
+      "delta": 218,
+      "sha256": "d4fa8714e8b6606c022094c736fb3446a5fe79ae7ab87bc441bfbe715c1bffd6",
+      "delta_archive_sha256": "cd82947b6a41c0fa6f622a31adffbfca1cf3d074031a713c6eb334202ab81102",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ]
+    },
+    {
+      "stage": "M6Review",
+      "taken": "2026-12-28T23:48:57.700487+00:00",
+      "files": 448,
+      "delta": 233,
+      "sha256": "eabd507064ade1fed424a654d5505ac6c79cdbb12ad75579786052f24ba2718e",
+      "delta_archive_sha256": "0a4ba439d7e2d50f730cc6e180db8f5431d5b05edb513ac82e7995fd61e97e88",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6ReviewProof",
+      "taken": "2026-12-28T23:55:04.677062+00:00",
+      "files": 450,
+      "delta": 235,
+      "sha256": "683d2182154e07738932d8cfbc1dda6f6e13f5efab19233d3ad912d8cf1e92e3",
+      "delta_archive_sha256": "007f2919851a93f8d11fa397a9da491c8fbb459cedbb92bd69aefac59337ae39",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6ReplayHelp",
+      "taken": "2026-12-29T00:00:11.522188+00:00",
+      "files": 450,
+      "delta": 235,
+      "sha256": "1b2979837304da569d9a9a20bbedb48bc6394476b93617035a6ecfc2a758e668",
+      "delta_archive_sha256": "addf666aeabae48f70c52ebcfce6398a7ca23f684a81b9b5967b06ba531c2f4b",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6Recovery",
+      "taken": "2026-12-29T00:01:04.187545+00:00",
+      "files": 451,
+      "delta": 236,
+      "sha256": "7bdc2b4e07d2a4a0cb799bd5400264dbf37b01f15835e8437ac8aaf66b1cc233",
+      "delta_archive_sha256": "c70e4a78f766b22a0f0df9434ea0589621e1170ba0290af5e15c9498836bdc2a",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6Display",
+      "taken": "2026-12-29T00:08:02.909692+00:00",
+      "files": 452,
+      "delta": 237,
+      "sha256": "f4260c48a3974121038bf5e6b4b05366e6ce980efedd62293afc6fdaed7d8f44",
+      "delta_archive_sha256": "c46727b78894667bab135738b2f4be94724c5adc6e9bee1e7ddae0db342e8fd2",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6Integrity",
+      "taken": "2026-12-29T00:09:53.620098+00:00",
+      "files": 454,
+      "delta": 239,
+      "sha256": "434d8dfd468fe1392b2b5089ee8f2ad529176464357c21cdbdf9c66cf4fe616c",
+      "delta_archive_sha256": "a1cc2abdab211282f8ce66c50badc3a8a4d02626ff9282c8eaa49e50fbf5ecba",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6FullControls",
+      "taken": "2026-12-29T00:12:13.148736+00:00",
+      "files": 454,
+      "delta": 239,
+      "sha256": "b3e4aad045867bee200b9f3f238ff04a218e820b17a0ee287ff86d981ad4e98a",
+      "delta_archive_sha256": "91ef7134006edec569636c86aec7fcd57f811d6727eaa5943f7db0cd817bd9dd",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6Welcome",
+      "taken": "2026-12-29T00:31:26.050504+00:00",
+      "files": 461,
+      "delta": 246,
+      "sha256": "c435045a5a4ab67cc08b61120bcbe9d17d7773e23c3bfc312f8de07a7eabc478",
+      "delta_archive_sha256": "d2e403f81c84a0fc6c2de34f525ba71775c86b957bbd03d8ba7d9aa58b5e0c4b",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6AppProof",
+      "taken": "2026-12-29T00:31:29.227732+00:00",
+      "files": 464,
+      "delta": 249,
+      "sha256": "e37c2413bfbd1b0a87a581c3013561d26bd68779838b29e27a0319bb336502e8",
+      "delta_archive_sha256": "0552b1e14452677de0f5669d1f2b6f836a2f3944b887b3b2d63dd5fc6f5f1ca7",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6WindowsPaths",
+      "taken": "2026-12-29T10:45:09.462824+00:00",
+      "files": 466,
+      "delta": 251,
+      "sha256": "36656a75fb4228aa23ad68301d53068b096e8961782a79ebc65241566ef67e19",
+      "delta_archive_sha256": "d76f239f7b9208819bf644c33393dd1b6ed8a72a02c2fffbb4d2d2c8c81b7545",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    },
+    {
+      "stage": "M6Verified",
+      "taken": "2026-12-29T10:49:06.010156+00:00",
+      "files": 466,
+      "delta": 251,
+      "sha256": "7fd066c61f87675ee8c0fc210cf96102b46b136b9bfa3772b31f61b813559beb",
+      "delta_archive_sha256": "233a70dcbc0cc6dab95a6e764fa45f53e225d1258f24b2bbd43f7c46e1ce4746",
+      "captured_inputs_match_lock": true,
+      "additional_inputs_match": [
+        "reprint",
+        "two"
+      ],
+      "review_inputs_match": true
+    }
+  ],
+  "protocol_sha256": "c988ef8ac64dc920e97f5ddf81fa3cd2a8300853a6ccfa12f51db3448230bb7b",
+  "frozen_input_count": 42,
+  "input_lock": "34d1edfaff74b46a306c993c8c68d61488ec15488cb69ea4b2202f8f8c8817f3",
+  "before_scoring_lock_file_sha256": "34c9b574757640d0ea0e7443177bd7c10ac642fff07625f13951fbd06e7456d4",
+  "study_file_sha256": "51160c4015f7d3c023c3e388f345f24a4e55baf7b7d288eea4f10d463d6120a7",
+  "method": "Local checkpoint delta ZIPs were read back, combined with the protected 4.0 per-file hashes and compared to each tree digest. The 42 frozen input hashes were checked from Preregistered onward. The reprint and two-question inputs were also checked from M6ReprintPlan and M6TwoPlan respectively. Shared scan and comparison inputs were checked from M6Review onward. No external timestamp or proof of chronology.",
+  "input_panels_sha256": {
+    "reprint": "120a305a0ed1a9d75ab67ca5f93320cc2f321cad760f4507a9859066123653ee",
+    "two": "e67a137cc8d5615ca2ae63c170c32373eac2432ed08202e377d51ba10efd0c2f"
+  }
+}

@@ -1,0 +1,4 @@
+# Optional. The desktop application does not import these packages.
+numpy==2.4.6
+psutil==7.2.2
+ziglang==0.17.1

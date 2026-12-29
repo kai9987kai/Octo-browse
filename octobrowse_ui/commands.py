@@ -31,7 +31,8 @@ _SECTIONS = {
         "Focus other pane", "Compare pane text", "Hibernate background tabs",
     ),
     "Research": (
-        "Library search", "Research boards", "Research backup", "Review research board", "Highlight on board",
+        "Library search", "Research boards", "Cortex Research Lab", "Research backup", "Review research board",
+        "Highlight on board",
         "Research workspaces", "Save tabs as workspace", "Add note", "Capture selection as note",
         "Check saved quotes", "Reader view", "Page insights", "Summarize page on device", "Summarize page",
         "Ask about page", "Read aloud",
@@ -78,6 +79,7 @@ _DETAILS = {
     "Find across tabs": "Search readable passages in open tabs",
     "Review research board": "Check saved quotes for changes across versions",
     "Research boards": "Arrange highlights and notes beside a web page",
+    "Cortex Research Lab": "Ask a question of selected articles and inspect the evidence offline",
     "Research backup": "Back up boards and notes with a password or restore selected groups",
     "Saved pages backup": "Create a plain or encrypted backup and review incoming versions",
     "Reader view": "Read with custom type, a paragraph guide and passage search",
