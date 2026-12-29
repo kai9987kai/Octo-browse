@@ -105,6 +105,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+      # The runner's default TEMP can use an 8.3 alias. Give disposable
+      # profiles a canonical path so the real redirection guard stays active.
+      - name: Prepare Windows test profiles
+        shell: python
+        run: |
+          import os
+          import tempfile
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          folder = tempfile.mkdtemp(prefix="octobrowse-", dir=root)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              for key in ("TEMP", "TMP", "TMPDIR"):
+                  print(f"{key}={folder}", file=env)
       - name: Run regression tests
         env:
           QT_QPA_PLATFORM: offscreen
@@ -169,6 +183,8 @@ jobs:
           QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
           QT_QUICK_BACKEND: software
         run: |
+          python -S -B -m research.cortex.audit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -I -B packaging/verify_frozen.py --cortex-inputs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python main.py --cortex-smoke
