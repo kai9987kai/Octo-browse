@@ -2012,6 +2012,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(view_menu, "Command Palette", "Search commands", self.open_command_palette)
         self._add_menu_action(view_menu, "Keyboard Shortcuts", "Browse and copy the current shortcut list", self.open_shortcuts, "F1")
         self._add_menu_action(view_menu, "Switch Tabs", "Search, pin, mute or reopen a tab", self.open_tab_switcher, "Ctrl+Shift+A")
+        self._add_menu_action(view_menu, "Tab Organizer…", "Preview and undo tab order by site, title, recent use or board", self.open_tab_organizer)
         self._add_menu_action(view_menu, "Toggle Split View", "Pair two tabs or end the current split", self.toggle_split_view, "Ctrl+Shift+E")
         self._add_menu_action(view_menu, "Focus Other Pane", "Switch sides in split view", self.tabs.focus_other, "Ctrl+Shift+Space")
         self._add_menu_action(view_menu, "Compare Pane Text", "Show wording differences and shared passages", self.compare_panes, "Ctrl+Shift+X")
@@ -2042,6 +2043,8 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Cortex Research Lab", "Explore selected sources locally", self.open_cortex)
         self._add_menu_action(data_menu, "Research Backup…", "Protect and restore notes and boards", self.open_research_backup)
         self._add_menu_action(data_menu, "Review Research Board", "Check board quotes against saved text", self.review_research_board)
+        self._add_menu_action(data_menu, "Evidence Trails…", "Trace quotations through saved versions or transfer a board", self.open_evidence_trails)
+        self._add_menu_action(data_menu, "Guided Transfer…", "Review and receive a board with its saved copies", self.open_guided_transfer)
         self._add_menu_action(data_menu, "Highlight on Board", "Save a selected passage as a linked research note", self.highlight_to_board, "Ctrl+Alt+H")
         self._add_menu_action(data_menu, "Add Note", "Attach a note to the current page", self.add_note_for_page)
         self._add_menu_action(
@@ -2168,6 +2171,8 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Cortex Research Lab", "local question evidence passages compare visual preview PICO", self.open_cortex),
             BrowserCommand("Research backup", "restore merge boards notes encrypted password", self.open_research_backup),
             BrowserCommand("Review research board", "check saved quotes versions changed missing", self.review_research_board),
+            BrowserCommand("Evidence Trails", "board quote history saved versions changes transfer export demo", self.open_evidence_trails),
+            BrowserCommand("Guided Transfer", "receive import restore research board paired backup saved copies", self.open_guided_transfer),
             BrowserCommand("Highlight on board", "save selected passage research note Ctrl+Alt+H", self.highlight_to_board),
             BrowserCommand("Research workspaces", "named tab sets save restore export HTML offline reader quote review", self.open_workspace_manager),
             BrowserCommand("Save tabs as workspace", "capture current research session", self.save_current_workspace),
@@ -2198,6 +2203,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Site info", "scheme host privacy zoom", self.show_site_info),
             BrowserCommand("Tab overview", "current tabs", self.open_tab_overview),
             BrowserCommand("Switch tabs", "search tabs duplicates pinned muted recently closed Ctrl+Shift+A", self.open_tab_switcher),
+            BrowserCommand("Tab Organizer", "arrange group sort reorder tabs site board title recently used undo", self.open_tab_organizer),
             BrowserCommand("Toggle split view", "compare two tabs side by side Ctrl+Shift+E", self.toggle_split_view),
             BrowserCommand("Focus other pane", "split tab switch sides Ctrl+Shift+Space", self.tabs.focus_other),
             BrowserCommand("Compare pane text", "split side by side wording differences common passages Ctrl+Shift+X", self.compare_panes),
@@ -2687,6 +2693,11 @@ class OctoBrowse(QMainWindow):
         dialog.exec()
         dialog.deleteLater()
 
+    def open_tab_organizer(self) -> None:
+        from octobrowse_ui.tab_organizer import organize
+
+        organize(self)
+
     def open_tab_search(self) -> None:
         if self.current_browser() is not None:
             dialog = TabSearch(self)
@@ -2800,6 +2811,7 @@ li {{ margin: 7px 0; }}
                 "Configurable default search engine (Google, DuckDuckGo, Bing, Brave, Startpage)",
                 "Back, forward, reload, home, zoom, fullscreen, and user-agent controls",
                 "Tab navigation shortcuts (Ctrl+Tab, Ctrl+1-9) and per-tab audio mute",
+                "Tab Organizer with a preview, stable site and board ordering, and guarded undo",
                 "Independent split pairs with same-profile tabs, adjustable panes, swap and keyboard focus",
                 "Open web links, bookmarks, reading list and history entries beside the current tab",
                 "Optional proportional scrolling between visible split panes until navigation",
@@ -2836,6 +2848,9 @@ li {{ margin: 7px 0; }}
                 "Versioned selection-anchored research notes with Markdown export",
                 "Ordered research boards with linked notes, color categories, search and undo",
                 "Opt-in Cortex Research Lab for locally selected articles and exact passage citations",
+                "Explicit Cortex quote capture to anchored board notes with optional context",
+                "Evidence Trails for quotation history across saved versions, including returns and possible edits",
+                "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
                 "Pinned commands, ranked search, spelling suggestions and a live keyboard shortcut guide",
                 "Encrypted research backup with selective restore, conflict preview and undo",
                 "Live page highlights with selected-passage capture and contextual relocation",
@@ -7034,6 +7049,20 @@ code, pre {{
     def review_research_board(self) -> None:
         self.board_panel.review_board()
 
+    def open_evidence_trails(self, *, note_id: str = "") -> None:
+        from octobrowse_ui.trail_view import show_trails
+
+        show_trails(self, note_id=note_id)
+
+    def open_guided_transfer(self) -> None:
+        from octobrowse_ui.trail_exchange import receive_board
+        from octobrowse_ui.trail_tools import standard
+
+        if standard(self):
+            receive_board(self)
+        else:
+            self.set_status("Guided Transfer is available in a standard tab.")
+
     def toggle_boards(self) -> None:
         self.toggle_panel(self.board_panel)
 
@@ -7660,6 +7689,24 @@ code, pre {{
         super().closeEvent(event)
 
 
+def _finish_portable(app: QApplication, window: OctoBrowse | None) -> None:
+    """Release this one-file launcher's Qt runtime before its extracted DLLs are removed."""
+    if sys.platform != "win32" or not getattr(sys, "frozen", False):
+        return
+    # The installed folder has a permanent _internal directory. Only a
+    # portable bootstrap cleans up a newly unpacked _MEI... directory on exit.
+    if not Path(getattr(sys, "_MEIPASS", "")).name.startswith("_MEI") or QCoreApplication.instance() is not app:
+        return
+    from PyQt6 import sip
+
+    if window is not None and not sip.isdeleted(window):
+        window.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    # Do this after the last interactive cleanup warning. Waiting until
+    # Python teardown can leave a WebEngine helper using the runtime files.
+    sip.delete(app)
+
+
 def main() -> int:
     if "--version" in sys.argv:
         print(f"OctoBrowse {OCTO_BROWSER_VERSION}")
@@ -7667,10 +7714,17 @@ def main() -> int:
     workflow_test = "--workflow-smoke" in sys.argv
     demo = not workflow_test and ("--research-demo" in sys.argv or "--demo-smoke" in sys.argv)
     cortex_demo = not workflow_test and not demo and ("--cortex-demo" in sys.argv or "--cortex-smoke" in sys.argv)
-    smoke_test = "--smoke-test" in sys.argv or "--demo-smoke" in sys.argv or "--cortex-smoke" in sys.argv or workflow_test
-    if smoke_test or demo or cortex_demo:
+    trails_demo = not (workflow_test or demo or cortex_demo) and ("--trails-demo" in sys.argv or "--trails-smoke" in sys.argv)
+    session = not (workflow_test or demo or cortex_demo or trails_demo) and (
+        "--temporary" in sys.argv or "--temporary-smoke" in sys.argv
+    )
+    smoke_flags = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
+                   "--temporary-smoke")
+    smoke_test = any(flag in sys.argv for flag in smoke_flags)
+    temporary = smoke_test or demo or cortex_demo or trails_demo or session
+    if temporary:
         QStandardPaths.setTestModeEnabled(True)
-    controls = ("--smoke-test", "--workflow-smoke", "--research-demo", "--demo-smoke", "--cortex-demo", "--cortex-smoke")
+    controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7680,20 +7734,24 @@ def main() -> int:
     icon_path = resource_path("assets/octobrowse.png")
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
-    smoke_state = (
-        tempfile.TemporaryDirectory(prefix="octobrowse-smoke-", ignore_cleanup_errors=True)
-        if smoke_test or demo or cortex_demo else None
-    )
+    profile = None
+    if temporary:
+        from octobrowse.temporary import TemporaryProfile
+
+        profile = TemporaryProfile(interactive=session)
     browser: OctoBrowse | None = None
+    status = 1
     try:
-        store = IsolatedSettingsStore(smoke_state.name) if smoke_state is not None else None
+        store = IsolatedSettingsStore(profile.directory) if profile is not None else None
         browser = OctoBrowse(settings_store=store)
         probe = None
         if smoke_test:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
-        if demo or cortex_demo:
-            if cortex_demo:
+        if demo or cortex_demo or trails_demo:
+            if trails_demo:
+                from octobrowse_ui.trail_demo import DemoProbe, start
+            elif cortex_demo:
                 from octobrowse_ui.cortex.demo import DemoProbe, start
             else:
                 from octobrowse_ui.demo import DemoProbe, start
@@ -7703,6 +7761,10 @@ def main() -> int:
             if not smoke_test:
                 browser.move(screen.center() - browser.rect().center())
             start(browser)
+        elif session:
+            from octobrowse_ui.temporary import TemporarySession
+
+            TemporarySession(browser)
         browser.show()
         if smoke_test:
             # Exercise both profile constructors without opening the user's
@@ -7712,21 +7774,33 @@ def main() -> int:
                 from octobrowse_ui.verification import WorkflowProbe
 
                 probe = WorkflowProbe(browser)
-            elif demo or cortex_demo:
+            elif demo or cortex_demo or trails_demo:
                 probe = DemoProbe(browser)
+            elif session:
+                from octobrowse_ui.temporary import TemporaryProbe
+
+                probe = TemporaryProbe(browser)
             else:
                 QTimer.singleShot(3_000, browser.close)
         status = app.exec()
-        return 1 if probe is not None and not probe.passed else status
+        if probe is not None and not probe.passed:
+            status = 1
     finally:
-        if smoke_state is not None:
-            if browser is not None:
-                # The event loop returns after closeEvent has quiesced pages
-                # and closed databases. Destroy profiles before removing their
-                # temporary storage, which may otherwise remain locked on Windows.
-                browser.deleteLater()
-                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
-            smoke_state.cleanup()
+        if profile is not None:
+            try:
+                if browser is not None:
+                    # Destroy pages and profiles before removing temporary storage.
+                    browser.deleteLater()
+                    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+            finally:
+                if not profile.cleanup():
+                    status = 1
+                    if not smoke_test:
+                        from octobrowse_ui.temporary import cleanup_warning
+
+                        cleanup_warning(profile.directory)
+    _finish_portable(app, browser if profile is None else None)
+    return status
 
 
 if __name__ == "__main__":

@@ -431,6 +431,7 @@ class BoardPanel(QWidget):
         menu.addAction("View note", self.view)
         menu.addAction("Edit note…\tF2", self.edit)
         menu.addAction("Quote history…", self.trace).setEnabled(self.history.isEnabled())
+        menu.addAction("Evidence Trails…", lambda: self.browser.open_evidence_trails(note_id=self.selected_id))
         menu.addSeparator()
         for role in ROLES:
             action = menu.addAction(role)

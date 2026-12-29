@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The last tram home · OctoBrowse 4.2</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182439;--ink2:#535d72;--line:#d7dce5;--paper:#fff;--accent:#413db0}
+body{margin:0;color:var(--ink);background:#f5f6fa;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main,header,footer{max-width:1100px;margin:auto;padding:0 30px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-block:25px 21px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.4px}
+.logo{display:grid;grid-template-columns:repeat(3,7px);gap:3px;transform:rotate(45deg);margin:0 3px}
+.logo b{display:block;aspect-ratio:1;background:var(--accent);border-radius:50%}
+.logo b:nth-child(5){background:transparent}
+.fine,small,footer{font-size:14px;color:var(--ink2)}
+.kicker{font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero{background:#142442;color:white;border-radius:22px;position:relative;padding:42px;overflow:hidden;
+display:grid;grid-template-columns:1fr minmax(278px,37%);gap:6%;align-items:center}
+.hero .kicker{color:#82e5d8}
+h1,h2,h3,p,ul,blockquote{margin:0}
+h1{font:normal clamp(40px,5.3vw,65px)/1.04 Georgia,serif;letter-spacing:-2px;margin:14px 0 19px}
+.hero p{color:#e0e5f2;max-width:48ch}
+.ticket{background:#fcfaf4;color:var(--ink);border-radius:14px;position:relative;padding:18px 23px;
+font-variant-numeric:tabular-nums;transform:rotate(-1deg);box-shadow:0 12px 18px #06082042}
+.station{display:flex;align-items:center;gap:10px;font-weight:700}
+.station span{margin-left:auto;font-size:12px;border:1px solid #b7c8d0;border-radius:5px;padding:2px 6px}
+.times{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0}
+.times strong{display:block;font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-1.8px}
+.times small{font-weight:600;font-size:13px}
+.old strong{color:#934538;text-decoration:line-through;text-decoration-thickness:2px}
+.new strong{color:#09695e}
+.route{position:relative;border-top:2px dashed #b6b9c5;padding-top:13px;font-size:13px;display:flex;gap:8px}
+.route:before,.route:after{content:"";position:absolute;background:#142442;width:8px;height:16px;top:-9px}
+.route:before{left:-23px;border-radius:0 8px 8px 0}.route:after{right:-23px;border-radius:8px 0 0 8px}
+.route span{margin-left:auto}
+h2{font-size:28px;letter-spacing:-.9px;line-height:1.24;margin:32px 0 7px}
+.sub{color:var(--ink2);max-width:74ch}
+fieldset{border:0;margin:20px 0;padding:0;min-inline-size:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+legend,input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label{padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid #c9cfdd;
+font-weight:650;cursor:pointer;position:relative}
+label small{display:block;font-weight:400;margin-top:3px;font-size:13px}
+label:before{display:inline-block;content:"";border:1.5px solid #8691a5;vertical-align:-2px;border-radius:50%;
+width:13px;height:13px;margin-right:8px}
+label:hover{border-color:var(--accent)}
+input:checked+label{background:#efedff;color:#302b9d;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+input:checked+label:before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px #efedff}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #078074;outline-offset:3px}
+.panel{display:none;grid-column:1/-1;background:var(--paper);border:1px solid var(--line);
+border-radius:14px;margin-top:6px;overflow:hidden}
+#match:checked~#result-match,#changes:checked~#result-changes,
+#latest:checked~#result-latest,#all:checked~#result-all{display:block}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}
+.metrics div{font-size:14px;font-weight:600;padding:0 26px;display:flex;align-items:center;gap:14px}
+.metrics div+div{border-left:1px solid var(--line)}
+.metrics b{font-size:30px;letter-spacing:-1px;color:var(--accent);white-space:nowrap}
+.metrics small{font-weight:500;font-size:18px;letter-spacing:0}
+.lesson{padding:13px 24px;background:#edf6f5;color:#15514d;font-size:15px;border-block:1px solid #d1e7e4}
+.panels{display:grid;grid-template-columns:4fr 5fr;gap:36px;padding:21px 26px}
+h3{font-size:17px;letter-spacing:-.25px;padding-bottom:8px}
+ul{list-style:none;padding:0;font-size:14px}
+li{display:flex;align-items:center;gap:12px;border-top:1px solid #e2e6ee;padding:10px 0;min-height:55px}
+li strong,.name{font-weight:600}
+time,li.out,.empty{color:var(--ink2)}
+time{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.files span,.marks{margin-left:auto}
+.files span{font-size:12px;font-weight:600;white-space:nowrap;border-radius:5px;padding:3px 8px}
+.files .in span,.exact,.normalized{background:#d8f3e9;color:#095847}
+.marks{display:flex;gap:4px;flex-shrink:0}
+.mark{padding:4px;font-weight:600;font-size:12px;line-height:1.18;min-width:45px;text-align:center;border-radius:5px}
+.mark i{font-style:normal;font-size:10px;display:block;font-weight:500}
+.missing{color:#8c3529;background:#ffe6dc}.ambiguous{color:#694008;background:#ffefbf}
+.omitted{color:#596478;background:#edf0f5}
+.note{font-size:14px;color:var(--ink2);padding-bottom:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin:8px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+details p{font-size:14px;color:var(--ink2);margin-top:10px;overflow-wrap:anywhere}
+blockquote{white-space:pre-wrap;font:18px/1.5 Georgia,serif;border-left:3px solid #6966c6;margin:14px 0 3px;
+padding:0 16px;overflow-wrap:anywhere}
+.how{background:#e8e8f9;padding:19px 23px;margin:30px 0;border-radius:12px}
+code{font-size:.94em;word-break:break-word}
+footer{padding-block:0 32px}
+@media(max-width:900px){
+.hero{gap:24px;padding:32px;grid-template-columns:1fr 285px}
+.metrics div{flex-direction:column;gap:1px;align-items:start;padding:0 17px}
+.panels{gap:18px;padding:18px}
+.marks{gap:2px}.mark{min-width:37px}
+fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){
+header,main,footer{padding-inline:16px}.hero{grid-template-columns:1fr;padding:24px 21px 28px;border-radius:15px}
+h1{font-size:42px}.hero p{font-size:15px}.ticket{width:min(100%,370px);margin:auto}
+h2{font-size:24px}.times strong{font-size:34px}
+.panels{grid-template-columns:1fr}.metrics div{font-size:13px;padding:0 11px}
+label{font-size:14px;padding:12px}label small{font-size:12px}.lesson{padding:12px 16px}
+.metrics b{font-size:24px}.metrics small{font-size:15px}
+li{gap:6px}.files span{padding:3px}.panel{overflow:visible}.mark{font-size:11px;min-width:38px}
+.brand{font-size:16px}.fine{font-size:12px}.empty{font-size:13px}}
+@media(max-width:410px){
+.marks{flex-wrap:wrap;justify-content:end;flex-shrink:1}
+.cards li{display:grid;gap:8px}.marks{margin:0;justify-content:start}
+label:before{display:none}input:checked+label{background:var(--accent);color:white}
+input:checked+label small{color:white}.ticket{padding-inline:16px}
+.route:before{left:-16px}.route:after{right:-16px}.route{font-size:12px}}
+@media print{body{background:white;color:black}header,main,footer{padding:0}
+.hero{background:white;color:black;border:1px solid;padding:12px}
+.hero p,.hero .kicker{color:black}label{display:none}.panel,.ticket,details{break-inside:avoid}
+.panel:before{content:attr(aria-label);font-weight:bold;padding:14px}
+h2,h3{break-after:avoid}.how{padding:10px}}
+</style>
+</head>
+<body>
+<header><span class="brand"><span class="logo" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>OctoBrowse 4.2</span><span class="fine">Evidence Trails &nbsp; / &nbsp; Offline lesson</span></header>
+<main>
+<section class="hero">
+  <div>
+    <div class="kicker">Alder Square &nbsp;·&nbsp; January 2027</div>
+    <h1>The last tram home</h1>
+    <p>You saved the departure time on Friday. On Saturday the last tram moved 25 minutes earlier. Which copies would you send a colleague so they could check the change?</p>
+  </div>
+  <div class="ticket">
+    <div class="station">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="5" y="6" width="22" height="19" rx="5"/><path d="M12 2h8M16 2v4M5 16h22M16 6v10M11 25l-4 5m14-5 4 5M10 21h1m10 0h1"/>
+      </svg>
+      Last departure <span>Night line</span>
+    </div>
+    <div class="times"><div class="old"><small>Friday 15</small><strong>23:40</strong></div><span aria-hidden="true">→</span><div class="new"><small>Saturday 16</small><strong>23:15</strong></div></div>
+    <div class="route">Alder Square <span>Versions 1 → 2</span></div>
+  </div>
+</section>
+<h2>Which copies travel?</h2>
+<p class="sub">Try each selection. All six notes travel together in this fictional example. Only the saved copies change.</p>
+<fieldset>
+<legend>Choose the saved copies for a transfer</legend>
+<input type="radio" name="mode" id="match" aria-controls="result-match" checked><label for="match">Match quotes<small>Keep the strongest wording</small></label>
+<input type="radio" name="mode" id="changes" aria-controls="result-changes"><label for="changes">Keep changes<small>Retain the turning points</small></label>
+<input type="radio" name="mode" id="latest" aria-controls="result-latest"><label for="latest">Latest<small>Take one copy per source</small></label>
+<input type="radio" name="mode" id="all" aria-controls="result-all"><label for="all">All copies<small>Carry the full history</small></label>
+<section class="panel" id="result-match" aria-label="Match quotes results">
+    <div class="metrics"><div><b>2<small> / 6</small></b>Saved copies</div><div><b>5<small> / 6</small></b>Quotes located</div><div><b>0<small> / 6</small></b>Changes with both copies</div></div>
+    <p class="lesson">Both older reports support the most quotations. The corrected departure is missing. A recipient could mistake an old timetable for the latest one.</p>
+    <div class="panels">
+      <div><h3>Copies to take</h3><ul class="files"><li class="in"><time>15 Jan</time><strong>Friday service</strong><span>Included</span></li><li class="out"><time>16 Jan</time><strong>Revised timetable</strong><span>Omitted</span></li><li class="in"><time>17 Jan</time><strong>Refurbishment</strong><span>Included</span></li><li class="out"><time>18 Jan</time><strong>Engineering update</strong><span>Omitted</span></li><li class="out"><time>19 Jan</time><strong>East concourse</strong><span>Omitted</span></li><li class="out"><time>20 Jan</time><strong>Weekend schedule</strong><span>Omitted</span></li></ul></div>
+      <div><h3>Quotation history</h3><ul class="cards"><li><span class="name">Last departure</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark omitted" title="Version 4, omitted"><i>V4</i>–</span></span></li><li><span class="name">Late tickets</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark omitted" title="Version 4, omitted"><i>V4</i>–</span></span></li><li><span class="name">Bike carriage</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark omitted" title="Version 4, omitted"><i>V4</i>–</span></span></li><li><span class="name">Low-floor access</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span></span></li><li><span class="name">Footbridge</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span></span></li><li><span class="name">Covered route</span><span class="marks"><span class="empty">No saved copy</span></span></li></ul></div>
+    </div>
+    </section>
+<section class="panel" id="result-changes" aria-label="Keep changes results">
+    <div class="metrics"><div><b>6<small> / 6</small></b>Saved copies</div><div><b>5<small> / 6</small></b>Quotes located</div><div><b>6<small> / 6</small></b>Changes with both copies</div></div>
+    <p class="lesson">The first and last copies travel with both sides of each change in match status. Every copy matters here. On quieter sources this can omit intermediate versions.</p>
+    <div class="panels">
+      <div><h3>Copies to take</h3><ul class="files"><li class="in"><time>15 Jan</time><strong>Friday service</strong><span>Included</span></li><li class="in"><time>16 Jan</time><strong>Revised timetable</strong><span>Included</span></li><li class="in"><time>17 Jan</time><strong>Refurbishment</strong><span>Included</span></li><li class="in"><time>18 Jan</time><strong>Engineering update</strong><span>Included</span></li><li class="in"><time>19 Jan</time><strong>East concourse</strong><span>Included</span></li><li class="in"><time>20 Jan</time><strong>Weekend schedule</strong><span>Included</span></li></ul></div>
+      <div><h3>Quotation history</h3><ul class="cards"><li><span class="name">Last departure</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark missing" title="Version 2, not found"><i>V2</i>Miss</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Late tickets</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark missing" title="Version 2, not found"><i>V2</i>Miss</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark exact" title="Version 4, exact"><i>V4</i>Exact</span></span></li><li><span class="name">Bike carriage</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark exact" title="Version 2, exact"><i>V2</i>Exact</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Low-floor access</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark normalized" title="Version 2, spacing changed"><i>V2</i>Space</span></span></li><li><span class="name">Footbridge</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark ambiguous" title="Version 2, repeated"><i>V2</i>Many</span></span></li><li><span class="name">Covered route</span><span class="marks"><span class="empty">No saved copy</span></span></li></ul></div>
+    </div>
+    </section>
+<section class="panel" id="result-latest" aria-label="Latest results">
+    <div class="metrics"><div><b>2<small> / 6</small></b>Saved copies</div><div><b>2<small> / 6</small></b>Quotes located</div><div><b>0<small> / 6</small></b>Changes with both copies</div></div>
+    <p class="lesson">The latest timetable has the correction and the ticket rule. The bridge notice appears twice. Without more context, neither occurrence can be uniquely identified.</p>
+    <div class="panels">
+      <div><h3>Copies to take</h3><ul class="files"><li class="out"><time>15 Jan</time><strong>Friday service</strong><span>Omitted</span></li><li class="out"><time>16 Jan</time><strong>Revised timetable</strong><span>Omitted</span></li><li class="out"><time>17 Jan</time><strong>Refurbishment</strong><span>Omitted</span></li><li class="out"><time>18 Jan</time><strong>Engineering update</strong><span>Omitted</span></li><li class="in"><time>19 Jan</time><strong>East concourse</strong><span>Included</span></li><li class="in"><time>20 Jan</time><strong>Weekend schedule</strong><span>Included</span></li></ul></div>
+      <div><h3>Quotation history</h3><ul class="cards"><li><span class="name">Last departure</span><span class="marks"><span class="mark omitted" title="Version 1, omitted"><i>V1</i>–</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Late tickets</span><span class="marks"><span class="mark omitted" title="Version 1, omitted"><i>V1</i>–</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark exact" title="Version 4, exact"><i>V4</i>Exact</span></span></li><li><span class="name">Bike carriage</span><span class="marks"><span class="mark omitted" title="Version 1, omitted"><i>V1</i>–</span><span class="mark omitted" title="Version 2, omitted"><i>V2</i>–</span><span class="mark omitted" title="Version 3, omitted"><i>V3</i>–</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Low-floor access</span><span class="marks"><span class="mark omitted" title="Version 1, omitted"><i>V1</i>–</span><span class="mark normalized" title="Version 2, spacing changed"><i>V2</i>Space</span></span></li><li><span class="name">Footbridge</span><span class="marks"><span class="mark omitted" title="Version 1, omitted"><i>V1</i>–</span><span class="mark ambiguous" title="Version 2, repeated"><i>V2</i>Many</span></span></li><li><span class="name">Covered route</span><span class="marks"><span class="empty">No saved copy</span></span></li></ul></div>
+    </div>
+    </section>
+<section class="panel" id="result-all" aria-label="All copies results">
+    <div class="metrics"><div><b>6<small> / 6</small></b>Saved copies</div><div><b>5<small> / 6</small></b>Quotes located</div><div><b>6<small> / 6</small></b>Changes with both copies</div></div>
+    <p class="lesson">All related versions travel, even those with identical match outcomes. The covered walkway still has no saved source. None of the choices can fill that gap.</p>
+    <div class="panels">
+      <div><h3>Copies to take</h3><ul class="files"><li class="in"><time>15 Jan</time><strong>Friday service</strong><span>Included</span></li><li class="in"><time>16 Jan</time><strong>Revised timetable</strong><span>Included</span></li><li class="in"><time>17 Jan</time><strong>Refurbishment</strong><span>Included</span></li><li class="in"><time>18 Jan</time><strong>Engineering update</strong><span>Included</span></li><li class="in"><time>19 Jan</time><strong>East concourse</strong><span>Included</span></li><li class="in"><time>20 Jan</time><strong>Weekend schedule</strong><span>Included</span></li></ul></div>
+      <div><h3>Quotation history</h3><ul class="cards"><li><span class="name">Last departure</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark missing" title="Version 2, not found"><i>V2</i>Miss</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Late tickets</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark missing" title="Version 2, not found"><i>V2</i>Miss</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark exact" title="Version 4, exact"><i>V4</i>Exact</span></span></li><li><span class="name">Bike carriage</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark exact" title="Version 2, exact"><i>V2</i>Exact</span><span class="mark missing" title="Version 3, not found"><i>V3</i>Miss</span><span class="mark missing" title="Version 4, not found"><i>V4</i>Miss</span></span></li><li><span class="name">Low-floor access</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark normalized" title="Version 2, spacing changed"><i>V2</i>Space</span></span></li><li><span class="name">Footbridge</span><span class="marks"><span class="mark exact" title="Version 1, exact"><i>V1</i>Exact</span><span class="mark ambiguous" title="Version 2, repeated"><i>V2</i>Many</span></span></li><li><span class="name">Covered route</span><span class="marks"><span class="empty">No saved copy</span></span></li></ul></div>
+    </div>
+    </section>
+</fieldset>
+<p class="note">V1 is the first copy of that source. <b>Exact</b> matches every character. <b>Space</b> differs in spacing. <b>Many</b> means the words repeat. <b>Miss</b> means the saved text lacks the quotation. A dash marks an omitted copy.</p>
+<h2>Read the six original copies</h2>
+<p class="sub">Open a report to check its wording. Look for the missing ticket rule and the day it returned.</p>
+<details><summary>15 January 2027 · Friday service</summary><p>https://night-line.example.test/weekend</p><blockquote>Friday service
+
+The last tram leaves Alder Square at 23:40.
+
+Day tickets stay valid until midnight.
+
+Bicycles travel free after 21:00.</blockquote></details><details><summary>16 January 2027 · Revised timetable</summary><p>https://night-line.example.test/weekend</p><blockquote>Revised timetable
+
+The last tram leaves Alder Square at 23:15.
+
+Bicycles travel free after 21:00.</blockquote></details><details><summary>17 January 2027 · Refurbishment</summary><p>https://station.example.test/platforms</p><blockquote>Refurbishment
+
+The low-floor entrance is on platform 2.
+
+Footbridge work starts on Friday.</blockquote></details><details><summary>18 January 2027 · Engineering update</summary><p>https://night-line.example.test/weekend</p><blockquote>Engineering update
+
+The last tram leaves Alder Square at 23:15.
+
+Bus 9 runs until 02:00.</blockquote></details><details><summary>19 January 2027 · East concourse</summary><p>https://station.example.test/platforms</p><blockquote>East concourse
+
+The low-floor entrance is
+on platform 2.
+
+Footbridge work starts on Friday.
+
+Service notice
+
+Footbridge work starts on Friday.</blockquote></details><details><summary>20 January 2027 · Weekend schedule</summary><p>https://night-line.example.test/weekend</p><blockquote>Weekend schedule
+
+The last tram leaves Alder Square at 23:15.
+
+Day tickets stay valid until midnight.</blockquote></details>
+<div class="how">
+  <h3>Try this in OctoBrowse</h3>
+  <p>Run <code>python main.py --trails-demo</code> from source or <code>OctoBrowse-4.2.exe --trails-demo</code> on Windows. Choose <b>Changes</b> to compare the two timetables, then <b>Transfer board</b> to inspect individual cards and copies.</p>
+</div>
+</main>
+<footer><span>Fictional data from the bundled lesson</span><span>No profile access or network requests</span></footer>
+</body>
+</html>

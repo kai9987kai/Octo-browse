@@ -91,6 +91,17 @@ jobs:
           PY
           python -m research.cortex.report --check
           python -I -S -B examples/cortex_lab.py --check
+      - name: Replay the offline Evidence Trails study
+        run: |
+          python -I -S -B examples/evidence_trails.py --check
+          python -I -S -B examples/trail_guide.py --check
+          python -I -S -B examples/transfer_guide.py --check
+          python -I -S -B examples/check_transfer_plans.py --verify
+          python -I -B examples/check_transfer_files.py --verify
+          python -I -S -B tests/benchmark_trails.py --verify
+          python -I -S -B tests/benchmark_changes.py --verify
+          python -I -S -B packaging/verify_preview.py
+          python -I -S -B packaging/check_preview_controls.py
 
   windows:
     name: Windows smoke
@@ -198,6 +209,26 @@ jobs:
           python tests/live_cortex_lifecycle.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tests/cortex_privacy_smoke.py
+      - name: Evidence Trails, Guided Transfer and Tab Organizer
+        timeout-minutes: 6
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python main.py --trails-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_trails_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_tab_organizer.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python main.py --temporary-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_temporary_session.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_trail_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_transfer_guide.py
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+from bisect import insort
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -45,13 +46,13 @@ def fold_search_text(value: str) -> str:
     folded = value.casefold()
     if folded.isascii():
         return folded
-    if len(folded) < 256:
+    if len(folded) < 16:
         return folded.translate(_FOLD_MAP)
     # A single accented letter otherwise makes str.translate perform a map
     # lookup for every character in a long document. Replace just the distinct
     # marks present, with a bounded number of passes for diverse input.
     marks = set(_FOLD_CHARS.findall(folded))
-    if len(marks) > 32:
+    if len(marks) > 32 or len(marks) * 8 > len(folded):
         return folded.translate(_FOLD_MAP)
     for mark in marks:
         folded = folded.replace(mark, _FOLD_MAP[ord(mark)])
@@ -317,8 +318,10 @@ def fts_expression(tokens: tuple[str, ...]) -> str:
     return " AND ".join(f'"{token.replace(chr(34), chr(34) * 2)}"*' for token in tokens)
 
 
-def _words(value: str) -> tuple[str, ...]:
-    return tuple(match.group(0) for match in _WORD_RE.finditer(fold_search_text(value)))
+def _candidate_phrase(value: str, first: str) -> str:
+    text = fold_search_text(value)
+    # Every title or URL rank requires the first term to occur in this field.
+    return " ".join(_WORD_RE.findall(text)) if first in text else ""
 
 
 def prefix_offset(text: str, term: str) -> int:
@@ -389,12 +392,10 @@ def _row_matches_tokens(row: sqlite3.Row, tokens: tuple[str, ...]) -> bool:
 def _match_quality(
     row: sqlite3.Row, query_phrase: str, tokens: tuple[str, ...]
 ) -> tuple[int, int]:
-    title_words = _words(str(row["title"]))
-    url_words = _words(str(row["url"]))
-    title_phrase = " ".join(title_words)
-    url_phrase = " ".join(url_words)
+    title_phrase = _candidate_phrase(row["title"], tokens[0])
     if title_phrase == query_phrase:
         return 0, 0
+    url_phrase = _candidate_phrase(row["url"], tokens[0])
     if url_phrase == query_phrase:
         return 0, 1
     if title_phrase.startswith(query_phrase):
@@ -402,11 +403,37 @@ def _match_quality(
     if url_phrase.startswith(query_phrase):
         return 1, 1
 
-    if all(any(word.startswith(token) for word in title_words) for token in tokens):
-        return 2, 0
-    if all(any(word.startswith(token) for word in url_words) for token in tokens):
-        return 2, 1
+    # The normalized phrase contains single spaces between words. A literal
+    # space before a token therefore tests exactly the former word prefixes.
+    if title_phrase:
+        title = " " + title_phrase
+        if all(" " + term in title for term in tokens):
+            return 2, 0
+    if url_phrase:
+        url = " " + url_phrase
+        if all(" " + term in url for term in tokens):
+            return 2, 1
     return 3, 0
+
+
+def _best_rows(
+    candidates: Iterable[sqlite3.Row], phrase: str, tokens: tuple[str, ...], limit: int,
+) -> list[sqlite3.Row]:
+    """Stream a complete search, retaining at most the requested display window."""
+    best = []
+    for row in candidates:
+        quality = _match_quality(row, phrase, tokens)
+        key = (quality, int(row["sort_order"]), int(row["id"]))
+        if len(best) == limit and key >= best[-1][0]:
+            continue
+        # The first three ranks already prove every prefix in one field.
+        # Body, source ID and cross-field hits still need the full check.
+        if quality[0] == 3 and not _row_matches_tokens(row, tokens):
+            continue
+        if len(best) == limit:
+            best.pop()
+        insort(best, (key, row))  # id is unique, so ties never compare SQLite rows
+    return [row for _, row in best]
 
 
 def _display_snippet(text: str, tokens: tuple[str, ...]) -> str:
@@ -634,23 +661,21 @@ class LibraryIndex:
             )
         )
 
-    def _fts_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:
-        return list(
-            self._connection.execute(
-                """
-                SELECT r.id, r.kind, r.title, r.url, r.snippet,
-                       r.source_id, r.sort_order
-                FROM library_records_fts
-                JOIN library_records AS r
-                  ON r.id = library_records_fts.rowid
-                WHERE library_records_fts MATCH ?
-                  AND (? = '' OR r.kind = ?)
-                """,
-                (fts_expression(tokens), kind, kind),
-            )
+    def _fts_rows(self, tokens: tuple[str, ...], kind: str) -> sqlite3.Cursor:
+        return self._connection.execute(
+            """
+            SELECT r.id, r.kind, r.title, r.url, r.snippet,
+                   r.source_id, r.sort_order
+            FROM library_records_fts
+            JOIN library_records AS r
+              ON r.id = library_records_fts.rowid
+            WHERE library_records_fts MATCH ?
+              AND (? = '' OR r.kind = ?)
+            """,
+            (fts_expression(tokens), kind, kind),
         )
 
-    def _like_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:
+    def _like_rows(self, tokens: tuple[str, ...], kind: str) -> sqlite3.Cursor:
         clauses = ["(? = '' OR kind = ?)"]
         parameters = [kind, kind]
         for token in tokens:
@@ -667,7 +692,7 @@ class LibraryIndex:
             "FROM library_records WHERE "
             + " AND ".join(clauses)
         )
-        return list(self._connection.execute(query, parameters))
+        return self._connection.execute(query, parameters)
 
     def search(self, query: Any, limit: int = 50, *, kind: str = "") -> tuple[LibrarySearchResult, ...]:
         """Return deterministic exact/prefix-ranked results without raw FTS syntax."""
@@ -689,21 +714,11 @@ class LibraryIndex:
                 self._enable_fts()
             if self._fts_enabled:
                 try:
-                    rows = self._fts_rows(tokens, kind)
+                    rows = _best_rows(self._fts_rows(tokens, kind), query_phrase, tokens, result_limit)
                 except sqlite3.OperationalError:
                     self._fts_enabled = False
-                    rows = self._like_rows(tokens, kind)
-            else:
-                rows = self._like_rows(tokens, kind)
-            rows = [row for row in rows if _row_matches_tokens(row, tokens)]
-            rows.sort(
-                key=lambda row: (
-                    _match_quality(row, query_phrase, tokens),
-                    int(row["sort_order"]),
-                    int(row["id"]),
-                )
-            )
-            rows = rows[:result_limit]
+            if not self._fts_enabled:
+                rows = _best_rows(self._like_rows(tokens, kind), query_phrase, tokens, result_limit)
 
         return tuple(
             LibrarySearchResult(

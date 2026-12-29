@@ -1,7 +1,7 @@
 """Run the trusted portable build in disposable Windows profiles below a Unicode path.
 
 Use --reference for the exact 4.0 preview, or omit it to check the portable
-from a verified local 4.1 build. This probe never invokes Setup. It creates
+from a verified local build. This probe never invokes Setup. It creates
 one short-lived executable copy. Keep the report and inspect the local logs.
 """
 
@@ -33,6 +33,8 @@ INHERIT = {
 }
 MODES = (("--smoke-test",), ("--workflow-smoke",), ("--research-demo", "--demo-smoke"))
 CORTEX = ("--cortex-demo", "--cortex-smoke")
+TRAILS = ("--trails-demo", "--trails-smoke")
+TEMPORARY = ("--temporary", "--temporary-smoke")
 
 
 def probe(copy: Path, index: int, args: tuple[str, ...], native: bool) -> dict:
@@ -56,7 +58,7 @@ def probe(copy: Path, index: int, args: tuple[str, ...], native: bool) -> dict:
     for item in session.rglob("*"):
         if item.resolve() != item:
             raise ValueError("Unexpected redirected test path.")
-        if item.name.startswith(("octobrowse-smoke-", "cortex-preferences-")):
+        if item.name.startswith(("octobrowse-smoke-", "octobrowse-temporary-", "cortex-preferences-")):
             profile = True
         if item.is_file():
             group = "other"
@@ -95,7 +97,7 @@ def check(work: Path, reference: Path | None = None) -> None:
         shutil.copyfileobj(src, dest, 1024 * 1024)
     if copy.samefile(source) or sha(copy) != expected:
         raise ValueError("Invalid executable copy.")
-    modes = MODES if reference is not None else (*MODES, CORTEX)
+    modes = MODES if reference is not None else (*MODES, CORTEX, TRAILS, TEMPORARY)
     rows = [probe(copy, i, args, native) for i, args in enumerate(modes)]
     if sha(copy) != expected or sha(source) != expected:
         raise ValueError("An executable changed during verification.")

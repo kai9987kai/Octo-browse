@@ -1,0 +1,68 @@
+{
+  "reference": "4.1",
+  "candidate": "4.2",
+  "before": {
+    "files": 2660,
+    "bytes": 491524080,
+    "tree_sha256": "f1914961e584bed65c8d05f3579621811e6562360b46faac86af95dbdcac640b"
+  },
+  "after": {
+    "files": 2660,
+    "bytes": 491675813,
+    "tree_sha256": "2c3c9880f13f6a39f530b50ad0a138f666c4ffc6e7d753d30df3ee33e57af326"
+  },
+  "unchanged_files": 2657,
+  "changed": {
+    "OctoBrowse.exe": [
+      [
+        11760071,
+        "76183925c4aeb91e3ac2e68170bfd9becc0b183c47481614d3ced59c50492922"
+      ],
+      [
+        11911706,
+        "b819fa9cb368732f1451dbbc6ce9942008f30c97e2a9c45887eb18fac83ca1b6"
+      ]
+    ],
+    "_internal/base_library.zip": [
+      [
+        1333717,
+        "7168f07512b1cafbd3497f01381a881ef789f7eb4938371d4e6f08888ca0125d"
+      ],
+      [
+        1333717,
+        "bf7a3e76fb99d910084ab11518d1300293285ddd7225fc646145a9c002e5a17e"
+      ]
+    ],
+    "_internal/examples/harbor.html": [
+      [
+        6685,
+        "49dde05245202ac1bde9d985b8c18f11aa43000f5eb295900221c6e7edc9bde5"
+      ],
+      [
+        6783,
+        "754caa23eb7f056ea02ecb026b015dfb79aaeb77ca0b8370f119a119a1447cde"
+      ]
+    ]
+  },
+  "added": [],
+  "removed": [],
+  "same_after_lf_sha256": {
+    "_internal/examples/harbor.html": "49dde05245202ac1bde9d985b8c18f11aa43000f5eb295900221c6e7edc9bde5"
+  },
+  "base_library_identical_entries": 155,
+  "diagnostics": {
+    "same_as_41": true,
+    "warnings_per_build": [
+      94,
+      94
+    ],
+    "passed_launches": {
+      "--smoke-test": 4,
+      "--workflow-smoke": 2,
+      "--demo-smoke": 2,
+      "--trails-smoke": 2,
+      "--temporary-smoke": 2,
+      "--cortex-smoke": 2
+    }
+  }
+}

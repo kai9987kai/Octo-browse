@@ -7,6 +7,66 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.2 · Evidence Trails
+
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.2/OctoBrowse-4.2-Setup.exe) ·
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.2/OctoBrowse-4.2.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.2/OctoBrowse-4.2-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.2/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.2)
+
+The last tram used to leave at 23:40. Your note still says
+23:40. Which saved edition moved the departure to 23:15? **Data → Evidence
+Trails** checks each quotation on a research board against the copies you
+already have. Choose **Changes** to read the two editions side by side.
+
+![The saved Friday and Saturday timetables, with the changed minutes highlighted](docs/trails/changes.png)
+
+### Try the tram lesson
+
+Extract the source ZIP and open [the interactive guide](docs/trails/TRAM.html)
+in a modern browser, or [install dependencies](#install) and run
+`python main.py --trails-demo`. On Windows you can also use
+[try_trails.cmd](packaging/try_trails.cmd) or `.\OctoBrowse-4.2.exe --trails-demo`
+with the portable EXE. The demo uses a temporary profile and fictional articles.
+No account, API key or network access is needed.
+
+1. Switch between **Last match** and **Current**. Follow **Late tickets**
+   to see a rule disappear and return.
+2. Choose **Transfer board → Match quotes**. Two older copies contain five
+   of the six quotations. The corrected timetable is missing.
+3. Choose **Keep changes** to bring the correction along. Review what each
+   file includes before you decide whether to save a transfer.
+
+See [which days travel with a board](docs/trails/TRANSFERS.html) in the
+offline comparison. Pick a rate of change and switch between transfer
+options. The calendar shows how much evidence each choice keeps.
+
+**Want to try restoring a backup without touching your usual profile?** Run
+`python main.py --temporary`, `.\OctoBrowse-4.2.exe --temporary` or
+[try_temporary.cmd](packaging/try_temporary.cmd). Select **Guided Transfer**,
+inspect the imported board and close the window to review what will go away.
+This uses a separate on-disk profile. Downloads, exports and activity on
+websites can persist. Read [what happens on exit](docs/trails/README.md#try-a-restore-in-a-temporary-session).
+
+In your regular browser, **Data → Guided Transfer** previews both backups together.
+**View → Tab Organizer** previews and undoes a new order for selected background
+tabs. If you use the optional Cortex Lab, **Explore → Save quote** moves a
+passage into a board after you review it. Library search now keeps a bounded
+set of the best results as it scans matches. The search order and index
+format stay the same.
+
+In the [final paired tests](docs/trails/VALIDATION.md#final-paired-measurements),
+17 searches across 5,000 fictional records took 75% less time with FTS5
+and 58% less with LIKE at the paired median. Some workloads were slower.
+See [the measurements](docs/trails/RESULTS.md#library-search) for details.
+
+See the [illustrated guide](docs/trails/README.md),
+[4.2 notes](RELEASE_NOTES_v4.2.md), [measurements](docs/trails/RESULTS.md)
+and [compatibility checks](docs/trails/VALIDATION.md). Both Windows downloads
+are **unsigned**. Normal launches use your regular profile. Back up notes,
+boards and saved pages before upgrading. The 4.1 downloads remain available below.
+
 ## OctoBrowse 4.1 · OCTO-CORTEX
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1-Setup.exe) ·
@@ -184,6 +244,10 @@ and [3.8 release notes](RELEASE_NOTES_v3.8.md).
 
 ## Key features
 
+- Follow quotations through saved versions on a research board, inspect
+  changes, choose which copies to keep and preview a two-file transfer.
+- Reorder selected background tabs by site, board, title or recent use with
+  a preview and undo. Find the new tools by name in **Ctrl+K**.
 - Tabbed browsing with movable/closable tabs, dynamic page titles, Ctrl+Tab /
   Ctrl+1-9 tab navigation, and per-tab audio mute.
 - Pair tabs in the same profile. Drag, stack, swap or balance the panes.
@@ -540,6 +604,12 @@ a secure vault on that system.
 
 ## Architecture map
 
+- [Evidence Trails](docs/trails/README.md#how-it-fits-together) uses the
+  existing quotation matcher, board and saved-page stores. The Qt windows
+  load on demand. `octobrowse/trail_changes.py` indexes changes between
+  adjacent copies, and `trail_pack.py` chooses versions for a transfer.
+- `octobrowse/tab_order.py` plans moves within eligible positions.
+  `octobrowse_ui/tab_moves.py` checks the live strip before moving or undoing.
 - `OctoBrowse(QMainWindow)`: main window, toolbars, tabs, sidebars, actions.
 - `OctoRequestInterceptor`: ad/tracker blocking, HTTPS-only upgrades, and
   Global Privacy Control headers with per-session stats.
@@ -616,8 +686,8 @@ a secure vault on that system.
 
 ## Roadmap
 
-- Explore a guided transfer that checks page copies and note sources together
-  when moving both backups to a new profile.
+- [Guided Transfer](docs/trails/README.md) is available in 4.2.
+  Next, evaluate how well people can spot an omitted correction before export.
 - Procedural cosmetic filters (`#?#`) and scriptlet compatibility.
 - Revisit native extension execution after Qt/PyQt provides a stable Windows
   enablement path; retain provenance and permission review before activation.
@@ -634,11 +704,23 @@ python tests/live_ui_smoke.py
 python tests/live_workflow_smoke.py
 python tests/live_39_smoke.py
 python tests/live_40_smoke.py
+python tests/live_trails_smoke.py
+python tests/live_tab_organizer.py
 python tests/live_reader_smoke.py
 python examples/compare_tabs.py --check
 python examples/research_boards.py --check
+python -I -S -B examples/evidence_trails.py --check
+python -I -S -B examples/trail_guide.py --check
+python -I -B examples/check_trail_guide.py
+python -I -S -B examples/transfer_guide.py --check
+python -I -S -B examples/check_transfer_plans.py --verify
+python -I -B examples/check_transfer_files.py --verify
+python -I -B examples/check_transfer_guide.py
+python -I -S -B tests/benchmark_trails.py --verify
+python -I -S -B tests/benchmark_changes.py --verify
 python main.py --workflow-smoke
 python main.py --demo-smoke
+python main.py --trails-smoke
 python tests/benchmark_search.py
 python tests/benchmark_saved_pages.py
 python tests/benchmark_saved_pages.py --protected
@@ -676,5 +758,8 @@ linked scrolling, comparison jumps, backups and layout restoration.
 The 4.0 suites add highlights, quote review, selective document export,
 protected restores, commands, shortcuts and Reader View from live and
 saved pages. See [4.0 validation](docs/validation/4.0.md) for results.
+The [4.2 checks](docs/trails/VALIDATION.md) cover the previous release,
+transfer between profiles in both directions, tab identity and undo,
+search equivalence and all four copy selections in the offline lesson.
 See [3.9 validation](docs/validation/3.9.md) for paired benchmarks, coverage,
 older-profile tests and Windows packaging checks.

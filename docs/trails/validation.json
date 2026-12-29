@@ -1,0 +1,3144 @@
+{
+  "version": "4.2",
+  "source": {
+    "commit": "99f891294b1cf374139e90ce1c193bd3cb85b0db",
+    "tree": "49e89ea4f2b6f20bc551403cad62780326731f94",
+    "source_sha256": "8db8ee8e02f901af607fc5cf7e07a6120ebed32ab88a54daecab886571950034",
+    "reference_files": 466,
+    "eol_differences": 108,
+    "verified_prior_artifacts": 29,
+    "updated": [
+      ".github/workflows/quality.yml",
+      "README.md",
+      "main.py",
+      "octobrowse/library_index.py",
+      "octobrowse/version.py",
+      "octobrowse_ui/boards.py",
+      "octobrowse_ui/cortex/lab.py",
+      "octobrowse_ui/cortex/views.py",
+      "octobrowse_ui/research_backup.py",
+      "packaging/octobrowse.iss",
+      "packaging/try_boards.cmd",
+      "packaging/try_cortex.cmd",
+      "packaging/verify_fallback.py",
+      "packaging/verify_installer.py",
+      "packaging/verify_paths.py",
+      "packaging/verify_release.ps1",
+      "research/cortex/audit.py",
+      "research/cortex/compatibility.py",
+      "research/cortex/regression.py"
+    ]
+  },
+  "baseline": {
+    "started": "2026-12-29T12:10:57.146018+00:00",
+    "python": "3.12.10",
+    "host": "Windows-11-10.0.28120-SP0",
+    "qt": "6.12.1",
+    "pyqt": "6.12.2",
+    "webengine": "6.140.1",
+    "sqlite": "3.49.1",
+    "cases": {
+      "units.offscreen": {
+        "exit": 0,
+        "seconds": 37.982,
+        "cmd": [
+          "-m",
+          "coverage",
+          "run",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "tests": 706,
+        "verdict": "OK"
+      },
+      "coverage-octobrowse.console": {
+        "exit": 0,
+        "seconds": 0.713,
+        "cmd": [
+          "-m",
+          "coverage",
+          "report",
+          "--include=octobrowse/*",
+          "--fail-under=90"
+        ],
+        "total": "TOTAL 6104 245 96%"
+      },
+      "coverage-octobrowse_ui.console": {
+        "exit": 0,
+        "seconds": 0.854,
+        "cmd": [
+          "-m",
+          "coverage",
+          "report",
+          "--include=octobrowse_ui/*",
+          "--fail-under=80"
+        ],
+        "total": "TOTAL 8876 709 92%"
+      },
+      "dependencies.console": {
+        "exit": 0,
+        "seconds": 2.26,
+        "cmd": [
+          "-m",
+          "pip",
+          "check"
+        ]
+      },
+      "upgrade37.offscreen": {
+        "exit": 0,
+        "seconds": 1.767,
+        "cmd": [
+          "tests/upgrade_smoke.py",
+          "<v3.7>"
+        ]
+      },
+      "upgrade38.offscreen": {
+        "exit": 0,
+        "seconds": 1.816,
+        "cmd": [
+          "tests/upgrade_smoke.py",
+          "<v3.8>"
+        ]
+      },
+      "upgrade39.offscreen": {
+        "exit": 0,
+        "seconds": 1.984,
+        "cmd": [
+          "tests/upgrade_smoke.py",
+          "<v3.9>"
+        ]
+      },
+      "ui.offscreen": {
+        "exit": 0,
+        "seconds": 4.483,
+        "cmd": [
+          "tests/live_ui_smoke.py"
+        ]
+      },
+      "workflows.offscreen": {
+        "exit": 0,
+        "seconds": 6.43,
+        "cmd": [
+          "tests/live_workflow_smoke.py"
+        ]
+      },
+      "split.offscreen": {
+        "exit": 0,
+        "seconds": 9.366,
+        "cmd": [
+          "tests/live_39_smoke.py"
+        ]
+      },
+      "tour.offscreen": {
+        "exit": 0,
+        "seconds": 1.919,
+        "cmd": [
+          "examples/compare_tabs.py",
+          "--check"
+        ]
+      },
+      "boards.offscreen": {
+        "exit": 0,
+        "seconds": 13.628,
+        "cmd": [
+          "tests/live_40_smoke.py"
+        ]
+      },
+      "reading.offscreen": {
+        "exit": 0,
+        "seconds": 5.583,
+        "cmd": [
+          "tests/live_reader_smoke.py"
+        ]
+      },
+      "demo.offscreen": {
+        "exit": 0,
+        "seconds": 2.182,
+        "cmd": [
+          "examples/research_boards.py",
+          "--check"
+        ]
+      },
+      "demo-probe.offscreen": {
+        "exit": 0,
+        "seconds": 1.581,
+        "cmd": [
+          "main.py",
+          "--demo-smoke"
+        ]
+      },
+      "workflow.offscreen": {
+        "exit": 0,
+        "seconds": 5.101,
+        "cmd": [
+          "main.py",
+          "--workflow-smoke"
+        ]
+      },
+      "ui.windows": {
+        "exit": 0,
+        "seconds": 4.197,
+        "cmd": [
+          "tests/live_ui_smoke.py"
+        ]
+      },
+      "workflows.windows": {
+        "exit": 0,
+        "seconds": 8.0,
+        "cmd": [
+          "tests/live_workflow_smoke.py"
+        ]
+      },
+      "split.windows": {
+        "exit": 0,
+        "seconds": 7.082,
+        "cmd": [
+          "tests/live_39_smoke.py"
+        ]
+      },
+      "tour.windows": {
+        "exit": 0,
+        "seconds": 2.555,
+        "cmd": [
+          "examples/compare_tabs.py",
+          "--check"
+        ]
+      },
+      "boards.windows": {
+        "exit": 0,
+        "seconds": 14.643,
+        "cmd": [
+          "tests/live_40_smoke.py"
+        ]
+      },
+      "reading.windows": {
+        "exit": 0,
+        "seconds": 5.646,
+        "cmd": [
+          "tests/live_reader_smoke.py"
+        ]
+      },
+      "demo.windows": {
+        "exit": 0,
+        "seconds": 2.468,
+        "cmd": [
+          "examples/research_boards.py",
+          "--check"
+        ]
+      },
+      "demo-probe.windows": {
+        "exit": 0,
+        "seconds": 2.116,
+        "cmd": [
+          "main.py",
+          "--demo-smoke"
+        ]
+      },
+      "workflow.windows": {
+        "exit": 0,
+        "seconds": 9.421,
+        "cmd": [
+          "main.py",
+          "--workflow-smoke"
+        ]
+      },
+      "alpha.windows": {
+        "exit": 0,
+        "seconds": 4.409,
+        "cmd": [
+          "alpha.py",
+          "--smoke-test"
+        ]
+      },
+      "main.windows": {
+        "exit": 0,
+        "seconds": 4.283,
+        "cmd": [
+          "main.py",
+          "--smoke-test"
+        ]
+      },
+      "recovery.windows": {
+        "exit": 0,
+        "seconds": 7.453,
+        "cmd": [
+          "tests/live_workflow_smoke.py",
+          "--damaged-cache"
+        ]
+      },
+      "cortex.offscreen": {
+        "exit": 0,
+        "seconds": 2.462,
+        "cmd": [
+          "main.py",
+          "--cortex-smoke"
+        ]
+      },
+      "lab.offscreen": {
+        "exit": 0,
+        "seconds": 6.052,
+        "cmd": [
+          "tests/live_cortex_smoke.py"
+        ]
+      },
+      "lesson.offscreen": {
+        "exit": 0,
+        "seconds": 7.273,
+        "cmd": [
+          "tests/live_cortex_lesson.py"
+        ]
+      },
+      "bridge.offscreen": {
+        "exit": 0,
+        "seconds": 6.597,
+        "cmd": [
+          "tests/live_cortex_bridge.py"
+        ]
+      },
+      "lifecycle.offscreen": {
+        "exit": 0,
+        "seconds": 4.398,
+        "cmd": [
+          "tests/live_cortex_lifecycle.py"
+        ]
+      },
+      "privacy.offscreen": {
+        "exit": 0,
+        "seconds": 5.888,
+        "cmd": [
+          "tests/cortex_privacy_smoke.py"
+        ]
+      },
+      "cortex.windows": {
+        "exit": 0,
+        "seconds": 2.623,
+        "cmd": [
+          "main.py",
+          "--cortex-smoke"
+        ]
+      },
+      "lab.windows": {
+        "exit": 0,
+        "seconds": 7.627,
+        "cmd": [
+          "tests/live_cortex_smoke.py"
+        ]
+      },
+      "lesson.windows": {
+        "exit": 0,
+        "seconds": 8.603,
+        "cmd": [
+          "tests/live_cortex_lesson.py"
+        ]
+      },
+      "bridge.windows": {
+        "exit": 0,
+        "seconds": 6.683,
+        "cmd": [
+          "tests/live_cortex_bridge.py"
+        ]
+      },
+      "lifecycle.windows": {
+        "exit": 0,
+        "seconds": 5.256,
+        "cmd": [
+          "tests/live_cortex_lifecycle.py"
+        ]
+      },
+      "privacy.windows": {
+        "exit": 0,
+        "seconds": 7.725,
+        "cmd": [
+          "tests/cortex_privacy_smoke.py"
+        ]
+      },
+      "stdlib.console": {
+        "exit": 0,
+        "seconds": 0.325,
+        "cmd": [
+          "-I",
+          "-S",
+          "examples/cortex_lab.py",
+          "--check"
+        ]
+      },
+      "receipts.console": {
+        "exit": 0,
+        "seconds": 3.42,
+        "cmd": [
+          "-S",
+          "-m",
+          "research.cortex.audit"
+        ]
+      },
+      "tables.console": {
+        "exit": 0,
+        "seconds": 0.459,
+        "cmd": [
+          "-m",
+          "research.cortex.report",
+          "--check"
+        ]
+      },
+      "assets.console": {
+        "exit": 0,
+        "seconds": 0.512,
+        "cmd": [
+          "-I",
+          "packaging/verify_frozen.py",
+          "--cortex-inputs"
+        ]
+      },
+      "signatures.console": {
+        "exit": 1,
+        "seconds": 2.024,
+        "cmd": [
+          "tests/compare_signatures.py",
+          "<v4.0>"
+        ]
+      },
+      "migration.windows": {
+        "exit": 0,
+        "seconds": 35.105,
+        "cmd": [
+          "tests/upgrade_cortex_smoke.py",
+          "<v4.0>",
+          "--ui"
+        ]
+      }
+    },
+    "graphics_log_counts": {
+      "windows": {
+        "logs": 19,
+        "gles_fallback": 0,
+        "shared_image": 0,
+        "python_traceback": 0
+      },
+      "offscreen": {
+        "logs": 19,
+        "gles_fallback": 14,
+        "shared_image": 4,
+        "python_traceback": 0
+      }
+    },
+    "retry": {
+      "signatures.console": {
+        "cmd": [
+          "tests/compare_signatures.py",
+          "<v3.9>"
+        ],
+        "result": {
+          "baseline": "3.9",
+          "version": "4.1",
+          "modules": 45,
+          "signatures_checked": 615,
+          "unchanged": 604,
+          "appended_optional_parameters": {
+            "main.BrowserSettings.__init__": [
+              "boards",
+              "reader_style",
+              "pinned_commands",
+              "board_highlights"
+            ],
+            "main.CommandPalette.__init__": [
+              "shortcuts"
+            ],
+            "main.CommandPalette.filter_commands": [
+              "keep"
+            ],
+            "main.OctoBrowse.add_html_tab": [
+              "reader"
+            ],
+            "main.OctoBrowse.show_reader_tab": [
+              "saved"
+            ],
+            "main.OctoBrowse.save_research_note": [
+              "add_to_board"
+            ],
+            "main.OctoBrowse.open_research_capture_dialog": [
+              "from_board"
+            ],
+            "octobrowse.evidence.QuoteCheck.__init__": [
+              "start",
+              "end"
+            ],
+            "octobrowse.page_archive.read_backup": [
+              "password"
+            ],
+            "octobrowse.page_archive.write_backup": [
+              "password"
+            ],
+            "octobrowse_ui.dashboard.Dashboard.__init__": [
+              "board",
+              "cards"
+            ]
+          },
+          "incompatible": {}
+        }
+      }
+    }
+  },
+  "groups": {
+    "unit_and_coverage": [
+      "units.offscreen",
+      "coverage-octobrowse.console",
+      "coverage-octobrowse_ui.console"
+    ],
+    "preview": [
+      "retention42.console",
+      "trails.offscreen",
+      "exchange.offscreen",
+      "organizer.offscreen",
+      "temporary.offscreen",
+      "session.offscreen",
+      "trails.windows",
+      "exchange.windows",
+      "organizer.windows",
+      "temporary.windows",
+      "session.windows",
+      "lesson42.console",
+      "study42.console",
+      "transfer41.console",
+      "inputs41.console",
+      "public41.console",
+      "public40.console"
+    ],
+    "existing_browser": [
+      "dependencies.console",
+      "upgrade37.offscreen",
+      "upgrade38.offscreen",
+      "upgrade39.offscreen",
+      "ui.offscreen",
+      "workflows.offscreen",
+      "split.offscreen",
+      "tour.offscreen",
+      "boards.offscreen",
+      "reading.offscreen",
+      "demo.offscreen",
+      "demo-probe.offscreen",
+      "workflow.offscreen",
+      "ui.windows",
+      "workflows.windows",
+      "split.windows",
+      "tour.windows",
+      "boards.windows",
+      "reading.windows",
+      "demo.windows",
+      "demo-probe.windows",
+      "workflow.windows",
+      "alpha.windows",
+      "main.windows",
+      "recovery.windows"
+    ],
+    "cortex": [
+      "cortex.offscreen",
+      "lab.offscreen",
+      "lesson.offscreen",
+      "bridge.offscreen",
+      "lifecycle.offscreen",
+      "privacy.offscreen",
+      "cortex.windows",
+      "lab.windows",
+      "lesson.windows",
+      "bridge.windows",
+      "lifecycle.windows",
+      "privacy.windows",
+      "stdlib.console",
+      "receipts.console",
+      "tables.console",
+      "assets.console",
+      "signatures.console",
+      "migration.windows"
+    ]
+  },
+  "reference": {
+    "reference": "4.1",
+    "current": "4.2",
+    "modules": 70,
+    "legacy_tests": 706,
+    "current_tests": 839,
+    "lost_or_changed_tests": [],
+    "test_files_checked": 85,
+    "changed_test_files": [],
+    "signatures": 847,
+    "changed_signatures": [],
+    "inventory": {
+      "features": {
+        "before": 93,
+        "after": 97,
+        "added": [
+          "Evidence Trails for quotation history across saved versions, including returns and possible edits",
+          "Explicit Cortex quote capture to anchored board notes with optional context",
+          "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
+          "Tab Organizer with a preview, stable site and board ordering, and guarded undo"
+        ],
+        "missing": []
+      },
+      "menus": {
+        "before": 93,
+        "after": 96,
+        "added": [
+          "'Evidence Trails…'",
+          "'Guided Transfer…'",
+          "'Tab Organizer…'"
+        ],
+        "missing": []
+      },
+      "commands": {
+        "before": 84,
+        "after": 87,
+        "added": [
+          "'Evidence Trails'",
+          "'Guided Transfer'",
+          "'Tab Organizer'"
+        ],
+        "missing": []
+      },
+      "shortcuts": {
+        "before": 39,
+        "after": 39,
+        "added": [],
+        "missing": []
+      }
+    },
+    "public_declarations": 1047,
+    "changed_declarations": []
+  },
+  "other_reference": {
+    "reference": "4.0",
+    "current": "4.2",
+    "modules": 65,
+    "legacy_tests": 519,
+    "current_tests": 839,
+    "lost_or_changed_tests": [],
+    "test_files_checked": 64,
+    "changed_test_files": [],
+    "signatures": 820,
+    "changed_signatures": [],
+    "inventory": {
+      "features": {
+        "before": 92,
+        "after": 97,
+        "added": [
+          "Evidence Trails for quotation history across saved versions, including returns and possible edits",
+          "Explicit Cortex quote capture to anchored board notes with optional context",
+          "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
+          "Opt-in Cortex Research Lab for locally selected articles and exact passage citations",
+          "Tab Organizer with a preview, stable site and board ordering, and guarded undo"
+        ],
+        "missing": []
+      },
+      "menus": {
+        "before": 92,
+        "after": 96,
+        "added": [
+          "'Cortex Research Lab'",
+          "'Evidence Trails…'",
+          "'Guided Transfer…'",
+          "'Tab Organizer…'"
+        ],
+        "missing": []
+      },
+      "commands": {
+        "before": 83,
+        "after": 87,
+        "added": [
+          "'Cortex Research Lab'",
+          "'Evidence Trails'",
+          "'Guided Transfer'",
+          "'Tab Organizer'"
+        ],
+        "missing": []
+      },
+      "shortcuts": {
+        "before": 39,
+        "after": 39,
+        "added": [],
+        "missing": []
+      }
+    },
+    "public_declarations": 761,
+    "changed_declarations": []
+  },
+  "commands": {
+    "units.offscreen": [
+      "-m",
+      "coverage",
+      "run",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "coverage-octobrowse.console": [
+      "-m",
+      "coverage",
+      "report",
+      "--include=octobrowse/*",
+      "--fail-under=90"
+    ],
+    "coverage-octobrowse_ui.console": [
+      "-m",
+      "coverage",
+      "report",
+      "--include=octobrowse_ui/*",
+      "--fail-under=80"
+    ],
+    "retention42.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_changes.py",
+      "--verify"
+    ],
+    "trails.offscreen": [
+      "main.py",
+      "--trails-smoke"
+    ],
+    "exchange.offscreen": [
+      "tests/live_trails_smoke.py"
+    ],
+    "organizer.offscreen": [
+      "tests/live_tab_organizer.py"
+    ],
+    "temporary.offscreen": [
+      "main.py",
+      "--temporary-smoke"
+    ],
+    "session.offscreen": [
+      "tests/live_temporary_session.py"
+    ],
+    "trails.windows": [
+      "main.py",
+      "--trails-smoke"
+    ],
+    "exchange.windows": [
+      "tests/live_trails_smoke.py"
+    ],
+    "organizer.windows": [
+      "tests/live_tab_organizer.py"
+    ],
+    "temporary.windows": [
+      "main.py",
+      "--temporary-smoke"
+    ],
+    "session.windows": [
+      "tests/live_temporary_session.py"
+    ],
+    "lesson42.console": [
+      "-I",
+      "-S",
+      "examples/evidence_trails.py",
+      "--check"
+    ],
+    "study42.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_trails.py",
+      "--verify"
+    ],
+    "transfer41.console": [
+      "tests/upgrade_trails_smoke.py",
+      "<v4.1>"
+    ],
+    "inputs41.console": [
+      "-S",
+      "-m",
+      "research.cortex.evolution",
+      "<v4.1>"
+    ],
+    "public41.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.1>"
+    ],
+    "public40.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.0>"
+    ],
+    "dependencies.console": [
+      "-m",
+      "pip",
+      "check"
+    ],
+    "upgrade37.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.7>"
+    ],
+    "upgrade38.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.8>"
+    ],
+    "upgrade39.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.9>"
+    ],
+    "ui.offscreen": [
+      "tests/live_ui_smoke.py"
+    ],
+    "workflows.offscreen": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "split.offscreen": [
+      "tests/live_39_smoke.py"
+    ],
+    "tour.offscreen": [
+      "examples/compare_tabs.py",
+      "--check"
+    ],
+    "boards.offscreen": [
+      "tests/live_40_smoke.py"
+    ],
+    "reading.offscreen": [
+      "tests/live_reader_smoke.py"
+    ],
+    "demo.offscreen": [
+      "examples/research_boards.py",
+      "--check"
+    ],
+    "demo-probe.offscreen": [
+      "main.py",
+      "--demo-smoke"
+    ],
+    "workflow.offscreen": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "ui.windows": [
+      "tests/live_ui_smoke.py"
+    ],
+    "workflows.windows": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "split.windows": [
+      "tests/live_39_smoke.py"
+    ],
+    "tour.windows": [
+      "examples/compare_tabs.py",
+      "--check"
+    ],
+    "boards.windows": [
+      "tests/live_40_smoke.py"
+    ],
+    "reading.windows": [
+      "tests/live_reader_smoke.py"
+    ],
+    "demo.windows": [
+      "examples/research_boards.py",
+      "--check"
+    ],
+    "demo-probe.windows": [
+      "main.py",
+      "--demo-smoke"
+    ],
+    "workflow.windows": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "alpha.windows": [
+      "alpha.py",
+      "--smoke-test"
+    ],
+    "main.windows": [
+      "main.py",
+      "--smoke-test"
+    ],
+    "recovery.windows": [
+      "tests/live_workflow_smoke.py",
+      "--damaged-cache"
+    ],
+    "cortex.offscreen": [
+      "main.py",
+      "--cortex-smoke"
+    ],
+    "lab.offscreen": [
+      "tests/live_cortex_smoke.py"
+    ],
+    "lesson.offscreen": [
+      "tests/live_cortex_lesson.py"
+    ],
+    "bridge.offscreen": [
+      "tests/live_cortex_bridge.py"
+    ],
+    "lifecycle.offscreen": [
+      "tests/live_cortex_lifecycle.py"
+    ],
+    "privacy.offscreen": [
+      "tests/cortex_privacy_smoke.py"
+    ],
+    "cortex.windows": [
+      "main.py",
+      "--cortex-smoke"
+    ],
+    "lab.windows": [
+      "tests/live_cortex_smoke.py"
+    ],
+    "lesson.windows": [
+      "tests/live_cortex_lesson.py"
+    ],
+    "bridge.windows": [
+      "tests/live_cortex_bridge.py"
+    ],
+    "lifecycle.windows": [
+      "tests/live_cortex_lifecycle.py"
+    ],
+    "privacy.windows": [
+      "tests/cortex_privacy_smoke.py"
+    ],
+    "stdlib.console": [
+      "-I",
+      "-S",
+      "examples/cortex_lab.py",
+      "--check"
+    ],
+    "receipts.console": [
+      "-S",
+      "-m",
+      "research.cortex.audit"
+    ],
+    "tables.console": [
+      "-m",
+      "research.cortex.report",
+      "--check"
+    ],
+    "assets.console": [
+      "-I",
+      "packaging/verify_frozen.py",
+      "--cortex-inputs"
+    ],
+    "signatures.console": [
+      "tests/compare_signatures.py",
+      "<v3.9>"
+    ],
+    "migration.windows": [
+      "tests/upgrade_cortex_smoke.py",
+      "<v4.0>",
+      "--ui"
+    ]
+  },
+  "environments": [
+    {
+      "started": "2026-12-29T16:40:25.003012+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 118.882,
+          "tests": 839,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 1.526,
+          "total": "TOTAL 6878 256 96%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 1.821,
+          "total": "TOTAL 11290 852 92%"
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.073
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.4
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 14.706
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 8.419
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.17
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 8.383
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 3.795
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 16.782
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 11.365
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 2.844
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 10.582
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.607
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 5.51
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 27.095
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 2.534
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 10.886
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 11.942
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 4.041
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.958
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.694
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 3.788
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 6.457
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 15.031
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 13.341
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 4.422
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 25.435
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 9.368
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.449
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 3.728
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 10.962
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 7.265
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 14.749
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 14.601
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 4.85
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 29.127
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 10.846
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 5.567
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 4.392
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 12.267
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 7.158
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.844
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 13.885
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 4.148
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 12.196
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 12.327
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 9.02
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 8.699
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 11.397
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 6.019
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 13.245
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 13.709
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 9.244
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 10.306
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 12.934
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.638
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 7.347
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 1.03
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.934
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 5.355
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 62.793
+        }
+      },
+      "guide": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "graphics_log_counts": {
+        "windows": {
+          "logs": 19,
+          "gles_fallback": 0,
+          "shared_image": 0,
+          "python_traceback": 0
+        },
+        "offscreen": {
+          "logs": 19,
+          "gles_fallback": 14,
+          "shared_image": 3,
+          "python_traceback": 0
+        }
+      },
+      "upgrades": [
+        {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      ],
+      "profile_41": [
+        {
+          "phase": "seed",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "send",
+          "version": "4.2",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "legacy-edit",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "merge",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "rollback",
+          "version": "4.1",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "return",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        }
+      ],
+      "profile_40": {
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "160b90308ae4b84d1c365f8b0470c371789129d1350cdfa492ebd2699b4656ed"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "8cc6043cbd23a022d23f2e23f016a22e0f47271d44cb86a53f61f0789629bf52"
+          }
+        }
+      }
+    },
+    {
+      "started": "2026-12-29T16:52:11.549137+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 116.044,
+          "tests": 839,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 1.584,
+          "total": "TOTAL 6878 256 96%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 1.936,
+          "total": "TOTAL 11290 852 92%"
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 1.968
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.248
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 13.234
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 6.588
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 1.76
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 7.426
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 4.183
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 15.56
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.613
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 3.966
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 8.455
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.422
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 3.536
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 19.217
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 2.105
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 7.931
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 7.303
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 2.109
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 2.959
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.091
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 2.67
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 4.234
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 7.901
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 8.421
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 2.627
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 16.94
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 6.421
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 2.913
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 2.141
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 7.1
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 5.302
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 11.235
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 9.141
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 3.656
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 19.918
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 8.12
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 3.755
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 3.68
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 9.419
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 6.015
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.879
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.496
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 3.304
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 8.966
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 10.583
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.881
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 6.159
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 7.821
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 4.549
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 11.515
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 12.246
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.509
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 7.357
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 11.664
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.535
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 3.497
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.519
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.627
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 3.368
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 45.005
+        }
+      },
+      "guide": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "graphics_log_counts": {
+        "windows": {
+          "logs": 19,
+          "gles_fallback": 0,
+          "shared_image": 0,
+          "python_traceback": 0
+        },
+        "offscreen": {
+          "logs": 19,
+          "gles_fallback": 14,
+          "shared_image": 0,
+          "python_traceback": 0
+        }
+      },
+      "upgrades": [
+        {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      ],
+      "profile_41": [
+        {
+          "phase": "seed",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "send",
+          "version": "4.2",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "legacy-edit",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "merge",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "rollback",
+          "version": "4.1",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "return",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        }
+      ],
+      "profile_40": {
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "df56e8a1e14c0d3679cc8e550096815fd5a9ff435ce963e9693eafca409f7738"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "f5e7b5b8c4f1f06b85efbc6d489d1f7090da3575a3cf66ff93459016fda6d8fe"
+          }
+        }
+      }
+    },
+    {
+      "started": "2026-12-29T17:01:27.805612+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 119.0,
+          "tests": 839,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 1.91,
+          "total": "TOTAL 6878 256 96%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 2.394,
+          "total": "TOTAL 11290 852 92%"
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.19
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.066
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 12.596
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 6.937
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 1.773
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 7.181
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 3.434
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 15.378
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.184
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 2.045
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 7.652
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.41
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 4.496
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 18.211
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 1.985
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 6.994
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 6.229
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 2.504
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 2.1
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 2.363
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 2.386
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 4.712
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 9.069
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 7.987
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 3.03
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 20.892
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 6.934
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 3.219
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 2.399
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 7.42
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 6.307
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 11.023
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 13.959
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 6.401
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 26.321
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 7.668
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 4.473
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 3.261
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 8.784
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 5.141
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 4.967
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.782
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 3.535
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 10.193
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 10.421
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 7.886
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 5.766
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 8.477
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 4.641
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 12.137
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 12.96
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 7.773
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 6.431
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 9.247
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.475
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 4.273
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.483
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.599
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 2.976
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 44.16
+        }
+      },
+      "guide": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "graphics_log_counts": {
+        "windows": {
+          "logs": 19,
+          "gles_fallback": 0,
+          "shared_image": 0,
+          "python_traceback": 0
+        },
+        "offscreen": {
+          "logs": 19,
+          "gles_fallback": 14,
+          "shared_image": 3,
+          "python_traceback": 0
+        }
+      },
+      "upgrades": [
+        {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      ],
+      "profile_41": [
+        {
+          "phase": "seed",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "send",
+          "version": "4.2",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "legacy-edit",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "merge",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "rollback",
+          "version": "4.1",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "return",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        }
+      ],
+      "profile_40": {
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "80e06b0aadd3a2eb9b05fd97dc898f77ef9fef854fe9a18672547b49d2ea1917"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "0e5375d6dbdc8710fd2137c979f49e57e26fe5eba27b98be6ec8c2fad3a2d63c"
+          }
+        }
+      }
+    },
+    {
+      "started": "2026-12-29T17:10:56.498453+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 104.239,
+          "tests": 839,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 1.692,
+          "total": "TOTAL 6878 256 96%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 2.081,
+          "total": "TOTAL 11290 852 92%"
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.255
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.297
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 13.979
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 7.837
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.097
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 7.828
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 4.072
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 17.419
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 9.939
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 2.61
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 9.709
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.491
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 6.018
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 22.541
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 2.228
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 9.314
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 7.924
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 1.609
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.176
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.35
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 3.595
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 4.895
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 9.872
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 10.135
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 3.212
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 24.008
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 9.723
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.41
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 3.176
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 9.208
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 6.79
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 12.408
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 12.872
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 5.033
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 27.422
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 9.324
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 5.237
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 4.748
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 13.18
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 6.611
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 6.291
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 13.545
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 4.129
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 12.188
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 12.59
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.526
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 7.174
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 10.158
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 5.132
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 14.896
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 16.283
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.319
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 9.171
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 12.077
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.583
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 4.698
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.695
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.712
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 3.82
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 59.757
+        }
+      },
+      "guide": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "graphics_log_counts": {
+        "windows": {
+          "logs": 19,
+          "gles_fallback": 0,
+          "shared_image": 0,
+          "python_traceback": 0
+        },
+        "offscreen": {
+          "logs": 19,
+          "gles_fallback": 14,
+          "shared_image": 4,
+          "python_traceback": 0
+        }
+      },
+      "upgrades": [
+        {
+          "baseline": "3.7",
+          "label_inventory": {
+            "features": {
+              "before": 73,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 76,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 59,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 21,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 28,
+            "preserved_saved_versions": 0,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.8",
+          "label_inventory": {
+            "features": {
+              "before": 77,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 82,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 63,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 30,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        },
+        {
+          "baseline": "3.9",
+          "label_inventory": {
+            "features": {
+              "before": 83,
+              "after": 97,
+              "missing": []
+            },
+            "menus": {
+              "before": 87,
+              "after": 96,
+              "missing": []
+            },
+            "commands": {
+              "before": 68,
+              "after": 87,
+              "missing": []
+            },
+            "shortcuts": {
+              "before": 35,
+              "after": 39,
+              "missing": []
+            }
+          },
+          "profile": {
+            "unchanged_legacy_settings_fields": 29,
+            "preserved_saved_versions": 3,
+            "session_tabs": 3,
+            "active_index": 2,
+            "workspaces": 1,
+            "anchored_notes": 1,
+            "history_visits": 2,
+            "unchanged_index_refresh_writes": 0,
+            "separate_saved_pages": true
+          }
+        }
+      ],
+      "profile_41": [
+        {
+          "phase": "seed",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "send",
+          "version": "4.2",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "legacy-edit",
+          "version": "4.1",
+          "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 2,
+          "boards": 1,
+          "notes": 1,
+          "current_version": 2
+        },
+        {
+          "phase": "merge",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "rollback",
+          "version": "4.1",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        },
+        {
+          "phase": "return",
+          "version": "4.2",
+          "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+          "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+          "copies": 3,
+          "boards": 2,
+          "notes": 2,
+          "current_version": 2
+        }
+      ],
+      "profile_40": {
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "02e9334302f1906d6d5b28d43b1df457e004e69784e92008a375707612a55130"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "c299ab6f75a847052f54f78db88c7333bee4a5f73bd3d01e3ef4eeb8ebe56bcf"
+          }
+        }
+      }
+    }
+  ],
+  "offline_replay": {
+    "reproduce": {
+      "exit": 0,
+      "seconds": 0.516,
+      "citations": 355976
+    },
+    "payload": {
+      "exit": 0,
+      "seconds": 0.547
+    },
+    "serving": {
+      "exit": 0,
+      "seconds": 0.297
+    },
+    "serving_checks": {
+      "exit": 0,
+      "seconds": 15.75
+    },
+    "check_reprints": {
+      "exit": 0,
+      "seconds": 0.75
+    },
+    "reprints": {
+      "exit": 0,
+      "seconds": 1.062
+    },
+    "check_two": {
+      "exit": 0,
+      "seconds": 0.547
+    },
+    "two_questions": {
+      "exit": 0,
+      "seconds": 0.578
+    },
+    "review_checks": {
+      "exit": 0,
+      "seconds": 4.578,
+      "matched_reference": true
+    },
+    "report": {
+      "exit": 0,
+      "seconds": 0.313
+    },
+    "lesson": {
+      "exit": 0,
+      "seconds": 0.281
+    },
+    "trails": {
+      "exit": 0,
+      "seconds": 0.39
+    },
+    "changes": {
+      "exit": 0,
+      "seconds": 1.172
+    },
+    "histories": {
+      "exit": 0,
+      "seconds": 2.219
+    },
+    "audit_controls": {
+      "exit": 0,
+      "seconds": 28.922,
+      "negative_controls": 40,
+      "unchanged": 2
+    }
+  },
+  "offscreen_guide": {
+    "widths": [
+      1160,
+      921,
+      901,
+      900,
+      815,
+      750,
+      741,
+      740,
+      720,
+      570,
+      412,
+      410,
+      390,
+      360,
+      320
+    ],
+    "selections": {
+      "match": [
+        2,
+        5,
+        0
+      ],
+      "changes": [
+        6,
+        5,
+        6
+      ],
+      "latest": [
+        2,
+        2,
+        0
+      ],
+      "all": [
+        6,
+        5,
+        6
+      ]
+    },
+    "checks": 60,
+    "local_requests": 1,
+    "other_requests": 0,
+    "keyboard": true,
+    "expanded_reports": 6,
+    "paints_checked": 4
+  }
+}

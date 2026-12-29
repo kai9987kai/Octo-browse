@@ -1,0 +1,405 @@
+{
+  "command": [
+    "python -I -B examples/check_trail_guide.py",
+    "python -I -B examples/check_transfer_guide.py"
+  ],
+  "seed": 42023,
+  "lf_sha256": {
+    "docs/trails/TRANSFERS.html": "d2bbe9cea290b5330b76282b64c338955ec7f65f4777e3b3fd9e70bdb8691534",
+    "docs/trails/TRAM.html": "47d395e8bd7c48965277be24766991b2d28a318f5bb2e3b7c0b3dfb6cd32c0ac",
+    "docs/trails/changes.json": "eabd81a5a78486064c406bddc33c395f8db5a590166260ac0146abf78a989d20",
+    "examples/transfer_guide.py": "8eb8271e4d7dd8ec86acf5012d1bb366783feb0873b5250734dd143cb4442117",
+    "examples/trail_guide.py": "36ff6b69220f0ee1cda633ac91b3eda5cd74e2919218d6afbb67b115b507f46b",
+    "examples/check_transfer_guide.py": "5269aeb052656efd93bd439bf9c78e0c22de6c9265189e434d27fc2bbee973a6",
+    "examples/check_trail_guide.py": "22a7412acab8c9fd42c4d5f6a3f44c0e3c02d888389578eaf5d9d0a2acae7fb6",
+    "examples/transfer_template.html": "0e42c02486659199dd85c0cea52d85d15ca0011204a5d9280dbc292ad4fe71dd",
+    "examples/trail_template.html": "37a51a3c8b88c5cc656585a44ee4d7ff52cf2469664c59ca949c034267876db8"
+  },
+  "checks": [
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "platform": "windows",
+      "tram": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "transfers": {
+        "widths": [
+          1160,
+          1024,
+          955,
+          954,
+          920,
+          768,
+          741,
+          740,
+          530,
+          529,
+          528,
+          412,
+          390,
+          360,
+          320
+        ],
+        "checks": 240,
+        "keyboard_groups": 2,
+        "local_requests": 1,
+        "other_requests": 0
+      }
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "platform": "windows",
+      "tram": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "transfers": {
+        "widths": [
+          1160,
+          1024,
+          955,
+          954,
+          920,
+          768,
+          741,
+          740,
+          530,
+          529,
+          528,
+          412,
+          390,
+          360,
+          320
+        ],
+        "checks": 240,
+        "keyboard_groups": 2,
+        "local_requests": 1,
+        "other_requests": 0
+      }
+    },
+    {
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "platform": "windows",
+      "tram": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "transfers": {
+        "widths": [
+          1160,
+          1024,
+          955,
+          954,
+          920,
+          768,
+          741,
+          740,
+          530,
+          529,
+          528,
+          412,
+          390,
+          360,
+          320
+        ],
+        "checks": 240,
+        "keyboard_groups": 2,
+        "local_requests": 1,
+        "other_requests": 0
+      }
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "platform": "windows",
+      "tram": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "transfers": {
+        "widths": [
+          1160,
+          1024,
+          955,
+          954,
+          920,
+          768,
+          741,
+          740,
+          530,
+          529,
+          528,
+          412,
+          390,
+          360,
+          320
+        ],
+        "checks": 240,
+        "keyboard_groups": 2,
+        "local_requests": 1,
+        "other_requests": 0
+      }
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "platform": "offscreen",
+      "tram": {
+        "widths": [
+          1160,
+          921,
+          901,
+          900,
+          815,
+          750,
+          741,
+          740,
+          720,
+          570,
+          412,
+          410,
+          390,
+          360,
+          320
+        ],
+        "selections": {
+          "match": [
+            2,
+            5,
+            0
+          ],
+          "changes": [
+            6,
+            5,
+            6
+          ],
+          "latest": [
+            2,
+            2,
+            0
+          ],
+          "all": [
+            6,
+            5,
+            6
+          ]
+        },
+        "checks": 60,
+        "local_requests": 1,
+        "other_requests": 0,
+        "keyboard": true,
+        "expanded_reports": 6,
+        "paints_checked": 4
+      },
+      "transfers": {
+        "widths": [
+          1160,
+          1024,
+          955,
+          954,
+          920,
+          768,
+          741,
+          740,
+          530,
+          529,
+          528,
+          412,
+          390,
+          360,
+          320
+        ],
+        "checks": 240,
+        "keyboard_groups": 2,
+        "local_requests": 1,
+        "other_requests": 0
+      }
+    }
+  ]
+}

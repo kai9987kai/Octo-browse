@@ -31,6 +31,27 @@ def _count(n: int, noun: str) -> str:
     return f"{n:,} {noun}{'' if n == 1 else 's'}"
 
 
+def commit_research(browser: OctoBrowse, expected: ResearchLibrary, after: ResearchLibrary) -> str:
+    """Share the same guarded settings commit and view refresh for both restore paths."""
+    if tuple(browser.notes) != expected.notes or browser.settings.boards != expected.boards:
+        return "Notes or boards changed. Reopen the backup for a fresh preview."
+    original = browser.notes
+    browser.notes = list(deepcopy(after.notes))
+    browser.settings.boards = after.boards
+    if browser.save_settings() is False:
+        browser.notes = original
+        browser.settings.boards = expected.boards
+        browser.refresh_current_dashboard()
+        return "Could not save the change. Your notes and boards are unchanged."
+    panel = browser.board_panel
+    if expected.boards.current != after.boards.current and panel.isVisible():
+        panel.visible_marks.setChecked(False)
+    panel.notes_changed()
+    browser.refresh_notes_sidebar()
+    browser.rebuild_library_index()
+    return ""
+
+
 class ResearchBackupDialog(ToolDialog):
     def __init__(self, browser: OctoBrowse) -> None:
         super().__init__(browser, "Research Backup", 920, 628)
@@ -308,26 +329,10 @@ class ResearchBackupDialog(ToolDialog):
         self.restore.setEnabled(result != self.plan.local and self.job is None)
 
     def commit(self, expected: ResearchLibrary, after: ResearchLibrary) -> bool:
-        browser = self.browser
-        if self.snapshot() != expected:
-            self.status.setText("Notes or boards changed. Reopen the backup for a fresh preview.")
-            return False
-        original = browser.notes
-        browser.notes = list(deepcopy(after.notes))
-        browser.settings.boards = after.boards
-        if browser.save_settings() is False:
-            browser.notes = original
-            browser.settings.boards = expected.boards
-            browser.refresh_current_dashboard()
-            self.status.setText("Could not save the change. Your notes and boards are unchanged.")
-            return False
-        panel = browser.board_panel
-        if expected.boards.current != after.boards.current and panel.isVisible():
-            panel.visible_marks.setChecked(False)
-        panel.notes_changed()
-        browser.refresh_notes_sidebar()
-        browser.rebuild_library_index()
-        return True
+        problem = commit_research(self.browser, expected, after)
+        if problem:
+            self.status.setText(problem)
+        return not problem
 
     def apply(self) -> None:
         if not self.plan or not self.restore.isEnabled():

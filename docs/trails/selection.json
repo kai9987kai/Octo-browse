@@ -1,0 +1,42 @@
+{
+  "four_editions": [
+    {
+      "edition_lengths": [
+        504,
+        504,
+        504,
+        504
+      ],
+      "cases": 32768,
+      "complete_optima": 32768,
+      "zero_budget_full_coverage": 32768,
+      "zero_budget_without_proof": 15871,
+      "zero_budget_more_copies": 14,
+      "zero_budget_same_count_more_text": 0,
+      "zero_budget_only_tie_differs": 160
+    },
+    {
+      "edition_lengths": [
+        504,
+        668,
+        539,
+        784
+      ],
+      "cases": 32768,
+      "complete_optima": 32768,
+      "zero_budget_full_coverage": 32768,
+      "zero_budget_without_proof": 15871,
+      "zero_budget_more_copies": 10,
+      "zero_budget_same_count_more_text": 208,
+      "zero_budget_only_tie_differs": 0
+    }
+  ],
+  "bounded": {
+    "editions": 32,
+    "quotes": 16,
+    "saved": 16,
+    "state_limit": 4096,
+    "trials": 4095,
+    "claimed_minimum": false
+  }
+}

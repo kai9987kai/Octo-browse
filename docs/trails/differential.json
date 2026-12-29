@@ -1,0 +1,150 @@
+[
+  {
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "seed": 42027,
+    "versions": [
+      "4.1",
+      "4.2"
+    ],
+    "inputs_sha256": "e8be2f60f79058640890fdac89a38e9a26f4bc1720b2569d042be4b73e206827",
+    "records": 241,
+    "groups": {
+      "fts5/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "fts5/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      },
+      "like/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "like/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      }
+    }
+  },
+  {
+    "python": "3.13.14",
+    "sqlite": "3.50.4",
+    "seed": 42027,
+    "versions": [
+      "4.1",
+      "4.2"
+    ],
+    "inputs_sha256": "e8be2f60f79058640890fdac89a38e9a26f4bc1720b2569d042be4b73e206827",
+    "records": 241,
+    "groups": {
+      "fts5/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "fts5/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      },
+      "like/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "like/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      }
+    }
+  },
+  {
+    "python": "3.10.22",
+    "sqlite": "3.53.1",
+    "seed": 42027,
+    "versions": [
+      "4.1",
+      "4.2"
+    ],
+    "inputs_sha256": "e8be2f60f79058640890fdac89a38e9a26f4bc1720b2569d042be4b73e206827",
+    "records": 241,
+    "groups": {
+      "fts5/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "fts5/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      },
+      "like/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "like/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      }
+    }
+  },
+  {
+    "python": "3.13.14",
+    "sqlite": "3.50.4",
+    "seed": 42027,
+    "versions": [
+      "4.1",
+      "4.2"
+    ],
+    "inputs_sha256": "e8be2f60f79058640890fdac89a38e9a26f4bc1720b2569d042be4b73e206827",
+    "records": 241,
+    "groups": {
+      "fts5/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "fts5/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      },
+      "like/forward": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "40d0823549c6850c430280dc876575256beed98388bab7b2ea44b66730ab3ae9"
+      },
+      "like/reverse": {
+        "searches": 2500,
+        "nonempty": 1532,
+        "returned": 24945,
+        "ordered_output_sha256": "0e90f85e90a9e2b9e2b98b5709abd1a6f2b21b4a9bb5b1c6a410bf51efb4a650"
+      }
+    }
+  }
+]

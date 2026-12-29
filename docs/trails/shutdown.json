@@ -1,0 +1,1587 @@
+{
+  "exploration": {
+    "explicit_qt_exit": {
+      "--smoke-test": {
+        "runs": 8,
+        "nonzero_exits": 0,
+        "profiles_left": 1
+      }
+    },
+    "early_4.2": {
+      "--smoke-test": {
+        "runs": 8,
+        "nonzero_exits": 0,
+        "profiles_left": 2
+      }
+    },
+    "4.1": {
+      "--smoke-test": {
+        "runs": 8,
+        "nonzero_exits": 0,
+        "profiles_left": 2
+      }
+    },
+    "explicit_exit_and_retry": {
+      "--smoke-test": {
+        "runs": 10,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--workflow-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--demo-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--cortex-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--trails-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      }
+    },
+    "retry": {
+      "--smoke-test": {
+        "runs": 10,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--workflow-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--demo-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--cortex-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      },
+      "--trails-smoke": {
+        "runs": 4,
+        "nonzero_exits": 0,
+        "profiles_left": 0
+      }
+    }
+  },
+  "parallel_run_before_fix": {
+    "python": "3.12.10",
+    "delay_ms": 350,
+    "rounds": 3,
+    "runs": [
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 1,
+        "seconds": 8.538,
+        "immediate": {
+          "profiles": 1,
+          "preferences": 0,
+          "scratch_files": 13
+        },
+        "delayed": {
+          "profiles": 1,
+          "preferences": 0,
+          "scratch_files": 12
+        },
+        "observation": "Temporary profile remained."
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 15.252,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 18.352,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 1,
+        "seconds": 20.49,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 3
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 3
+        },
+        "observation": "Passage count did not reach two documents."
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 16.249,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 10.619,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 13.143,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 11.129,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.131,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 22.794,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 11.012,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 15.013,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 10.18,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 11.109,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 13.199,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 14.23,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 15.772,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 15.793,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 15.339,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 27.127,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 1,
+        "seconds": 40.514,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "observation": "Reader timeout."
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 1,
+        "seconds": 43.952,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "observation": "Board timeout."
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 8.176,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 10.202,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 12.842,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 22.52,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 1,
+        "seconds": 42.603,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "observation": "Offline snapshot timeout."
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 41.025,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 2
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 18.967,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 22.754,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 13.822,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 1,
+        "seconds": 87.849,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "observation": "Lesson step 3 failed."
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 26.522,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 41.909,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 5.143,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 13.25,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 1
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      }
+    ]
+  },
+  "locks": {
+    "before": [
+      {
+        "hold_seconds": 0.45,
+        "cleanup_seconds": 0.8378,
+        "removed": true,
+        "held_file_left": false,
+        "unrelated_left": 0,
+        "clean_after_release": true
+      },
+      {
+        "hold_seconds": 2.1,
+        "cleanup_seconds": 1.6367,
+        "removed": false,
+        "held_file_left": true,
+        "unrelated_left": 4,
+        "clean_after_release": true
+      },
+      {
+        "hold_seconds": null,
+        "cleanup_seconds": 1.6488,
+        "removed": false,
+        "held_file_left": true,
+        "unrelated_left": 4,
+        "clean_after_release": true
+      }
+    ],
+    "after": [
+      {
+        "hold_seconds": 0.45,
+        "cleanup_seconds": 0.8491,
+        "removed": true,
+        "held_file_left": false,
+        "unrelated_left": 0,
+        "clean_after_release": true
+      },
+      {
+        "hold_seconds": 2.1,
+        "cleanup_seconds": 2.4503,
+        "removed": true,
+        "held_file_left": false,
+        "unrelated_left": 0,
+        "clean_after_release": true
+      },
+      {
+        "hold_seconds": null,
+        "cleanup_seconds": 5.2485,
+        "removed": false,
+        "held_file_left": true,
+        "unrelated_left": 0,
+        "clean_after_release": true
+      }
+    ]
+  },
+  "webengine_child_observations": [
+    {
+      "mode": "--smoke-test",
+      "explicit_qt_shutdown": "none",
+      "children_before": 1,
+      "children_at_return": 1
+    },
+    {
+      "mode": "--smoke-test",
+      "explicit_qt_shutdown": "before cleanup",
+      "children_before": 1,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "none",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "after cleanup",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "before cleanup",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "before cleanup",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "after cleanup",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--workflow-smoke",
+      "explicit_qt_shutdown": "none",
+      "children_before": 3,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "none",
+      "children_before": 1,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "after cleanup",
+      "children_before": 1,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "before cleanup",
+      "children_before": 1,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "before cleanup",
+      "children_before": 0,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "after cleanup",
+      "children_before": 1,
+      "children_at_return": 0
+    },
+    {
+      "mode": "--temporary-smoke",
+      "explicit_qt_shutdown": "none",
+      "children_before": 0,
+      "children_at_return": 0
+    }
+  ],
+  "simulated_packaging_flags": {
+    "runs": [
+      {
+        "target": "312",
+        "surface": "windows",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 4.7
+      },
+      {
+        "target": "312",
+        "surface": "windows",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 4.72
+      },
+      {
+        "target": "312",
+        "surface": "offscreen",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 3.25
+      },
+      {
+        "target": "312",
+        "surface": "offscreen",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 2.91
+      },
+      {
+        "target": "68",
+        "surface": "windows",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 11.12
+      },
+      {
+        "target": "68",
+        "surface": "windows",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 8.66
+      },
+      {
+        "target": "68",
+        "surface": "offscreen",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 3.31
+      },
+      {
+        "target": "68",
+        "surface": "offscreen",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 3.0
+      },
+      {
+        "target": "310",
+        "surface": "windows",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 10.83
+      },
+      {
+        "target": "310",
+        "surface": "windows",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 8.7
+      },
+      {
+        "target": "310",
+        "surface": "offscreen",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 3.11
+      },
+      {
+        "target": "310",
+        "surface": "offscreen",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 2.91
+      },
+      {
+        "target": "313",
+        "surface": "windows",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 8.86
+      },
+      {
+        "target": "313",
+        "surface": "windows",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 7.56
+      },
+      {
+        "target": "313",
+        "surface": "offscreen",
+        "stage": "seed",
+        "exit": 0,
+        "seconds": 3.34
+      },
+      {
+        "target": "313",
+        "surface": "offscreen",
+        "stage": "reopen",
+        "exit": 0,
+        "seconds": 3.08
+      }
+    ],
+    "notes": 6,
+    "copies": 6,
+    "private_marker_found": false,
+    "initial_failures": [
+      "The probe expected a repeated category despite a match earlier in the history.",
+      "A generated test page requested the default icon. The guard blocked it.",
+      "A diagnostic repetition confirmed the default icon request. The test fixture now embeds an icon."
+    ]
+  },
+  "final": {
+    "python": "3.12.10",
+    "delay_ms": 350,
+    "rounds": 3,
+    "runs": [
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 5.01,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 6.007,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 9.827,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 12.873,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.568,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.668,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.261,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.53,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.308,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.751,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.304,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.4,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.107,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.271,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.465,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 4.897,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 3.834,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 4.389,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 3.094,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 5.353,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 11.028,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 12.678,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 5.415,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 5.24,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.947,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 5.49,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 9.739,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 12.138,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 3.209,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.778,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 3.639,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.779,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.464,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.877,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.135,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.565,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      }
+    ]
+  }
+}

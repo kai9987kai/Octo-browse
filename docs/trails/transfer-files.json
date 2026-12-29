@@ -1,0 +1,30 @@
+{
+  "match": {
+    "copies": 2,
+    "quotes": 5,
+    "changes": 0,
+    "unchanged_on_repeat": true,
+    "undo_empty": true
+  },
+  "changes": {
+    "copies": 6,
+    "quotes": 5,
+    "changes": 6,
+    "unchanged_on_repeat": true,
+    "undo_empty": true
+  },
+  "latest": {
+    "copies": 2,
+    "quotes": 2,
+    "changes": 0,
+    "unchanged_on_repeat": true,
+    "undo_empty": true
+  },
+  "all": {
+    "copies": 6,
+    "quotes": 5,
+    "changes": 6,
+    "unchanged_on_repeat": true,
+    "undo_empty": true
+  }
+}

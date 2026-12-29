@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
+from . import evolution
 from .dock_memory import summarize as memory_summary
 from .inspection_audit import validate as check_inspection
 from .lock import verify
@@ -49,14 +50,18 @@ def check_tests(start: dict, final: dict, signatures: dict, manifest: dict) -> i
     fingerprint = digest(json.dumps(original, sort_keys=True).encode())
     require(len(original) == 519 and fingerprint == start["test_method_ast_sha256"], "Different 4.0 suite.")
     require(not original.keys() & added.keys(), "Reused a pre-existing test name.")
-    methods = {"tests/" + k: v for k, v in tests(ROOT).items()}
+    delta = evolution.read()
+    all_methods = {"tests/" + k: v for k, v in tests(ROOT).items()}
+    methods = {k: v for k, v in all_methods.items() if k.split(":", 1)[0] in manifest["files_lf"]}
+    require(len(methods) == delta["prior_tests"] and len(all_methods) == len(methods) + delta["added_tests"],
+            "Different 4.2 test counts.")
     require(methods.keys() == (original | added).keys(), "Different methods on disk.")
     # Python's AST representation can change between versions. Check file bytes everywhere.
     if sys.version_info[:2] == (3, 12) and sys.implementation.name == "cpython":
         require(methods == original | added, "Different test implementations.")
-    files = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes().replace(b"\r\n", b"\n"))
-             for p in (ROOT / "tests").rglob("*.py") if "__pycache__" not in p.parts}
-    require(files == manifest["files_lf"], "Different test files.")
+    files = {n: evolution.digest(p.read_bytes()) for n, p in evolution.files(ROOT, "tests").items()}
+    require(not manifest["files_lf"].keys() & delta["new_test_files"].keys()
+            and files == manifest["files_lf"] | delta["new_test_files"], "Different test files.")
     for name in (n for n in start["files"] if n.startswith("tests/") and n.endswith(".py")):
         require(name in files, "Lost a test file.")
         lf = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -273,8 +278,11 @@ def check_timings() -> None:
             check_samples(trial, key, expected)
     capacity = read("capacity")
     sources = {"fixture": "research/cortex/capacity.py", "candidate_lab": "octobrowse_ui/cortex/lab.py"}
+    updated = evolution.read()["updated"]
     for key, name in sources.items():
         content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+        if name in updated:
+            content = evolution.original(content, updated[name])
         require(digest(content) == capacity[key + "_sha256"], f"Different capacity input {name}.")
     modes, sides = ("fts_requested", "fts_disabled"), ("before", "after")
     pairs = capacity["pairs"]
@@ -314,18 +322,26 @@ def check_inputs(inputs: dict) -> int:
         names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / directory).rglob(pattern)
                      if p.is_file() and "__pycache__" not in p.parts)
     hashes = inputs["application_input_sha256"]
-    require(set(hashes) == names and len(names) == inputs["python_sources"] + inputs["assets"],
+    delta = evolution.read()
+    changes, new = delta["updated"], delta["new_inputs"]
+    require(changes.keys() <= hashes.keys() and not hashes.keys() & new.keys()
+            and set(hashes) | set(new) == names and len(hashes) == inputs["python_sources"] + inputs["assets"],
             "Application input set differs from Windows build.")
     for name in sorted(names):
         path = ROOT / name
         require(path.resolve(strict=True) == path and path.is_file(), "Redirected application input.")
         data = path.read_bytes()
+        if name in new:
+            require(evolution.digest(data) == new[name], f"Different newly added input {name}.")
+            continue
+        if name in changes:
+            data = evolution.original(data, changes[name])
         variants = {digest(data)}
         if path.suffix in {".py", ".js", ".html", ".json", ".css"} or path.name == "LICENSE":
             lf = data.replace(b"\r\n", b"\n")
             variants.update((digest(lf), digest(lf.replace(b"\n", b"\r\n"))))
         require(hashes[name].lower() in variants, f"Different Windows input {name}.")
-    return len(names)
+    return len(hashes)
 
 
 def check_windows(lock: str, directory: Path | None) -> int:
@@ -404,7 +420,11 @@ def audit(directory: Path | None = None) -> dict:
     inspection = check_inspection(read)
     review = check_review(read)
     inputs = check_windows(lock, directory)
+    delta = evolution.read()
+    workspace = {"version": delta["version"], "additional_tests_on_disk": delta["added_tests"],
+                 "updated_inputs": len(delta["updated"]), "new_inputs": len(delta["new_inputs"])}
     return {"reference": start["tree_sha256"], "tests_per_target": count, "legacy_workflows": legacy,
+            "historical_receipts": "4.1", "current_source": workspace,
             "additional_checks": lab, "teardown_cycles": cycles, "application_inputs": inputs, "controls": controls,
             "paired_teardown_cycles": cycles, "inspection": inspection, "review": review,
             "compared_binaries": len(BINARIES) if directory else 0, "desktop": serving}
@@ -412,5 +432,5 @@ def audit(directory: Path | None = None) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--artifacts", type=Path, help="Check both local Windows binaries without executing them.")
+    parser.add_argument("--artifacts", type=Path, help="Check both historical 4.1 binaries without executing them.")
     print(json.dumps(audit(parser.parse_args().artifacts), indent=2))

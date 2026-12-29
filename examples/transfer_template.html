@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What survives a transfer? · OctoBrowse 4.2</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182439;--muted:#506076;--border:#d6dfe7;--sea:#006c58;--navy:#142442;--purple:#413db0}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1150px;margin:auto;padding:0 30px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:22px}
+h1,h2,h3,p,ul{margin:0}
+h2{font-size:22px;letter-spacing:-.55px;line-height:1.2}
+p{color:var(--muted);max-width:74ch}
+h2+p,.title+p{margin:8px 0 18px}
+a{color:var(--purple);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ed862a;outline-offset:4px}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:-.4px;font-size:18px;font-weight:700}
+.logo{display:grid;grid-template-columns:repeat(3,7px);gap:3px;transform:rotate(45deg);margin:0 3px}
+.logo i{display:block;aspect-ratio:1;background:var(--purple);border-radius:50%}
+.logo i:nth-child(5){background:transparent}
+header a,footer{font-size:14px}
+.hero{background:var(--navy);padding:30px 34px 32px;color:white;border-radius:22px 22px 0 0;display:flex;
+align-items:center;gap:36px;justify-content:space-between}
+.hero p{color:#dce7f7;max-width:62ch}
+.eyebrow{font-size:12px;letter-spacing:2.1px;text-transform:uppercase;font-weight:700;color:#82e5d8}
+h1{font:normal clamp(41px,4.8vw,59px)/1.03 Georgia,serif;letter-spacing:-1.75px;margin:9px 0 13px}
+.station{border-left:1px solid #566b86;min-width:176px;padding-left:32px;color:#c7d7ef;font-size:14px}
+.station strong{display:block;font-size:42px;color:#8ceadc;letter-spacing:-1px;line-height:1.2}
+.choices,.example,.group,.notes{padding:26px 30px;background:white}
+.choices{display:grid;grid-template-columns:36% 1fr;gap:24px;border-bottom:1px solid var(--border);padding-block:20px 24px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0}
+legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+label{position:relative;display:flex;min-width:0;cursor:pointer}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{flex:1;padding:10px 4px;text-align:center;font-size:14px;font-weight:600;border:1px solid var(--border);border-radius:9px;line-height:1.25}
+label:hover span{border-color:var(--purple)}
+input:focus-visible+span{outline:3px solid #ed862a;outline-offset:2px}
+input:checked+span{background:var(--purple);border-color:var(--purple);color:white}
+input[name=rate]:checked+span{background:var(--sea);border-color:var(--sea)}
+.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(226px,26%);gap:30px;border-radius:0 0 22px 22px}
+.title{display:flex;align-items:center;gap:7px 18px;flex-wrap:wrap;justify-content:space-between}
+.title b{color:var(--sea);font-size:14px;font-weight:600}
+.calendar p,.group p,.notes,aside{font-size:15px}
+table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;margin-top:9px}
+th{font-weight:500;font-size:13px;text-align:center;color:var(--muted);padding:0}
+tr th:first-child{width:48px;font-weight:600;text-align:left}
+td{height:22px;padding:0}
+.calendar span{display:grid;place-items:center;border:1px dashed #c4ced8;border-radius:5px;height:100%;
+font-size:14px;font-weight:700;line-height:1;color:#657286;background:#f7f9fb}
+.exact{--tone:#006c58}.normalized{--tone:#3556b3}.ambiguous{--tone:#a14b09}.missing{--tone:#626a7c}
+ul{display:flex;flex-wrap:wrap;gap:8px 17px;padding:0;margin-top:16px;list-style:none}
+li{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.calendar li span{width:20px;height:20px;background:var(--tone);border:0;color:white}
+aside{background:#f0effd;padding:20px 21px;border-radius:15px;align-self:stretch}
+aside h3{font-size:21px;letter-spacing:-.4px;color:#34338f}
+aside p{margin-top:6px;color:#373c60}
+.score{display:grid;gap:12px;margin:21px 0}
+.score div{color:#373960;border-top:1px solid #cccae7;padding-top:8px}
+strong{font-size:32px;letter-spacing:-.9px;color:#292777;margin-right:4px;font-weight:600}
+summary{font-size:14px;color:#34338f;font-weight:600;cursor:pointer}
+.group,.notes{margin:16px 0 0;border-radius:22px}
+.method{display:grid;align-items:center;grid-template-columns:1.1fr repeat(4,minmax(0,1fr));gap:20px;padding:13px 17px;border-radius:8px}
+.method h3{font-size:16px}
+.value{font-size:14px;color:var(--muted);min-width:0}
+.value b{font-size:18px;color:var(--ink)}
+small{font-size:13px;display:block}
+.track{height:6px;background:#dae2e9;margin-top:6px;border-radius:4px}
+.track i{display:block;height:100%;background:var(--sea);border-radius:4px}
+.value:first-of-type i{background:var(--purple)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px}
+.notes h3{font-size:16px;margin-bottom:5px}
+footer{font-size:13px;line-height:1.6;color:var(--muted)}
+@supports selector(:has(*)){
+.route,.choice{display:none}
+{{RULES}}
+}
+@supports not selector(:has(*)){.choices{display:none}aside h3{margin-top:14px}}
+@media(max-width:954px){
+.choices{grid-template-columns:1fr;gap:14px}.station{display:none}.method{gap:14px}
+.example{grid-template-columns:1fr;gap:24px}
+.score{display:flex;flex-wrap:wrap;gap:12px 32px;margin:15px 0}
+.score div{flex-grow:1}.score strong{font-size:27px}
+}
+@media(max-width:740px){
+main,header,footer{padding-inline:14px}
+.hero,.choices,.example,.group,.notes{padding:22px 17px}
+.method{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:15px}
+.method h3{grid-column:1/-1}.notes{grid-template-columns:1fr}.calendar p,.group p{font-size:14px}
+}
+@media(max-width:528px){
+main,header,footer{padding-inline:9px}header{padding-block:15px}header a{font-size:13px}
+.brand{font-size:16px}.hero,.choices,.example,.group,.notes{padding:20px 12px}
+.hero{padding:25px 18px}h1{font-size:39px}.hero p{font-size:15px}
+.choices fieldset+fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+aside{padding:17px}.title h2,h2{font-size:20px}
+table{border-spacing:1px 3px}th{font-size:11px}tr th:first-child{width:36px}
+.calendar span{font-size:12px;border-radius:4px}td{height:19px}
+ul{gap:6px 12px}li{font-size:12px}.score{gap:9px 16px}
+.method{padding:12px;gap:5px 14px}
+}
+@media(forced-colors:active){
+input:checked+span,.method:has(:focus){outline:3px solid Highlight}
+.calendar span{forced-color-adjust:none}
+}
+@media print{.choices{display:none}.example,.method{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>OctoBrowse 4.2</div>
+<a href="TRAM.html">Try the tram lesson</a></header>
+<main>
+<div class="hero">
+  <div><div class="eyebrow">Evidence Trails · Transfer study</div>
+    <h1>What survives a transfer?</h1>
+    <p>A single timetable can support four quotes. To show when the service changed,
+       you also need the editions on either side of a correction.</p>
+  </div>
+  <div class="station"><strong>1,920</strong>fictional notices<br>64 routes × 30 nights</div>
+</div>
+<div class="choices">
+  <fieldset><legend>Daily chance each quote changes status</legend>{{RATES}}</fieldset>
+  <fieldset><legend>Which copies would you send?</legend>{{METHODS}}</fieldset>
+</div>
+{{PANELS}}
+<div class="notes">
+  <div><h3>Which measure matters?</h3><p>The <b>Best matches</b> score counts quotes that keep their strongest
+  match. Exact wording takes priority over a change in spacing. A full sequence keeps the same order of statuses after
+  consecutive repeats are collapsed. A missing quote can be part of a complete history.</p></div>
+  <div><h3>What could be missed?</h3><p>Only these four quotes were checked.
+  An edit elsewhere might matter too. Use All copies for a complete record.
+  Keep changes saves little space on sources that change every day.</p></div>
+</div>
+</main>
+<footer>Each grid shows the first simulated route at that rate. Totals use all 16 routes in the group.
+The fixed seed is 42023. Results describe these examples. A real library may behave differently.</footer>
+</body>
+</html>

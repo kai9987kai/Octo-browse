@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import sqlite3
 import statistics
 import subprocess
@@ -142,7 +143,17 @@ def compare(legacy: Path, cold: int, warm: int, workflow: int) -> dict:
               "notes": "Cold means empty private bytecode cache. OS caches are uncontrolled. All profiles are fresh. "
                        "Process time includes shutdown. RSS is for the Python host only. Times in milliseconds.",
               "samples": {}, "median": {}, "paired_median_delta": {}}
-    trees = [("4.0", legacy), ("4.1", ROOT)]
+    def version(root: Path) -> str:
+        code = (root / "octobrowse/version.py").read_text(encoding="utf-8")
+        match = re.search(r'^__version__\s*=\s*"(\d+\.\d+(?:\.\d+)?)"', code, re.MULTILINE)
+        if not match:
+            raise ValueError("The tree needs a numeric OctoBrowse version.")
+        return match[1]
+
+    prior, candidate = version(legacy), version(ROOT)
+    if prior == candidate:
+        raise ValueError("Use different OctoBrowse releases.")
+    trees = [(prior, legacy), (candidate, ROOT)]
     with tempfile.TemporaryDirectory(prefix="octo-compare-") as tmp:
         for mode, count in (("cold", cold), ("warm", warm), ("flows", workflow)):
             samples = {v: [] for v, _ in trees}
@@ -180,8 +191,8 @@ def compare(legacy: Path, cold: int, warm: int, workflow: int) -> dict:
             }
             report["paired_median_delta"][mode] = {
                 name: round(statistics.median(b[name] - a[name] for a, b in
-                                             zip(samples["4.0"], samples["4.1"], strict=True)), 4)
-                for name in samples["4.0"][0]
+                                             zip(samples[prior], samples[candidate], strict=True)), 4)
+                for name in samples[prior][0]
             }
     return report
 

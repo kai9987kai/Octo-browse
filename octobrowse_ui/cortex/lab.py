@@ -65,6 +65,7 @@ class ResearchLab(QDockWidget):
         self.selection = Selection(secrets.token_hex(12))
         self.result: Result | None = None
         self.picker: SavedPicker | None = None
+        self.clipping: QDialog | None = None
         self.rankings: Rankings | None = None
         self.queue = Queue(self)
         self.queue.delivered.connect(self.received)
@@ -249,6 +250,8 @@ class ResearchLab(QDockWidget):
     def tab_changed(self) -> None:
         if self.browser.shutting_down:
             return
+        if self.clipping:
+            self.clipping.reject()
         if not self.standard():
             self.disable()
             self.hide()
@@ -260,6 +263,8 @@ class ResearchLab(QDockWidget):
 
     def changed(self) -> None:
         self.serial += 1
+        if self.clipping:
+            self.clipping.reject()
         if self.rankings:
             self.rankings.reject()
         self.queue.cancel()
@@ -537,6 +542,11 @@ class ResearchLab(QDockWidget):
 
     def context(self) -> None:
         self.selected()
+
+    def save_quote(self) -> None:
+        from .clip import save_quote
+
+        save_quote(self)
 
     def preview_source(self) -> None:
         if doc := self.explore.source():

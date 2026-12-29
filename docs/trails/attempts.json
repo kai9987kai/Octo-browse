@@ -1,0 +1,174 @@
+{
+  "checkpoints": [
+    {
+      "description": "Early workflows",
+      "runs": [
+        {
+          "python": "3.12.10",
+          "qt": "6.12.1",
+          "unit_tests": 765,
+          "unit_status": "OK",
+          "checks_completed": 28,
+          "failed": []
+        },
+        {
+          "python": "3.12.10",
+          "qt": "6.12.1",
+          "unit_tests": 793,
+          "unit_status": "OK",
+          "checks_completed": 58,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "description": "Before temporary sessions",
+      "runs": [
+        {
+          "python": "3.12.10",
+          "qt": "6.12.1",
+          "unit_tests": 809,
+          "unit_status": "OK",
+          "checks_completed": 59,
+          "failed": []
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.8.2",
+          "unit_tests": 809,
+          "unit_status": "OK",
+          "checks_completed": 59,
+          "failed": []
+        },
+        {
+          "python": "3.10.22",
+          "qt": "6.12.1",
+          "unit_tests": 809,
+          "unit_status": "OK",
+          "checks_completed": 59,
+          "failed": []
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.12.1",
+          "unit_tests": 809,
+          "unit_status": "OK",
+          "checks_completed": 59,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "description": "Concurrent validation under load. The last two runs were interrupted.",
+      "runs": [
+        {
+          "python": "3.12.10",
+          "qt": "6.12.1",
+          "unit_tests": 827,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": [
+            "ui.windows"
+          ]
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.8.2",
+          "unit_tests": 827,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": [
+            "boards.offscreen",
+            "demo.offscreen"
+          ]
+        },
+        {
+          "python": "3.10.22",
+          "qt": "6.12.1",
+          "unit_tests": 827,
+          "unit_status": "OK",
+          "checks_completed": 31,
+          "failed": [],
+          "interrupted_during": "demo-probe.offscreen"
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.12.1",
+          "unit_tests": 827,
+          "unit_status": "OK",
+          "checks_completed": 29,
+          "failed": [
+            "organizer.windows"
+          ],
+          "interrupted_during": "reading.offscreen"
+        }
+      ]
+    },
+    {
+      "description": "Improved shutdown. Before waiting for both panes to paint in the organizer check.",
+      "runs": [
+        {
+          "python": "3.12.10",
+          "qt": "6.12.1",
+          "unit_tests": 839,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": [
+            "organizer.windows"
+          ]
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.8.2",
+          "unit_tests": 839,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": []
+        },
+        {
+          "python": "3.10.22",
+          "qt": "6.12.1",
+          "unit_tests": 839,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": []
+        },
+        {
+          "python": "3.13.14",
+          "qt": "6.12.1",
+          "unit_tests": 839,
+          "unit_status": "OK",
+          "checks_completed": 63,
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "first_windows": {
+    "--smoke-test": 4,
+    "--workflow-smoke": 2,
+    "--demo-smoke": 2,
+    "--trails-smoke": 2,
+    "--cortex-smoke": 2
+  },
+  "second_windows": {
+    "before_portable_shutdown_change": true,
+    "passed_launches": {
+      "--smoke-test": 4,
+      "--workflow-smoke": 1
+    },
+    "failure": "Portable --workflow-smoke timed out after 180 seconds with a temporary runtime directory warning.",
+    "runtime_files": 13,
+    "runtime_bytes": 243319768
+  },
+  "repeated_organizer": {
+    "3.12 offscreen": 3,
+    "3.12 Windows": 6,
+    "3.13 Qt 6.8 Windows": 3
+  },
+  "changed_before_final": [
+    "docs/trails/source-4.2.json",
+    "tests/live_tab_organizer.py"
+  ],
+  "final_tests": "validation.json"
+}

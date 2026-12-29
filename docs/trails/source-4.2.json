@@ -1,0 +1,315 @@
+{
+  "added_tests": 133,
+  "base": "99f891294b1cf374139e90ce1c193bd3cb85b0db",
+  "new_inputs": {
+    "octobrowse/tab_order.py": "e5d6e959a1dca56321c3b4a3d3e17ea8adcf438ab17e9f7347ad5c3026c35e8c",
+    "octobrowse/temporary.py": "bc601f63bf7aee5a3ab9c7051764ff60f12a6339bb9249cdb55ba1201c987852",
+    "octobrowse/trail_changes.py": "4a1f968d60ad577fbcb2bb79d4f2e45d7ee8bb0b5118a556b88c140c259062bf",
+    "octobrowse/trail_lesson.py": "f845cb720791cec2805e2ab17004791e80ef5fd0ae49d3b9f3e9a91c55a7d292",
+    "octobrowse/trail_pack.py": "371d896d29b19ac31e6d4e795deb49432680e6372fa02260f0521b6027426584",
+    "octobrowse/trail_transfer.py": "303c4521bac17dcd0db8a9e41ae333b728e2ba3b3c34991d3f932c646be4c185",
+    "octobrowse/trail_wording.py": "3d2b4436f54b4a812c1a90bf592e8195e5bd7cb9f30aafbebf6a97af89865fec",
+    "octobrowse/trails.py": "3bae9350c73bbfd9b344dfd68b56b96c1916b571da76f972dd055f3465be5aed",
+    "octobrowse_ui/cortex/clip.py": "a62b77da3def0e81ba91d454644cff23c063aded738690e0e2beba64443facb9",
+    "octobrowse_ui/tab_moves.py": "b3504b42fa6714f48b452e1dd9a1d99ec0d9fa700c5f898e330825eda5b8f22c",
+    "octobrowse_ui/tab_organizer.py": "5b8ed47a4f72184ee2a1158bba135c33a2a3b9b52e852fd137b523c38609e9ee",
+    "octobrowse_ui/temporary.py": "15fa0d623b9f82ad75d1e7a035324c1521bec9b5f4b82b1e6beefa063573a28d",
+    "octobrowse_ui/trail_demo.py": "5836e8fa0ed8004bc6f9ae6a332d647c45ec38b5311aea15ceaeb96e9fd5fe2d",
+    "octobrowse_ui/trail_exchange.py": "08f5a7ab89cd84852c9fc3f13e834b872e3e45009b7806d0008b3d6b59696dab",
+    "octobrowse_ui/trail_restore.py": "b5ee7dfdf5eda095785a3afad5deb0642883caeb6805b1c61162cd8e3bcb5e37",
+    "octobrowse_ui/trail_review.py": "651b63174dca1163567b5265c792579ad74b64a1cac6515f439dd3d0e37b17dc",
+    "octobrowse_ui/trail_rows.py": "4f562f4c33244ec4a71203c7b71962356cb1c79ce87aa95b1dc1320c92ad99de",
+    "octobrowse_ui/trail_select.py": "b94f2e10c546eea98e625dbefdeb549160d92c360559ef17e4b61145355d4f41",
+    "octobrowse_ui/trail_tools.py": "d53146d21a69b7fc2f19285b597cc43091b571b912afc1d14f2a65d887f45142",
+    "octobrowse_ui/trail_view.py": "a106326f573771c7f52404bbeef917c43ae6f53ab4bcf9a78101e42ab3702f3c"
+  },
+  "new_test_files": {
+    "tests/benchmark_changes.py": "2da63b138e4782084a1e9ab504a3d8b8dfb0cf0d67b54a75dca37a25479a15b8",
+    "tests/benchmark_library_window.py": "59e3d28011e2a2b8215cd682c1813684c262a3a10618ea1cc4a2082ef59b5597",
+    "tests/benchmark_trails.py": "eddf8708176288ccf357033a9496a1f83a1e47b9a4f10b1240e0a791c3c1ffff",
+    "tests/live_tab_organizer.py": "009d86bc3a32926ed3c01debf9bd165a867522cc524246e512018a6d469eaaf2",
+    "tests/live_temporary_session.py": "701c6eef1bc148b0424b62e43d5fffa99b7d87815a3d35b894085604cff21679",
+    "tests/live_trails_smoke.py": "95bd79e7053985febafbe7528ad553585ecba93ae017e41c7f3fabbaacdd9275",
+    "tests/test_cortex_clip.py": "18fd923491423f4cac81cbbc3212cfc5e45f20b68e8c88ca9959bbbd89be30e0",
+    "tests/test_library_window.py": "b02f4ec2b14b9b33c1c6996d161be68cc200723cc40464f6984254707aa4d24e",
+    "tests/test_portable_shutdown.py": "39f027b6997f4e8cf74ba4caa9e8f014429f96d2761393868102454f9bd9e02a",
+    "tests/test_profile_locks.py": "78b4fb7885dfa5edd2854844c2f8504d717aaceea5773a66bd9b1771237e03dc",
+    "tests/test_release_lineage.py": "9af65853fe90a2cdfeac4eb59d2d0f95cc179156a96174228b4c472e62c60a71",
+    "tests/test_tab_order.py": "37aa596c6678fa9e4027bfb19d37e2adb1046a42fe26dbf65d1e2dcc4cd7679b",
+    "tests/test_tab_organizer.py": "ee4e921e66d4ff03a85ac6ab80777c4c3cd22f1b08c75376b149a858b0c2ee91",
+    "tests/test_temporary_session.py": "a8321138a2a17f8d716c852c0ad3a91bdcc4deebecbca1ce89c6e8c9bd283d03",
+    "tests/test_trail_boundaries.py": "af2bb4377d433f0ca2a9c887fa7c48730b5c3c2a116916d2ca1cfd3934d56e60",
+    "tests/test_trail_changes.py": "8ec264e684ef6f73d53201eb3a190cd90f56e95922c4e65f123becbf7306d35c",
+    "tests/test_trail_review.py": "793e8808643810f8bc11561381cc109e50d281a8af0892a3e1199c2d18f164be",
+    "tests/test_trail_transfer.py": "5af1f6948b8d3800a332bb4be1d344aee73247a34be31c1ace6b851fb520d5ba",
+    "tests/test_trail_view.py": "6aa6267f45813f27930302a489531ebdd41276b9e14253a09e5bec39d650a085",
+    "tests/test_trails.py": "ba0ff495646e6523e6a0a81346043ce44eeaa57e6790826aed5c15c9014684b6",
+    "tests/upgrade_trails_smoke.py": "b2b082b537a57cf9c90515b7c6b912b8766c1c91b85e8e3378e2f77d789c119a"
+  },
+  "prior_tests": 706,
+  "updated": {
+    "main.py": {
+      "current_lf": "6243ed7d6e48527581c53ad1cefe724ab8e77e7776f49ce7815efd39b35cb2a8",
+      "previous_lf": "5a87690d8198770419b47136d3614199b083c66fb9fb71ad56aff7c791eedaf9",
+      "reverse": [
+        [
+          2014,
+          2015,
+          ""
+        ],
+        [
+          2045,
+          2047,
+          ""
+        ],
+        [
+          2173,
+          2175,
+          ""
+        ],
+        [
+          2205,
+          2206,
+          ""
+        ],
+        [
+          2695,
+          2700,
+          ""
+        ],
+        [
+          2813,
+          2814,
+          ""
+        ],
+        [
+          2850,
+          2853,
+          ""
+        ],
+        [
+          7051,
+          7065,
+          ""
+        ],
+        [
+          7691,
+          7709,
+          ""
+        ],
+        [
+          7716,
+          7725,
+          "    smoke_test = \"--smoke-test\" in sys.argv or \"--demo-smoke\" in sys.argv or \"--cortex-smoke\" in sys.argv or workflow_test\n    if smoke_test or demo or cortex_demo:\n"
+        ],
+        [
+          7726,
+          7727,
+          "    controls = (\"--smoke-test\", \"--workflow-smoke\", \"--research-demo\", \"--demo-smoke\", \"--cortex-demo\", \"--cortex-smoke\")\n"
+        ],
+        [
+          7736,
+          7741,
+          "    smoke_state = (\n        tempfile.TemporaryDirectory(prefix=\"octobrowse-smoke-\", ignore_cleanup_errors=True)\n        if smoke_test or demo or cortex_demo else None\n    )\n"
+        ],
+        [
+          7742,
+          7743,
+          ""
+        ],
+        [
+          7744,
+          7745,
+          "        store = IsolatedSettingsStore(smoke_state.name) if smoke_state is not None else None\n"
+        ],
+        [
+          7750,
+          7754,
+          "        if demo or cortex_demo:\n            if cortex_demo:\n"
+        ],
+        [
+          7763,
+          7767,
+          ""
+        ],
+        [
+          7776,
+          7777,
+          "            elif demo or cortex_demo:\n"
+        ],
+        [
+          7778,
+          7782,
+          ""
+        ],
+        [
+          7785,
+          7787,
+          "        return 1 if probe is not None and not probe.passed else status\n"
+        ],
+        [
+          7788,
+          7803,
+          "        if smoke_state is not None:\n            if browser is not None:\n                # The event loop returns after closeEvent has quiesced pages\n                # and closed databases. Destroy profiles before removing their\n                # temporary storage, which may otherwise remain locked on Windows.\n                browser.deleteLater()\n                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)\n            smoke_state.cleanup()\n"
+        ]
+      ]
+    },
+    "octobrowse/library_index.py": {
+      "current_lf": "581c91b87e0d800a4d342f8999277f7c4f6fed914e0889f3bd98ae8acbff200d",
+      "previous_lf": "bcdc7daceec258e25a3674bc3f70449617c5cc3e1c2859cf26df23e31d8578ab",
+      "reverse": [
+        [
+          8,
+          9,
+          ""
+        ],
+        [
+          48,
+          49,
+          "    if len(folded) < 256:\n"
+        ],
+        [
+          54,
+          55,
+          "    if len(marks) > 32:\n"
+        ],
+        [
+          320,
+          324,
+          "def _words(value: str) -> tuple[str, ...]:\n    return tuple(match.group(0) for match in _WORD_RE.finditer(fold_search_text(value)))\n"
+        ],
+        [
+          394,
+          395,
+          "    title_words = _words(str(row[\"title\"]))\n    url_words = _words(str(row[\"url\"]))\n    title_phrase = \" \".join(title_words)\n    url_phrase = \" \".join(url_words)\n"
+        ],
+        [
+          397,
+          398,
+          ""
+        ],
+        [
+          405,
+          415,
+          "    if all(any(word.startswith(token) for word in title_words) for token in tokens):\n        return 2, 0\n    if all(any(word.startswith(token) for word in url_words) for token in tokens):\n        return 2, 1\n"
+        ],
+        [
+          416,
+          436,
+          ""
+        ],
+        [
+          663,
+          675,
+          "    def _fts_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:\n        return list(\n            self._connection.execute(\n                \"\"\"\n                SELECT r.id, r.kind, r.title, r.url, r.snippet,\n                       r.source_id, r.sort_order\n                FROM library_records_fts\n                JOIN library_records AS r\n                  ON r.id = library_records_fts.rowid\n                WHERE library_records_fts MATCH ?\n                  AND (? = '' OR r.kind = ?)\n                \"\"\",\n                (fts_expression(tokens), kind, kind),\n            )\n"
+        ],
+        [
+          677,
+          678,
+          "    def _like_rows(self, tokens: tuple[str, ...], kind: str) -> list[sqlite3.Row]:\n"
+        ],
+        [
+          694,
+          695,
+          "        return list(self._connection.execute(query, parameters))\n"
+        ],
+        [
+          716,
+          717,
+          "                    rows = self._fts_rows(tokens, kind)\n"
+        ],
+        [
+          719,
+          721,
+          "                    rows = self._like_rows(tokens, kind)\n            else:\n                rows = self._like_rows(tokens, kind)\n            rows = [row for row in rows if _row_matches_tokens(row, tokens)]\n            rows.sort(\n                key=lambda row: (\n                    _match_quality(row, query_phrase, tokens),\n                    int(row[\"sort_order\"]),\n                    int(row[\"id\"]),\n                )\n            )\n            rows = rows[:result_limit]\n"
+        ]
+      ]
+    },
+    "octobrowse/version.py": {
+      "current_lf": "3b5bf1f0b3bff3257978482234c2e6855a1a42b9a6d698e4f7bf98710aef55ee",
+      "previous_lf": "c7762041aff4ad325bb65591c0a6e406cf505894c98cfbeec2e5d7cf30ac88ea",
+      "reverse": [
+        [
+          2,
+          3,
+          "__version__ = \"4.1\"\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/boards.py": {
+      "current_lf": "c328794c05ee0009d1dfc68a7d9ce53b827602a56b4f70ee1f22e9dd64a57298",
+      "previous_lf": "ac7ae18186b366cb1a4ddeb4228fcca2e00ff22d2166aaf65578f92d2167b5f7",
+      "reverse": [
+        [
+          433,
+          434,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/cortex/lab.py": {
+      "current_lf": "06de25fcd629b005f25208f808f9cc4b493852ae8b17179663ec5dd7ec6969ca",
+      "previous_lf": "dbf54879425c5ef2298239a7414a57c43702304324f6f16d636c8c5c1a9a7f94",
+      "reverse": [
+        [
+          67,
+          68,
+          ""
+        ],
+        [
+          252,
+          254,
+          ""
+        ],
+        [
+          265,
+          267,
+          ""
+        ],
+        [
+          545,
+          550,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/cortex/views.py": {
+      "current_lf": "0b45ebd3b0b13058d7b5ae4076bc01bf7b5a53c854f79495eea2f8de5da48836",
+      "previous_lf": "75e9c6f3cb8c1ae4a37405ad96fac8d258eed4a42a9632471fab045cbc4256e2",
+      "reverse": [
+        [
+          258,
+          261,
+          ""
+        ],
+        [
+          322,
+          326,
+          "        right.addWidget(self.title)\n"
+        ],
+        [
+          381,
+          382,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/research_backup.py": {
+      "current_lf": "8d8035f0e862235c271da20ce88a3266113bb0c596046058aa06264c8c3ec1f0",
+      "previous_lf": "bf4ae79f03b65868ec3237b84a028d5c9a078ebd4c08ad7179136cae26cc716a",
+      "reverse": [
+        [
+          31,
+          52,
+          ""
+        ],
+        [
+          331,
+          335,
+          "        browser = self.browser\n        if self.snapshot() != expected:\n            self.status.setText(\"Notes or boards changed. Reopen the backup for a fresh preview.\")\n            return False\n        original = browser.notes\n        browser.notes = list(deepcopy(after.notes))\n        browser.settings.boards = after.boards\n        if browser.save_settings() is False:\n            browser.notes = original\n            browser.settings.boards = expected.boards\n            browser.refresh_current_dashboard()\n            self.status.setText(\"Could not save the change. Your notes and boards are unchanged.\")\n            return False\n        panel = browser.board_panel\n        if expected.boards.current != after.boards.current and panel.isVisible():\n            panel.visible_marks.setChecked(False)\n        panel.notes_changed()\n        browser.refresh_notes_sidebar()\n        browser.rebuild_library_index()\n        return True\n"
+        ]
+      ]
+    }
+  },
+  "version": "4.2"
+}

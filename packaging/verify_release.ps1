@@ -108,6 +108,14 @@ foreach ($module in @(
     "octobrowse.saved_pages",
     "octobrowse.session",
     "octobrowse.snapshots",
+    "octobrowse.tab_order",
+    "octobrowse.temporary",
+    "octobrowse.trail_changes",
+    "octobrowse.trail_lesson",
+    "octobrowse.trail_pack",
+    "octobrowse.trail_transfer",
+    "octobrowse.trail_wording",
+    "octobrowse.trails",
     "octobrowse.urls",
     "octobrowse.version",
     "octobrowse.workspace_review",
@@ -120,6 +128,7 @@ foreach ($module in @(
     "octobrowse_ui.boards",
     "octobrowse_ui.chrome",
     "octobrowse_ui.commands",
+    "octobrowse_ui.cortex.clip",
     "octobrowse_ui.cortex.demo",
     "octobrowse_ui.cortex.lab",
     "octobrowse_ui.dashboard",
@@ -139,8 +148,19 @@ foreach ($module in @(
     "octobrowse_ui.research_backup",
     "octobrowse_ui.saved",
     "octobrowse_ui.split",
+    "octobrowse_ui.tab_moves",
+    "octobrowse_ui.tab_organizer",
     "octobrowse_ui.tab_search",
     "octobrowse_ui.tabs",
+    "octobrowse_ui.temporary",
+    "octobrowse_ui.trail_demo",
+    "octobrowse_ui.trail_exchange",
+    "octobrowse_ui.trail_restore",
+    "octobrowse_ui.trail_review",
+    "octobrowse_ui.trail_rows",
+    "octobrowse_ui.trail_select",
+    "octobrowse_ui.trail_tools",
+    "octobrowse_ui.trail_view",
     "octobrowse_ui.verification",
     "octobrowse_ui.widgets",
     "octobrowse_ui.workspaces"
@@ -170,7 +190,8 @@ foreach ($name in @("octobrowse.png", "tab-close.svg", "chevron-down.svg")) {
 function Invoke-SmokeTest {
     param(
         [Parameter(Mandatory = $true)][string]$Executable,
-        [ValidateSet("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke")][string]$Mode = "--smoke-test",
+        [ValidateSet("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke", "--temporary-smoke")]
+        [string]$Mode = "--smoke-test",
         [ValidateRange(1, 10)][int]$Attempts = 1,
         [ValidateRange(30, 300)][int]$TimeoutSeconds = 90
     )
@@ -210,6 +231,10 @@ if (-not $SkipSmokeTests) {
     Invoke-SmokeTest -Executable $portableExe -Mode "--workflow-smoke" -TimeoutSeconds 180
     Invoke-SmokeTest -Executable $onedirExe -Mode "--demo-smoke"
     Invoke-SmokeTest -Executable $portableExe -Mode "--demo-smoke" -TimeoutSeconds 180
+    Invoke-SmokeTest -Executable $onedirExe -Mode "--trails-smoke"
+    Invoke-SmokeTest -Executable $portableExe -Mode "--trails-smoke" -TimeoutSeconds 180
+    Invoke-SmokeTest -Executable $onedirExe -Mode "--temporary-smoke"
+    Invoke-SmokeTest -Executable $portableExe -Mode "--temporary-smoke" -TimeoutSeconds 180
     $previousPico = $env:OCTO_REQUIRE_PICO
     try {
         if ($parity.cortex.adapter_sha256) { $env:OCTO_REQUIRE_PICO = "1" }
@@ -268,6 +293,8 @@ $manifest = [ordered]@{
         offline_workflow_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         isolated_demo_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         isolated_cortex_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
+        isolated_trails_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
+        temporary_session_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
     }
     onedir = [ordered]@{
         files = $onedirFiles.Count

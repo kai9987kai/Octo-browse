@@ -88,8 +88,9 @@ def check(installation: Path, work: Path) -> None:
             if code != expected:
                 raise ValueError(f"Unexpected return code for {label}.")
 
-        for mode in MODES[:-1]:
-            probe(mode)
+        for mode in MODES:
+            if mode != "--cortex-smoke":
+                probe(mode)
         # The Lab self-test requires a verified model even in fallback mode.
         # A nonzero result here is a negative control, not a passing Lab test.
         probe("--cortex-smoke", expected=1)
