@@ -11,7 +11,7 @@ Opening the dock offers a choice. No article is read until you select it.
 
 ## Try
 
-Use an unsigned local 4.1 Windows build from a trusted checkout, or
+Use the unsigned [4.1 Windows x64 release](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.1) or
 [install the desktop dependencies](../../README.md#install) with Python
 3.10+ and Qt WebEngine 6.8+. In the source directory, start this lesson.
 
@@ -20,7 +20,7 @@ python main.py --cortex-demo
 ```
 
 For the Windows portable build, use `.\OctoBrowse-4.1.exe --cortex-demo`
-or the adjacent `try_cortex.cmd` launcher. The **Temporary lesson** badge
+from PowerShell in your download folder. The **Temporary lesson** badge
 identifies the disposable profile. The sample opens two fictional articles
 and supplies a third, identical reprint as an additional source. The
 illustration, text and sample questions are local. Files you deliberately

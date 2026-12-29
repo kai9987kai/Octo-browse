@@ -1,7 +1,30 @@
 # OctoBrowse 4.1 · OCTO-CORTEX
 
-This unsigned local candidate extends the [4.0 preview](RELEASE_NOTES_v4.0.md).
-It has not been published. All of the research tools start off.
+OctoBrowse 4.1 brings the opt-in Cortex Research Lab to Windows x64.
+If you're upgrading from 3.9, this release also includes Research Boards,
+Reader View, protected backups and the command palette from the
+[4.0 preview](RELEASE_NOTES_v4.0.md).
+
+## Downloads
+
+Choose the [portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1.exe)
+to run without installation or the [per-user installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1-Setup.exe)
+for shortcuts and an uninstaller. Both use your existing OctoBrowse profile
+by default. The [source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1-source.zip)
+includes the source, tests, research fixtures and documentation.
+
+Both Windows builds are **unsigned**. SmartScreen may warn when you open
+them. Compare the output of `Get-FileHash .\OctoBrowse-4.1.exe -Algorithm SHA256`
+with the [checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/SHA256SUMS.txt),
+substituting the name of your download. The [build manifest](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/build-manifest.json)
+records the executable versions, inputs and validation steps.
+
+## What's new
+
+Ask a question across selected tabs and saved versions. Each match takes
+you back to the quoted passage. Compare differing numbers or dates, spot
+reprints and check two parts of a question separately. The Lab runs locally
+and starts off. You choose which pages to include and what to inspect next.
 
 The [desktop worker](docs/cortex/WORKER.md) reuses word counts and
 avoids repeated scans on long passages. A comparison with the original
@@ -11,8 +34,9 @@ against its frozen implementation.
 
 ## Try it on two reports
 
-Run `python main.py --cortex-demo` or start the candidate executable with
-`--cortex-demo`. This opens a temporary local lesson with two reports and
+Run `.\OctoBrowse-4.1.exe --cortex-demo` from PowerShell in your download
+folder or `python main.py --cortex-demo` from the source directory.
+This opens a temporary local lesson with two reports and
 a reprint. No API key or saved library is needed. Why do the reports give
 different counts for the same survey? In **Compare**, read what each count
 includes. In **Next evidence**, inspect two passages, then undo one step.
@@ -80,12 +104,11 @@ worker time on one machine. The 540 replayed cases kept the same matches.
 Close the Lab or use **Turn off** to clear the session. Switching to a
 private tab ends it too. Only **Use saved preferences** can persist new
 votes in a separate, bounded numeric file. Use **Reset all** to erase
-preference state. This candidate does not require a settings or database
+preference state. The Lab does not require a settings or database
 migration. Keep backups and close the browser before switching builds.
 The [guide](docs/cortex/README.md) describes exact boundaries and rollback.
 
 The optional x64 adapter is pinned. Missing or invalid native support
 selects deterministic ranking. No GPU, Python ML package, API key or cloud
-account is needed for the Lab. The Windows builds are unsigned and can
-trigger SmartScreen. Verify their hashes before use. Native ARM64 packaging
-and an in-place installer upgrade have not been validated.
+account is needed for the Lab. Native ARM64 packaging and an in-place
+installer upgrade have not been validated.

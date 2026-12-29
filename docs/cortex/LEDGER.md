@@ -1,9 +1,24 @@
 # OctoBrowse 4.1 engineering record
 
-**Local Windows x64 candidate.** This build extends the complete, uncommitted
-4.0 preview. OCTO-CORTEX is opt-in. See [the lesson](README.md#try),
+**Windows x64 validation record.** These measurements were taken before
+publication, starting from the complete 4.0 preview. OCTO-CORTEX is opt-in.
+See [the lesson](README.md#try),
 [how to rerun the checks](REPRODUCE.md), [research results](RESULTS.md),
 [ranking comparison](REVIEW.md) and [model limitations](MODEL_CARD.md).
+
+## Release verification
+
+The [4.0 snapshot](https://github.com/kai9987kai/Octo-browse/commit/d32f69584e32877cd5543ea68db5a5c8c65b219c)
+and [4.1 implementation](https://github.com/kai9987kai/Octo-browse/commit/6992a5734f79da44a7bd3f16da3d4418b241dd98)
+preserve the development stages described below. After the initial push,
+the [Windows job](https://github.com/kai9987kai/Octo-browse/actions/runs/52509229856/job/162450453185)
+failed ten tests. A short Windows temporary path reproduced all ten failures.
+A fresh checkout also changed line endings in two SVG assets.
+The [checkout and CI fix](https://github.com/kai9987kai/Octo-browse/commit/f690cccf2bf37212c48ece802e699e8563ae1f92)
+gave the runner a canonical temporary directory and preserved SVG hashes.
+It left the storage guard and tests unchanged. [The next main run](https://github.com/kai9987kai/Octo-browse/actions/runs/52510276030)
+passed all 706 tests on Windows and both Linux targets, as well as the
+Windows browser checks. The local measurements below retain their original scope.
 
 ## What was preserved
 
@@ -477,7 +492,7 @@ third-party ML runtime was required to open the Lab.
 PowerShell 7.7 parsed all nine packaging scripts without a syntax error.
 The release builder ran under Windows PowerShell. The optional
 PSScriptAnalyzer module was unavailable locally. The remote workflow
-was not started.
+ran later, as described under [Release verification](#release-verification).
 
 | Executable | Bytes | SHA-256 |
 | --- | ---: | ---: |

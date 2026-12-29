@@ -1,4 +1,4 @@
-# Reproduce the local 4.1 candidate
+# Reproduce the OctoBrowse 4.1 checks
 
 Use a new trusted source directory and disposable profiles. The commands
 below are PowerShell examples run at the source root. Use different, fresh

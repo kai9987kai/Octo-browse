@@ -7,7 +7,18 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
-## OctoBrowse 4.1 · OCTO-CORTEX local candidate
+## OctoBrowse 4.1 · OCTO-CORTEX
+
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1-Setup.exe) ·
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/OctoBrowse-4.1-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.1/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.1)
+
+Both Windows downloads are **unsigned** and may trigger SmartScreen.
+The installer sets up OctoBrowse for the current user. The portable EXE
+runs without installation and unpacks its runtime into temporary storage.
+Both use your normal OctoBrowse profile unless you start a temporary demo.
 
 Two reports on one harbor survey disagree by five nests. A third repeats
 one of them. Find the quoted counts, see how the boundaries differ and
@@ -18,7 +29,8 @@ on sources you select. It starts off and requires no API key.
 
 ### Try
 
-After [installing dependencies](#install), run `python main.py --cortex-demo`
+Run `.\OctoBrowse-4.1.exe --cortex-demo` with the portable download.
+From source, [install dependencies](#install) and run `python main.py --cortex-demo`
 or use [try_cortex.cmd](packaging/try_cortex.cmd) on Windows. This lesson
 has a temporary profile. For your own public articles use **Data → Cortex
 Research Lab** or **Ctrl+K**, then type `Cortex`. Choose **This page** or
@@ -66,8 +78,8 @@ documents, bounded workers and exact source spans. The optional
 The desktop app and source work without a compiler, GPU or training tools.
 See [installation, privacy and rollback](docs/cortex/README.md),
 [reproduction instructions](docs/cortex/REPRODUCE.md) and
-[4.1 notes](RELEASE_NOTES_v4.1.md). These local Windows builds are unsigned.
-The published 3.9 downloads and the earlier preview are listed below.
+[4.1 notes](RELEASE_NOTES_v4.1.md). The earlier 4.0 preview and 3.9
+downloads are listed below.
 
 ## OctoBrowse 4.0 development preview
 
@@ -101,7 +113,7 @@ See the [illustrated guide](docs/research-boards.md), an exported
 [print sample](docs/examples/sample-board-4.0.pdf), the
 [4.0 changes](RELEASE_NOTES_v4.0.md) and [local checks](docs/validation/4.0.md).
 
-## Published Windows release 3.9
+## Previous Windows release 3.9
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9-Setup.exe) ·
 [Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v3.9/OctoBrowse-3.9.exe) ·

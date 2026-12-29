@@ -4,8 +4,8 @@ Collect evidence from several tabs, check what changed and return to
 the exact wording in a saved version. The new research tools work
 locally and require no AI service or API key.
 
-This preview is unpublished. The latest published Windows release is
-[3.9](https://github.com/kai9987kai/Octo-browse/releases/tag/v3.9).
+The 4.0 preview followed [3.9](https://github.com/kai9987kai/Octo-browse/releases/tag/v3.9).
+Its features are included in [OctoBrowse 4.1](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.1).
 
 ## Try the sample investigation
 
