@@ -154,18 +154,26 @@ def studies() -> None:
                             f"Different timing median for {key}.")
 
 
-def application(info: dict) -> None:
+def application(info: dict, *, timeline: bool = False) -> None:
     prior = audit.read("windows")["application_inputs"]
     # audit() independently enumerates files and checks the sidecar against
     # the original package. A report never gets to pick paths to open.
-    paths = set(prior["application_input_sha256"]) | set(evolution.read()["new_inputs"])
+    paths = set(prior["application_input_sha256"]) | set(evolution.historical()["new_inputs"])
+    changes = evolution.step()["updated"]
+    require(changes.keys() <= paths, "Unexpected 4.2 application comparison.")
+    if timeline:
+        paths.update(evolution.step()["new_inputs"])
+        changes = {}
     hashes = info["application_input_sha256"]
     require(info["cortex"] == prior["cortex"] and hashes.keys() == paths
-            and len(hashes) == info["python_sources"] + info["assets"] == 134, "Wrong packaged inputs.")
+            and len(hashes) == info["python_sources"] + info["assets"] == (150 if timeline else 134),
+            "Wrong packaged inputs.")
     for name in paths:
         file = ROOT / name
         require(file.resolve(strict=True) == file and file.is_file(), "Redirected input.")
         raw = file.read_bytes()
+        if name in changes:
+            raw = evolution.original(raw, changes[name])
         variants = {audit.digest(raw)}
         if file.suffix in {".py", ".html", ".js", ".css", ".json"} or file.name == "LICENSE":
             lf = raw.replace(b"\r\n", b"\n")
@@ -173,20 +181,32 @@ def application(info: dict) -> None:
         require(hashes[name].lower() in variants, f"Different preview input {name}.")
 
 
-def packages(reports: dict, folder: Path | None) -> None:
+def packages(reports: dict, folder: Path | None, *, timeline: bool = False) -> None:
+    """Check either retained release independently, with a fixed set of probes for each."""
+    version = "4.3" if timeline else "4.2"
+    exe, setup = f"OctoBrowse-{version}.exe", f"OctoBrowse-{version}-Setup.exe"
+    modes = MODES | {"--timeline-smoke"} if timeline else MODES
+    validation = {
+        "embedded_versions", "qt_resources", "python_archives", "compiled_code_and_assets",
+        "runtime_files_and_embedded_entries", "browser_assets", "startup_smoke_tests",
+        "offline_workflow_both_formats", "isolated_demo_both_formats", "isolated_cortex_both_formats",
+        "isolated_trails_both_formats", "temporary_session_both_formats",
+    }
+    if timeline:
+        validation.add("isolated_timeline_both_formats")
     build, installer, diff = (reports[n] for n in ("windows", "installer", "distribution"))
     paths, fallback = reports["paths"], reports["fallback"]
-    require({r["version"] for r in (build, installer, paths, fallback)} == {"4.2"}
+    require({r["version"] for r in (build, installer, paths, fallback)} == {version}
             and build["target"] == "Windows x64" and build["architecture"] == "win-amd64:64"
-            and build["signed"] is False and len(build["validation"]) == 12
+            and build["signed"] is False and build["validation"].keys() == validation
             and set(build["validation"].values()) == {"passed"}, "Incomplete Windows checks.")
     entries = {a["file"]: a for a in build["artifacts"]}
-    require(len(build["artifacts"]) == 2 and entries.keys() == {EXE, SETUP} and all(
-        a["authenticode"] == "NotSigned" and a["file_version"] == a["product_version"] == "4.2.0.0"
+    require(len(build["artifacts"]) == 2 and entries.keys() == {exe, setup} and all(
+        a["authenticode"] == "NotSigned" and a["file_version"] == a["product_version"] == version + ".0.0"
         for a in entries.values()), "Different Windows artifacts.")
-    require(entries[SETUP]["sha256"].lower() == installer["installer_sha256"]
-            and entries[SETUP]["bytes"] == installer["installer_bytes"]
-            and entries[EXE]["sha256"].lower() == paths["portable_sha256"], "Wrong package hashes.")
+    require(entries[setup]["sha256"].lower() == installer["installer_sha256"]
+            and entries[setup]["bytes"] == installer["installer_bytes"]
+            and entries[exe]["sha256"].lower() == paths["portable_sha256"], "Wrong package hashes.")
     program = build["onedir"]
     require(installer["matching_names_and_sha256"] == installer["payload_file_count"] == program["files"] == 2660
             and program["bytes"] == installer["payload_bytes"] == diff["after"]["bytes"]
@@ -195,12 +215,14 @@ def packages(reports: dict, folder: Path | None) -> None:
             and installer["adapter_sha256"] == build["application_inputs"]["cortex"]["adapter_sha256"]
             and installer["archive_integrity"]["exit_code"] == installer["extraction"]["exit_code"] == 0,
             "Installer payload differs.")
-    require(len(installer["checks"]) == 18 and {(r["app"], r["mode"]) for r in installer["checks"]
-            if r["exit_code"] == 0} == {(app, flag) for app in ("folder", "extracted", "portable") for flag in MODES},
+    require(len(installer["checks"]) == 3 * len(modes) and {(r["app"], r["mode"]) for r in installer["checks"]
+            if r["exit_code"] == 0} == {(app, flag) for app in ("folder", "extracted", "portable") for flag in modes},
             "Incomplete package launches.")
-    previous = audit.read("installer")
+    previous = read("installer") if timeline else audit.read("installer")
     changed = diff["changed"]
-    require(diff["before"]["tree_sha256"] == previous["sorted_utf8_path_nul_binary_sha256_digest"]
+    require(diff["reference"] == previous["version"] and diff["candidate"] == version
+            and installer["unpacker_archive_sha256"] == previous["unpacker_archive_sha256"]
+            and diff["before"]["tree_sha256"] == previous["sorted_utf8_path_nul_binary_sha256_digest"]
             and diff["after"]["tree_sha256"] == installer["sorted_utf8_path_nul_binary_sha256_digest"]
             == fallback["staged_payload_sha256"] and diff["before"]["files"] == diff["after"]["files"] == 2660
             and not diff["added"] and not diff["removed"] and diff["unchanged_files"] + len(changed) == 2660
@@ -215,22 +237,22 @@ def packages(reports: dict, folder: Path | None) -> None:
                 == evolution.digest((ROOT / "examples/harbor.html").read_bytes()), "Different lesson text.")
     diagnostics = diff["diagnostics"]
     require(diagnostics["same_as_41"] and diagnostics["warnings_per_build"] == [94, 94]
-            and diagnostics["passed_launches"] == {m: 4 if m == "--smoke-test" else 2 for m in MODES},
+            and diagnostics["passed_launches"] == {m: 4 if m == "--smoke-test" else 2 for m in modes},
             "Different build diagnostics.")
-    require(paths["required_native"] and len(paths["checks"]) == 6 and {
+    require(paths["required_native"] and len(paths["checks"]) == len(modes) and {
         r["arguments"][-1] for r in paths["checks"] if not r["exit_code"] and not r["profile_or_preferences_left"]
         and not r["files_after_exit"]["temp"]
-    } == MODES, "Portable path check changed.")
-    expected = Counter((mode, False, False, False, 0) for mode in MODES if mode != "--cortex-smoke")
+    } == modes, "Portable path check changed.")
+    expected = Counter((mode, False, False, False, 0) for mode in modes if mode != "--cortex-smoke")
     expected.update(("--cortex-smoke", *flags) for flags in (
         (False, False, False, 1), (True, False, False, 0), (True, False, True, 1), (True, True, True, 0)
     ))
     observed = Counter((r["mode"], r["model_present"], r["dll_present"], r["require_native"], r["exit_code"])
                        for r in fallback["checks"] if r["expected"] == r["exit_code"])
-    require(len(fallback["checks"]) == 9 and observed == expected, "Incorrect missing-model controls.")
+    require(len(fallback["checks"]) == len(modes) + 3 and observed == expected, "Incorrect missing-model controls.")
     if folder is not None:
         folder = folder.resolve(strict=True)
-        for name in (EXE, SETUP):
+        for name in (exe, setup):
             path = folder / name
             require(path.resolve(strict=True) == path and path.is_file()
                     and path.stat().st_size == entries[name]["bytes"], f"Unexpected artifact {name}.")

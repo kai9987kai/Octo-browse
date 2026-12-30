@@ -12,6 +12,8 @@ import math
 import sqlite3
 import time
 import unicodedata
+from collections.abc import Iterator
+from contextlib import closing
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -392,6 +394,47 @@ class SavedPages:
                 raise ValueError("Saved Pages exceeds the supported backup limits.")
             rows.append((row["position"], copy))
         return tuple(copy for _, copy in sorted(rows, key=lambda row: row[0]))
+
+    @staticmethod
+    def read_versions(path: str | Path, *, url: str = "") -> Iterator[SavedPage]:
+        """Stream an existing collection in logical order on the calling thread.
+
+        Sort only IDs. A single read transaction keeps the order and the bodies
+        consistent, even during a restore. This connection never sets up FTS or
+        creates a missing file. Close the iterator when stopping early.
+        """
+        source = source_key(url) if url else ""
+        if str(path) == ":memory:":
+            raise ValueError("Use the owning connection for an in-memory collection.")
+        file = Path(path).absolute()
+        if not file.exists():
+            return
+        with closing(sqlite3.connect(file.as_uri() + "?mode=ro", uri=True, timeout=0.4)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN")
+            if db.execute("PRAGMA user_version").fetchone()[0] not in (0, _SCHEMA):
+                raise ValueError("This Saved Pages database needs a newer version of OctoBrowse.")
+            ordered = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='page_order'").fetchone()
+            query = ("SELECT p.id,COALESCE(o.position,p.id) AS pos FROM pages p "
+                     "LEFT JOIN page_order o ON p.id=o.id" if ordered else "SELECT id,id AS pos FROM pages")
+            if source:
+                query += " WHERE source=?"
+            query += " ORDER BY pos LIMIT ?"
+            args = (source, MAX_COPIES + 1) if source else (MAX_COPIES + 1,)
+            size = 0
+            previous = None
+            for count, (key, pos) in enumerate(db.execute(query, args), 1):
+                if count > MAX_COPIES or type(pos) is not int or pos == previous:
+                    raise ValueError("Invalid or oversized Saved Pages collection.")
+                previous = pos
+                copy = SavedPages._unpack(db.execute("SELECT * FROM pages WHERE id=?", (key,)).fetchone())
+                if copy is None:
+                    raise ValueError("A saved copy is unavailable.")
+                size += len(copy.page.text)
+                if size > MAX_TOTAL_CHARS:
+                    raise ValueError("Saved Pages exceeds the supported text limit.")
+                yield copy
 
     def restore(self, expected: tuple[SavedPage, ...], ordered: tuple[SavedPage, ...]) -> RestoreReceipt:
         """Insert only new (id=0) records, keeping every local ID and relative position."""

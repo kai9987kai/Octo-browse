@@ -1,0 +1,112 @@
+{
+  "version": "4.3",
+  "portable_sha256": "d8a30c4438eac591bd425214e8f5b675945b4ebbc4c379d382a4e2636d013882",
+  "folder": "Portable (Été 42) • 港 Δ",
+  "required_native": true,
+  "scale": "0.666667",
+  "checks": [
+    {
+      "arguments": [
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 23.344,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--workflow-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "454d891e03f5d76294bdf1930e8a75cfae27ec58794b7e623cf86020a1ea0cef",
+      "seconds": 35.047,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--research-demo",
+        "--demo-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8c38b4c60a0c2ffe90f1a852f5e1685383ad8526769adc78aab87e56d2d25866",
+      "seconds": 22.64,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--cortex-demo",
+        "--cortex-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b78bb514124a26e6304500ab56deb955e6832abe724aeaad4f793e7c4d754a96",
+      "seconds": 23.594,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--trails-demo",
+        "--trails-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 17.422,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--temporary",
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 17.641,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    },
+    {
+      "arguments": [
+        "--timeline-demo",
+        "--timeline-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 26.765,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false
+    }
+  ]
+}

@@ -98,7 +98,12 @@ class TrailDialog(TrailWindow):
         self.address = QLineEdit()
         self.address.setReadOnly(True)
         self.address.setAccessibleName("Original source address")
-        detail.addWidget(self.address)
+        source = QHBoxLayout()
+        source.addWidget(self.address, 1)
+        self.timeline = button("Phrase Timeline…", self.trace_phrase)
+        self.timeline.setToolTip("Check a selection in the quote, or the whole quote, across saved versions.")
+        source.addWidget(self.timeline)
+        detail.addLayout(source)
         self.quote = plain("Original research quotation")
         self.quote.setStyleSheet(
             f"QPlainTextEdit {{font-size:15px; padding:6px; border-left:3px solid {self.colors.accent};}}"
@@ -191,7 +196,7 @@ class TrailDialog(TrailWindow):
         self.excerpt.clear()
         self.observation.setText("Select a card to see when the wording was present.")
         self.version_title.setText("Saved versions")
-        for control in (self.last_match, self.newest, self.jump, self.show_card):
+        for control in (self.last_match, self.newest, self.jump, self.show_card, self.timeline):
             control.setEnabled(False)
 
     def reload(self) -> None:
@@ -299,6 +304,7 @@ class TrailDialog(TrailWindow):
         self.show_card.setEnabled(not self.example)
         self.last_match.setEnabled(bool(track.matches))
         self.newest.setEnabled(bool(track.positions))
+        self.timeline.setEnabled(bool(track.positions))
         self.versions.rows.replace(self.data.scan, track.positions, track)
         self.version_title.setText("1 saved version" if len(track.positions) == 1 else
                                    f"{len(track.positions)} saved versions")
@@ -307,6 +313,35 @@ class TrailDialog(TrailWindow):
         else:
             self.observation.setText(CATEGORIES[track.category])
             self.status.setText("Only text from saved copies is checked. No page is fetched.")
+
+    def trace_phrase(self) -> None:
+        row, pos = self.cards.position(), self.versions.position()
+        if row is None or pos is None or not self.data or not self.guard():
+            return
+        from octobrowse.phrase_match import MAX_PHRASE
+
+        from .phrase_timeline import show_timeline
+
+        track = self.data.scan.tracks[row]
+        if pos not in track.positions:
+            return
+        quote = track.item.quote
+        if quote and self.quote.textCursor().hasSelection():
+            quote = self.quote.textCursor().selectedText().replace("\u2029", "\n")
+        if len(quote) > MAX_PHRASE:
+            self.status.setText(f"Select up to {MAX_PHRASE} characters in the quotation to trace a shorter phrase.")
+            self.quote.setFocus()
+            return
+        source = self.data.scan.pages[pos]
+        if not self.example:
+            try:
+                if self.browser.saved_pages.get(source.id) != source:
+                    raise ValueError("Stale version.")
+            except (OSError, sqlite3.Error, ValueError, OverflowError):
+                self.status.setText("That version changed. Refresh this board.")
+                return
+        if show_timeline(self.browser, source, quote, example=self.example):
+            self.accept()
 
     def go_to_match(self) -> None:
         track = self.versions.rows.track

@@ -1,0 +1,57 @@
+{
+  "reference": "4.2",
+  "candidate": "4.3",
+  "before": {
+    "files": 2660,
+    "bytes": 491675813,
+    "tree_sha256": "2c3c9880f13f6a39f530b50ad0a138f666c4ffc6e7d753d30df3ee33e57af326"
+  },
+  "after": {
+    "files": 2660,
+    "bytes": 491779449,
+    "tree_sha256": "0a7a48eb03f7f3fab80272e40a98dcf9b6079a56173957d767d8e5ada1ea12a2"
+  },
+  "unchanged_files": 2658,
+  "changed": {
+    "OctoBrowse.exe": [
+      [
+        11911706,
+        "b819fa9cb368732f1451dbbc6ce9942008f30c97e2a9c45887eb18fac83ca1b6"
+      ],
+      [
+        12015342,
+        "55549aa8b3719e54a7ff7b18b3c6cf83630eb7517ae456d066f54fb72d6dd695"
+      ]
+    ],
+    "_internal/base_library.zip": [
+      [
+        1333717,
+        "bf7a3e76fb99d910084ab11518d1300293285ddd7225fc646145a9c002e5a17e"
+      ],
+      [
+        1333717,
+        "caf58dbd16a30351d6701af8a3a3986d10253672c5d0c4be9ed83e046ad597ce"
+      ]
+    ]
+  },
+  "added": [],
+  "removed": [],
+  "same_after_lf_sha256": {},
+  "base_library_identical_entries": 155,
+  "diagnostics": {
+    "same_as_41": true,
+    "warnings_per_build": [
+      94,
+      94
+    ],
+    "passed_launches": {
+      "--smoke-test": 4,
+      "--workflow-smoke": 2,
+      "--demo-smoke": 2,
+      "--trails-smoke": 2,
+      "--temporary-smoke": 2,
+      "--timeline-smoke": 2,
+      "--cortex-smoke": 2
+    }
+  }
+}

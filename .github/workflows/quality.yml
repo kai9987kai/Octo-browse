@@ -96,12 +96,24 @@ jobs:
           python -I -S -B examples/evidence_trails.py --check
           python -I -S -B examples/trail_guide.py --check
           python -I -S -B examples/transfer_guide.py --check
+          python -I -S -B examples/timeline_guide.py --check
           python -I -S -B examples/check_transfer_plans.py --verify
           python -I -B examples/check_transfer_files.py --verify
           python -I -S -B tests/benchmark_trails.py --verify
           python -I -S -B tests/benchmark_changes.py --verify
+          python -I -S -B tests/benchmark_timeline.py --verify
+          python -I -S -B examples/check_transfer_budget.py --verify
+          python -I -S -B examples/check_workspace_plan.py --verify
           python -I -S -B packaging/verify_preview.py
           python -I -S -B packaging/check_preview_controls.py
+      - name: Check 4.3 comparisons, Windows receipts and negative controls
+        run: |
+          python -I -S -B examples/check_timeline_compatibility.py --verify
+          python -I -S -B examples/check_backup_review.py
+          python -I -B examples/check_backup_review.py --protected
+          python -I -S -B examples/check_full_timeline.py
+          python -I -S -B packaging/verify_timeline.py
+          python -I -S -B packaging/check_timeline_controls.py
 
   windows:
     name: Windows smoke
@@ -229,6 +241,29 @@ jobs:
           python -I -B examples/check_trail_guide.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -I -B examples/check_transfer_guide.py
+      - name: Phrase Timeline, transfer gaps and background workspace tabs
+        timeout-minutes: 6
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python main.py --timeline-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_timeline_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_transfer_review.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_workspace_plan.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_timeline_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_timeline_guide.py --report
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_timeline_guide.py --backups
+      - name: Check complete and partial package checksum handling
+        shell: pwsh
+        run: ./packaging/check_download_controls.ps1
       - name: Analyse packaging scripts
         shell: pwsh
         continue-on-error: true

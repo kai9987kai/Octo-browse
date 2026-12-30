@@ -1,0 +1,338 @@
+{
+  "added_tests": 86,
+  "base": "e613b7e69ada838a673bcc2e53610017af14bef3",
+  "new_inputs": {
+    "octobrowse/phrase_match.py": "d461c14da0dd2f17bb95e7cd836abaac96bde4fe56e3a5240a17686cdafc4e75",
+    "octobrowse/phrase_report.py": "315f0dc75a07585d4b1c969414f73fc14b0f0556c61db6d192aa57a32ead52ac",
+    "octobrowse/phrase_timeline.py": "56c756f542797b2a004099a8ea4313713fa54e1d7d9c5d1c8a02be7beb900f65",
+    "octobrowse/transfer_review.py": "6dbdcb74ee2ff21c2f31c63ac34249233a5059411d745f7070a5895c4089ebfb",
+    "octobrowse/workspace_plan.py": "f4245f7a78088aa060b1a7679671d90dcac311810ff37eeaca902d5e506a042c",
+    "octobrowse_ui/count_strip.py": "3f91448dee32ba2e4c112f6e6c1e9df8fdf9e483dedcf0e65add501e9f03e193",
+    "octobrowse_ui/phrase_export.py": "c7b97ecde1e9b5916ad25b128520da4039168c1b38fe7468fbefd81deb0f0c9a",
+    "octobrowse_ui/phrase_query.py": "071ca15ee96e4b3bfe59cdcbe7ead7550aacdc937cf684a833c6eb0048ff007d",
+    "octobrowse_ui/phrase_results.py": "239999498f00f5da91e095b330f173d9b3f747c383ffc3e0d36fedce6c8e43a8",
+    "octobrowse_ui/phrase_timeline.py": "862539600b298b270fcf476776fcde4a7300541f2c6f9b002fffc0c9d733a3ae",
+    "octobrowse_ui/phrase_widgets.py": "c6ca647ea9b4ff4a53ac95b8fc318022a261091322b480db4ae575b6da838569",
+    "octobrowse_ui/reflow.py": "03b642360f27fb3a7fa813a3495a7e4a8669b2eb257cb910a9f13f8457796f90",
+    "octobrowse_ui/timeline_demo.py": "145004b95610871fd7b398b467e73cd0e0fdad05f733b63fe7cd8982e678dbe6",
+    "octobrowse_ui/transfer_gaps.py": "a13f6677625d6977cd517afd3846ff3784e23a2ad5698d6fbf27cb6fe448fc7f",
+    "octobrowse_ui/workspace_open.py": "3f4b51688993bd68cc8c8929e9c94f5da7cf01e5ba5e309096cc97afa9fe7b16",
+    "octobrowse_ui/workspace_plan.py": "28cb1763bb8562c803cbacc43d7a5d564860a2d6558785f75e1a10e608e115fb"
+  },
+  "new_test_files": {
+    "tests/benchmark_timeline.py": "14603a8438ad10d525938694c7c8d466f0c4d1f8307daebebac94ba44aa60e5d",
+    "tests/live_timeline_smoke.py": "8f4f305dede3480100b860c97ebf7ef0eab4e442c34579f40ca500f17f54fad7",
+    "tests/live_transfer_review.py": "60781ad4a6881edb62e940a6318496410d8f4b27789f95619da84098e4b7f781",
+    "tests/live_workspace_plan.py": "c5ecf4dadf342b7e4c8b0718ab34ed1bfd440045c0cf5f7df454956fa49536d3",
+    "tests/test_phrase_match.py": "96e6c9fd4eebf2e7457a096a410d7d01f804a953342146539a52b1e5b487dc69",
+    "tests/test_phrase_report.py": "2b06deec0264b6f257174f0ee50ff8ded03432db7b245b1fe0c50479ff62d18f",
+    "tests/test_phrase_timeline.py": "0578a317e1fa7d11bfc161cc9ed0516f9188ca72098bfbd4b31afae8f5b3f2d9",
+    "tests/test_phrase_ui.py": "e83c5c00a503f077b723822b71b6498ae93a15b127e89baed0660b6d7c6857b6",
+    "tests/test_timeline_layout.py": "70570c5001f60f158fe771f23cb51ba3cb2281f741db7cd1307291a4564e34f7",
+    "tests/test_timeline_lineage.py": "5e60b2590bea6494918e1b4c37b35918226f8836596cedddf890749ad08d0f0f",
+    "tests/test_timeline_routes.py": "523a0ad5eae4bb217ec3d9f81ea30eff59af5f2d72d4eb643cd41e267c40268c",
+    "tests/test_transfer_gaps_ui.py": "583196c96a6313a01a51ec2799bd0edad467331929b1743304cc1c701bf99b58",
+    "tests/test_transfer_review.py": "75de97f1e61399ce39e717284b12463900dbfcba96293383173acbf0ed2f2b29",
+    "tests/test_workspace_plan.py": "0dcf57d81abc31895c3b453f24e03ad366ee0f823848bd81d48fc516c3ddc3d5",
+    "tests/test_workspace_plan_ui.py": "5b12a2822274a91d41028436ab33d300022a2e568b7ccc7ce2aef9d4d5b5cf4f",
+    "tests/upgrade_timeline_smoke.py": "c43f2fa805aade093e84b94c9e91c5bd4aef8ba6782cd5866d86e92ed7667bc1"
+  },
+  "prior_tests": 839,
+  "updated": {
+    "main.py": {
+      "current_lf": "8701b781788ead09126feccfce1e8c7680cd264d919b018c47c20dd927d5c170",
+      "previous_lf": "6243ed7d6e48527581c53ad1cefe724ab8e77e7776f49ce7815efd39b35cb2a8",
+      "reverse": [
+        [
+          2040,
+          2041,
+          ""
+        ],
+        [
+          2063,
+          2064,
+          ""
+        ],
+        [
+          2170,
+          2171,
+          ""
+        ],
+        [
+          2180,
+          2181,
+          ""
+        ],
+        [
+          2672,
+          2677,
+          ""
+        ],
+        [
+          2823,
+          2824,
+          ""
+        ],
+        [
+          2862,
+          2863,
+          ""
+        ],
+        [
+          2864,
+          2865,
+          ""
+        ],
+        [
+          3408,
+          3411,
+          ""
+        ],
+        [
+          3421,
+          3423,
+          "        self.tabs.setCurrentIndex(index)\n"
+        ],
+        [
+          3425,
+          3427,
+          ""
+        ],
+        [
+          3919,
+          3924,
+          ""
+        ],
+        [
+          7743,
+          7746,
+          ""
+        ],
+        [
+          7747,
+          7748,
+          "                   \"--temporary-smoke\")\n"
+        ],
+        [
+          7749,
+          7750,
+          "    temporary = smoke_test or demo or cortex_demo or trails_demo or session\n"
+        ],
+        [
+          7752,
+          7753,
+          "    controls = (*smoke_flags, \"--research-demo\", \"--cortex-demo\", \"--trails-demo\", \"--temporary\")\n"
+        ],
+        [
+          7776,
+          7780,
+          "        if demo or cortex_demo or trails_demo:\n            if trails_demo:\n"
+        ],
+        [
+          7804,
+          7805,
+          "            elif demo or cortex_demo or trails_demo:\n"
+        ]
+      ]
+    },
+    "octobrowse/saved_pages.py": {
+      "current_lf": "b9e7741f41d56aecb6150885287183bb95fbd4e319bcc04ebefe2bb168168a6e",
+      "previous_lf": "eed45dcc30dc113a4577c02a3e78f3d7b299a79877abda346c5a3fe9fc801ff3",
+      "reverse": [
+        [
+          14,
+          16,
+          ""
+        ],
+        [
+          397,
+          438,
+          ""
+        ]
+      ]
+    },
+    "octobrowse/version.py": {
+      "current_lf": "0aa1570db1e11b6997da5352e2dc482491a82db0b0bde0c6bc98e71ae2346224",
+      "previous_lf": "3b5bf1f0b3bff3257978482234c2e6855a1a42b9a6d698e4f7bf98710aef55ee",
+      "reverse": [
+        [
+          2,
+          3,
+          "__version__ = \"4.2\"\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/saved.py": {
+      "current_lf": "7c93a3d98e83d528558fb04d44c7b2a754035ef6767e3e1d1bb8a4a282e54733",
+      "previous_lf": "c562833fa72f6e0613585177eaccb7eca35eefd8f769ef992102836cb60c4f4a",
+      "reverse": [
+        [
+          234,
+          237,
+          ""
+        ],
+        [
+          287,
+          296,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/split.py": {
+      "current_lf": "63d999ed9832949e027db6b78267aaecfdcd1d850ef55fb284252156b80cd3a3",
+      "previous_lf": "c2b180dee733d03c58fe80f2ba5ed9e881be0c235579fe4fc61e58fc93390004",
+      "reverse": [
+        [
+          333,
+          343,
+          ""
+        ],
+        [
+          351,
+          351,
+          "        self._sync()\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/trail_exchange.py": {
+      "current_lf": "342b56e2c032ba605295668feb1c029ba59bd8a3f358527f4f5f79ca8760e71f",
+      "previous_lf": "08f5a7ab89cd84852c9fc3f13e834b872e3e45009b7806d0008b3d6b59696dab",
+      "reverse": [
+        [
+          15,
+          16,
+          ""
+        ],
+        [
+          18,
+          19,
+          ""
+        ],
+        [
+          129,
+          130,
+          ""
+        ],
+        [
+          155,
+          156,
+          ""
+        ],
+        [
+          212,
+          239,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/trail_select.py": {
+      "current_lf": "49c3cae90506a5cfb03925a7870c89f302ecc8d7c969e97073736e84fdc48b8d",
+      "previous_lf": "b94f2e10c546eea98e625dbefdeb549160d92c360559ef17e4b61145355d4f41",
+      "reverse": [
+        [
+          13,
+          14,
+          ""
+        ],
+        [
+          17,
+          18,
+          ""
+        ],
+        [
+          19,
+          20,
+          ""
+        ],
+        [
+          63,
+          64,
+          ""
+        ],
+        [
+          68,
+          70,
+          ""
+        ],
+        [
+          76,
+          89,
+          ""
+        ],
+        [
+          151,
+          152,
+          ""
+        ],
+        [
+          162,
+          167,
+          ""
+        ],
+        [
+          224,
+          225,
+          ""
+        ],
+        [
+          247,
+          253,
+          ""
+        ],
+        [
+          266,
+          281,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/trail_view.py": {
+      "current_lf": "62974b1ea0429508c8f0e90be208b381bb3dbd6d4366bd37ee2d94c5054dd5ca",
+      "previous_lf": "a106326f573771c7f52404bbeef917c43ae6f53ab4bcf9a78101e42ab3702f3c",
+      "reverse": [
+        [
+          100,
+          106,
+          "        detail.addWidget(self.address)\n"
+        ],
+        [
+          198,
+          199,
+          "        for control in (self.last_match, self.newest, self.jump, self.show_card):\n"
+        ],
+        [
+          306,
+          307,
+          ""
+        ],
+        [
+          315,
+          344,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/workspaces.py": {
+      "current_lf": "6b9e3576cebb9094664bba5271a7adc17f2c24e3521d7e33696af98882298099",
+      "previous_lf": "4c8a3859a900f748822ec6e80a82d1f5ddf58f7299239297e3e0efb97fc42095",
+      "reverse": [
+        [
+          63,
+          65,
+          ""
+        ],
+        [
+          169,
+          170,
+          ""
+        ],
+        [
+          324,
+          331,
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "4.3"
+}

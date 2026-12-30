@@ -13,8 +13,10 @@ from octobrowse.saved_pages import SavedPages
 from octobrowse.trail_changes import Changes, changes
 from octobrowse.trail_pack import Plan, plan
 from octobrowse.trail_transfer import Pair, Prepared, Preview, prepare, preview, read_pair, write_pair
+from octobrowse.transfer_review import Review, review as plan_additions
 
 from .backups import BackupPasswordDialog
+from .reflow import fit_scroll
 from .trail_restore import ReviewDialog
 from .trail_select import Selection
 from .trail_tools import TrailWindow, snapshot, standard, wrap
@@ -125,6 +127,7 @@ class ExchangeDialog(TrailWindow):
         self.selection = Selection()
         self.selection.requested.connect(self.compact)
         self.selection.transitions.connect(self.keep_changes)
+        self.selection.requested_review.connect(self.review_gaps)
         self.content.addWidget(self.selection, 1)
         self.transfer = button("Review additions…" if incoming else "Save transfer…", self.next_step, "Primary")
         self.transfer.setEnabled(False)
@@ -150,6 +153,7 @@ class ExchangeDialog(TrailWindow):
             # Drive this from the window. The splitter can itself be wider
             # than the viewport, so its resize alone cannot signal a shrink.
             self.selection.fit(event.size().width() - 56)
+            fit_scroll(self.scroll, self.selection)
 
     def enable(self, enabled: bool) -> None:
         self.transfer.setEnabled(enabled)
@@ -206,6 +210,33 @@ class ExchangeDialog(TrailWindow):
             + ("Kept all copies of partially checked sources." if events.partial_sources
                else "Other edits may be omitted.")
         )
+
+    def review_gaps(self) -> None:
+        if not self.selection.data or self.job or not self.guard():
+            return
+        scan, intent = self.selection.focus(), self.selection.intent()
+        if not scan.related:
+            return
+
+        def display(result: Review) -> None:
+            from .transfer_gaps import GapDialog
+
+            if intent != self.selection.intent():
+                self.status.setText("The selection changed. Review gaps again.")
+                return
+            dialog = GapDialog(self.browser, scan, result, incoming=bool(self.incoming))
+            try:
+                if dialog.exec() and self.guard():
+                    if intent != self.selection.intent():
+                        self.status.setText("The selection changed. Review gaps again.")
+                        return
+                    self.selection.include(dialog.additions)
+                    self.status.setText("Added copies to the selection. Review full text before continuing.")
+            finally:
+                dialog.deleteLater()
+
+        self.work("Checking how many changes each copy limit can preserve…",
+                  lambda check: plan_additions(scan, intent[2], check=check), display)
 
     def describe_plan(self, result: Plan) -> None:
         if not result.selected:

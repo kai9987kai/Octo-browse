@@ -331,6 +331,16 @@ class BrowserTabs(QTabWidget):
 
     def restore_layouts(self, records: list[dict[str, Any]], views: dict[int, QWidget]) -> None:
         """Restore normalized records without activating every pair or reloading a URL."""
+        self._install_layouts(records, views)
+        self._sync()
+
+    def pair_background(self, records: list[dict[str, Any]], views: dict[int, QWidget]) -> None:
+        """Install pairs on new tabs only. Keep the active pane and its linked scroll driver."""
+        if self.currentWidget() in views.values():
+            raise ValueError("Only new background tabs can be paired here.")
+        self._install_layouts(records, views)
+
+    def _install_layouts(self, records: list[dict[str, Any]], views: dict[int, QWidget]) -> None:
         for index, first in views.items():
             record = records[index].get("split")
             if record is None:
@@ -339,7 +349,6 @@ class BrowserTabs(QTabWidget):
             if second is not None and not first.property("private") and self.can_pair(first, second):
                 pair = SplitPair(self, self._slots[first], self._slots[second])
                 pair.configure(record)
-        self._sync()
 
     def end_split(self) -> None:
         if self.active_pair and not self.page_fullscreen:

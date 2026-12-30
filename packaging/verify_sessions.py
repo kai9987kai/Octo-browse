@@ -1,6 +1,6 @@
-"""Exercise the six disposable source launches on Windows and check for profiles after exit.
+"""Exercise all disposable source launches on Windows and check for profiles after exit.
 
-Run from a trusted 4.2 source tree with its normal dependencies. Each process
+Run from a trusted source tree with its normal dependencies. Each process
 gets a new home and scratch folder. Only counts are recorded in the report.
 Test logs and synthetic working directories remain under the new output path.
 """

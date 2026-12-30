@@ -1,0 +1,37 @@
+{
+  "results": {
+    "oracle": {
+      "cases": 14580,
+      "alongside": 87480,
+      "missing": 68682,
+      "avoided": 18798,
+      "complete": 24864,
+      "first_win": 3438,
+      "first_tie": 11142,
+      "first_loss": 0,
+      "first_extra_pairs": 3618,
+      "singles_win": 948,
+      "singles_tie": 13632,
+      "singles_loss": 0,
+      "singles_extra_pairs": 948
+    },
+    "seed": 4319,
+    "full_size_cases": 506,
+    "known_pair_counts": {
+      "loop": 12,
+      "chain": 13,
+      "cycle": 12,
+      "star": 10,
+      "dense": 10,
+      "disconnected": 9
+    },
+    "decisions_sha256": "1c60207bf18d6163302b834df00cefc94d86c4db728cc12cc2c01beb84178805"
+  },
+  "plan_and_choose": {
+    "median_ms": 3.89255,
+    "p95_ms": 5.5473,
+    "max_ms": 16.9381
+  },
+  "python": "3.12.10",
+  "os": "Windows"
+}

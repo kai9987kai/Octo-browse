@@ -11,10 +11,13 @@ from PyQt6.QtWidgets import (
     QBoxLayout, QCheckBox, QHBoxLayout, QListWidget, QListWidgetItem, QSplitter, QVBoxLayout, QWidget,
 )
 
+from octobrowse.trail_changes import Changes, changes
 from octobrowse.trail_pack import Plan, coverage
 from octobrowse.trail_transfer import Pair, Prepared
 from octobrowse.trails import Trails
+from octobrowse.transfer_review import omissions
 
+from .reflow import fit_row
 from .trail_tools import plain, single, tooltip, wrap
 from .widgets import button, label
 
@@ -58,16 +61,32 @@ class Selection(QWidget):
     changed = pyqtSignal(bool)
     requested = pyqtSignal()
     transitions = pyqtSignal()
+    requested_review = pyqtSignal()
 
     def __init__(self) -> None:
         super().__init__()
         self.data: Prepared | None = None
+        self._events: Changes | None = None
+        self._previous: frozenset[int] | None = None
         self.records: dict[str, dict] = {}
         self.showing: QListWidget | None = None
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         self.total = wrap("", "ReviewTotals")
         layout.addWidget(self.total)
+        self.warnings = QBoxLayout(QBoxLayout.Direction.LeftToRight)
+        self.gaps = wrap("")
+        self.gaps.setAccessibleName("Changes carried by the current selection")
+        self.warnings.addWidget(self.gaps, 1)
+        controls = QHBoxLayout()
+        self.undo_additions = button("Undo additions", self.undo)
+        self.undo_additions.hide()
+        controls.addWidget(self.undo_additions)
+        self.review = button("Review gaps…", lambda: self.requested_review.emit())
+        self.review.setEnabled(False)
+        controls.addWidget(self.review)
+        self.warnings.addLayout(controls)
+        layout.addLayout(self.warnings)
         self.panes = QSplitter()
         self.panes.setChildrenCollapsible(False)
         layout.addWidget(self.panes, 1)
@@ -130,6 +149,7 @@ class Selection(QWidget):
         self.panes.setSizes([460, 524])
 
     def fit(self, width: int) -> None:
+        fit_row(self.warnings, width, minimum=600)
         button_width = sum(self.options.itemAt(i).minimumSize().width() for i in (0, 1)) + 14
         compact = width < max(795, button_width + 342)
         available = width if compact else width // 2 - 18
@@ -140,6 +160,11 @@ class Selection(QWidget):
                                      else QBoxLayout.Direction.LeftToRight)
         self.panes.setOrientation(Qt.Orientation.Vertical if compact else Qt.Orientation.Horizontal)
         self.panes.setMinimumHeight(705 if compact else 401)
+        # Update the splitter before the scroll area caches its previous size.
+        self.panes.widget(0).layout().activate()
+        self.panes.refresh()
+        self.layout().activate()
+        self.updateGeometry()
 
     def load(self, data: Prepared, pack: Plan | None) -> None:
         self.data = data
@@ -197,6 +222,7 @@ class Selection(QWidget):
         if not self.data:
             return
         focus = self.focus()
+        self._events = changes(focus)
         with QSignalBlocker(self.pages):
             self.pages.clear()
             latest = set(focus.latest)
@@ -219,6 +245,12 @@ class Selection(QWidget):
         focus = self.focus()
         selected = _checked(self.pages)
         stats = coverage(focus, selected)
+        self._previous = None
+        self.undo_additions.hide()
+        self.review.setEnabled(bool(focus.related))
+        if self._events is not None:
+            gaps = omissions(focus, self._events, selected)
+            self.gaps.setText(gaps.description if focus.related else "No related versions to review.")
         self.total.setText(
             f"{len(_checked(self.notes))} cards    ·    {stats.copies} of {len(focus.related)} copies    ·    "
             f"{stats.characters:,} text characters    ·    {stats.located} of {stats.quotes} quotes located"
@@ -232,6 +264,21 @@ class Selection(QWidget):
     def choose(self, indices) -> None:
         _set(self.pages, set(indices))
         self.recount()
+
+    def intent(self) -> tuple[int, frozenset[str], frozenset[int]]:
+        return id(self.data), frozenset(_checked(self.notes)), frozenset(_checked(self.pages))
+
+    def include(self, additions: frozenset[int]) -> None:
+        original = self.intent()[2]
+        if not additions or additions & original or not additions.issubset(self.focus().related):
+            raise ValueError("Choose additional versions for the current board.")
+        self.choose(original | additions)
+        self._previous = original
+        self.undo_additions.show()
+
+    def undo(self) -> None:
+        if self._previous is not None:
+            self.choose(self._previous)
 
     def choose_latest(self) -> None:
         self.choose(self.focus().latest)

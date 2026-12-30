@@ -232,6 +232,9 @@ class SavedPagesDialog(ToolDialog):
         header.addStretch()
         self.usage = label("")
         header.addWidget(self.usage)
+        self.timeline = button("Phrase Timeline…", self.open_timeline)
+        self.timeline.setVisible(not self.private)
+        header.addWidget(self.timeline)
         self.clear_button = button("Clear all…", self.clear_all, "Danger")
         header.addWidget(self.clear_button)
         layout.addLayout(header)
@@ -282,6 +285,15 @@ class SavedPagesDialog(ToolDialog):
         shortcut(self, "Shift+F3", lambda: self.find_next(backward=True))
         self.refresh()
         self.search.setFocus()
+
+    def open_timeline(self) -> None:
+        from octobrowse_ui.phrase_timeline import show_timeline
+
+        if self.private:
+            return
+        selected = self.text.textCursor().selectedText().replace("\u2029", "\n") if self.current else ""
+        if show_timeline(self.browser, self.current, selected or self.search.text()):
+            self.accept()
 
     def open_backups(self) -> None:
         if self.browser.open_page_backups():

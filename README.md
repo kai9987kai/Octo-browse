@@ -7,6 +7,54 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.3 · Phrase Timeline
+
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.3/OctoBrowse-4.3-Setup.exe) ·
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.3/OctoBrowse-4.3.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.3/OctoBrowse-4.3-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.3/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.3)
+
+Both Windows downloads are **unsigned**. Back up your data and close
+OctoBrowse before upgrading. A normal launch uses your existing profile,
+including when you run the portable EXE.
+
+**When did the wording change?** Open **Data → Phrase Timeline** and
+choose **Try the tram example**. Select the second column to see the last
+departure move from 23:40 to 23:15. Both highlighted passages come from
+the saved text. The example uses fictional pages and works offline.
+
+![The original and revised departures in Phrase Timeline](docs/timeline/phrases.png)
+
+Try the [interactive field guide](docs/timeline/TIMELINE.html) in a browser
+after extracting the source ZIP. With [dependencies installed](#install),
+run `python main.py --timeline-demo` for a disposable profile. On Windows
+you can also run `.\OctoBrowse-4.3.exe --timeline-demo` in PowerShell or
+use [try_timeline.cmd](packaging/try_timeline.cmd).
+
+- **Follow a phrase.** Start from a selection in Saved Pages or a quote
+  in Evidence Trails. Find a disappearance, a return or a switch between
+  two phrases. Step through repeated matches, take a note on the right
+  occurrence or review an offline report for one source.
+- **Review a transfer.** From the example choose **Try transfer → Review
+  gaps**. With room for two more copies, which changes can you keep?
+  Inspect the suggestion, add copies or undo the additions. The original
+  selection presets and both backup formats still work.
+- **Resume a workspace.** Open **Data → Open Missing Tabs**. Check
+  which pages are already open or sleeping. Choose one site, one saved
+  pair or any missing tabs. Only the final button loads pages. The new
+  tabs open in the background.
+- **Compare two backups before restoring.** Open the [sample comparison](docs/timeline/BACKUPS.html)
+  or run the [source utility](docs/timeline/README.md#compare-two-backups)
+  to see shared copies, changes in order and optional phrase counts.
+  Plain and password-protected backups can be compared together.
+
+Use **Ctrl+K** to find either new command. See the
+[illustrated walkthrough](docs/timeline/README.md),
+[4.3 notes](RELEASE_NOTES_v4.3.md), [measurements and compatibility
+checks](docs/timeline/VALIDATION.md) and [evaluation plan](docs/timeline/PROTOCOL.md).
+Version 4.3 keeps the existing profile and backup formats.
+
 ## OctoBrowse 4.2 · Evidence Trails
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.2/OctoBrowse-4.2-Setup.exe) ·

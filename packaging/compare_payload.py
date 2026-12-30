@@ -40,13 +40,17 @@ def members(path: Path) -> dict[str, str]:
         return {r.filename: hashlib.sha256(archive.read(r)).hexdigest() for r in items}
 
 
-def compare(old: Path, new: Path) -> dict:
+def compare(old: Path, new: Path, *, reference: str = "4.1") -> dict:
+    if reference not in ("4.1", "4.2"):
+        raise ValueError("Expected the verified 4.1 or 4.2 reference.")
+    directory = REFERENCE if reference == "4.1" else ROOT / "docs/trails"
+    candidate = "4.2" if reference == "4.1" else "4.3"
     if old.samefile(new):
         raise ValueError("Choose separate application folders.")
     before, after = files(old), files(new)
-    prior = json.loads((REFERENCE / "installer.json").read_bytes())
+    prior = json.loads((directory / "installer.json").read_bytes())
     if inventory(before)["tree_sha256"] != prior["sorted_utf8_path_nul_binary_sha256_digest"]:
-        raise ValueError("The reference folder differs from the verified 4.1 payload.")
+        raise ValueError(f"The reference folder differs from the verified {reference} payload.")
     if before.keys() != after.keys():
         raise ValueError(f"The runtime file set changed. Review {sorted(before.keys() ^ after.keys())}.")
     changed = {k: [before[k], after[k]] for k in sorted(before) if before[k] != after[k]}
@@ -65,7 +69,7 @@ def compare(old: Path, new: Path) -> dict:
     source = members(old / BASE)
     if source != members(new / BASE):
         raise ValueError("The Python runtime has different members.")
-    return {"reference": "4.1", "candidate": "4.2", "before": inventory(before), "after": inventory(after),
+    return {"reference": reference, "candidate": candidate, "before": inventory(before), "after": inventory(after),
             "unchanged_files": len(before) - len(changed), "changed": changed, "added": [], "removed": [],
             "same_after_lf_sha256": text_files, "base_library_identical_entries": len(source)}
 
@@ -97,11 +101,12 @@ def diagnostics(path: Path) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reference", type=Path, help="Trusted 4.1 dist/OctoBrowse directory")
-    parser.add_argument("candidate", type=Path, help="Local 4.2 dist/OctoBrowse directory")
+    parser.add_argument("reference", type=Path, help="Trusted older dist/OctoBrowse directory")
+    parser.add_argument("candidate", type=Path, help="Next version's dist/OctoBrowse directory")
+    parser.add_argument("--against", choices=("4.1", "4.2"), default="4.1")
     parser.add_argument("--build-log", type=Path, help="Optional complete PowerShell build log in UTF-8")
     args = parser.parse_args()
-    report = compare(args.reference.absolute(), args.candidate.absolute())
+    report = compare(args.reference.absolute(), args.candidate.absolute(), reference=args.against)
     if args.build_log:
         report["diagnostics"] = diagnostics(args.build_log)
     print(json.dumps(report, indent=2))

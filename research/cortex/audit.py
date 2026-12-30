@@ -54,7 +54,7 @@ def check_tests(start: dict, final: dict, signatures: dict, manifest: dict) -> i
     all_methods = {"tests/" + k: v for k, v in tests(ROOT).items()}
     methods = {k: v for k, v in all_methods.items() if k.split(":", 1)[0] in manifest["files_lf"]}
     require(len(methods) == delta["prior_tests"] and len(all_methods) == len(methods) + delta["added_tests"],
-            "Different 4.2 test counts.")
+            "Different test counts in the current source.")
     require(methods.keys() == (original | added).keys(), "Different methods on disk.")
     # Python's AST representation can change between versions. Check file bytes everywhere.
     if sys.version_info[:2] == (3, 12) and sys.implementation.name == "cpython":

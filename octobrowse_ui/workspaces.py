@@ -61,6 +61,8 @@ class WorkspaceDialog(ToolDialog):
         header = QHBoxLayout()
         header.addWidget(label("Research Workspaces", "PaletteTitle"))
         header.addStretch()
+        self.open_missing = button("Open missing tabs…", self._plan)
+        header.addWidget(self.open_missing)
         self.export_reader = button("Export offline reader…", self._export_reader)
         self.export_reader.setToolTip("Choose saved versions and optional notes for a printable, offline HTML file.")
         header.addWidget(self.export_reader)
@@ -165,6 +167,7 @@ class WorkspaceDialog(ToolDialog):
         self.read.setEnabled(False)
         self.export_reader.setEnabled(False)
         workspace = self.selected()
+        self.open_missing.setEnabled(workspace is not None)
         for control in self.manage:
             control.setEnabled(workspace is not None)
         if workspace is None:
@@ -318,6 +321,13 @@ class WorkspaceDialog(ToolDialog):
     def _open(self, replace: bool) -> None:
         if record := self.selected():
             self.browser.restore_workspace(record, replace=replace)
+
+    def _plan(self) -> None:
+        from .workspace_plan import show_plan
+
+        if record := self.selected():
+            if show_plan(self.browser, record["id"]):
+                self.accept()
 
     def _export(self, research: bool) -> None:
         if record := self.selected():

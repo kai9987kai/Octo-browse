@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved Pages · Compare backups</title>
+<style>
+:root{color-scheme:light;--page:#f3f5f9;--paper:#fff;--ink:#19273e;--soft:#495d76;--hair:#d8e0ec;--navy:#172749;
+--good:#096049;--good-bg:#dcf4eb;--warn:#874410;--warn-bg:#fff0d6;--mixed:#643b9c;--mixed-bg:#f2e9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:0 auto;max-width:78rem;padding:clamp(.8rem,3vw,2.5rem)}header{padding:clamp(1.2rem,3.8vw,2.7rem);border-radius:1.15rem;
+background:linear-gradient(120deg,var(--navy),#224c65);color:#fff}header p{margin:0;color:#e1f5ff}header small{font-weight:700;
+font-size:.75rem;letter-spacing:.16em;color:#9de8df}h1{font-size:clamp(1.8rem,4.4vw,3.35rem);line-height:1.15;letter-spacing:-.04em;margin:.7rem 0}
+dl{display:grid;gap:.75rem;grid-template-columns:repeat(4,minmax(0,1fr));margin:1rem 0}dl div,details{border:1px solid var(--hair);background:var(--paper);border-radius:.9rem}
+dl div{padding:.85rem 1.25rem}dt,h3{color:var(--soft);font-size:.875rem;font-weight:600}
+dd{font-size:2.05rem;letter-spacing:-.025em;font-weight:650;margin:0}
+dl div:first-child dd{color:var(--good)}dl div:nth-child(2) dd,dl div:nth-child(3) dd{color:var(--warn)}
+.note{color:var(--soft);max-width:80ch;font-size:.96rem;margin:1.25rem .1rem .65rem}
+#changes{width:1.15rem;height:1.15rem;vertical-align:middle;margin:0 .55rem 0 .15rem;accent-color:var(--good);cursor:pointer}
+label{display:inline-block;vertical-align:middle;margin:.4rem 0;padding:.35rem 0;cursor:pointer;font-weight:600;font-size:.94rem}
+label span{font-size:.83rem;color:var(--soft);white-space:nowrap;margin-left:.55rem}
+#changes:checked~details.same{display:none}#changes:focus-visible{outline:3px solid #3571c1;outline-offset:2px}
+details:first-of-type{margin-top:.55rem}.match,details.same summary span{color:var(--good)}
+details{margin-bottom:1rem;padding:0 .2rem}summary{padding:1rem;cursor:pointer;font-weight:650;line-height:1.55;
+overflow-wrap:anywhere;font-size:1.1rem}summary span{font-weight:500;color:var(--soft);font-size:.92rem;display:block;margin:.3rem 1.15rem 0}
+summary::marker{color:var(--good)}summary:focus-visible{outline:3px solid #3571c1;outline-offset:2px;border-radius:.6rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;padding:.4rem 1rem 1.1rem}
+section{min-width:0}h3{font-size:.88rem;margin:0 0 .6rem}section p{color:var(--soft);font-size:.94rem}ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;border-top:1px solid var(--hair);font-size:.9rem;padding:.7rem 0}
+li strong{font-weight:650;font-size:.84rem;margin-right:auto}li.shared strong{color:var(--good)}
+li.missing strong{color:var(--warn)}li.partial strong{color:var(--mixed)}.token,.hit{border-radius:.4rem;min-width:2.55rem;text-align:center;
+font-weight:600;font-size:.84rem;padding:.32rem .47rem}.shared .token{color:var(--good);background:var(--good-bg)}
+.missing .token{color:var(--warn);background:var(--warn-bg)}.partial .token{color:var(--mixed);background:var(--mixed-bg)}.hit{background:var(--page)}
+footer{max-width:89ch;color:var(--soft);font-size:.9rem;padding:.1rem .2rem 1rem}footer strong{color:var(--ink)}
+@media(max-width:55rem){.pair{grid-template-columns:1fr}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:31rem){dl{gap:.5rem}dl div{padding:.75rem}dt{font-size:.8rem}summary{font-size:1rem}li{gap:.4rem}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101928;--paper:#19273c;--ink:#eef4ff;--soft:#bccde4;--hair:#344961;
+--good:#97e7c9;--good-bg:#124336;--warn:#ffd398;--warn-bg:#53391c;--mixed:#e4cbff;--mixed-bg:#47315d}}
+@media print{body,header,details,dl div{background:white;color:black}header p,header small,dt,dd,summary span,h3,footer,footer strong,li strong{color:black!important}
+main,header{padding:0}.pair{grid-template-columns:1fr 1fr}details,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><small>OCTOBROWSE &nbsp; / &nbsp; SAVED PAGES</small><h1>Compare backups</h1><p>{{caption}}</p></header>
+<dl>{{tiles}}</dl>
+<p class="note">Match the C labels within each source. A shared copy has the same saved time, text and archived details.
+Row numbers show where copies appear in each file. Totals always include every source.</p>
+{{filters}}
+{{sections}}
+<footer><p><strong>Shared in order</strong> counts the most matching copies that can be read in the same relative order in each source.
+A new version between two matches does not break their order. Identical repeats count separately.</p>
+<p>Changes in time, title or another saved field can prevent a match even if the text stayed the same.
+The comparison cannot establish which file is complete. It leaves both backups and the browser profile untouched.</p></footer>
+</main>
+</body>
+</html>

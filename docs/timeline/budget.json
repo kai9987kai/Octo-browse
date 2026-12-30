@@ -1,0 +1,171 @@
+{
+  "seed": 4307,
+  "panels": 33,
+  "initial_selections": 8256,
+  "tram": {
+    "latest": {
+      "selected": [
+        4,
+        5
+      ],
+      "omitted_latest": 0,
+      "missing_pairs": 4,
+      "missing_changes": 6,
+      "curve": [
+        [
+          0,
+          2,
+          [],
+          0
+        ],
+        [
+          2,
+          2,
+          [
+            2
+          ],
+          90
+        ],
+        [
+          3,
+          2,
+          [
+            2,
+            3
+          ],
+          178
+        ],
+        [
+          4,
+          2,
+          [
+            1,
+            2,
+            3
+          ],
+          275
+        ],
+        [
+          6,
+          2,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          409
+        ]
+      ]
+    },
+    "match_quotes": {
+      "selected": [
+        0,
+        2
+      ],
+      "omitted_latest": 2,
+      "missing_pairs": 4,
+      "missing_changes": 6,
+      "curve": [
+        [
+          0,
+          0,
+          [],
+          0
+        ],
+        [
+          2,
+          1,
+          [
+            4
+          ],
+          142
+        ],
+        [
+          4,
+          1,
+          [
+            1,
+            4
+          ],
+          239
+        ],
+        [
+          5,
+          1,
+          [
+            1,
+            3,
+            4
+          ],
+          327
+        ],
+        [
+          6,
+          2,
+          [
+            1,
+            3,
+            4,
+            5
+          ],
+          428
+        ]
+      ]
+    },
+    "keep_changes": {
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "omitted_latest": 0,
+      "missing_pairs": 0,
+      "missing_changes": 0,
+      "curve": [
+        [
+          6,
+          2,
+          [],
+          0
+        ]
+      ]
+    },
+    "all": {
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "omitted_latest": 0,
+      "missing_pairs": 0,
+      "missing_changes": 0,
+      "curve": [
+        [
+          6,
+          2,
+          [],
+          0
+        ]
+      ]
+    }
+  },
+  "totals": {
+    "decisions": 41216,
+    "greedy_win": 3037,
+    "greedy_loss": 0,
+    "greedy_tie": 38179,
+    "greedy_net_changes": 4148,
+    "latest_win": 15966,
+    "latest_loss": 0,
+    "latest_tie": 25250,
+    "latest_net_changes": 39490
+  },
+  "decisions_sha256": "af596aa53c9234ba1ed70742ff88182af9fc6f03dbd428ed20044dc6aba2c817"
+}

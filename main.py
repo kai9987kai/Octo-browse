@@ -2038,6 +2038,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Add Bookmark", "Bookmark current page", self.add_bookmark)
         self._add_menu_action(data_menu, "Add to Reading List", "Save current page for later", self.add_to_reading_list)
         self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
+        self._add_menu_action(data_menu, "Phrase Timeline…", "Compare one or two phrases across saved editions", self.open_phrase_timeline)
         self._add_menu_action(data_menu, "Saved Pages Backup…", "Back up or restore saved pages", self.open_page_backups, "Ctrl+Alt+B")
         self._add_menu_action(data_menu, "Research Boards", "Arrange notes and highlights beside a page", self.toggle_boards, "Ctrl+Alt+R")
         self._add_menu_action(data_menu, "Cortex Research Lab", "Explore selected sources locally", self.open_cortex)
@@ -2060,6 +2061,7 @@ class OctoBrowse(QMainWindow):
             self.check_saved_quotes,
         )
         self._add_menu_action(data_menu, "Research Workspaces", "Save, restore, and export tab workspaces", self.open_workspace_manager)
+        self._add_menu_action(data_menu, "Open Missing Tabs…", "Preview workspace tabs missing from this window", self.open_missing_tabs)
         self._add_menu_action(data_menu, "Save Tabs as Workspace", "Capture ordinary tabs", self.save_current_workspace)
         self._add_menu_action(data_menu, "Downloads", "Show download panel", lambda: self.toggle_panel(self.downloads_sidebar))
         self._add_menu_action(data_menu, "Clear History", "Clear browser history", self.clear_history)
@@ -2166,6 +2168,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Library search", "tabs history bookmarks notes tasks saved pages Ctrl+Shift+F", self.open_library_search),
             BrowserCommand("Save page text", "offline searchable readable copy Ctrl+Alt+S", self.save_page_text),
             BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
+            BrowserCommand("Phrase Timeline", "saved versions wording compare phrase history count changes occurrences", self.open_phrase_timeline),
             BrowserCommand("Saved pages backup", "restore merge copies archive undo Ctrl+Alt+B", self.open_page_backups),
             BrowserCommand("Research boards", "arrange notes highlights cards quote history export Ctrl+Alt+R", self.toggle_boards),
             BrowserCommand("Cortex Research Lab", "local question evidence passages compare visual preview PICO", self.open_cortex),
@@ -2175,6 +2178,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Guided Transfer", "receive import restore research board paired backup saved copies", self.open_guided_transfer),
             BrowserCommand("Highlight on board", "save selected passage research note Ctrl+Alt+H", self.highlight_to_board),
             BrowserCommand("Research workspaces", "named tab sets save restore export HTML offline reader quote review", self.open_workspace_manager),
+            BrowserCommand("Open Missing Tabs", "workspace resume background duplicates compare preview splits", self.open_missing_tabs),
             BrowserCommand("Save tabs as workspace", "capture current research session", self.save_current_workspace),
             BrowserCommand("Restore saved tabs", "last session", self.restore_saved_tabs),
             BrowserCommand("New tab", "Ctrl+T", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab")),
@@ -2666,6 +2670,11 @@ class OctoBrowse(QMainWindow):
         dialog.exec()
         dialog.deleteLater()
 
+    def open_missing_tabs(self) -> None:
+        from octobrowse_ui.workspace_plan import show_plan
+
+        show_plan(self)
+
     def duplicate_current_tab(self) -> None:
         browser = self.current_browser()
         if browser:
@@ -2812,6 +2821,7 @@ li {{ margin: 7px 0; }}
                 "Back, forward, reload, home, zoom, fullscreen, and user-agent controls",
                 "Tab navigation shortcuts (Ctrl+Tab, Ctrl+1-9) and per-tab audio mute",
                 "Tab Organizer with a preview, stable site and board ordering, and guarded undo",
+                "Open missing workspace tabs in the background while keeping current pages and splits",
                 "Independent split pairs with same-profile tabs, adjustable panes, swap and keyboard focus",
                 "Open web links, bookmarks, reading list and history entries beside the current tab",
                 "Optional proportional scrolling between visible split panes until navigation",
@@ -2850,7 +2860,9 @@ li {{ margin: 7px 0; }}
                 "Opt-in Cortex Research Lab for locally selected articles and exact passage citations",
                 "Explicit Cortex quote capture to anchored board notes with optional context",
                 "Evidence Trails for quotation history across saved versions, including returns and possible edits",
+                "Phrase Timeline with original saved passages, occurrence counts and offline reports",
                 "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
+                "Transfer gap review with per-copy limits, change coverage and reversible additions",
                 "Pinned commands, ranked search, spelling suggestions and a live keyboard shortcut guide",
                 "Encrypted research backup with selective restore, conflict preview and undo",
                 "Live page highlights with selected-passage capture and contextual relocation",
@@ -3394,6 +3406,9 @@ code, pre {{
             self.tabs.setCurrentIndex(previous_index)
 
     def add_tab(self, url: QUrl, title: str, private: bool | None = None) -> QWebEngineView:
+        return self._add_web_tab(url, title, private, activate=True)
+
+    def _add_web_tab(self, url: QUrl, title: str, private: bool | None, *, activate: bool) -> QWebEngineView:
         is_private = self.incognito_mode if private is None else private
         browser = BrowserView(self)
         browser.setProperty("private", is_private)
@@ -3404,9 +3419,12 @@ code, pre {{
 
         display_title = f"Private - {title}" if is_private else title
         index = self.tabs.addTab(browser, display_title)
-        self.tabs.setCurrentIndex(index)
+        if activate:
+            self.tabs.setCurrentIndex(index)
 
         self._wire_browser(browser)
+        if not activate:
+            browser.setProperty("background_since", time.time())
         browser.load(url)
         self.update_status_badges()
         self.set_status("Opened private tab" if is_private else "Opened tab")
@@ -3899,6 +3917,11 @@ code, pre {{
             self.set_status("Updated Saved Pages")
             self.refresh_current_dashboard()
         dialog.deleteLater()
+
+    def open_phrase_timeline(self) -> None:
+        from octobrowse_ui.phrase_timeline import show_timeline
+
+        show_timeline(self)
 
     def open_page_backups(self) -> bool:
         dialog = BackupDialog(self)
@@ -7718,13 +7741,16 @@ def main() -> int:
     session = not (workflow_test or demo or cortex_demo or trails_demo) and (
         "--temporary" in sys.argv or "--temporary-smoke" in sys.argv
     )
+    timeline_demo = not (workflow_test or demo or cortex_demo or trails_demo or session) and (
+        "--timeline-demo" in sys.argv or "--timeline-smoke" in sys.argv
+    )
     smoke_flags = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
-                   "--temporary-smoke")
+                   "--temporary-smoke", "--timeline-smoke")
     smoke_test = any(flag in sys.argv for flag in smoke_flags)
-    temporary = smoke_test or demo or cortex_demo or trails_demo or session
+    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo
     if temporary:
         QStandardPaths.setTestModeEnabled(True)
-    controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary")
+    controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary", "--timeline-demo")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7748,8 +7774,10 @@ def main() -> int:
         if smoke_test:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
-        if demo or cortex_demo or trails_demo:
-            if trails_demo:
+        if demo or cortex_demo or trails_demo or timeline_demo:
+            if timeline_demo:
+                from octobrowse_ui.timeline_demo import DemoProbe, start
+            elif trails_demo:
                 from octobrowse_ui.trail_demo import DemoProbe, start
             elif cortex_demo:
                 from octobrowse_ui.cortex.demo import DemoProbe, start
@@ -7774,7 +7802,7 @@ def main() -> int:
                 from octobrowse_ui.verification import WorkflowProbe
 
                 probe = WorkflowProbe(browser)
-            elif demo or cortex_demo or trails_demo:
+            elif demo or cortex_demo or trails_demo or timeline_demo:
                 probe = DemoProbe(browser)
             elif session:
                 from octobrowse_ui.temporary import TemporaryProbe
