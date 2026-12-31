@@ -154,19 +154,24 @@ def studies() -> None:
                             f"Different timing median for {key}.")
 
 
-def application(info: dict, *, timeline: bool = False) -> None:
+def application(info: dict, *, timeline: bool = False, numbers: bool = False) -> None:
     prior = audit.read("windows")["application_inputs"]
     # audit() independently enumerates files and checks the sidecar against
     # the original package. A report never gets to pick paths to open.
     paths = set(prior["application_input_sha256"]) | set(evolution.historical()["new_inputs"])
     changes = evolution.step()["updated"]
     require(changes.keys() <= paths, "Unexpected 4.2 application comparison.")
-    if timeline:
-        paths.update(evolution.step()["new_inputs"])
+    if timeline or numbers:
+        paths.update(evolution.timeline()["new_inputs"])
+        changes = evolution.numbers()["updated"]
+        require(changes.keys() <= paths, "Unexpected 4.3 application comparison.")
+    if numbers:
+        paths.update(evolution.numbers()["new_inputs"])
         changes = {}
+    expected = 169 if numbers else 150 if timeline else 134
     hashes = info["application_input_sha256"]
     require(info["cortex"] == prior["cortex"] and hashes.keys() == paths
-            and len(hashes) == info["python_sources"] + info["assets"] == (150 if timeline else 134),
+            and len(hashes) == info["python_sources"] + info["assets"] == expected,
             "Wrong packaged inputs.")
     for name in paths:
         file = ROOT / name
@@ -181,19 +186,22 @@ def application(info: dict, *, timeline: bool = False) -> None:
         require(hashes[name].lower() in variants, f"Different preview input {name}.")
 
 
-def packages(reports: dict, folder: Path | None, *, timeline: bool = False) -> None:
-    """Check either retained release independently, with a fixed set of probes for each."""
-    version = "4.3" if timeline else "4.2"
+def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numbers: bool = False) -> None:
+    """Check each retained release independently, with a fixed set of probes for each."""
+    version = "4.4" if numbers else "4.3" if timeline else "4.2"
     exe, setup = f"OctoBrowse-{version}.exe", f"OctoBrowse-{version}-Setup.exe"
-    modes = MODES | {"--timeline-smoke"} if timeline else MODES
+    modes = MODES | {"--timeline-smoke"} if timeline or numbers else MODES
     validation = {
         "embedded_versions", "qt_resources", "python_archives", "compiled_code_and_assets",
         "runtime_files_and_embedded_entries", "browser_assets", "startup_smoke_tests",
         "offline_workflow_both_formats", "isolated_demo_both_formats", "isolated_cortex_both_formats",
         "isolated_trails_both_formats", "temporary_session_both_formats",
     }
-    if timeline:
+    if timeline or numbers:
         validation.add("isolated_timeline_both_formats")
+    if numbers:
+        modes = modes | {"--numbers-smoke"}
+        validation.add("isolated_numbers_both_formats")
     build, installer, diff = (reports[n] for n in ("windows", "installer", "distribution"))
     paths, fallback = reports["paths"], reports["fallback"]
     require({r["version"] for r in (build, installer, paths, fallback)} == {version}
@@ -219,6 +227,8 @@ def packages(reports: dict, folder: Path | None, *, timeline: bool = False) -> N
             if r["exit_code"] == 0} == {(app, flag) for app in ("folder", "extracted", "portable") for flag in modes},
             "Incomplete package launches.")
     previous = read("installer") if timeline else audit.read("installer")
+    if numbers:
+        previous = json.loads((ROOT / "docs/timeline/installer.json").read_bytes())
     changed = diff["changed"]
     require(diff["reference"] == previous["version"] and diff["candidate"] == version
             and installer["unpacker_archive_sha256"] == previous["unpacker_archive_sha256"]

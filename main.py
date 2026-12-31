@@ -2039,6 +2039,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Add to Reading List", "Save current page for later", self.add_to_reading_list)
         self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
         self._add_menu_action(data_menu, "Phrase Timeline…", "Compare one or two phrases across saved editions", self.open_phrase_timeline)
+        self._add_menu_action(data_menu, "Number Trails…", "Trace values and limits in saved editions", self.open_number_trails)
         self._add_menu_action(data_menu, "Saved Pages Backup…", "Back up or restore saved pages", self.open_page_backups, "Ctrl+Alt+B")
         self._add_menu_action(data_menu, "Research Boards", "Arrange notes and highlights beside a page", self.toggle_boards, "Ctrl+Alt+R")
         self._add_menu_action(data_menu, "Cortex Research Lab", "Explore selected sources locally", self.open_cortex)
@@ -2062,6 +2063,7 @@ class OctoBrowse(QMainWindow):
         )
         self._add_menu_action(data_menu, "Research Workspaces", "Save, restore, and export tab workspaces", self.open_workspace_manager)
         self._add_menu_action(data_menu, "Open Missing Tabs…", "Preview workspace tabs missing from this window", self.open_missing_tabs)
+        self._add_menu_action(data_menu, "Link Basket…", "Collect and review links before opening or saving them", self.open_link_basket)
         self._add_menu_action(data_menu, "Save Tabs as Workspace", "Capture ordinary tabs", self.save_current_workspace)
         self._add_menu_action(data_menu, "Downloads", "Show download panel", lambda: self.toggle_panel(self.downloads_sidebar))
         self._add_menu_action(data_menu, "Clear History", "Clear browser history", self.clear_history)
@@ -2169,6 +2171,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Save page text", "offline searchable readable copy Ctrl+Alt+S", self.save_page_text),
             BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
             BrowserCommand("Phrase Timeline", "saved versions wording compare phrase history count changes occurrences", self.open_phrase_timeline),
+            BrowserCommand("Number Trails", "saved editions values units chart prices times changes limit crossing report pin", self.open_number_trails),
             BrowserCommand("Saved pages backup", "restore merge copies archive undo Ctrl+Alt+B", self.open_page_backups),
             BrowserCommand("Research boards", "arrange notes highlights cards quote history export Ctrl+Alt+R", self.toggle_boards),
             BrowserCommand("Cortex Research Lab", "local question evidence passages compare visual preview PICO", self.open_cortex),
@@ -2179,6 +2182,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Highlight on board", "save selected passage research note Ctrl+Alt+H", self.highlight_to_board),
             BrowserCommand("Research workspaces", "named tab sets save restore export HTML offline reader quote review", self.open_workspace_manager),
             BrowserCommand("Open Missing Tabs", "workspace resume background duplicates compare preview splits", self.open_missing_tabs),
+            BrowserCommand("Link Basket", "collect links paste urls deduplicate reading list workspace missing tabs offline", self.open_link_basket),
             BrowserCommand("Save tabs as workspace", "capture current research session", self.save_current_workspace),
             BrowserCommand("Restore saved tabs", "last session", self.restore_saved_tabs),
             BrowserCommand("New tab", "Ctrl+T", lambda: self.add_tab(QUrl(self.settings.homepage), "New Tab")),
@@ -2675,6 +2679,11 @@ class OctoBrowse(QMainWindow):
 
         show_plan(self)
 
+    def open_link_basket(self) -> None:
+        from octobrowse_ui.link_basket import show_basket
+
+        show_basket(self)
+
     def duplicate_current_tab(self) -> None:
         browser = self.current_browser()
         if browser:
@@ -2861,6 +2870,8 @@ li {{ margin: 7px 0; }}
                 "Explicit Cortex quote capture to anchored board notes with optional context",
                 "Evidence Trails for quotation history across saved versions, including returns and possible edits",
                 "Phrase Timeline with original saved passages, occurrence counts and offline reports",
+                "Number Trails with unit-aware charts, limit crossings, cited comparisons and offline reports",
+                "Link Basket for reversible address selection, saved coverage and reviewed background opening",
                 "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
                 "Transfer gap review with per-copy limits, change coverage and reversible additions",
                 "Pinned commands, ranked search, spelling suggestions and a live keyboard shortcut guide",
@@ -3922,6 +3933,11 @@ code, pre {{
         from octobrowse_ui.phrase_timeline import show_timeline
 
         show_timeline(self)
+
+    def open_number_trails(self) -> None:
+        from octobrowse_ui.number_trails import show_numbers
+
+        show_numbers(self)
 
     def open_page_backups(self) -> bool:
         dialog = BackupDialog(self)
@@ -7744,13 +7760,17 @@ def main() -> int:
     timeline_demo = not (workflow_test or demo or cortex_demo or trails_demo or session) and (
         "--timeline-demo" in sys.argv or "--timeline-smoke" in sys.argv
     )
+    numbers_demo = not (workflow_test or demo or cortex_demo or trails_demo or session or timeline_demo) and (
+        "--numbers-demo" in sys.argv or "--numbers-smoke" in sys.argv
+    )
     smoke_flags = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
-                   "--temporary-smoke", "--timeline-smoke")
+                   "--temporary-smoke", "--timeline-smoke", "--numbers-smoke")
     smoke_test = any(flag in sys.argv for flag in smoke_flags)
-    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo
+    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo or numbers_demo
     if temporary:
         QStandardPaths.setTestModeEnabled(True)
-    controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary", "--timeline-demo")
+    controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary", "--timeline-demo",
+                "--numbers-demo")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7774,8 +7794,10 @@ def main() -> int:
         if smoke_test:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
-        if demo or cortex_demo or trails_demo or timeline_demo:
-            if timeline_demo:
+        if demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:
+            if numbers_demo:
+                from octobrowse_ui.number_demo import DemoProbe, start
+            elif timeline_demo:
                 from octobrowse_ui.timeline_demo import DemoProbe, start
             elif trails_demo:
                 from octobrowse_ui.trail_demo import DemoProbe, start
@@ -7802,7 +7824,7 @@ def main() -> int:
                 from octobrowse_ui.verification import WorkflowProbe
 
                 probe = WorkflowProbe(browser)
-            elif demo or cortex_demo or trails_demo or timeline_demo:
+            elif demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:
                 probe = DemoProbe(browser)
             elif session:
                 from octobrowse_ui.temporary import TemporaryProbe

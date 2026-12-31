@@ -114,6 +114,20 @@ jobs:
           python -I -S -B examples/check_full_timeline.py
           python -I -S -B packaging/verify_timeline.py
           python -I -S -B packaging/check_timeline_controls.py
+      - name: Check 4.4 numbers, link decisions, saved scope and package evidence
+        run: |
+          python -I -S -B examples/number_guide.py --check
+          python -I -S -B examples/ferry_workspace.py --check
+          python -I -S -B examples/number_trails.py --example --check docs/numbers/CROSSING.html
+          python -I -S -B examples/check_number_trails.py --verify
+          python -I -S -B examples/check_field_reference.py
+          python -I -S -B examples/check_number_review.py --verify
+          python -I -B examples/check_number_review.py --protected
+          python -I -B examples/check_link_basket.py --verify
+          python -I -S -B tests/benchmark_number_scope.py --verify
+          python -I -S -B examples/check_timeline_compatibility.py --verify --numbers
+          python -I -S -B packaging/verify_numbers.py
+          python -I -S -B packaging/check_number_controls.py
 
   windows:
     name: Windows smoke
@@ -261,6 +275,24 @@ jobs:
           python -I -B examples/check_timeline_guide.py --report
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -I -B examples/check_timeline_guide.py --backups
+      - name: Check the ferry lesson, saved numbers, tag review and link opening
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python main.py --numbers-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_numbers_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_basket_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_number_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_number_guide.py --between
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_ferry_workspace.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Check complete and partial package checksum handling
         shell: pwsh
         run: ./packaging/check_download_controls.ps1

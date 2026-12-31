@@ -1,12 +1,17 @@
 # Synthetic bytes only. The verifier must never launch a program.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion.Major -eq 5) {
+    Import-Module -Scope Local -ErrorAction Stop -Name (
+        Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1'
+    )
+}
 $check = Join-Path $PSScriptRoot 'verify_downloads.ps1'
 $location = [System.IO.Path]::GetTempPath()
 $root = Join-Path $location ("Octo checksum [test] " + [guid]::NewGuid().ToString('N'))
 $null = [System.IO.Directory]::CreateDirectory($root)
 $manifest = Join-Path $root 'SHA256SUMS.txt'
-$names = @('OctoBrowse-4.3.exe', 'OctoBrowse-4.3-Setup.exe', 'OctoBrowse-4.3-source.zip')
+$names = @('OctoBrowse-4.4.exe', 'OctoBrowse-4.4-Setup.exe', 'OctoBrowse-4.4-source.zip')
 function Assert-OctoBadManifest {
     param([string[]]$Lines)
     [System.IO.File]::WriteAllLines($manifest, $Lines, [System.Text.Encoding]::ASCII)

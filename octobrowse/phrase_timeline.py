@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +31,11 @@ class Edition:
     url: str
     text_sha256: str
     counts: tuple[int, int]
+
+    @classmethod
+    def capture(cls, copy: SavedPage, counts: tuple[int, int]) -> Edition:
+        page = copy.page
+        return cls(copy.id, copy.saved_at, copy.timestamp, page.title, page.url, _fingerprint(page.text), counts)
 
     def verify(self, copy: SavedPage | None) -> SavedPage:
         if (not copy or copy.id != self.copy_id or copy.saved_at != self.saved_at
@@ -107,9 +112,8 @@ class Timeline:
         return tuple(source for source in self.sources if source.positions(mode))
 
 
-def scan(copies: Iterable[SavedPage], query: Phrases, *, check: Check | None = None) -> Timeline:
-    """Read each body once. Keep even the versions with zero occurrences."""
-    by_key: dict[str, list[Edition]] = {}
+def checked_copies(copies: Iterable[SavedPage], check: Check | None) -> Iterator[SavedPage]:
+    """Apply the same identity, date and resource limits to each offline scan."""
     seen: set[int] = set()
     size = 0
     if check:
@@ -125,17 +129,25 @@ def scan(copies: Iterable[SavedPage], query: Phrases, *, check: Check | None = N
         if type(copy.saved_at) not in (float, int) or not 0 <= copy.saved_at < 253402300800:
             raise ValueError("Invalid saved date.")
         seen.add(copy.id)
+        validate_stored_page(copy.page)
+        yield copy
+    if check:
+        check()
+
+
+def scan(copies: Iterable[SavedPage], query: Phrases, *, check: Check | None = None) -> Timeline:
+    """Read each body once. Keep even the versions with zero occurrences."""
+    by_key: dict[str, list[Edition]] = {}
+    size = 0
+    for copy in checked_copies(copies, check):
         page = copy.page
-        validate_stored_page(page)
+        size += len(page.text)
         key = source_key(page.url)
         counts = TextIndex(page.text, query, check).counts()
         # Refresh insertion order by latest logical version, never by clock time.
         versions = by_key.pop(key, [])
-        versions.append(Edition(copy.id, copy.saved_at, copy.timestamp, page.title, page.url,
-                                _fingerprint(page.text), counts))
+        versions.append(Edition.capture(copy, counts))
         by_key[key] = versions
-    if check:
-        check()
     return Timeline(query, tuple(History(tuple(seq)) for seq in reversed(by_key.values())), size)
 
 

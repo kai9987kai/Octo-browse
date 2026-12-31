@@ -83,6 +83,9 @@ class WorkspaceDialog(ToolDialog):
         self.list.itemDoubleClicked.connect(lambda _item: self._open(False))
         left.addWidget(self.search)
         left.addWidget(self.list, 1)
+        self.basket = button("Review in Link Basket…", self._basket)
+        self.basket.setToolTip("Combine these addresses with other lists without changing this workspace.")
+        left.addWidget(self.basket)
         columns.addLayout(left, 2)
         right = QVBoxLayout()
         self.title = label("", "ReadingTitle")
@@ -168,6 +171,7 @@ class WorkspaceDialog(ToolDialog):
         self.export_reader.setEnabled(False)
         workspace = self.selected()
         self.open_missing.setEnabled(workspace is not None)
+        self.basket.setEnabled(workspace is not None)
         for control in self.manage:
             control.setEnabled(workspace is not None)
         if workspace is None:
@@ -328,6 +332,15 @@ class WorkspaceDialog(ToolDialog):
         if record := self.selected():
             if show_plan(self.browser, record["id"]):
                 self.accept()
+
+    def _basket(self) -> None:
+        from .link_basket import show_basket
+
+        if record := self.selected():
+            if show_basket(self.browser, record["id"]):
+                self.accept()
+            else:
+                self.refresh()
 
     def _export(self, research: bool) -> None:
         if record := self.selected():

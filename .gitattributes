@@ -12,3 +12,6 @@
 /docs/cortex/**/*.md text eol=lf
 /docs/cortex/**/*.json text eol=lf
 /docs/cortex/**/*.sha256 text eol=lf
+/docs/numbers/*.html text eol=lf
+/docs/numbers/*.json text eol=lf
+/docs/numbers/*.md text eol=lf

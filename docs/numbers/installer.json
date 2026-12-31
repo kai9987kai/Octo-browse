@@ -1,0 +1,170 @@
+{
+  "version": "4.4",
+  "installer_sha256": "81def502bec07c9a7a494d9010085d3271b514f7c33fa48b66a02066e0790b7e",
+  "installer_bytes": 146411893,
+  "archive_integrity": {
+    "exit_code": 0,
+    "seconds": 31.927
+  },
+  "extraction": {
+    "exit_code": 0,
+    "seconds": 38.899
+  },
+  "payload_file_count": 2660,
+  "payload_bytes": 491910660,
+  "matching_names_and_sha256": 2660,
+  "hardlinks_to_staging": 0,
+  "sorted_utf8_path_nul_binary_sha256_digest": "f7d71e06ad60295f5da182fbb0ca8dcb6066eed6ecf2c05a84d049faa01c7429",
+  "app_executable_sha256": "488c44045f996b07aff07e63d212955bffa01bb9c4bef3f11f38170d422142ff",
+  "unpacker": "Inno Unpacker 2.67.11",
+  "unpacker_archive_sha256": "851772538a041229102ad9964542d49dc00c74002e3091a70469c079ae368f52",
+  "adapter_sha256": "81bb539f27f53a4481e8bda3c63f44ec50df4d2a55c5863a1cb236316118846c",
+  "windows_installation": "Payload extracted into a new directory. Windows installer actions were not executed.",
+  "qt_platform": "windows",
+  "checks": [
+    {
+      "app": "extracted",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 9.124
+    },
+    {
+      "app": "extracted",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 16.359
+    },
+    {
+      "app": "extracted",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 4.61
+    },
+    {
+      "app": "extracted",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 4.873
+    },
+    {
+      "app": "extracted",
+      "mode": "--trails-smoke",
+      "exit_code": 0,
+      "seconds": 3.507
+    },
+    {
+      "app": "extracted",
+      "mode": "--temporary-smoke",
+      "exit_code": 0,
+      "seconds": 2.467
+    },
+    {
+      "app": "extracted",
+      "mode": "--timeline-smoke",
+      "exit_code": 0,
+      "seconds": 3.731
+    },
+    {
+      "app": "extracted",
+      "mode": "--numbers-smoke",
+      "exit_code": 0,
+      "seconds": 4.922
+    },
+    {
+      "app": "folder",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 5.209
+    },
+    {
+      "app": "folder",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 11.709
+    },
+    {
+      "app": "folder",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 3.283
+    },
+    {
+      "app": "folder",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 3.897
+    },
+    {
+      "app": "folder",
+      "mode": "--trails-smoke",
+      "exit_code": 0,
+      "seconds": 3.568
+    },
+    {
+      "app": "folder",
+      "mode": "--temporary-smoke",
+      "exit_code": 0,
+      "seconds": 1.906
+    },
+    {
+      "app": "folder",
+      "mode": "--timeline-smoke",
+      "exit_code": 0,
+      "seconds": 4.939
+    },
+    {
+      "app": "folder",
+      "mode": "--numbers-smoke",
+      "exit_code": 0,
+      "seconds": 3.525
+    },
+    {
+      "app": "portable",
+      "mode": "--smoke-test",
+      "exit_code": 0,
+      "seconds": 32.117
+    },
+    {
+      "app": "portable",
+      "mode": "--workflow-smoke",
+      "exit_code": 0,
+      "seconds": 37.767
+    },
+    {
+      "app": "portable",
+      "mode": "--demo-smoke",
+      "exit_code": 0,
+      "seconds": 37.633
+    },
+    {
+      "app": "portable",
+      "mode": "--cortex-smoke",
+      "exit_code": 0,
+      "seconds": 34.101
+    },
+    {
+      "app": "portable",
+      "mode": "--trails-smoke",
+      "exit_code": 0,
+      "seconds": 28.809
+    },
+    {
+      "app": "portable",
+      "mode": "--temporary-smoke",
+      "exit_code": 0,
+      "seconds": 36.647
+    },
+    {
+      "app": "portable",
+      "mode": "--timeline-smoke",
+      "exit_code": 0,
+      "seconds": 31.114
+    },
+    {
+      "app": "portable",
+      "mode": "--numbers-smoke",
+      "exit_code": 0,
+      "seconds": 36.031
+    }
+  ]
+}

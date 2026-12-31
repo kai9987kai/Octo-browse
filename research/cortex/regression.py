@@ -72,9 +72,9 @@ def compare(old: Path) -> dict[str, object]:
         ], cwd=tree, timeout=120))
 
     before, after = signatures(old), signatures(ROOT)
-    counts = {"4.0": 519, "4.1": 706, "4.2": 839}
+    counts = {"4.0": 519, "4.1": 706, "4.2": 839, "4.3": 925}
     if old == ROOT or before["version"] not in counts:
-        raise ValueError("Choose a separate, trusted 4.0, 4.1 or 4.2 reference tree.")
+        raise ValueError("Choose a separate, trusted 4.0, 4.1, 4.2 or 4.3 reference tree.")
     old_tests, new_tests = tests(old), tests(ROOT)
     expected = counts[before["version"]]
     if len(old_tests) != expected:

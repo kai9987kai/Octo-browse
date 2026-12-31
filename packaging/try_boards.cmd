@@ -1,5 +1,9 @@
 @echo off
 setlocal
+if exist "%~dp0OctoBrowse-4.4.exe" (
+    start "" "%~dp0OctoBrowse-4.4.exe" --research-demo
+    exit /b
+)
 if exist "%~dp0OctoBrowse-4.3.exe" (
     start "" "%~dp0OctoBrowse-4.3.exe" --research-demo
     exit /b

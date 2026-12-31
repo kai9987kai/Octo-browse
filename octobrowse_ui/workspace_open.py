@@ -41,15 +41,21 @@ class Snapshot:
     identities: tuple[tuple[int, int, int, str], ...]
 
 
-def capture(browser: OctoBrowse, identifier: str) -> Snapshot:
+@dataclass(frozen=True, slots=True)
+class Window:
+    observed: tuple[Present, ...]
+    active: int
+    window_size: int
+    ordinary: int
+    identities: tuple[tuple[int, int, int, str], ...]
+
+
+def observe(browser: OctoBrowse) -> Window:
+    """The same standard-tab and profile boundaries serve all address-only tools."""
     if not standard(browser) or browser.tabs.page_fullscreen:
         raise ValueError("Use a standard tab and leave page fullscreen to open missing tabs.")
     if browser.tabs.count() > LIMIT:
         raise ValueError(f"Use a window with at most {LIMIT} tabs.")
-    record = browser.workspace_by_id(identifier)
-    if not record or normalize_workspaces([record]) != [record]:
-        raise ValueError(STALE)
-    workspace = deepcopy(record)
     tabs = browser.tabs
     observed = []
     identities = []
@@ -74,6 +80,15 @@ def capture(browser: OctoBrowse, identifier: str) -> Snapshot:
             identities.append((i, id(view), view.property("document_generation"), address))
             sleeping = page.lifecycleState() != QWebEnginePage.LifecycleState.Active
             observed.append(Present(i, address, sleeping))
+    return Window(tuple(observed), id(browser.current_browser()), tabs.count(), ordinary, tuple(identities))
+
+
+def capture(browser: OctoBrowse, identifier: str) -> Snapshot:
+    window = observe(browser)
+    record = browser.workspace_by_id(identifier)
+    if not record or normalize_workspaces([record]) != [record]:
+        raise ValueError(STALE)
+    workspace = deepcopy(record)
     # Use the same Qt URL representation on both sides of the comparison.
     normalized = deepcopy(workspace)
     excluded = set()
@@ -83,8 +98,8 @@ def capture(browser: OctoBrowse, identifier: str) -> Snapshot:
             excluded.add(i)
         else:
             entry["url"] = research_url(url)
-    result = plan(normalized, observed, excluded=frozenset(excluded))
-    return Snapshot(workspace, result, id(browser.current_browser()), tabs.count(), ordinary, tuple(identities))
+    result = plan(normalized, window.observed, excluded=frozenset(excluded))
+    return Snapshot(workspace, result, window.active, window.window_size, window.ordinary, window.identities)
 
 
 def apply(browser: OctoBrowse, before: Snapshot, requested: Opening) -> int:

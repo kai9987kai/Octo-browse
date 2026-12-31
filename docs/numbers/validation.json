@@ -1,0 +1,6883 @@
+{
+  "version": "4.4",
+  "base": "30fb06c5616f21e774218cd444bdce6aa32583f7",
+  "tree": "001425feec1661de29a50bc58aee11396353c99b",
+  "files": 635,
+  "baseline": {
+    "started": "2026-12-30T20:52:01.732823+00:00",
+    "python": "3.12.10",
+    "host": "Windows-11-10.0.28120-SP0",
+    "qt": "6.12.1",
+    "pyqt": "6.12.2",
+    "webengine": "6.140.1",
+    "sqlite": "3.49.1",
+    "cases": {
+      "units.offscreen": {
+        "exit": 0,
+        "seconds": 115.976,
+        "tests": 925,
+        "verdict": "OK"
+      },
+      "coverage-octobrowse.console": {
+        "exit": 0,
+        "seconds": 1.366,
+        "total": "TOTAL                              7386    261    96%"
+      },
+      "coverage-octobrowse_ui.console": {
+        "exit": 0,
+        "seconds": 1.735,
+        "total": "TOTAL                                   12953   1019    92%"
+      },
+      "timeline.offscreen": {
+        "exit": 0,
+        "seconds": 2.964
+      },
+      "phrases.offscreen": {
+        "exit": 0,
+        "seconds": 7.719
+      },
+      "gaps.offscreen": {
+        "exit": 0,
+        "seconds": 12.161
+      },
+      "missing.offscreen": {
+        "exit": 0,
+        "seconds": 6.252
+      },
+      "guide-new.offscreen": {
+        "exit": 0,
+        "seconds": 11.022
+      },
+      "timeline.windows": {
+        "exit": 0,
+        "seconds": 5.353
+      },
+      "phrases.windows": {
+        "exit": 0,
+        "seconds": 7.37
+      },
+      "gaps.windows": {
+        "exit": 0,
+        "seconds": 10.746
+      },
+      "missing.windows": {
+        "exit": 0,
+        "seconds": 6.353
+      },
+      "guide-new.windows": {
+        "exit": 0,
+        "seconds": 5.122
+      },
+      "guide-timeline.console": {
+        "exit": 0,
+        "seconds": 0.531
+      },
+      "guide-trails.console": {
+        "exit": 0,
+        "seconds": 0.468
+      },
+      "guide-transfer.console": {
+        "exit": 0,
+        "seconds": 2.084
+      },
+      "guide-old.offscreen": {
+        "exit": 0,
+        "seconds": 19.883
+      },
+      "guide-choices.offscreen": {
+        "exit": 0,
+        "seconds": 23.749
+      },
+      "transfer42.console": {
+        "exit": 0,
+        "seconds": 21.176
+      },
+      "inputs42.console": {
+        "exit": 0,
+        "seconds": 3.575
+      },
+      "public42.console": {
+        "exit": 0,
+        "seconds": 9.216
+      },
+      "budget.console": {
+        "exit": 0,
+        "seconds": 4.094
+      },
+      "planning.console": {
+        "exit": 0,
+        "seconds": 9.099
+      },
+      "streaming.console": {
+        "exit": 0,
+        "seconds": 0.835
+      },
+      "previous.console": {
+        "exit": 0,
+        "seconds": 2.41
+      },
+      "guards.console": {
+        "exit": 0,
+        "seconds": 0.877
+      },
+      "previous43.console": {
+        "exit": 0,
+        "seconds": 3.679
+      },
+      "guards43.console": {
+        "exit": 0,
+        "seconds": 1.517
+      },
+      "retention43.console": {
+        "exit": 0,
+        "seconds": 0.549
+      },
+      "compare-backups.console": {
+        "exit": 0,
+        "seconds": 0.807
+      },
+      "protected-backups.console": {
+        "exit": 0,
+        "seconds": 4.598
+      },
+      "large-history.console": {
+        "exit": 0,
+        "seconds": 19.904
+      },
+      "guide-report.offscreen": {
+        "exit": 0,
+        "seconds": 6.024
+      },
+      "guide-backups.offscreen": {
+        "exit": 0,
+        "seconds": 15.31
+      },
+      "retention42.console": {
+        "exit": 0,
+        "seconds": 1.811
+      },
+      "trails.offscreen": {
+        "exit": 0,
+        "seconds": 4.692
+      },
+      "exchange.offscreen": {
+        "exit": 0,
+        "seconds": 19.456
+      },
+      "organizer.offscreen": {
+        "exit": 0,
+        "seconds": 7.705
+      },
+      "temporary.offscreen": {
+        "exit": 0,
+        "seconds": 1.658
+      },
+      "session.offscreen": {
+        "exit": 0,
+        "seconds": 10.854
+      },
+      "trails.windows": {
+        "exit": 0,
+        "seconds": 4.461
+      },
+      "exchange.windows": {
+        "exit": 0,
+        "seconds": 12.979
+      },
+      "organizer.windows": {
+        "exit": 0,
+        "seconds": 8.113
+      },
+      "temporary.windows": {
+        "exit": 0,
+        "seconds": 2.238
+      },
+      "session.windows": {
+        "exit": 0,
+        "seconds": 8.421
+      },
+      "lesson42.console": {
+        "exit": 0,
+        "seconds": 0.437
+      },
+      "study42.console": {
+        "exit": 0,
+        "seconds": 5.133
+      },
+      "transfer41.console": {
+        "exit": 0,
+        "seconds": 19.771
+      },
+      "inputs41.console": {
+        "exit": 0,
+        "seconds": 3.471
+      },
+      "public41.console": {
+        "exit": 0,
+        "seconds": 9.373
+      },
+      "public40.console": {
+        "exit": 0,
+        "seconds": 9.187
+      },
+      "dependencies.console": {
+        "exit": 0,
+        "seconds": 2.812
+      },
+      "upgrade37.offscreen": {
+        "exit": 0,
+        "seconds": 2.971
+      },
+      "upgrade38.offscreen": {
+        "exit": 0,
+        "seconds": 3.073
+      },
+      "upgrade39.offscreen": {
+        "exit": 0,
+        "seconds": 3.133
+      },
+      "ui.offscreen": {
+        "exit": 0,
+        "seconds": 10.731
+      },
+      "workflows.offscreen": {
+        "exit": 0,
+        "seconds": 10.559
+      },
+      "split.offscreen": {
+        "exit": 0,
+        "seconds": 11.611
+      },
+      "tour.offscreen": {
+        "exit": 0,
+        "seconds": 3.88
+      },
+      "boards.offscreen": {
+        "exit": 0,
+        "seconds": 23.511
+      },
+      "reading.offscreen": {
+        "exit": 0,
+        "seconds": 5.575
+      },
+      "demo.offscreen": {
+        "exit": 0,
+        "seconds": 2.489
+      },
+      "demo-probe.offscreen": {
+        "exit": 0,
+        "seconds": 3.332
+      },
+      "workflow.offscreen": {
+        "exit": 0,
+        "seconds": 8.609
+      },
+      "ui.windows": {
+        "exit": 0,
+        "seconds": 5.21
+      },
+      "workflows.windows": {
+        "exit": 0,
+        "seconds": 9.753
+      },
+      "split.windows": {
+        "exit": 0,
+        "seconds": 9.821
+      },
+      "tour.windows": {
+        "exit": 0,
+        "seconds": 3.3
+      },
+      "boards.windows": {
+        "exit": 0,
+        "seconds": 19.283
+      },
+      "reading.windows": {
+        "exit": 0,
+        "seconds": 7.292
+      },
+      "demo.windows": {
+        "exit": 0,
+        "seconds": 3.714
+      },
+      "demo-probe.windows": {
+        "exit": 0,
+        "seconds": 3.42
+      },
+      "workflow.windows": {
+        "exit": 0,
+        "seconds": 8.185
+      },
+      "alpha.windows": {
+        "exit": 0,
+        "seconds": 5.012
+      },
+      "main.windows": {
+        "exit": 0,
+        "seconds": 5.448
+      },
+      "recovery.windows": {
+        "exit": 0,
+        "seconds": 10.39
+      },
+      "cortex.offscreen": {
+        "exit": 0,
+        "seconds": 3.597
+      },
+      "lab.offscreen": {
+        "exit": 0,
+        "seconds": 9.259
+      },
+      "lesson.offscreen": {
+        "exit": 0,
+        "seconds": 10.23
+      },
+      "bridge.offscreen": {
+        "exit": 0,
+        "seconds": 8.084
+      },
+      "lifecycle.offscreen": {
+        "exit": 0,
+        "seconds": 6.794
+      },
+      "privacy.offscreen": {
+        "exit": 0,
+        "seconds": 9.107
+      },
+      "cortex.windows": {
+        "exit": 0,
+        "seconds": 4.342
+      },
+      "lab.windows": {
+        "exit": 0,
+        "seconds": 11.149
+      },
+      "lesson.windows": {
+        "exit": 0,
+        "seconds": 10.402
+      },
+      "bridge.windows": {
+        "exit": 0,
+        "seconds": 8.046
+      },
+      "lifecycle.windows": {
+        "exit": 0,
+        "seconds": 6.383
+      },
+      "privacy.windows": {
+        "exit": 0,
+        "seconds": 9.634
+      },
+      "stdlib.console": {
+        "exit": 0,
+        "seconds": 0.476
+      },
+      "receipts.console": {
+        "exit": 0,
+        "seconds": 4.234
+      },
+      "tables.console": {
+        "exit": 0,
+        "seconds": 0.512
+      },
+      "assets.console": {
+        "exit": 0,
+        "seconds": 0.616
+      },
+      "signatures.console": {
+        "exit": 0,
+        "seconds": 4.417
+      },
+      "migration.windows": {
+        "exit": 0,
+        "seconds": 47.351
+      }
+    },
+    "graphics_context_diagnostics": [
+      "timeline.offscreen",
+      "phrases.offscreen",
+      "gaps.offscreen",
+      "missing.offscreen",
+      "guide-new.offscreen",
+      "guide-old.offscreen",
+      "guide-choices.offscreen",
+      "guide-report.offscreen",
+      "guide-backups.offscreen",
+      "trails.offscreen",
+      "exchange.offscreen",
+      "organizer.offscreen",
+      "temporary.offscreen",
+      "session.offscreen",
+      "ui.offscreen",
+      "workflows.offscreen",
+      "split.offscreen",
+      "tour.offscreen",
+      "boards.offscreen",
+      "reading.offscreen",
+      "demo.offscreen",
+      "demo-probe.offscreen",
+      "workflow.offscreen",
+      "cortex.offscreen",
+      "lab.offscreen",
+      "lesson.offscreen",
+      "bridge.offscreen",
+      "lifecycle.offscreen"
+    ],
+    "legacy_profiles": {
+      "3.7": {
+        "unchanged_legacy_settings_fields": 28,
+        "preserved_saved_versions": 0,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      },
+      "3.8": {
+        "unchanged_legacy_settings_fields": 29,
+        "preserved_saved_versions": 3,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      },
+      "3.9": {
+        "unchanged_legacy_settings_fields": 29,
+        "preserved_saved_versions": 3,
+        "session_tabs": 3,
+        "active_index": 2,
+        "workspaces": 1,
+        "anchored_notes": 1,
+        "history_visits": 2,
+        "unchanged_index_refresh_writes": 0,
+        "separate_saved_pages": true
+      }
+    },
+    "profile_40": {
+      "roundtrip": [
+        {
+          "phase": "seed",
+          "version": "4.0",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": false,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        },
+        {
+          "phase": "disabled",
+          "version": "4.3",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": false,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        },
+        {
+          "phase": "enabled",
+          "version": "4.3",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": true,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        },
+        {
+          "phase": "rollback",
+          "version": "4.0",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": true,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        },
+        {
+          "phase": "return",
+          "version": "4.3",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": false,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        },
+        {
+          "phase": "clean",
+          "version": "4.0",
+          "settings_fields": 33,
+          "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+          "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+          "sidecar": false,
+          "boards": 2,
+          "notes": 3,
+          "saved": 3,
+          "index_writes": 0,
+          "workspace_split": {
+            "partner": 1,
+            "layout": "rows",
+            "share": 435
+          },
+          "restore_undo": true
+        }
+      ],
+      "from_40": {
+        "pages_first": true,
+        "identity_after_export_import_and_reopen": {
+          "boards": 2,
+          "card_links": 5,
+          "notes": 4,
+          "versions": 4,
+          "present": 3,
+          "lost": 1,
+          "content_sha256": "9c442ebaea0462db71a53f9b514a7c8ca4881a4d23783b22b709a4cbe5fb6499"
+        }
+      },
+      "to_40": {
+        "pages_first": false,
+        "identity_after_export_import_and_reopen": {
+          "boards": 2,
+          "card_links": 5,
+          "notes": 4,
+          "versions": 4,
+          "present": 3,
+          "lost": 1,
+          "content_sha256": "43298520435112f4461d9a3b9019862d8859e7b646809816591c09cf55e651ec"
+        }
+      }
+    }
+  },
+  "earlier_runs": [
+    {
+      "tests": 987,
+      "commands": 11,
+      "failed_commands": []
+    },
+    {
+      "tests": 1009,
+      "commands": 107,
+      "failed_commands": [
+        "transfer43.console"
+      ],
+      "winerror": 5,
+      "unchanged_repeats_passed": 3
+    }
+  ],
+  "commands": {
+    "units.offscreen": [
+      "-m",
+      "coverage",
+      "run",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "coverage-octobrowse.console": [
+      "-m",
+      "coverage",
+      "report",
+      "--include=octobrowse/*",
+      "--fail-under=90"
+    ],
+    "coverage-octobrowse_ui.console": [
+      "-m",
+      "coverage",
+      "report",
+      "--include=octobrowse_ui/*",
+      "--fail-under=80"
+    ],
+    "retention42.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_changes.py",
+      "--verify"
+    ],
+    "trails.offscreen": [
+      "main.py",
+      "--trails-smoke"
+    ],
+    "exchange.offscreen": [
+      "tests/live_trails_smoke.py"
+    ],
+    "organizer.offscreen": [
+      "tests/live_tab_organizer.py"
+    ],
+    "temporary.offscreen": [
+      "main.py",
+      "--temporary-smoke"
+    ],
+    "session.offscreen": [
+      "tests/live_temporary_session.py"
+    ],
+    "trails.windows": [
+      "main.py",
+      "--trails-smoke"
+    ],
+    "exchange.windows": [
+      "tests/live_trails_smoke.py"
+    ],
+    "organizer.windows": [
+      "tests/live_tab_organizer.py"
+    ],
+    "temporary.windows": [
+      "main.py",
+      "--temporary-smoke"
+    ],
+    "session.windows": [
+      "tests/live_temporary_session.py"
+    ],
+    "lesson42.console": [
+      "-I",
+      "-S",
+      "examples/evidence_trails.py",
+      "--check"
+    ],
+    "study42.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_trails.py",
+      "--verify"
+    ],
+    "transfer41.console": [
+      "tests/upgrade_numbers_smoke.py",
+      "<v4.1>",
+      "--version",
+      "4.1"
+    ],
+    "inputs41.console": [
+      "-S",
+      "-m",
+      "research.cortex.evolution",
+      "<v4.1>"
+    ],
+    "public41.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.1>"
+    ],
+    "public40.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.0>"
+    ],
+    "dependencies.console": [
+      "-m",
+      "pip",
+      "check"
+    ],
+    "upgrade37.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.7>"
+    ],
+    "upgrade38.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.8>"
+    ],
+    "upgrade39.offscreen": [
+      "tests/upgrade_smoke.py",
+      "<v3.9>"
+    ],
+    "ui.offscreen": [
+      "tests/live_ui_smoke.py"
+    ],
+    "workflows.offscreen": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "split.offscreen": [
+      "tests/live_39_smoke.py"
+    ],
+    "tour.offscreen": [
+      "examples/compare_tabs.py",
+      "--check"
+    ],
+    "boards.offscreen": [
+      "tests/live_40_smoke.py"
+    ],
+    "reading.offscreen": [
+      "tests/live_reader_smoke.py"
+    ],
+    "demo.offscreen": [
+      "examples/research_boards.py",
+      "--check"
+    ],
+    "demo-probe.offscreen": [
+      "main.py",
+      "--demo-smoke"
+    ],
+    "workflow.offscreen": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "ui.windows": [
+      "tests/live_ui_smoke.py"
+    ],
+    "workflows.windows": [
+      "tests/live_workflow_smoke.py"
+    ],
+    "split.windows": [
+      "tests/live_39_smoke.py"
+    ],
+    "tour.windows": [
+      "examples/compare_tabs.py",
+      "--check"
+    ],
+    "boards.windows": [
+      "tests/live_40_smoke.py"
+    ],
+    "reading.windows": [
+      "tests/live_reader_smoke.py"
+    ],
+    "demo.windows": [
+      "examples/research_boards.py",
+      "--check"
+    ],
+    "demo-probe.windows": [
+      "main.py",
+      "--demo-smoke"
+    ],
+    "workflow.windows": [
+      "main.py",
+      "--workflow-smoke"
+    ],
+    "alpha.windows": [
+      "alpha.py",
+      "--smoke-test"
+    ],
+    "main.windows": [
+      "main.py",
+      "--smoke-test"
+    ],
+    "recovery.windows": [
+      "tests/live_workflow_smoke.py",
+      "--damaged-cache"
+    ],
+    "cortex.offscreen": [
+      "main.py",
+      "--cortex-smoke"
+    ],
+    "lab.offscreen": [
+      "tests/live_cortex_smoke.py"
+    ],
+    "lesson.offscreen": [
+      "tests/live_cortex_lesson.py"
+    ],
+    "bridge.offscreen": [
+      "tests/live_cortex_bridge.py"
+    ],
+    "lifecycle.offscreen": [
+      "tests/live_cortex_lifecycle.py"
+    ],
+    "privacy.offscreen": [
+      "tests/cortex_privacy_smoke.py"
+    ],
+    "cortex.windows": [
+      "main.py",
+      "--cortex-smoke"
+    ],
+    "lab.windows": [
+      "tests/live_cortex_smoke.py"
+    ],
+    "lesson.windows": [
+      "tests/live_cortex_lesson.py"
+    ],
+    "bridge.windows": [
+      "tests/live_cortex_bridge.py"
+    ],
+    "lifecycle.windows": [
+      "tests/live_cortex_lifecycle.py"
+    ],
+    "privacy.windows": [
+      "tests/cortex_privacy_smoke.py"
+    ],
+    "stdlib.console": [
+      "-I",
+      "-S",
+      "examples/cortex_lab.py",
+      "--check"
+    ],
+    "receipts.console": [
+      "-S",
+      "-m",
+      "research.cortex.audit"
+    ],
+    "tables.console": [
+      "-m",
+      "research.cortex.report",
+      "--check"
+    ],
+    "assets.console": [
+      "-I",
+      "packaging/verify_frozen.py",
+      "--cortex-inputs"
+    ],
+    "signatures.console": [
+      "tests/compare_signatures.py",
+      "<v3.9>"
+    ],
+    "migration.windows": [
+      "tests/upgrade_cortex_smoke.py",
+      "<v4.0>",
+      "--ui"
+    ],
+    "transfer42.console": [
+      "tests/upgrade_numbers_smoke.py",
+      "<v4.2>",
+      "--version",
+      "4.2"
+    ],
+    "inputs42.console": [
+      "-S",
+      "-m",
+      "research.cortex.evolution",
+      "<v4.2>"
+    ],
+    "public42.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.2>"
+    ],
+    "budget.console": [
+      "-I",
+      "-S",
+      "examples/check_transfer_budget.py",
+      "--verify"
+    ],
+    "planning.console": [
+      "-I",
+      "-S",
+      "examples/check_workspace_plan.py",
+      "--verify"
+    ],
+    "streaming.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_timeline.py",
+      "--verify"
+    ],
+    "previous.console": [
+      "-I",
+      "-S",
+      "packaging/verify_preview.py"
+    ],
+    "guards.console": [
+      "-I",
+      "-S",
+      "packaging/check_preview_controls.py"
+    ],
+    "guide-old.offscreen": [
+      "-I",
+      "examples/check_trail_guide.py"
+    ],
+    "guide-choices.offscreen": [
+      "-I",
+      "examples/check_transfer_guide.py"
+    ],
+    "guide-timeline.console": [
+      "-I",
+      "-S",
+      "examples/timeline_guide.py",
+      "--check"
+    ],
+    "guide-trails.console": [
+      "-I",
+      "-S",
+      "examples/trail_guide.py",
+      "--check"
+    ],
+    "guide-transfer.console": [
+      "-I",
+      "-S",
+      "examples/transfer_guide.py",
+      "--check"
+    ],
+    "timeline.offscreen": [
+      "main.py",
+      "--timeline-smoke"
+    ],
+    "phrases.offscreen": [
+      "tests/live_timeline_smoke.py"
+    ],
+    "gaps.offscreen": [
+      "tests/live_transfer_review.py"
+    ],
+    "missing.offscreen": [
+      "tests/live_workspace_plan.py"
+    ],
+    "guide-new.offscreen": [
+      "-I",
+      "examples/check_timeline_guide.py"
+    ],
+    "timeline.windows": [
+      "main.py",
+      "--timeline-smoke"
+    ],
+    "phrases.windows": [
+      "tests/live_timeline_smoke.py"
+    ],
+    "gaps.windows": [
+      "tests/live_transfer_review.py"
+    ],
+    "missing.windows": [
+      "tests/live_workspace_plan.py"
+    ],
+    "guide-new.windows": [
+      "-I",
+      "examples/check_timeline_guide.py"
+    ],
+    "previous43.console": [
+      "-I",
+      "-S",
+      "packaging/verify_timeline.py"
+    ],
+    "guards43.console": [
+      "-I",
+      "-S",
+      "packaging/check_timeline_controls.py"
+    ],
+    "retention43.console": [
+      "-I",
+      "-S",
+      "examples/check_timeline_compatibility.py",
+      "--verify"
+    ],
+    "compare-backups.console": [
+      "-I",
+      "-S",
+      "examples/check_backup_review.py"
+    ],
+    "protected-backups.console": [
+      "-I",
+      "examples/check_backup_review.py",
+      "--protected"
+    ],
+    "large-history.console": [
+      "-I",
+      "-S",
+      "examples/check_full_timeline.py"
+    ],
+    "guide-report.offscreen": [
+      "-I",
+      "examples/check_timeline_guide.py",
+      "--report"
+    ],
+    "guide-backups.offscreen": [
+      "-I",
+      "examples/check_timeline_guide.py",
+      "--backups"
+    ],
+    "inputs43.console": [
+      "-S",
+      "-m",
+      "research.cortex.evolution",
+      "<v4.3>"
+    ],
+    "public43.console": [
+      "-m",
+      "research.cortex.regression",
+      "<v4.3>"
+    ],
+    "scope.console": [
+      "-I",
+      "-S",
+      "tests/benchmark_number_scope.py",
+      "--verify"
+    ],
+    "amounts.console": [
+      "-I",
+      "-S",
+      "examples/check_number_trails.py",
+      "--verify"
+    ],
+    "addresses.console": [
+      "-I",
+      "examples/check_link_basket.py",
+      "--verify"
+    ],
+    "number-report.console": [
+      "-I",
+      "-S",
+      "examples/number_trails.py",
+      "--example",
+      "--check",
+      "docs/numbers/CROSSING.html"
+    ],
+    "ferry-files.console": [
+      "-I",
+      "-S",
+      "examples/number_guide.py",
+      "--check"
+    ],
+    "transfer43.console": [
+      "tests/upgrade_numbers_smoke.py",
+      "<v4.3>"
+    ],
+    "numbers.offscreen": [
+      "main.py",
+      "--numbers-smoke"
+    ],
+    "crossing.offscreen": [
+      "tests/live_numbers_smoke.py"
+    ],
+    "basket.offscreen": [
+      "tests/live_basket_smoke.py"
+    ],
+    "island.offscreen": [
+      "-I",
+      "examples/check_number_guide.py"
+    ],
+    "numbers.windows": [
+      "main.py",
+      "--numbers-smoke"
+    ],
+    "crossing.windows": [
+      "tests/live_numbers_smoke.py"
+    ],
+    "basket.windows": [
+      "tests/live_basket_smoke.py"
+    ],
+    "island.windows": [
+      "-I",
+      "examples/check_number_guide.py"
+    ],
+    "compare-numbers.console": [
+      "-I",
+      "-S",
+      "examples/check_number_review.py",
+      "--verify"
+    ],
+    "encrypted-numbers.console": [
+      "-I",
+      "examples/check_number_review.py",
+      "--protected"
+    ],
+    "between.windows": [
+      "-I",
+      "examples/check_number_guide.py",
+      "--between"
+    ],
+    "between.offscreen": [
+      "-I",
+      "examples/check_number_guide.py",
+      "--between"
+    ]
+  },
+  "reference": {
+    "reference": "4.3",
+    "current": "4.4",
+    "modules": 105,
+    "legacy_tests": 925,
+    "current_tests": 1015,
+    "lost_or_changed_tests": [],
+    "test_files_checked": 122,
+    "changed_test_files": [],
+    "signatures": 1176,
+    "changed_signatures": [],
+    "inventory": {
+      "features": {
+        "before": 100,
+        "after": 102,
+        "added": [
+          "Link Basket for reversible address selection, saved coverage and reviewed background opening",
+          "Number Trails with unit-aware charts, limit crossings, cited comparisons and offline reports"
+        ],
+        "missing": []
+      },
+      "menus": {
+        "before": 98,
+        "after": 100,
+        "added": [
+          "'Link Basket…'",
+          "'Number Trails…'"
+        ],
+        "missing": []
+      },
+      "commands": {
+        "before": 89,
+        "after": 91,
+        "added": [
+          "'Link Basket'",
+          "'Number Trails'"
+        ],
+        "missing": []
+      },
+      "shortcuts": {
+        "before": 39,
+        "after": 39,
+        "added": [],
+        "missing": []
+      }
+    },
+    "public_declarations": 1353,
+    "changed_declarations": []
+  },
+  "environments": [
+    {
+      "started": "2026-12-30T23:19:07.348377+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 172.844,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.008,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 2.93,
+          "total": "TOTAL                                   14882   1126    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 5.566
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 13.0
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 21.164
+        },
+        "island.offscreen": {
+          "exit": 0,
+          "seconds": 46.156
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 5.153
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 13.001
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 17.817
+        },
+        "island.windows": {
+          "exit": 0,
+          "seconds": 14.663
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.701
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 30.844
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 3.55
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 13.287
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 6.961
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 8.409
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 2.795
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.575
+        },
+        "between.offscreen": {
+          "exit": 0,
+          "seconds": 16.412
+        },
+        "between.windows": {
+          "exit": 0,
+          "seconds": 4.61
+        },
+        "compare-numbers.console": {
+          "exit": 0,
+          "seconds": 6.813
+        },
+        "encrypted-numbers.console": {
+          "exit": 0,
+          "seconds": 8.357
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.317
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 7.382
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 17.432
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 6.56
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 22.824
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 4.131
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 8.468
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 11.507
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 6.375
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 4.439
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.668
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.616
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 2.905
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 22.811
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 33.282
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 31.043
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 3.187
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 11.596
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 4.993
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 15.253
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 1.855
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 5.739
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 1.955
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 6.323
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.603
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.883
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.21
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 8.419
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 33.109
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 10.493
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 24.365
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.64
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.471
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 18.653
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 8.426
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.181
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 8.967
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 3.487
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 15.331
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.274
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 2.95
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 8.597
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.564
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 5.153
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 34.407
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 2.724
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 10.248
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 10.364
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 3.276
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.587
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.014
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 2.99
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 5.974
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 10.287
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 11.904
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 3.995
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 24.004
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 8.999
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.782
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 3.587
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 11.154
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 6.458
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 10.297
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 9.894
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 4.719
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 20.818
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 7.937
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 4.597
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 3.871
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 9.072
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 5.391
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.265
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.273
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 4.375
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 11.629
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 10.419
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.162
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 8.531
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 10.271
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 4.98
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 10.621
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 10.994
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.207
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 7.469
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 10.886
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.637
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 5.834
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.589
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.698
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 4.343
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 53.574
+        }
+      },
+      "graphics_context_diagnostics": [
+        "numbers.offscreen",
+        "crossing.offscreen",
+        "basket.offscreen",
+        "island.offscreen",
+        "between.offscreen",
+        "timeline.offscreen",
+        "phrases.offscreen",
+        "gaps.offscreen",
+        "missing.offscreen",
+        "guide-new.offscreen",
+        "guide-old.offscreen",
+        "guide-choices.offscreen",
+        "guide-report.offscreen",
+        "guide-backups.offscreen",
+        "trails.offscreen",
+        "exchange.offscreen",
+        "organizer.offscreen",
+        "temporary.offscreen",
+        "session.offscreen",
+        "ui.offscreen",
+        "workflows.offscreen",
+        "split.offscreen",
+        "tour.offscreen",
+        "boards.offscreen",
+        "reading.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "workflow.offscreen",
+        "cortex.offscreen",
+        "lab.offscreen",
+        "lesson.offscreen",
+        "bridge.offscreen",
+        "lifecycle.offscreen"
+      ],
+      "legacy_profiles": {
+        "3.7": {
+          "unchanged_legacy_settings_fields": 28,
+          "preserved_saved_versions": 0,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.8": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.9": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        }
+      },
+      "profile_40": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "34f376850f57dd5ec1d7f3e1ce47548b75d11ee251e023ee19bcf4470310f410"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "5205a529720a316fad36f09b3025639f8dc236e572632fa1d2d3afbe12791f01"
+          }
+        }
+      },
+      "backup_pairs": {
+        "pairs": 4,
+        "preserved": 4,
+        "report_sha256": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+        "wrong_password_rejected": true
+      },
+      "guide": {
+        "windows": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ],
+        "offscreen": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ]
+      },
+      "upgrade": {
+        "4.1": [
+          {
+            "phase": "seed",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "de16d29eeb6500274f53cef759885e187dfd2c5f4ed7ce2e2054a707e704342e",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "de16d29eeb6500274f53cef759885e187dfd2c5f4ed7ce2e2054a707e704342e",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "de16d29eeb6500274f53cef759885e187dfd2c5f4ed7ce2e2054a707e704342e",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.1",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "de16d29eeb6500274f53cef759885e187dfd2c5f4ed7ce2e2054a707e704342e",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "de16d29eeb6500274f53cef759885e187dfd2c5f4ed7ce2e2054a707e704342e",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.2": [
+          {
+            "phase": "seed",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9c61868ddc5697252e023dfbd6dc0ecb8b79a21c751399e868f087996071e966",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9c61868ddc5697252e023dfbd6dc0ecb8b79a21c751399e868f087996071e966",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9c61868ddc5697252e023dfbd6dc0ecb8b79a21c751399e868f087996071e966",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.2",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9c61868ddc5697252e023dfbd6dc0ecb8b79a21c751399e868f087996071e966",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9c61868ddc5697252e023dfbd6dc0ecb8b79a21c751399e868f087996071e966",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.3": [
+          {
+            "phase": "seed",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "ec4ee068e0ee9e10f6ebbe2187e657817bd9313ec6eab645a67458a0a29e85a0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "ec4ee068e0ee9e10f6ebbe2187e657817bd9313ec6eab645a67458a0a29e85a0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "ec4ee068e0ee9e10f6ebbe2187e657817bd9313ec6eab645a67458a0a29e85a0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.3",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "ec4ee068e0ee9e10f6ebbe2187e657817bd9313ec6eab645a67458a0a29e85a0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "ec4ee068e0ee9e10f6ebbe2187e657817bd9313ec6eab645a67458a0a29e85a0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "started": "2026-12-30T23:39:56.486374+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 182.547,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.267,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 3.59,
+          "total": "TOTAL                                   14882   1125    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 4.776
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 12.258
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 17.58
+        },
+        "island.offscreen": {
+          "exit": 0,
+          "seconds": 41.993
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 7.092
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 13.36
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 18.633
+        },
+        "island.windows": {
+          "exit": 0,
+          "seconds": 12.701
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.648
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 32.3
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 3.479
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 12.402
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 6.981
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 9.48
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 2.803
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.663
+        },
+        "between.offscreen": {
+          "exit": 0,
+          "seconds": 11.885
+        },
+        "between.windows": {
+          "exit": 0,
+          "seconds": 4.46
+        },
+        "compare-numbers.console": {
+          "exit": 0,
+          "seconds": 7.562
+        },
+        "encrypted-numbers.console": {
+          "exit": 0,
+          "seconds": 8.656
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.73
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 6.175
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 11.943
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 5.789
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 22.595
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 5.317
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 8.073
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 11.257
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 7.807
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 4.47
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.723
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.57
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 2.678
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 18.363
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 25.171
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 32.147
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 3.331
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 11.921
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 4.889
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 15.25
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 2.286
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 4.751
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 1.965
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 5.412
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.559
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.9
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.202
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 9.33
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 33.62
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 6.711
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 22.38
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.861
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.737
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 16.445
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 7.106
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.035
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 9.332
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 4.949
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 15.575
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.665
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 3.283
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 9.276
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.467
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 5.101
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 32.5
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 3.193
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 10.612
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 9.758
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 1.622
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.627
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.302
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 3.084
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 6.495
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 11.562
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 9.956
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 4.058
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 24.321
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 8.588
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.567
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 2.977
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 8.595
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 7.98
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 10.477
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 9.948
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 4.498
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 21.083
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 8.279
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 4.692
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 4.261
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 10.122
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 6.246
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 6.147
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.468
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 4.727
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 10.016
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 11.064
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.263
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 9.889
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 9.965
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 5.897
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 11.584
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 12.853
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.956
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 7.864
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 13.48
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.653
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 9.517
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.905
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.819
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 5.681
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 58.044
+        }
+      },
+      "graphics_context_diagnostics": [
+        "numbers.offscreen",
+        "crossing.offscreen",
+        "basket.offscreen",
+        "island.offscreen",
+        "between.offscreen",
+        "timeline.offscreen",
+        "phrases.offscreen",
+        "gaps.offscreen",
+        "missing.offscreen",
+        "guide-new.offscreen",
+        "guide-old.offscreen",
+        "guide-choices.offscreen",
+        "guide-report.offscreen",
+        "guide-backups.offscreen",
+        "trails.offscreen",
+        "exchange.offscreen",
+        "organizer.offscreen",
+        "temporary.offscreen",
+        "session.offscreen",
+        "ui.offscreen",
+        "workflows.offscreen",
+        "split.offscreen",
+        "tour.offscreen",
+        "boards.offscreen",
+        "reading.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "workflow.offscreen",
+        "cortex.offscreen",
+        "lab.offscreen",
+        "lesson.offscreen",
+        "bridge.offscreen",
+        "lifecycle.offscreen"
+      ],
+      "legacy_profiles": {
+        "3.7": {
+          "unchanged_legacy_settings_fields": 28,
+          "preserved_saved_versions": 0,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.8": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.9": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        }
+      },
+      "profile_40": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "bb41cb139f0beccf8e7b4f41203972960100f5978056c2dd06cbf9de0c11b365"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "e138026b9a12870f152dcfe407ee8514265c7aa3ac497fd6d7d8fa5f377f5a9e"
+          }
+        }
+      },
+      "backup_pairs": {
+        "pairs": 4,
+        "preserved": 4,
+        "report_sha256": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+        "wrong_password_rejected": true
+      },
+      "guide": {
+        "windows": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ],
+        "offscreen": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ]
+      },
+      "upgrade": {
+        "4.1": [
+          {
+            "phase": "seed",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "62133e078616a6d7a51b701afe9585280f6577e906e2e73f65b8662edd74bcb9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "62133e078616a6d7a51b701afe9585280f6577e906e2e73f65b8662edd74bcb9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "62133e078616a6d7a51b701afe9585280f6577e906e2e73f65b8662edd74bcb9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.1",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "62133e078616a6d7a51b701afe9585280f6577e906e2e73f65b8662edd74bcb9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "62133e078616a6d7a51b701afe9585280f6577e906e2e73f65b8662edd74bcb9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.2": [
+          {
+            "phase": "seed",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "0470910e50c13a424f6f4513406397adcaf69cc5e972e8197db8e1c933120cc9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "0470910e50c13a424f6f4513406397adcaf69cc5e972e8197db8e1c933120cc9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "0470910e50c13a424f6f4513406397adcaf69cc5e972e8197db8e1c933120cc9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.2",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "0470910e50c13a424f6f4513406397adcaf69cc5e972e8197db8e1c933120cc9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "0470910e50c13a424f6f4513406397adcaf69cc5e972e8197db8e1c933120cc9",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.3": [
+          {
+            "phase": "seed",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "7e77203f2a5fa7b8966b8175f0cc03b87d4cd204d68219964998f4cb2c00b500",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "7e77203f2a5fa7b8966b8175f0cc03b87d4cd204d68219964998f4cb2c00b500",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "7e77203f2a5fa7b8966b8175f0cc03b87d4cd204d68219964998f4cb2c00b500",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.3",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "7e77203f2a5fa7b8966b8175f0cc03b87d4cd204d68219964998f4cb2c00b500",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "7e77203f2a5fa7b8966b8175f0cc03b87d4cd204d68219964998f4cb2c00b500",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "started": "2026-12-31T00:00:41.390490+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 207.312,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.801,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 4.2,
+          "total": "TOTAL                                   14882   1126    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 4.779
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 13.417
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 20.737
+        },
+        "island.offscreen": {
+          "exit": 0,
+          "seconds": 44.141
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 6.152
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 13.374
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 18.516
+        },
+        "island.windows": {
+          "exit": 0,
+          "seconds": 14.738
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.575
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 30.759
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 5.545
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 10.732
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 7.531
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 9.495
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 3.153
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.543
+        },
+        "between.offscreen": {
+          "exit": 0,
+          "seconds": 20.891
+        },
+        "between.windows": {
+          "exit": 0,
+          "seconds": 4.809
+        },
+        "compare-numbers.console": {
+          "exit": 0,
+          "seconds": 8.506
+        },
+        "encrypted-numbers.console": {
+          "exit": 0,
+          "seconds": 9.198
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.275
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 7.311
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 12.662
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 6.514
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 22.376
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 4.076
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 6.917
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 10.97
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 7.066
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 5.03
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.655
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.611
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 3.327
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 26.59
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 33.815
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 30.291
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 5.19
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 10.136
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 5.187
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 16.012
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 2.183
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 5.822
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 2.287
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 5.838
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.632
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.887
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.526
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 8.308
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 39.741
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 8.101
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 22.617
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 3.533
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.503
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 16.872
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 8.119
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 1.979
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 8.889
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 3.309
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 14.972
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.217
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 2.5
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 8.458
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.523
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 5.487
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 31.491
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 4.993
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 9.235
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 9.635
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 6.387
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 2.938
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 2.513
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 2.803
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 6.207
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 12.345
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 12.271
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 4.352
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 24.723
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 8.859
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 5.322
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 4.474
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 10.008
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 6.664
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 11.327
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 10.054
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 3.775
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 20.743
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 7.921
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 3.923
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 3.718
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 8.949
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 5.307
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.108
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.279
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 3.919
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 11.331
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 10.977
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.189
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 7.602
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 9.914
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 4.393
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 9.862
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 11.196
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.095
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 7.151
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 9.923
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.423
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 5.917
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.666
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.743
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 3.592
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 51.312
+        }
+      },
+      "graphics_context_diagnostics": [
+        "numbers.offscreen",
+        "crossing.offscreen",
+        "basket.offscreen",
+        "island.offscreen",
+        "between.offscreen",
+        "timeline.offscreen",
+        "phrases.offscreen",
+        "gaps.offscreen",
+        "missing.offscreen",
+        "guide-new.offscreen",
+        "guide-old.offscreen",
+        "guide-choices.offscreen",
+        "guide-report.offscreen",
+        "guide-backups.offscreen",
+        "trails.offscreen",
+        "exchange.offscreen",
+        "organizer.offscreen",
+        "temporary.offscreen",
+        "session.offscreen",
+        "ui.offscreen",
+        "workflows.offscreen",
+        "split.offscreen",
+        "tour.offscreen",
+        "boards.offscreen",
+        "reading.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "workflow.offscreen",
+        "cortex.offscreen",
+        "lab.offscreen",
+        "lesson.offscreen",
+        "bridge.offscreen",
+        "lifecycle.offscreen"
+      ],
+      "legacy_profiles": {
+        "3.7": {
+          "unchanged_legacy_settings_fields": 28,
+          "preserved_saved_versions": 0,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.8": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.9": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        }
+      },
+      "profile_40": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "d6ff6e9af9394947e96a8d878f6e4e6961914cdfdfe85e62bfde64ec307934c7"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "2a32a246ea1067b87690a6db73a1a40adf66f3238ac8b61ac32b177e640c4f1e"
+          }
+        }
+      },
+      "backup_pairs": {
+        "pairs": 4,
+        "preserved": 4,
+        "report_sha256": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+        "wrong_password_rejected": true
+      },
+      "guide": {
+        "windows": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ],
+        "offscreen": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ]
+      },
+      "upgrade": {
+        "4.1": [
+          {
+            "phase": "seed",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "66a09aa6eb41dfb34f25bf2b3b59432c797640de66a92137e1f3cd54d741fca0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "66a09aa6eb41dfb34f25bf2b3b59432c797640de66a92137e1f3cd54d741fca0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "66a09aa6eb41dfb34f25bf2b3b59432c797640de66a92137e1f3cd54d741fca0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.1",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "66a09aa6eb41dfb34f25bf2b3b59432c797640de66a92137e1f3cd54d741fca0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "66a09aa6eb41dfb34f25bf2b3b59432c797640de66a92137e1f3cd54d741fca0",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.2": [
+          {
+            "phase": "seed",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9a772cad0bf5b35afb7328d3a0c6d42a9755b7f1726284cd69d4760f5329339c",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9a772cad0bf5b35afb7328d3a0c6d42a9755b7f1726284cd69d4760f5329339c",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9a772cad0bf5b35afb7328d3a0c6d42a9755b7f1726284cd69d4760f5329339c",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.2",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9a772cad0bf5b35afb7328d3a0c6d42a9755b7f1726284cd69d4760f5329339c",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "9a772cad0bf5b35afb7328d3a0c6d42a9755b7f1726284cd69d4760f5329339c",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.3": [
+          {
+            "phase": "seed",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "db01c8419ddfca49d5e6bd9ecf621512404af86c325b8f454ed8b5a21a6c8acd",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "db01c8419ddfca49d5e6bd9ecf621512404af86c325b8f454ed8b5a21a6c8acd",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "db01c8419ddfca49d5e6bd9ecf621512404af86c325b8f454ed8b5a21a6c8acd",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.3",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "db01c8419ddfca49d5e6bd9ecf621512404af86c325b8f454ed8b5a21a6c8acd",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "db01c8419ddfca49d5e6bd9ecf621512404af86c325b8f454ed8b5a21a6c8acd",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "started": "2026-12-31T00:22:10.022924+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 177.289,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.247,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 3.253,
+          "total": "TOTAL                                   14882   1126    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 4.767
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 12.511
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 19.89
+        },
+        "island.offscreen": {
+          "exit": 0,
+          "seconds": 51.752
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 6.184
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 12.656
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 17.531
+        },
+        "island.windows": {
+          "exit": 0,
+          "seconds": 14.523
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.683
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 33.752
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 3.36
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 12.361
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 6.831
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 9.271
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 2.869
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.641
+        },
+        "between.offscreen": {
+          "exit": 0,
+          "seconds": 15.191
+        },
+        "between.windows": {
+          "exit": 0,
+          "seconds": 4.907
+        },
+        "compare-numbers.console": {
+          "exit": 0,
+          "seconds": 7.565
+        },
+        "encrypted-numbers.console": {
+          "exit": 0,
+          "seconds": 9.139
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.454
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 6.53
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 12.76
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 6.624
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 27.004
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 4.141
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 7.071
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 10.984
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 6.616
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 4.741
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.687
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.673
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 2.905
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 29.715
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 36.47
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 32.062
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 3.22
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 11.937
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 4.465
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 15.208
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 2.135
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 5.507
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 1.859
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 6.135
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.457
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.843
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.198
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 9.745
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 34.315
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 8.448
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 26.951
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.88
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.734
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 16.376
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 8.091
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.217
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 9.377
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 3.574
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 14.587
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.561
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 3.312
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 8.568
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.612
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 4.908
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 30.376
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 3.16
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 11.362
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 10.368
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 2.173
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.883
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.637
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 3.482
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 5.309
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 12.127
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 12.638
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 4.072
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 24.741
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 8.888
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.649
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 3.72
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 9.399
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 5.735
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 10.589
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 10.647
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 3.811
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 21.545
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 7.866
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 3.975
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 4.34
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 8.507
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 5.703
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.17
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.671
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 4.225
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 11.524
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 11.527
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 8.198
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 7.918
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 10.15
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 4.85
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 11.402
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 11.508
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 8.119
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 6.896
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 10.987
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.67
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 5.441
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.738
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.757
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 4.168
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 50.645
+        }
+      },
+      "graphics_context_diagnostics": [
+        "numbers.offscreen",
+        "crossing.offscreen",
+        "basket.offscreen",
+        "island.offscreen",
+        "between.offscreen",
+        "timeline.offscreen",
+        "phrases.offscreen",
+        "gaps.offscreen",
+        "missing.offscreen",
+        "guide-new.offscreen",
+        "guide-old.offscreen",
+        "guide-choices.offscreen",
+        "guide-report.offscreen",
+        "guide-backups.offscreen",
+        "trails.offscreen",
+        "exchange.offscreen",
+        "organizer.offscreen",
+        "temporary.offscreen",
+        "session.offscreen",
+        "ui.offscreen",
+        "workflows.offscreen",
+        "split.offscreen",
+        "tour.offscreen",
+        "boards.offscreen",
+        "reading.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "workflow.offscreen",
+        "cortex.offscreen",
+        "lab.offscreen",
+        "lesson.offscreen",
+        "bridge.offscreen",
+        "lifecycle.offscreen"
+      ],
+      "legacy_profiles": {
+        "3.7": {
+          "unchanged_legacy_settings_fields": 28,
+          "preserved_saved_versions": 0,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.8": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        },
+        "3.9": {
+          "unchanged_legacy_settings_fields": 29,
+          "preserved_saved_versions": 3,
+          "session_tabs": 3,
+          "active_index": 2,
+          "workspaces": 1,
+          "anchored_notes": 1,
+          "history_visits": 2,
+          "unchanged_index_refresh_writes": 0,
+          "separate_saved_pages": true
+        }
+      },
+      "profile_40": {
+        "roundtrip": [
+          {
+            "phase": "seed",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "disabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "enabled",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "rollback",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": true,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          },
+          {
+            "phase": "clean",
+            "version": "4.0",
+            "settings_fields": 33,
+            "settings_sha256": "3d78bac4c5dce9fa19cbd54d9f643081f69c21a78f39cf7fc0dbe587fd69214c",
+            "archive_sha256": "c2796b91a7b06d9be20d2eb563e33b2511b963a92c993ed05a381ce72e3daf9c",
+            "sidecar": false,
+            "boards": 2,
+            "notes": 3,
+            "saved": 3,
+            "index_writes": 0,
+            "workspace_split": {
+              "partner": 1,
+              "layout": "rows",
+              "share": 435
+            },
+            "restore_undo": true
+          }
+        ],
+        "from_40": {
+          "pages_first": true,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "9c98bc13017925da249664ea90f8a922322e1fc2cdb0920414acd9701ac126a8"
+          }
+        },
+        "to_40": {
+          "pages_first": false,
+          "identity_after_export_import_and_reopen": {
+            "boards": 2,
+            "card_links": 5,
+            "notes": 4,
+            "versions": 4,
+            "present": 3,
+            "lost": 1,
+            "content_sha256": "4c8265e4b9061c349688cbf4a61e19177c5c05accab2bb9c6421e97eb1560547"
+          }
+        }
+      },
+      "backup_pairs": {
+        "pairs": 4,
+        "preserved": 4,
+        "report_sha256": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+        "wrong_password_rejected": true
+      },
+      "guide": {
+        "windows": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ],
+        "offscreen": [
+          {
+            "file": "ISLAND.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 208,
+            "keyboard_groups": 3,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "CROSSING.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 112,
+            "keyboard_groups": 0,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          },
+          {
+            "file": "BETWEEN.html",
+            "widths": [
+              1320,
+              1080,
+              901,
+              900,
+              899,
+              768,
+              741,
+              740,
+              739,
+              541,
+              471,
+              470,
+              469,
+              390,
+              360,
+              320
+            ],
+            "checks": 80,
+            "keyboard_groups": 2,
+            "local_requests": 1,
+            "other_requests": 0,
+            "pdf": true,
+            "painted": [
+              1320,
+              768,
+              390
+            ]
+          }
+        ]
+      },
+      "upgrade": {
+        "4.1": [
+          {
+            "phase": "seed",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "b92e5e95d4a2a1859a96cd05befe14a6e4e4e154f655793b6e835a2b3ba51517",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.1",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "b92e5e95d4a2a1859a96cd05befe14a6e4e4e154f655793b6e835a2b3ba51517",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "b92e5e95d4a2a1859a96cd05befe14a6e4e4e154f655793b6e835a2b3ba51517",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.1",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "b92e5e95d4a2a1859a96cd05befe14a6e4e4e154f655793b6e835a2b3ba51517",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "b92e5e95d4a2a1859a96cd05befe14a6e4e4e154f655793b6e835a2b3ba51517",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.2": [
+          {
+            "phase": "seed",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "211480157ac5a3fc8c29352594cd57bf64a80a89765ff8ec2ec2d138bc6eb6df",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.2",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "211480157ac5a3fc8c29352594cd57bf64a80a89765ff8ec2ec2d138bc6eb6df",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "211480157ac5a3fc8c29352594cd57bf64a80a89765ff8ec2ec2d138bc6eb6df",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.2",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "211480157ac5a3fc8c29352594cd57bf64a80a89765ff8ec2ec2d138bc6eb6df",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "211480157ac5a3fc8c29352594cd57bf64a80a89765ff8ec2ec2d138bc6eb6df",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ],
+        "4.3": [
+          {
+            "phase": "seed",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1
+          },
+          {
+            "phase": "send",
+            "version": "4.4",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "saved_order": [
+              1,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "571b15d13fc9e365cd515bf96400173ec739d5447f55e8aca834390e6c61e1c8",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "legacy-edit",
+            "version": "4.3",
+            "settings_sha256": "669d4bdb2e587ac9bb422d2de8047f4c09619036b47cc75aadff0ecdbc84a5b8",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 2,
+            "current_version": 2,
+            "notes": 1,
+            "boards": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "571b15d13fc9e365cd515bf96400173ec739d5447f55e8aca834390e6c61e1c8",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "merge",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "571b15d13fc9e365cd515bf96400173ec739d5447f55e8aca834390e6c61e1c8",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "rollback",
+            "version": "4.3",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "571b15d13fc9e365cd515bf96400173ec739d5447f55e8aca834390e6c61e1c8",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          },
+          {
+            "phase": "return",
+            "version": "4.4",
+            "settings_sha256": "ebb63e2d18eb9c72670f19139102b6da4917c2ce23e07a8fd14af306ef20aac0",
+            "preferences_sha256": "4199bdcb7373cad5d82eec649bd903e820f1add0da8ebe9207809b81584daf76",
+            "copies": 3,
+            "current_version": 2,
+            "notes": 2,
+            "boards": 2,
+            "saved_order": [
+              1,
+              4,
+              2
+            ],
+            "changes": 1,
+            "missing_tabs": 1,
+            "round_trip": {
+              "settings.json": "6cd8015726c874b4c4106de041df52da8c2aa028866e7fdce6eb8d13f8c64e44",
+              "trip.octopagesx": "571b15d13fc9e365cd515bf96400173ec739d5447f55e8aca834390e6c61e1c8",
+              "time.html": "07934c42bc04e8de8928784fbf35246bf518a0a520a8554647098611e00af60b"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "development_runs": [
+    {
+      "started": "2026-12-30T22:16:02.066729+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 183.166,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.619,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 3.595,
+          "total": "TOTAL                                   14882   1126    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 3.53
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 7.237
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 8.119
+        },
+        "island.offscreen": {
+          "exit": 0,
+          "seconds": 27.616
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 7.655
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 10.487
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 9.643
+        },
+        "island.windows": {
+          "exit": 0,
+          "seconds": 10.767
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.577
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 27.929
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 6.385
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 10.276
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 6.466
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 7.377
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 2.256
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.502
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.024
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 6.268
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 12.561
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 6.679
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 21.083
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 4.324
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 8.102
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 13.297
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 8.185
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 5.391
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.576
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.554
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 2.325
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 18.843
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 23.207
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 28.482
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 5.047
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 10.132
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 3.815
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 12.033
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 1.528
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 6.485
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 1.806
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 4.96
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.17
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.694
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.051
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 7.001
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 26.356
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 5.956
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 15.299
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.251
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.494
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 19.125
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 13.261
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 5.529
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 19.364
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 14.751
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 22.924
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 24.768
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 3.759
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 11.766
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.255
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 3.335
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 46.434
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 6.573
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 17.89
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 33.41
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 5.522
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 5.83
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 6.692
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 6.202
+        },
+        "ui.offscreen": {
+          "exit": 1,
+          "seconds": 12.869
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 21.751
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 37.283
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 26.804
+        },
+        "boards.offscreen": {
+          "exit": 1,
+          "seconds": 35.193
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 42.927
+        },
+        "demo.offscreen": {
+          "exit": 1,
+          "seconds": 21.307
+        },
+        "demo-probe.offscreen": {
+          "exit": 1,
+          "seconds": 41.644
+        },
+        "workflow.offscreen": {
+          "exit": 1,
+          "seconds": 48.689
+        },
+        "ui.windows": {
+          "exit": 1,
+          "seconds": 57.348
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 13.218
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 23.784
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 4.441
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 21.062
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 8.39
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 14.458
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 30.514
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 12.06
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 5.447
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 5.875
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 16.278
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 6.191
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 14.416
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 14.785
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 10.663
+        },
+        "lifecycle.offscreen": {
+          "exit": 1,
+          "seconds": 18.834
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 16.456
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 6.823
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 14.954
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 12.06
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 12.822
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 9.908
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 17.439
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.717
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 6.001
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.793
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.707
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 4.476
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 68.189
+        }
+      },
+      "failed_commands": [
+        "ui.offscreen",
+        "boards.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "workflow.offscreen",
+        "ui.windows",
+        "lifecycle.offscreen"
+      ]
+    },
+    {
+      "started": "2026-12-30T22:42:57.986601+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "units.offscreen": {
+          "exit": 0,
+          "seconds": 181.126,
+          "tests": 1015,
+          "verdict": "OK"
+        },
+        "coverage-octobrowse.console": {
+          "exit": 0,
+          "seconds": 2.173,
+          "total": "TOTAL                              8240    268    97%"
+        },
+        "coverage-octobrowse_ui.console": {
+          "exit": 0,
+          "seconds": 2.903,
+          "total": "TOTAL                                   14882   1124    92%"
+        },
+        "numbers.offscreen": {
+          "exit": 0,
+          "seconds": 4.134
+        },
+        "crossing.offscreen": {
+          "exit": 0,
+          "seconds": 12.538
+        },
+        "basket.offscreen": {
+          "exit": 0,
+          "seconds": 18.029
+        },
+        "island.offscreen": {
+          "exit": 1,
+          "seconds": 5.988
+        },
+        "numbers.windows": {
+          "exit": 0,
+          "seconds": 6.815
+        },
+        "crossing.windows": {
+          "exit": 0,
+          "seconds": 13.559
+        },
+        "basket.windows": {
+          "exit": 0,
+          "seconds": 16.907
+        },
+        "island.windows": {
+          "exit": 1,
+          "seconds": 5.649
+        },
+        "ferry-files.console": {
+          "exit": 0,
+          "seconds": 0.689
+        },
+        "transfer43.console": {
+          "exit": 0,
+          "seconds": 32.918
+        },
+        "inputs43.console": {
+          "exit": 0,
+          "seconds": 3.192
+        },
+        "public43.console": {
+          "exit": 0,
+          "seconds": 12.95
+        },
+        "scope.console": {
+          "exit": 0,
+          "seconds": 8.011
+        },
+        "amounts.console": {
+          "exit": 0,
+          "seconds": 8.855
+        },
+        "addresses.console": {
+          "exit": 0,
+          "seconds": 2.953
+        },
+        "number-report.console": {
+          "exit": 0,
+          "seconds": 0.6
+        },
+        "timeline.offscreen": {
+          "exit": 0,
+          "seconds": 3.455
+        },
+        "phrases.offscreen": {
+          "exit": 0,
+          "seconds": 6.042
+        },
+        "gaps.offscreen": {
+          "exit": 0,
+          "seconds": 12.654
+        },
+        "missing.offscreen": {
+          "exit": 0,
+          "seconds": 6.977
+        },
+        "guide-new.offscreen": {
+          "exit": 0,
+          "seconds": 19.703
+        },
+        "timeline.windows": {
+          "exit": 0,
+          "seconds": 5.125
+        },
+        "phrases.windows": {
+          "exit": 0,
+          "seconds": 7.529
+        },
+        "gaps.windows": {
+          "exit": 0,
+          "seconds": 11.55
+        },
+        "missing.windows": {
+          "exit": 0,
+          "seconds": 7.936
+        },
+        "guide-new.windows": {
+          "exit": 0,
+          "seconds": 4.906
+        },
+        "guide-timeline.console": {
+          "exit": 0,
+          "seconds": 0.568
+        },
+        "guide-trails.console": {
+          "exit": 0,
+          "seconds": 0.512
+        },
+        "guide-transfer.console": {
+          "exit": 0,
+          "seconds": 2.538
+        },
+        "guide-old.offscreen": {
+          "exit": 0,
+          "seconds": 19.566
+        },
+        "guide-choices.offscreen": {
+          "exit": 0,
+          "seconds": 25.92
+        },
+        "transfer42.console": {
+          "exit": 0,
+          "seconds": 32.969
+        },
+        "inputs42.console": {
+          "exit": 0,
+          "seconds": 4.813
+        },
+        "public42.console": {
+          "exit": 0,
+          "seconds": 12.555
+        },
+        "budget.console": {
+          "exit": 0,
+          "seconds": 4.509
+        },
+        "planning.console": {
+          "exit": 0,
+          "seconds": 15.262
+        },
+        "streaming.console": {
+          "exit": 0,
+          "seconds": 2.194
+        },
+        "previous.console": {
+          "exit": 0,
+          "seconds": 6.186
+        },
+        "guards.console": {
+          "exit": 0,
+          "seconds": 1.818
+        },
+        "previous43.console": {
+          "exit": 0,
+          "seconds": 4.861
+        },
+        "guards43.console": {
+          "exit": 0,
+          "seconds": 2.239
+        },
+        "retention43.console": {
+          "exit": 0,
+          "seconds": 0.797
+        },
+        "compare-backups.console": {
+          "exit": 0,
+          "seconds": 1.031
+        },
+        "protected-backups.console": {
+          "exit": 0,
+          "seconds": 7.567
+        },
+        "large-history.console": {
+          "exit": 0,
+          "seconds": 34.535
+        },
+        "guide-report.offscreen": {
+          "exit": 0,
+          "seconds": 5.774
+        },
+        "guide-backups.offscreen": {
+          "exit": 0,
+          "seconds": 17.43
+        },
+        "retention42.console": {
+          "exit": 0,
+          "seconds": 2.588
+        },
+        "trails.offscreen": {
+          "exit": 0,
+          "seconds": 2.378
+        },
+        "exchange.offscreen": {
+          "exit": 0,
+          "seconds": 16.97
+        },
+        "organizer.offscreen": {
+          "exit": 0,
+          "seconds": 7.813
+        },
+        "temporary.offscreen": {
+          "exit": 0,
+          "seconds": 2.302
+        },
+        "session.offscreen": {
+          "exit": 0,
+          "seconds": 8.998
+        },
+        "trails.windows": {
+          "exit": 0,
+          "seconds": 4.656
+        },
+        "exchange.windows": {
+          "exit": 0,
+          "seconds": 16.794
+        },
+        "organizer.windows": {
+          "exit": 0,
+          "seconds": 8.342
+        },
+        "temporary.windows": {
+          "exit": 0,
+          "seconds": 3.344
+        },
+        "session.windows": {
+          "exit": 0,
+          "seconds": 9.61
+        },
+        "lesson42.console": {
+          "exit": 0,
+          "seconds": 0.566
+        },
+        "study42.console": {
+          "exit": 0,
+          "seconds": 5.249
+        },
+        "transfer41.console": {
+          "exit": 0,
+          "seconds": 30.696
+        },
+        "inputs41.console": {
+          "exit": 0,
+          "seconds": 3.042
+        },
+        "public41.console": {
+          "exit": 0,
+          "seconds": 10.822
+        },
+        "public40.console": {
+          "exit": 0,
+          "seconds": 10.166
+        },
+        "dependencies.console": {
+          "exit": 0,
+          "seconds": 4.993
+        },
+        "upgrade37.offscreen": {
+          "exit": 0,
+          "seconds": 3.726
+        },
+        "upgrade38.offscreen": {
+          "exit": 0,
+          "seconds": 3.624
+        },
+        "upgrade39.offscreen": {
+          "exit": 0,
+          "seconds": 3.582
+        },
+        "ui.offscreen": {
+          "exit": 0,
+          "seconds": 5.319
+        },
+        "workflows.offscreen": {
+          "exit": 0,
+          "seconds": 10.018
+        },
+        "split.offscreen": {
+          "exit": 0,
+          "seconds": 10.498
+        },
+        "tour.offscreen": {
+          "exit": 0,
+          "seconds": 3.872
+        },
+        "boards.offscreen": {
+          "exit": 0,
+          "seconds": 23.711
+        },
+        "reading.offscreen": {
+          "exit": 0,
+          "seconds": 7.844
+        },
+        "demo.offscreen": {
+          "exit": 0,
+          "seconds": 4.468
+        },
+        "demo-probe.offscreen": {
+          "exit": 0,
+          "seconds": 3.47
+        },
+        "workflow.offscreen": {
+          "exit": 0,
+          "seconds": 9.19
+        },
+        "ui.windows": {
+          "exit": 0,
+          "seconds": 6.813
+        },
+        "workflows.windows": {
+          "exit": 0,
+          "seconds": 10.511
+        },
+        "split.windows": {
+          "exit": 0,
+          "seconds": 10.404
+        },
+        "tour.windows": {
+          "exit": 0,
+          "seconds": 6.013
+        },
+        "boards.windows": {
+          "exit": 0,
+          "seconds": 20.716
+        },
+        "reading.windows": {
+          "exit": 0,
+          "seconds": 8.301
+        },
+        "demo.windows": {
+          "exit": 0,
+          "seconds": 5.893
+        },
+        "demo-probe.windows": {
+          "exit": 0,
+          "seconds": 7.023
+        },
+        "workflow.windows": {
+          "exit": 0,
+          "seconds": 10.036
+        },
+        "alpha.windows": {
+          "exit": 0,
+          "seconds": 7.122
+        },
+        "main.windows": {
+          "exit": 0,
+          "seconds": 6.265
+        },
+        "recovery.windows": {
+          "exit": 0,
+          "seconds": 10.57
+        },
+        "cortex.offscreen": {
+          "exit": 0,
+          "seconds": 7.607
+        },
+        "lab.offscreen": {
+          "exit": 0,
+          "seconds": 11.274
+        },
+        "lesson.offscreen": {
+          "exit": 0,
+          "seconds": 11.21
+        },
+        "bridge.offscreen": {
+          "exit": 0,
+          "seconds": 7.938
+        },
+        "lifecycle.offscreen": {
+          "exit": 0,
+          "seconds": 8.111
+        },
+        "privacy.offscreen": {
+          "exit": 0,
+          "seconds": 10.021
+        },
+        "cortex.windows": {
+          "exit": 0,
+          "seconds": 5.365
+        },
+        "lab.windows": {
+          "exit": 0,
+          "seconds": 12.518
+        },
+        "lesson.windows": {
+          "exit": 0,
+          "seconds": 12.397
+        },
+        "bridge.windows": {
+          "exit": 0,
+          "seconds": 9.061
+        },
+        "lifecycle.windows": {
+          "exit": 0,
+          "seconds": 8.73
+        },
+        "privacy.windows": {
+          "exit": 0,
+          "seconds": 14.137
+        },
+        "stdlib.console": {
+          "exit": 0,
+          "seconds": 0.668
+        },
+        "receipts.console": {
+          "exit": 0,
+          "seconds": 5.386
+        },
+        "tables.console": {
+          "exit": 0,
+          "seconds": 0.735
+        },
+        "assets.console": {
+          "exit": 0,
+          "seconds": 0.778
+        },
+        "signatures.console": {
+          "exit": 0,
+          "seconds": 4.17
+        },
+        "migration.windows": {
+          "exit": 0,
+          "seconds": 55.484
+        }
+      },
+      "failed_commands": [
+        "island.offscreen",
+        "island.windows"
+      ]
+    }
+  ]
+}

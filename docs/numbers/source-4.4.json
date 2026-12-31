@@ -1,0 +1,272 @@
+{
+  "added_tests": 90,
+  "base": "30fb06c5616f21e774218cd444bdce6aa32583f7",
+  "new_inputs": {
+    "octobrowse/campaign_tags.py": "1a64975c1611eb0ed9cee992728086a9a834eb1421a26b702d978c5516fe93db",
+    "octobrowse/ferry_lesson.py": "b02fd63079cf5819b3d3ca1ffd1ad01b5a029464c3a8e87c92d3cdae76b68fa5",
+    "octobrowse/link_basket.py": "ca6d710abb0c056aff6dc9364ebf50c6fec34a5c0617809edd72a980799d7a83",
+    "octobrowse/measurements.py": "728a0959020a0efbebbbc50e0505921f54df40746f008f4b8fa59cdc8b444e38",
+    "octobrowse/number_report.py": "dbca03295ce11b5dea73aea2cf8afc5e9ae0bcfbb684a36770b9fcc251dc5328",
+    "octobrowse/number_series.py": "a64567ed960a4b6d6631c128404b0148208d617bb8acc1de922a792853535c15",
+    "octobrowse/number_trails.py": "da676ab5e267be1978600be01f919e9b04aee312c76db5a39f837075c2a748ca",
+    "octobrowse_ui/basket_actions.py": "8f7d97f6a0b3b92264347fda6fe3a773b792189ff1add7b5de1b41a96118d69b",
+    "octobrowse_ui/basket_list.py": "153ce360a4284294338f3a5d724731732370dfbdadd827d164bfc44ca9c1809b",
+    "octobrowse_ui/basket_review.py": "bd54abd571c36a043e6174e979780b806e968e16248669d1cbf7d99e0ac82557",
+    "octobrowse_ui/campaign_review.py": "7d2fa135a9ceff230a14e351c0cde717e8230592b7d7cb858511f9a8912e2efc",
+    "octobrowse_ui/field_index.py": "30be3813bcd3830810161a53a4585f0d476386092091c2ec507780efd58be89f",
+    "octobrowse_ui/link_basket.py": "808eeed7601232b5467e5dc4be7d48106a9a4406c7ef92e12da49fb5e657551a",
+    "octobrowse_ui/number_demo.py": "7d5b3ca7d369259f66cbd85329a0f886fad0a84ba580cb644ecb59a566d153aa",
+    "octobrowse_ui/number_plot.py": "1ca4a4f16194050cc017879e0fe23b4ede70e33fc7303190974be153c79a702c",
+    "octobrowse_ui/number_query.py": "fd2d11a8af33014e18c77bc88d880d27e65a1a651414c80d41f52110aaa79be0",
+    "octobrowse_ui/number_report.py": "1f9959a539163e22eae39f8437ac264b1eecc8307b02db18eef8077487e24658",
+    "octobrowse_ui/number_results.py": "f2eb80cac1de858c177f55e7be359df794c5548873c336203388be86ae9dc8dc",
+    "octobrowse_ui/number_trails.py": "aca6fa6ac0e54350862e07ff08109a1436a41a9bd7ed2621564d4aca46e6d210"
+  },
+  "new_test_files": {
+    "tests/benchmark_number_scope.py": "fc95c555822647904abfb11354d4efd934303612ebcc7d29776fb68dbad333e5",
+    "tests/live_basket_smoke.py": "9a3441a3b0122e4549352c5e567bed15b1d281f2d4df54f2254f475623b9b45c",
+    "tests/live_numbers_smoke.py": "361c932e24abc12b2bf301b145874fb4e408f0a29152c70d69acbfa6b2d72d8f",
+    "tests/test_basket_ui.py": "948b2ff8441f2d29614f25c9e780b55270e108e3b2f4155ba34c3f141b77e12e",
+    "tests/test_campaign_tags.py": "8293cd6f9ebb59385519e8977ce8e4b2c5d38a3f95a42b272b5220f61794b104",
+    "tests/test_link_basket.py": "304de45b9579ca4f03916620a60959b993f9b31d2e01203e4d5dead1715cf9c3",
+    "tests/test_measurements.py": "9b7536bc0b845ac9c377f661ec81959f28f2694328876d24599bc10da586ff04",
+    "tests/test_number_lineage.py": "195b7155282765511453d6d750e4cda3e2411b04bc611cc3daaf3b6f67092ad9",
+    "tests/test_number_report.py": "4fdaabd41f67a9dcd24f1fc074cbe29ca81d26b4a9544886967a285eb3fc258d",
+    "tests/test_number_trails.py": "45085a5aaf26fe99a6dc3af656b7110e53563b75b4879641f1273d884fe9e29e",
+    "tests/test_number_ui.py": "06c5443ac041c8cfc17ce64e3b30d81d0934fec365fd708efa1f85f3ec707cca",
+    "tests/test_transfer_publish.py": "23b2076a834a805bf31629d0ac9be00ebe8b6812250f7280ed3ae1eb1c3f5441",
+    "tests/upgrade_numbers_smoke.py": "ed47373fef15198855d386d08ea3889ff6e3c1f72cf60e1e9982f54d0605dd14"
+  },
+  "prior_tests": 925,
+  "updated": {
+    "main.py": {
+      "current_lf": "452759ea2bb54a21913aee83ed3e09550b48ad5c1130d581447f7c1bd83cfb72",
+      "previous_lf": "8701b781788ead09126feccfce1e8c7680cd264d919b018c47c20dd927d5c170",
+      "reverse": [
+        [
+          2041,
+          2042,
+          ""
+        ],
+        [
+          2065,
+          2066,
+          ""
+        ],
+        [
+          2173,
+          2174,
+          ""
+        ],
+        [
+          2184,
+          2185,
+          ""
+        ],
+        [
+          2681,
+          2686,
+          ""
+        ],
+        [
+          2872,
+          2874,
+          ""
+        ],
+        [
+          3935,
+          3940,
+          ""
+        ],
+        [
+          7762,
+          7765,
+          ""
+        ],
+        [
+          7766,
+          7767,
+          "                   \"--temporary-smoke\", \"--timeline-smoke\")\n"
+        ],
+        [
+          7768,
+          7769,
+          "    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo\n"
+        ],
+        [
+          7771,
+          7773,
+          "    controls = (*smoke_flags, \"--research-demo\", \"--cortex-demo\", \"--trails-demo\", \"--temporary\", \"--timeline-demo\")\n"
+        ],
+        [
+          7796,
+          7800,
+          "        if demo or cortex_demo or trails_demo or timeline_demo:\n            if timeline_demo:\n"
+        ],
+        [
+          7826,
+          7827,
+          "            elif demo or cortex_demo or trails_demo or timeline_demo:\n"
+        ]
+      ]
+    },
+    "octobrowse/phrase_timeline.py": {
+      "current_lf": "d66041ef6e112d95475a0e07c7b28b7715428952823d48c657cb34e60796a0a1",
+      "previous_lf": "56c756f542797b2a004099a8ea4313713fa54e1d7d9c5d1c8a02be7beb900f65",
+      "reverse": [
+        [
+          5,
+          6,
+          "from collections.abc import Iterable\n"
+        ],
+        [
+          33,
+          38,
+          ""
+        ],
+        [
+          114,
+          116,
+          "def scan(copies: Iterable[SavedPage], query: Phrases, *, check: Check | None = None) -> Timeline:\n    \"\"\"Read each body once. Keep even the versions with zero occurrences.\"\"\"\n    by_key: dict[str, list[Edition]] = {}\n"
+        ],
+        [
+          131,
+          142,
+          ""
+        ],
+        [
+          143,
+          144,
+          "        validate_stored_page(page)\n"
+        ],
+        [
+          148,
+          149,
+          "        versions.append(Edition(copy.id, copy.saved_at, copy.timestamp, page.title, page.url,\n                                _fingerprint(page.text), counts))\n"
+        ],
+        [
+          150,
+          150,
+          "    if check:\n        check()\n"
+        ]
+      ]
+    },
+    "octobrowse/saved_pages.py": {
+      "current_lf": "43fbdc8d14e2d4eb1bc5393de6dfc99f6f8558ac657e89046ae65faa5df297ec",
+      "previous_lf": "b9e7741f41d56aecb6150885287183bb95fbd4e319bcc04ebefe2bb168168a6e",
+      "reverse": [
+        [
+          405,
+          416,
+          "        source = source_key(url) if url else \"\"\n"
+        ],
+        [
+          430,
+          432,
+          "            if source:\n                query += \" WHERE source=?\"\n"
+        ],
+        [
+          433,
+          434,
+          "            args = (source, MAX_COPIES + 1) if source else (MAX_COPIES + 1,)\n"
+        ]
+      ]
+    },
+    "octobrowse/trail_transfer.py": {
+      "current_lf": "99778fbf449080cd183ca926fa3a282648603d5cb5735e4052f68e22c30f2037",
+      "previous_lf": "303c4521bac17dcd0db8a9e41ae333b728e2ba3b3c34991d3f932c646be4c185",
+      "reverse": [
+        [
+          10,
+          11,
+          ""
+        ],
+        [
+          100,
+          131,
+          ""
+        ],
+        [
+          154,
+          155,
+          "        if target.exists() or target.is_symlink():\n            raise FileExistsError(\"The transfer destination is already in use.\")\n        stage.rename(target)\n"
+        ]
+      ]
+    },
+    "octobrowse/version.py": {
+      "current_lf": "270e1b5bcc8bbc76ed71d3961fbdbf9b0bc281a54588c5d0bc14a94ad66b0643",
+      "previous_lf": "0aa1570db1e11b6997da5352e2dc482491a82db0b0bde0c6bc98e71ae2346224",
+      "reverse": [
+        [
+          2,
+          3,
+          "__version__ = \"4.3\"\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/saved.py": {
+      "current_lf": "9db7a4380df02e9d0d0c9a2d9ba37de18d18897278ec04e8e02f16bda6719fb5",
+      "previous_lf": "7c93a3d98e83d528558fb04d44c7b2a754035ef6767e3e1d1bb8a4a282e54733",
+      "reverse": [
+        [
+          257,
+          261,
+          ""
+        ],
+        [
+          299,
+          310,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/workspace_open.py": {
+      "current_lf": "b506726e0dff8702e926da742a297154f389d0559e6ae215376456afe11d7973",
+      "previous_lf": "3f4b51688993bd68cc8c8929e9c94f5da7cf01e5ba5e309096cc97afa9fe7b16",
+      "reverse": [
+        [
+          43,
+          54,
+          "def capture(browser: OctoBrowse, identifier: str) -> Snapshot:\n"
+        ],
+        [
+          58,
+          58,
+          "    record = browser.workspace_by_id(identifier)\n    if not record or normalize_workspaces([record]) != [record]:\n        raise ValueError(STALE)\n    workspace = deepcopy(record)\n"
+        ],
+        [
+          82,
+          91,
+          ""
+        ],
+        [
+          100,
+          102,
+          "    result = plan(normalized, observed, excluded=frozenset(excluded))\n    return Snapshot(workspace, result, id(browser.current_browser()), tabs.count(), ordinary, tuple(identities))\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/workspaces.py": {
+      "current_lf": "8d99fa801390a9f3fb0652a2da7990ebe402eb51097bf77c9461db624ad8b815",
+      "previous_lf": "6b9e3576cebb9094664bba5271a7adc17f2c24e3521d7e33696af98882298099",
+      "reverse": [
+        [
+          85,
+          88,
+          ""
+        ],
+        [
+          173,
+          174,
+          ""
+        ],
+        [
+          335,
+          344,
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "4.4"
+}

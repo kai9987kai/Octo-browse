@@ -77,9 +77,9 @@ def check_run(run: dict, expected: dict, tests: int) -> None:
         require(total[0] == "TOTAL" and floor <= int(total[-1].rstrip("%")) <= 100, "Coverage below the floor.")
 
 
-def upgrade(items: list, previous: str) -> None:
+def upgrade(items: list, previous: str, *, current: str = "4.3") -> None:
     require([r["phase"] for r in items] == ["seed", "send", "legacy-edit", "merge", "rollback", "return"]
-            and [r["version"] for r in items] == [previous, "4.3"] * 3, "Incomplete upgrade sequence.")
+            and [r["version"] for r in items] == [previous, current] * 3, "Incomplete upgrade sequence.")
     fields = ("preferences_sha256", "settings_sha256")
     require(len({r["preferences_sha256"] for r in items}) == 1
             and all(re.fullmatch("[0-9a-f]{64}", r[k]) for r in items for k in fields)
@@ -95,7 +95,7 @@ def upgrade(items: list, previous: str) -> None:
 
 
 def matrix(data: dict) -> None:
-    inputs = evolution.step()
+    inputs = evolution.timeline()
     require(data["version"] == inputs["version"] == "4.3" and data["base"] == evolution.RELEASE
             and inputs["prior_tests"] == 839 and inputs["added_tests"] == 86, "Wrong source lineage.")
     reference = data["reference"]
@@ -134,20 +134,28 @@ def offline(data: dict) -> None:
         "commands": 26, "passed": 25, "tests": 925, "failure": "missing.offscreen",
         "phase": "first scroll", "diagnostic_runs": 8, "diagnostic_failures": 1,
     } and scroll["previous_probe"] == "6aa99461181d85dacf6d63e622390bcbb13c5e6d616d4601cf2359bf1b6c7ba7"
-            and scroll["current_probe"] == evolution.step()["new_test_files"]["tests/live_workspace_plan.py"],
+            and scroll["current_probe"] == evolution.timeline()["new_test_files"]["tests/live_workspace_plan.py"],
             "Missing original workspace setup failure or incorrect test revision.")
     expected = {(py, qt, mode, i) for py, qt in PLATFORMS for mode in ("offscreen", "windows") for i in range(1, 4)}
     require(len(scroll["checks"]) == 24 and expected == {
         (r["python"], r["qt"], r["platform"], r["round"]) for r in scroll["checks"]
         if r["exit"] == 0 and r["chosen_loads"] == 2
     }, "Incomplete repeated workspace diagnostics.")
+    disposable(data)
+    previous_exercises(data)
+
+
+def disposable(data: dict, *, numbers: bool = False) -> None:
+    """Share the same shutdown, lock and replay requirements with the next preview."""
     modes = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
              "--temporary-smoke", "--timeline-smoke")
+    if numbers:
+        modes += ("--numbers-smoke",)
     sessions = data["sessions"]
     expected = {(mode, qt, i) for mode in modes for qt in ("offscreen", "windows") for i in range(1, 4)}
     runs = sessions["runs"]
     require(sessions["rounds"] == 3 and sessions["delay_ms"] == 350
-            and len(runs) == len(expected) == 42
+            and len(runs) == len(expected) == (48 if numbers else 42)
             and {(r["mode"], r["qt"], r["round"]) for r in runs} == expected, "Missing shutdown probe.")
     for row in runs:
         now = row["immediate"]
@@ -167,6 +175,9 @@ def offline(data: dict) -> None:
     require(replay.keys() == required and all(r["exit"] == 0 and 0 < r["seconds"] <= 960 for r in replay.values())
             and replay["review_checks"]["matched_reference"] and replay["audit_controls"]["negative_controls"] == 40
             and replay["audit_controls"]["unchanged"] == 2, "Incomplete research replay.")
+
+
+def previous_exercises(data: dict) -> None:
     reports = data["backups"]
     require(len(reports) == 4 and {(r["python"], r["qt"]) for r in reports} == PLATFORMS, "Missing comparison.")
     for run in reports:
@@ -231,7 +242,7 @@ def studies(data: dict) -> None:
     verify_runs(data["compatibility"], data["repeat"])
 
 
-def source(folder: Path) -> None:
+def source(folder: Path, *, bundle: str = BUNDLE, windows_report: dict | None = None) -> None:
     """Compare a trusted checkout or clean extracted source with all three local artifacts."""
     if (ROOT / ".git").exists():
         files = build_source.collect(ROOT, preview=True)
@@ -241,15 +252,17 @@ def source(folder: Path) -> None:
             names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / section).rglob("*")
                          if p.is_file() and "__pycache__" not in p.parts)
         files = {name: build_source.validate_path(ROOT, name) for name in names}
-    archive = folder / (BUNDLE + "-source.zip")
+    if windows_report is None:
+        windows_report = read("windows")
+    archive = folder / (bundle + "-source.zip")
     require(archive.resolve(strict=True) == archive and archive.stat().st_size <= 32 << 20, "Unexpected ZIP.")
-    manifest = folder / (BUNDLE + "-build-manifest.json")
+    manifest = folder / (bundle + "-build-manifest.json")
     require(manifest.resolve(strict=True) == manifest and manifest.stat().st_size < 1 << 20
-            and json.loads(manifest.read_text("utf-8-sig")) == read("windows"), "Wrong build manifest.")
+            and json.loads(manifest.read_text("utf-8-sig")) == windows_report, "Wrong build manifest.")
     digest = build_source.verify(files, archive, manifest)
     lines = (folder / "SHA256SUMS.txt").read_text("ascii").splitlines()
     expected = {f"{digest}  {archive.name}"}
-    for entry in read("windows")["artifacts"]:
+    for entry in windows_report["artifacts"]:
         expected.add(f"{entry['sha256'].upper()}  {entry['file']}")
     require(len(lines) == 3 and set(lines) == expected, "Unexpected checksum file.")
 

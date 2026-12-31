@@ -1,5 +1,19 @@
 Set-StrictMode -Version Latest
 
+# Windows PowerShell can inherit a module path for a different PowerShell edition.
+# Resolve the built-in file and signature tools before any expensive build work.
+if ($PSVersionTable.PSVersion.Major -eq 5) {
+    Import-Module -Scope Local -ErrorAction Stop -Name (
+        Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1'
+    )
+    Import-Module -Scope Local -ErrorAction Stop -Name (
+        Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1'
+    )
+}
+if ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT) {
+    $null = Get-Command Get-FileHash, Get-AuthenticodeSignature -ErrorAction Stop
+}
+
 function Resolve-OctoPython {
     param(
         [Parameter(Mandatory = $true)][string]$Root,

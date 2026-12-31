@@ -11,13 +11,19 @@ Source for a partial download. Works in Windows PowerShell 5.1 and PowerShell 7.
 param(
     [string]$Directory = $PSScriptRoot,
     [ValidatePattern('^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$')]
-    [string]$Version = '4.3',
+    [string]$Version = '4.4',
     [ValidateSet('All', 'Portable', 'Installer', 'Source')]
     [string]$Part = 'All'
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion.Major -eq 5) {
+    # Keep this verifier self-contained even when invoked from PowerShell 7.
+    Import-Module -Scope Local -ErrorAction Stop -Name (
+        Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1'
+    )
+}
 
 function Get-OctoDownloadFile {
     param([System.IO.DirectoryInfo]$Folder, [string]$Name)

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The island crossing · OctoBrowse 4.4</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3a;--faint:#455e65;--teal:#00665e;--tide:#dcefea;--line:#d4dfdb;--clay:#a74727;--paper:#faf8f1}
+body{color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif;margin:0}
+header,main,footer{width:min(72rem,92%);margin:auto}
+header,footer,.bar,.measure,.deck,.route,li{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.1rem 0;border-bottom:1px solid #b9ceca}
+header span{display:flex;align-items:center;gap:.6rem;font-weight:750;letter-spacing:-.04em;font-size:1.2rem}
+header b,.kicker,.index,footer b{letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;font-weight:750;color:var(--teal)}
+header b{text-align:right}h1,h2,h3,p,fieldset,ul{margin:0}
+h1,h2,h3{line-height:1.07;font-weight:500;font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.65rem,5.4vw,4.85rem);text-wrap:balance}
+h2{font-size:clamp(1.85rem,3vw,2.5rem)}h3{font-size:1.9rem}
+p{color:var(--faint)}.hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:2rem;padding:2.2rem 0}
+.hero p{font-size:1.09rem;margin-top:.9rem;max-width:40rem}.coast{display:block;width:100%}
+section{border-radius:1.15rem;border:1px solid var(--line);background:#fff;margin-bottom:1.4rem;padding:clamp(1rem,2.5vw,1.9rem)}
+.layer{display:none}
+$rules
+.bar{justify-content:flex-start;margin-bottom:1.1rem}
+.index{background:var(--tide);padding:.34rem .55rem;border-radius:.35rem}
+fieldset{padding:0;border:none;min-width:0}
+legend{font-weight:650;margin-bottom:.55rem;padding:0}
+.pick{display:flex;gap:.4rem;flex-wrap:wrap}label{position:relative;cursor:pointer;flex:1}
+input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:block;white-space:nowrap;background:#f2f6f4;padding:.55rem .75rem;border-radius:.55rem;text-align:center;
+font-weight:650;font-size:.94rem;color:var(--teal);border:1px solid transparent}
+input:checked+span{background:var(--teal);color:white}
+input:hover+span{border-color:var(--teal)}
+input:focus-visible+span,summary:focus-visible{outline:3px solid #cb5523;outline-offset:2px}
+.deck{align-items:stretch;display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.3rem)}
+.graph{width:100%;display:block;margin:1rem 0 .3rem}
+.graph text{fill:var(--faint);font-size:15px;font-variant-numeric:tabular-nums}
+.rule{stroke:#c9d6d8;stroke-dasharray:2 4}
+.dot{fill:var(--teal)}.series,.gap,.threshold{stroke:var(--teal);stroke-width:3;stroke-linecap:round;fill:none}
+.gap{stroke:#657979}.threshold{stroke:var(--clay);stroke-width:2;stroke-dasharray:6 6}
+.graph g rect{fill:var(--teal);opacity:.08}.graph g circle{fill:none;stroke:var(--teal);stroke-width:2}
+.measure{align-items:flex-end;flex-wrap:wrap}.measure fieldset{flex:1}
+.measure p{font-size:.85rem;flex:1.15;min-width:14rem}
+.measure p strong{color:var(--clay)}.key{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+color:var(--faint);font-size:.87rem;justify-content:center;margin-bottom:1.05rem}
+.key span{width:1.5rem;border-top:2px solid var(--teal)}
+.key .dash{margin-left:.7rem;border-top:2px dashed var(--clay)}
+article{background:#f0f7f4;border:1px solid #deebe6;border-radius:.9rem;padding:clamp(1rem,2.4vw,1.65rem)}
+article h3{margin-top:1rem}.reading{display:block;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.06em;
+line-height:1.25;margin-top:.8rem;font-weight:670;font-variant-numeric:tabular-nums}
+.delta{color:var(--teal);font-weight:700;margin:.15rem 0 .9rem}summary{cursor:pointer;color:var(--teal);font-weight:650}
+details{margin-top:1rem;border-top:1px solid #c0dcd6;padding-top:.85rem}
+.quote{font-size:.9rem;line-height:1.15;white-space:pre-wrap;background:#fff;padding:1rem;margin-top:.8rem;border-radius:.55rem}
+mark{color:var(--ink);background:#ffdd8c}.note{font-size:.9rem;border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1rem}
+.route{align-items:start;gap:1.35rem}.route p{flex:1.2}.route fieldset{flex:1.8}
+ul{padding:0;list-style:none;margin:1.4rem 0 .8rem}
+li{padding:.85rem .3rem;border-top:1px solid var(--line);font-size:.9rem}
+li span{font-weight:640}li b{color:var(--teal);text-align:right;white-space:nowrap}
+code{font: .92rem/1.5 ui-monospace,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+li code{flex:1}.contrast{background:var(--ink);border:none;color:#fff}
+.contrast p,.contrast h2{color:#fff}.contrast .index{background:#264d56;color:#b6ede2}
+.contrast p{max-width:47rem}.contrast .pair{color:#a1eddb;margin:.8rem 0;font-weight:620}
+.contrast code{display:inline-block;color:#ffdd8c;padding:.3rem 0}
+footer{color:var(--faint);font-size:.9rem;padding:.2rem 0 2.2rem;flex-wrap:wrap}
+@media(max-width:900px){.deck{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.route{display:block}.route p{margin-bottom:1rem}.hero{gap:1rem}.measure p{min-width:0;flex-basis:100%}}
+@media(max-width:740px){.deck,.hero{grid-template-columns:minmax(0,1fr)}
+.coast{max-width:22rem;justify-self:center}.hero{padding:1.6rem 0 .8rem}
+li{display:grid;grid-template-columns:1fr auto;gap:.3rem}li code{grid-column:1/-1;grid-row:2}.graph text{font-size:19px}
+.key{margin:.5rem 0}.measure{gap:.6rem}}
+@media(max-width:470px){body{font-size:.94rem}header b{font-size:.62rem}header span{font-size:1.03rem}
+h1{font-size:2.5rem}h2{font-size:1.7rem}.bar{gap:.55rem}.hero p{font-size:.99rem}
+.pick{gap:.25rem}.pick span{font-size:.88rem;padding:.55rem .33rem}.route label{flex-basis:100%}
+.graph text{font-size:21px}.key{font-size:.8rem;gap:.35rem}.key .dash{margin-left:.1rem}
+.graph{margin:.65rem 0 0}li code{font-size:.8rem}}
+@media print{body{background:white;font-size:10pt}header,main,footer{width:100%}.hero{padding:1rem 0}
+.coast{display:none}.deck{grid-template-columns:1.35fr 1fr}.hero{display:block}section,article{break-inside:avoid}
+.contrast,.contrast p,.contrast h2,.contrast .pair,.contrast code{background:white;color:var(--ink)}
+.pick label:has(input:not(:checked)){display:none}.pick input:checked+span{background:white;color:var(--ink);border-color:var(--teal)}
+summary{display:none}}
+</style>
+</head>
+<body>
+<header><span><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32">
+<circle cx="16" cy="16" r="16" fill="#00665e"/><path d="M6 17Q11 13 16 17T26 17M7 22Q11 18 16 22T25 22M12 12a4 4 0 0 1 8 0"
+fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>OctoBrowse</span><b>4.4 &nbsp; / &nbsp; Offline field guide</b></header>
+<main>
+<div class="hero">
+<div><h1>Did the ferry<br>get faster?</h1>
+<p>Seven fictional notices tell the story of a trip to Cedar Island. Pick an edition to check its crossing time against the original text.</p></div>
+<svg class="coast" aria-hidden="true" viewBox="0 0 410 206">
+<defs><clipPath id="sea"><rect x="3" y="5" width="404" height="197" rx="98"/></clipPath></defs>
+<g clip-path="url(#sea)">
+<rect width="410" height="206" fill="#d6eee7"/><circle cx="292" cy="81" r="54" fill="#f5ac64"/>
+<path d="M-10 80L68 50 147 100 185 83 242 115 335 75 440 109V170H-10" fill="#83b7a6"/>
+<path d="M-10 106L63 89 137 119 213 115 274 129 373 67 422 88V157H-10" fill="#377c72"/>
+<path d="M0 133H410V206H0" fill="#116866"/>
+<path d="M0 171Q65 169 130 179T271 176T420 179V214H0Z" fill="#0d4853"/>
+<g stroke="#102f3a" stroke-width="3" stroke-linejoin="round">
+<path d="M98 131H240L262 123 242 148H117Z" fill="#143d49"/>
+<path d="M119 130V109H231L242 130Z" fill="#faf8f1"/><path d="M149 108V92H209V108M180 91V62" fill="#faf8f1"/>
+<path d="M179 62L158 67 179 73" fill="#e67143"/><path d="M140 91H217M164 99H197" stroke-linecap="round"/>
+<path d="M131 119H220" stroke-width="6" stroke-dasharray="10 7"/>
+<path d="M321 101L325 62H337L341 94" fill="#faf8f1"/><path d="M322 68H340V55H322Z" fill="#faf8f1"/>
+<path d="M319 55L331 46 343 55Z" fill="#ed794e"/><path d="M322 79H339" stroke="#d76441" stroke-width="6"/>
+</g><g stroke-linecap="round" fill="none"><path d="M67 150H178M108 157H149M235 152H306M303 143H348M187 175H227"
+stroke="#bde4db" stroke-width="3"/><path d="M76 38q6 -2 11 4q5 -7 11 -6M112 55q5 -2 9 3q5 -6 10 -4" stroke="#102f3a" stroke-width="2.8"/></g></g>
+</svg>
+</div>
+<section>
+<div class="bar"><span class="index">01</span><h2>Read the crossing times</h2></div>
+<div class="deck">
+<div>
+<fieldset><legend>Choose a saved edition</legend><div class="pick">$editions</div></fieldset>
+<svg class="graph" viewBox="0 0 600 218" role="img" aria-label="Minutes by edition. 90, 90, 75, two gaps, 60 and 55.">
+$chart
+</svg>
+<div class="key"><span></span>Minutes per crossing<span class="dash"></span>Upper limit</div>
+<div class="measure">
+<fieldset><legend>Try a limit</legend><div class="pick">$limits</div></fieldset>
+$thresholds
+</div>
+</div>
+$passages
+</div>
+<p class="note">Use Tab and the arrow keys to make a choice. The app counts a crossing only when two adjacent clear readings move between above the limit and at or below it. Try 60 minutes and look at editions 4 and 5.</p>
+</section>
+<section>
+<div class="bar"><span class="index">02</span><h2>Build a reading list</h2></div>
+<div class="route"><p>Explore three stages of a Link Basket. These addresses are fictional. No choice opens a page.</p>
+<fieldset><legend>Preview a stage</legend><div class="pick">$choices</div></fieldset></div>
+$lists
+<p class="note">In the app, use <b>Review tags</b> to inspect the original and proposed addresses. A query can change what a site shows. An unfamiliar parameter keeps the whole query intact. Undo restores your list.</p>
+</section>
+<section class="contrast">
+<div class="bar"><span class="index">03</span><h2>Check the alternative</h2></div>
+<p>The last ferry notice gives 55 minutes. The latest express shuttle notice says one hour. Pin the ferry reading, then choose the shuttle under <b>Latest per source</b>.</p>
+<p class="pair">$pair</p>
+<p>That compares two stated durations. Confirm the departure date, stops and availability before planning a trip.</p>
+<p class="note">Try the same fictional notices in a temporary desktop profile.</p>
+<code>python main.py --numbers-demo</code>
+<p>Click <b>Select only</b>, then <b>Number Trails</b>. The ferry list in the app starts with an exact duplicate already grouped.</p>
+</section>
+</main>
+<footer><b>OctoBrowse &nbsp; / &nbsp; The island crossing</b><span>Original fictional examples · Works offline</span></footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "exact_citations": 23400,
+    "exact_deltas": 11700,
+    "expected_citations": 23400
+  },
+  "decisions": {
+    "all": {
+      "decimal_only": {
+        "correct": 11400,
+        "false_change": 60,
+        "incorrect": 300,
+        "missed_change": 240,
+        "withheld": 0
+      },
+      "literal": {
+        "correct": 11328,
+        "false_change": 372,
+        "incorrect": 372,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "number_trails": {
+        "correct": 11700,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      }
+    },
+    "alternate_spelling": {
+      "decimal_only": {
+        "correct": 2400,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "literal": {
+        "correct": 2232,
+        "false_change": 168,
+        "incorrect": 168,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "number_trails": {
+        "correct": 2400,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      }
+    },
+    "mixed_units": {
+      "decimal_only": {
+        "correct": 3700,
+        "false_change": 60,
+        "incorrect": 300,
+        "missed_change": 240,
+        "withheld": 0
+      },
+      "literal": {
+        "correct": 3900,
+        "false_change": 100,
+        "incorrect": 100,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "number_trails": {
+        "correct": 4000,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      }
+    },
+    "same_unit": {
+      "decimal_only": {
+        "correct": 5300,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "literal": {
+        "correct": 5196,
+        "false_change": 104,
+        "incorrect": 104,
+        "missed_change": 0,
+        "withheld": 0
+      },
+      "number_trails": {
+        "correct": 5300,
+        "false_change": 0,
+        "incorrect": 0,
+        "missed_change": 0,
+        "withheld": 0
+      }
+    }
+  },
+  "index": {
+    "ferry": {
+      "bodies": {
+        "index": 9,
+        "separate": 36
+      },
+      "disagreements": [],
+      "labels": 4
+    },
+    "mixed": {
+      "bodies": {
+        "index": 180,
+        "separate": 2880
+      },
+      "disagreements": [],
+      "labels": 16
+    }
+  },
+  "met_targets": true,
+  "pairs": {
+    "all": 11700,
+    "alternate_spelling": 2400,
+    "mixed_units": 4000,
+    "same_unit": 5300
+  },
+  "safety": {
+    "cases": 22,
+    "edges": 44,
+    "unsafe": []
+  },
+  "trace_sha256": "df2264a5c902a93ecd25e4b64ca4873c52440ffc05ad4d93db4699ecbd0ffdc6"
+}

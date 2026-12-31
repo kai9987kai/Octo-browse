@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import secrets
 import tempfile
+import time
 from copy import deepcopy
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -97,6 +98,37 @@ def _folder(path: Path) -> Path:
     return path
 
 
+def _publish_pair(stage: Path, target: Path, check: Check | None) -> None:
+    """Keep the verified pair together if a Windows reader briefly prevents the rename."""
+    # A reader of either encrypted file can deny a directory rename on Windows.
+    # Only retry that final operation. Never recreate, merge or replace a destination.
+    def identity():
+        if (_folder(stage).parent.parent != _folder(target.parent)
+                or {p.name for p in stage.iterdir()} != {NOTES, PAGES}):
+            raise ValueError("The staged transfer changed.")
+        paths = (stage, _file(stage / NOTES, (research_archive.SUFFIX,)),
+                 _file(stage / PAGES, (protected_backup.SUFFIX,)))
+        return tuple((s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns) for s in (p.stat() for p in paths))
+
+    original = identity()
+    delays = (.02, .04, .08, .16, .25)
+    for attempt in range(len(delays) + 1):
+        if attempt:
+            time.sleep(delays[attempt - 1])
+            if check:
+                check()
+            if identity() != original:
+                raise ValueError("The staged transfer changed.")
+        if target.exists() or target.is_symlink():
+            raise FileExistsError("The transfer destination is already in use.")
+        try:
+            stage.rename(target)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == len(delays):
+                raise
+
+
 def write_pair(
     pair: Pair, parent: Path, password: str, check: Check | None = None,
 ) -> Path:
@@ -120,9 +152,7 @@ def write_pair(
         research_archive.write_research(pair.library, stage / NOTES, password, check)
         if check:
             check()
-        if target.exists() or target.is_symlink():
-            raise FileExistsError("The transfer destination is already in use.")
-        stage.rename(target)
+        _publish_pair(stage, target, check)
     return target
 
 

@@ -22,6 +22,7 @@ from research.cortex import evolution  # noqa: E402
 from research.cortex.audit import require  # noqa: E402
 
 BEFORE, AFTER = "4.2", "4.3"
+BASES = {"4.2": evolution.RELEASE, "4.3": evolution.TIMELINE_RELEASE}
 GROUPS = {"dashboard": 7, "library": 6, "backup": 2}
 PROGRAMS = {"dashboard": "startup", "library": "library_window", "backup": "saved_pages"}
 CORPORA = ("fts5/ascii", "fts5/unicode", "like/ascii", "like/unicode")
@@ -52,15 +53,19 @@ def sample(name: str, version: str, tree: Path, temp: Path) -> dict:
 
 
 def compare(previous: Path) -> dict:
+    from octobrowse.version import __version__
+
     inventory = evolution.inventory(previous)
-    require(inventory["base"] == evolution.RELEASE, "Supply a trusted, unpacked OctoBrowse 4.2 tree.")
+    require(inventory["base"] in BASES.values(), "Supply an unpacked OctoBrowse 4.2 or 4.3 tree.")
     evolution.verify(inventory)
+    before = next(key for key, value in BASES.items() if value == inventory["base"])
+    after = __version__
     report = {"python": platform.python_version(), "host": platform.platform(), "sqlite": sqlite3.sqlite_version,
-              "base": evolution.RELEASE, "scale": os.environ.get("QT_SCALE_FACTOR"), "pairs": {}}
+              "base": BASES[before], "scale": os.environ.get("QT_SCALE_FACTOR"), "pairs": {}}
     with tempfile.TemporaryDirectory(prefix="octobrowse-comparison-") as folder:
         for group, rounds in GROUPS.items():
             rows = report["pairs"][group] = []
-            order = [(BEFORE, previous), (AFTER, ROOT)]
+            order = [(before, previous), (after, ROOT)]
             for i in range(rounds):
                 print(f"{group} pair {i + 1}/{rounds}", file=sys.stderr, flush=True)
                 pair = {"first": order[0][0]}
@@ -68,7 +73,7 @@ def compare(previous: Path) -> dict:
                     pair[version] = sample(group, version, tree, Path(folder))
                 rows.append(pair)
                 order.reverse()
-    report["medians"] = summarize(report)
+    report["medians"] = summarize(report, before=before, after=after)
     return report
 
 
@@ -78,13 +83,13 @@ def valid_measurements(values: dict, keys: set[str]) -> bool:
     )
 
 
-def summarize(data: dict) -> dict:
+def summarize(data: dict, *, before: str = BEFORE, after: str = AFTER) -> dict:
     """Validate every result in a saved run before computing descriptive medians."""
     groups = data["pairs"]
-    require(data["base"] == evolution.RELEASE and groups.keys() == GROUPS.keys(), "Different reference or groups.")
+    require(data["base"] == BASES[before] and groups.keys() == GROUPS.keys(), "Different reference or groups.")
     runtime = set()
     archives = set()
-    library = groups["library"][0][BEFORE]
+    library = groups["library"][0][before]
     require(re.fullmatch("[a-f0-9]{64}", library["result_sha256"]), "Missing search proof.")
     counts = library["counts"]
     require(counts.keys() == {f"{source}/{kind}" for source in CORPORA for kind in QUERIES}
@@ -92,12 +97,12 @@ def summarize(data: dict) -> dict:
                     and all(type(n) is int and 0 <= n <= 50 for n in row) for k, row in counts.items()),
             "Missing search control.")
     keys = set(counts) | {"fts5/long/peak_bytes", "like/long/peak_bytes"}
-    samples = {v: {"dashboard": [], "library": [], "backup": []} for v in (BEFORE, AFTER)}
+    samples = {v: {"dashboard": [], "library": [], "backup": []} for v in (before, after)}
     for group, size in GROUPS.items():
         rows = groups[group]
         require(len(rows) == size, f"Different number of {group} pairs.")
         for i, pair in enumerate(rows):
-            require(pair["first"] == (AFTER if i % 2 else BEFORE), "Missing reverse-order pair.")
+            require(pair["first"] == (after if i % 2 else before), "Missing reverse-order pair.")
             for version, values in samples.items():
                 record = pair[version]
                 if group == "dashboard":
@@ -129,28 +134,28 @@ def summarize(data: dict) -> dict:
                 for name, rows in groups.items()} for v, groups in samples.items()}
 
 
-def search_times(data: dict) -> dict:
+def search_times(data: dict, *, before: str = BEFORE, after: str = AFTER) -> dict:
     """Sum all 17 queries per sample before computing independent and paired medians."""
     rows = data["pairs"]["library"]
     results = {}
     for source in CORPORA:
         times = {v: [sum(pair[v]["samples"][f"{source}/{kind}"] for kind in QUERIES) for pair in rows]
-                 for v in (BEFORE, AFTER)}
+                 for v in (before, after)}
         result = {v: round(statistics.median(values), 3) for v, values in times.items()}
-        changes = [100 * (b / a - 1) for a, b in zip(times[BEFORE], times[AFTER], strict=True)]
+        changes = [100 * (b / a - 1) for a, b in zip(times[before], times[after], strict=True)]
         result["paired_change_percent"] = round(statistics.median(changes), 2)
         results[source] = result
     return results
 
 
-def verify_runs(first: dict, repeat: dict) -> None:
+def verify_runs(first: dict, repeat: dict, *, before: str = BEFORE, after: str = AFTER) -> None:
     require(all(first[k] == repeat[k] for k in ("host", "python", "sqlite", "base", "scale")),
             "The repeat used different conditions.")
     for run in (first, repeat):
-        require(summarize(run) == run["medians"], "A recorded median differs.")
-        require(run["pairs"]["library"][0][BEFORE]["result_sha256"]
+        require(summarize(run, before=before, after=after) == run["medians"], "A recorded median differs.")
+        require(run["pairs"]["library"][0][before]["result_sha256"]
                 == "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd"
-                and run["pairs"]["backup"][0][BEFORE]["capacity"]["sha256"]
+                and run["pairs"]["backup"][0][before]["capacity"]["sha256"]
                 == "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
                 "Different library results or plain archive.")
     require(first["pairs"] != repeat["pairs"], "Duplicate results.")
@@ -158,20 +163,23 @@ def verify_runs(first: dict, repeat: dict) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trusted_42_source", type=Path, nargs="?", help="This checkout will execute in subprocesses.")
+    parser.add_argument("reference", type=Path, nargs="?", help="Trusted 4.2 or 4.3 tree to execute in subprocesses.")
     parser.add_argument("--output", type=Path, help="New JSON file, created only after successful validation.")
     parser.add_argument("--verify", action="store_true", help="Check the saved results without executing other trees.")
+    parser.add_argument("--numbers", action="store_true", help="Verify the 4.3 to 4.4 results with --verify.")
     args = parser.parse_args()
     if args.verify:
-        if args.trusted_42_source or args.output:
-            parser.error("Use --verify alone.")
-        results = {name: json.loads((ROOT / "docs/timeline" / f"{name}.json").read_bytes())
+        if args.reference or args.output:
+            parser.error("Use --verify without a reference or output.")
+        folder = ROOT / ("docs/numbers" if args.numbers else "docs/timeline")
+        versions = {"before": "4.3", "after": "4.4"} if args.numbers else {}
+        results = {name: json.loads((folder / f"{name}.json").read_bytes())
                    for name in ("compatibility", "repeat")}
-        verify_runs(*results.values())
+        verify_runs(*results.values(), **versions)
         print("Both runs agree on the search results and backup contents.")
-        print(json.dumps({k: search_times(r) for k, r in results.items()}, indent=2))
-    elif args.trusted_42_source and not sys.flags.optimize:
-        result = compare(args.trusted_42_source.resolve(strict=True))
+        print(json.dumps({k: search_times(r, **versions) for k, r in results.items()}, indent=2))
+    elif args.reference and not args.numbers and not sys.flags.optimize:
+        result = compare(args.reference.resolve(strict=True))
         text = json.dumps(result, indent=2) + "\n"
         if args.output:
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
@@ -179,4 +187,4 @@ if __name__ == "__main__":
         else:
             print(text, end="")
     else:
-        parser.error("Use --verify or provide a trusted 4.2 source tree with assertions enabled.")
+        parser.error("Use --verify or provide a trusted 4.2 or 4.3 source tree with assertions enabled.")

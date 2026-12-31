@@ -403,7 +403,17 @@ class SavedPages:
         consistent, even during a restore. This connection never sets up FTS or
         creates a missing file. Close the iterator when stopping early.
         """
-        source = source_key(url) if url else ""
+        yield from SavedPages.read_sources(path, (url,) if url else None)
+
+    @staticmethod
+    def read_sources(path: str | Path, urls: tuple[str, ...] | None) -> Iterator[SavedPage]:
+        """Filter by source before unpacking any text. Only None selects the whole library."""
+        if urls is not None:
+            if not isinstance(urls, tuple) or len(urls) > MAX_COPIES:
+                raise ValueError("Choose a bounded list of saved sources.")
+            if not urls:
+                return
+        keys = tuple(dict.fromkeys(source_key(url) for url in urls or ()))
         if str(path) == ":memory:":
             raise ValueError("Use the owning connection for an in-memory collection.")
         file = Path(path).absolute()
@@ -418,10 +428,10 @@ class SavedPages:
             ordered = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='page_order'").fetchone()
             query = ("SELECT p.id,COALESCE(o.position,p.id) AS pos FROM pages p "
                      "LEFT JOIN page_order o ON p.id=o.id" if ordered else "SELECT id,id AS pos FROM pages")
-            if source:
-                query += " WHERE source=?"
+            if keys:
+                query += " WHERE source IN (" + ",".join("?" for _ in keys) + ")"
             query += " ORDER BY pos LIMIT ?"
-            args = (source, MAX_COPIES + 1) if source else (MAX_COPIES + 1,)
+            args = (*keys, MAX_COPIES + 1)
             size = 0
             previous = None
             for count, (key, pos) in enumerate(db.execute(query, args), 1):

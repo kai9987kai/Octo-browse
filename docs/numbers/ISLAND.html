@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The island crossing · OctoBrowse 4.4</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3a;--faint:#455e65;--teal:#00665e;--tide:#dcefea;--line:#d4dfdb;--clay:#a74727;--paper:#faf8f1}
+body{color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif;margin:0}
+header,main,footer{width:min(72rem,92%);margin:auto}
+header,footer,.bar,.measure,.deck,.route,li{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.1rem 0;border-bottom:1px solid #b9ceca}
+header span{display:flex;align-items:center;gap:.6rem;font-weight:750;letter-spacing:-.04em;font-size:1.2rem}
+header b,.kicker,.index,footer b{letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;font-weight:750;color:var(--teal)}
+header b{text-align:right}h1,h2,h3,p,fieldset,ul{margin:0}
+h1,h2,h3{line-height:1.07;font-weight:500;font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.65rem,5.4vw,4.85rem);text-wrap:balance}
+h2{font-size:clamp(1.85rem,3vw,2.5rem)}h3{font-size:1.9rem}
+p{color:var(--faint)}.hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:2rem;padding:2.2rem 0}
+.hero p{font-size:1.09rem;margin-top:.9rem;max-width:40rem}.coast{display:block;width:100%}
+section{border-radius:1.15rem;border:1px solid var(--line);background:#fff;margin-bottom:1.4rem;padding:clamp(1rem,2.5vw,1.9rem)}
+.layer{display:none}
+main:has(#edition0:checked) .edition0{display:block}
+main:has(#edition1:checked) .edition1{display:block}
+main:has(#edition2:checked) .edition2{display:block}
+main:has(#edition3:checked) .edition3{display:block}
+main:has(#edition4:checked) .edition4{display:block}
+main:has(#edition5:checked) .edition5{display:block}
+main:has(#edition6:checked) .edition6{display:block}
+main:has(#limit0:checked) .limit0{display:block}
+main:has(#limit1:checked) .limit1{display:block}
+main:has(#limit2:checked) .limit2{display:block}
+main:has(#list0:checked) .list0{display:block}
+main:has(#list1:checked) .list1{display:block}
+main:has(#list2:checked) .list2{display:block}
+.bar{justify-content:flex-start;margin-bottom:1.1rem}
+.index{background:var(--tide);padding:.34rem .55rem;border-radius:.35rem}
+fieldset{padding:0;border:none;min-width:0}
+legend{font-weight:650;margin-bottom:.55rem;padding:0}
+.pick{display:flex;gap:.4rem;flex-wrap:wrap}label{position:relative;cursor:pointer;flex:1}
+input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:block;white-space:nowrap;background:#f2f6f4;padding:.55rem .75rem;border-radius:.55rem;text-align:center;
+font-weight:650;font-size:.94rem;color:var(--teal);border:1px solid transparent}
+input:checked+span{background:var(--teal);color:white}
+input:hover+span{border-color:var(--teal)}
+input:focus-visible+span,summary:focus-visible{outline:3px solid #cb5523;outline-offset:2px}
+.deck{align-items:stretch;display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.3rem)}
+.graph{width:100%;display:block;margin:1rem 0 .3rem}
+.graph text{fill:var(--faint);font-size:15px;font-variant-numeric:tabular-nums}
+.rule{stroke:#c9d6d8;stroke-dasharray:2 4}
+.dot{fill:var(--teal)}.series,.gap,.threshold{stroke:var(--teal);stroke-width:3;stroke-linecap:round;fill:none}
+.gap{stroke:#657979}.threshold{stroke:var(--clay);stroke-width:2;stroke-dasharray:6 6}
+.graph g rect{fill:var(--teal);opacity:.08}.graph g circle{fill:none;stroke:var(--teal);stroke-width:2}
+.measure{align-items:flex-end;flex-wrap:wrap}.measure fieldset{flex:1}
+.measure p{font-size:.85rem;flex:1.15;min-width:14rem}
+.measure p strong{color:var(--clay)}.key{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+color:var(--faint);font-size:.87rem;justify-content:center;margin-bottom:1.05rem}
+.key span{width:1.5rem;border-top:2px solid var(--teal)}
+.key .dash{margin-left:.7rem;border-top:2px dashed var(--clay)}
+article{background:#f0f7f4;border:1px solid #deebe6;border-radius:.9rem;padding:clamp(1rem,2.4vw,1.65rem)}
+article h3{margin-top:1rem}.reading{display:block;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.06em;
+line-height:1.25;margin-top:.8rem;font-weight:670;font-variant-numeric:tabular-nums}
+.delta{color:var(--teal);font-weight:700;margin:.15rem 0 .9rem}summary{cursor:pointer;color:var(--teal);font-weight:650}
+details{margin-top:1rem;border-top:1px solid #c0dcd6;padding-top:.85rem}
+.quote{font-size:.9rem;line-height:1.15;white-space:pre-wrap;background:#fff;padding:1rem;margin-top:.8rem;border-radius:.55rem}
+mark{color:var(--ink);background:#ffdd8c}.note{font-size:.9rem;border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1rem}
+.route{align-items:start;gap:1.35rem}.route p{flex:1.2}.route fieldset{flex:1.8}
+ul{padding:0;list-style:none;margin:1.4rem 0 .8rem}
+li{padding:.85rem .3rem;border-top:1px solid var(--line);font-size:.9rem}
+li span{font-weight:640}li b{color:var(--teal);text-align:right;white-space:nowrap}
+code{font: .92rem/1.5 ui-monospace,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+li code{flex:1}.contrast{background:var(--ink);border:none;color:#fff}
+.contrast p,.contrast h2{color:#fff}.contrast .index{background:#264d56;color:#b6ede2}
+.contrast p{max-width:47rem}.contrast .pair{color:#a1eddb;margin:.8rem 0;font-weight:620}
+.contrast code{display:inline-block;color:#ffdd8c;padding:.3rem 0}
+footer{color:var(--faint);font-size:.9rem;padding:.2rem 0 2.2rem;flex-wrap:wrap}
+@media(max-width:900px){.deck{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.route{display:block}.route p{margin-bottom:1rem}.hero{gap:1rem}.measure p{min-width:0;flex-basis:100%}}
+@media(max-width:740px){.deck,.hero{grid-template-columns:minmax(0,1fr)}
+.coast{max-width:22rem;justify-self:center}.hero{padding:1.6rem 0 .8rem}
+li{display:grid;grid-template-columns:1fr auto;gap:.3rem}li code{grid-column:1/-1;grid-row:2}.graph text{font-size:19px}
+.key{margin:.5rem 0}.measure{gap:.6rem}}
+@media(max-width:470px){body{font-size:.94rem}header b{font-size:.62rem}header span{font-size:1.03rem}
+h1{font-size:2.5rem}h2{font-size:1.7rem}.bar{gap:.55rem}.hero p{font-size:.99rem}
+.pick{gap:.25rem}.pick span{font-size:.88rem;padding:.55rem .33rem}.route label{flex-basis:100%}
+.graph text{font-size:21px}.key{font-size:.8rem;gap:.35rem}.key .dash{margin-left:.1rem}
+.graph{margin:.65rem 0 0}li code{font-size:.8rem}}
+@media print{body{background:white;font-size:10pt}header,main,footer{width:100%}.hero{padding:1rem 0}
+.coast{display:none}.deck{grid-template-columns:1.35fr 1fr}.hero{display:block}section,article{break-inside:avoid}
+.contrast,.contrast p,.contrast h2,.contrast .pair,.contrast code{background:white;color:var(--ink)}
+.pick label:has(input:not(:checked)){display:none}.pick input:checked+span{background:white;color:var(--ink);border-color:var(--teal)}
+summary{display:none}}
+</style>
+</head>
+<body>
+<header><span><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32">
+<circle cx="16" cy="16" r="16" fill="#00665e"/><path d="M6 17Q11 13 16 17T26 17M7 22Q11 18 16 22T25 22M12 12a4 4 0 0 1 8 0"
+fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>OctoBrowse</span><b>4.4 &nbsp; / &nbsp; Offline field guide</b></header>
+<main>
+<div class="hero">
+<div><h1>Did the ferry<br>get faster?</h1>
+<p>Seven fictional notices tell the story of a trip to Cedar Island. Pick an edition to check its crossing time against the original text.</p></div>
+<svg class="coast" aria-hidden="true" viewBox="0 0 410 206">
+<defs><clipPath id="sea"><rect x="3" y="5" width="404" height="197" rx="98"/></clipPath></defs>
+<g clip-path="url(#sea)">
+<rect width="410" height="206" fill="#d6eee7"/><circle cx="292" cy="81" r="54" fill="#f5ac64"/>
+<path d="M-10 80L68 50 147 100 185 83 242 115 335 75 440 109V170H-10" fill="#83b7a6"/>
+<path d="M-10 106L63 89 137 119 213 115 274 129 373 67 422 88V157H-10" fill="#377c72"/>
+<path d="M0 133H410V206H0" fill="#116866"/>
+<path d="M0 171Q65 169 130 179T271 176T420 179V214H0Z" fill="#0d4853"/>
+<g stroke="#102f3a" stroke-width="3" stroke-linejoin="round">
+<path d="M98 131H240L262 123 242 148H117Z" fill="#143d49"/>
+<path d="M119 130V109H231L242 130Z" fill="#faf8f1"/><path d="M149 108V92H209V108M180 91V62" fill="#faf8f1"/>
+<path d="M179 62L158 67 179 73" fill="#e67143"/><path d="M140 91H217M164 99H197" stroke-linecap="round"/>
+<path d="M131 119H220" stroke-width="6" stroke-dasharray="10 7"/>
+<path d="M321 101L325 62H337L341 94" fill="#faf8f1"/><path d="M322 68H340V55H322Z" fill="#faf8f1"/>
+<path d="M319 55L331 46 343 55Z" fill="#ed794e"/><path d="M322 79H339" stroke="#d76441" stroke-width="6"/>
+</g><g stroke-linecap="round" fill="none"><path d="M67 150H178M108 157H149M235 152H306M303 143H348M187 175H227"
+stroke="#bde4db" stroke-width="3"/><path d="M76 38q6 -2 11 4q5 -7 11 -6M112 55q5 -2 9 3q5 -6 10 -4" stroke="#102f3a" stroke-width="2.8"/></g></g>
+</svg>
+</div>
+<section>
+<div class="bar"><span class="index">01</span><h2>Read the crossing times</h2></div>
+<div class="deck">
+<div>
+<fieldset><legend>Choose a saved edition</legend><div class="pick"><label><input type="radio" name="edition" id="edition0"><span>1</span></label><label><input type="radio" name="edition" id="edition1"><span>2</span></label><label><input type="radio" name="edition" id="edition2" checked><span>3</span></label><label><input type="radio" name="edition" id="edition3"><span>4</span></label><label><input type="radio" name="edition" id="edition4"><span>5</span></label><label><input type="radio" name="edition" id="edition5"><span>6</span></label><label><input type="radio" name="edition" id="edition6"><span>7</span></label></div></fieldset>
+<svg class="graph" viewBox="0 0 600 218" role="img" aria-label="Minutes by edition. 90, 90, 75, two gaps, 60 and 55.">
+<text x="31" y="30" text-anchor="end">90</text><path class="rule" d="M44 25H574"/><text x="31" y="90" text-anchor="end">75</text><path class="rule" d="M44 85H574"/><text x="31" y="150" text-anchor="end">60</text><path class="rule" d="M44 145H574"/><text x="31" y="170" text-anchor="end">55</text><path class="rule" d="M44 165H574"/><path class="layer limit0 threshold" d="M44 145H574"/><path class="layer limit1 threshold" d="M44 85H574"/><path class="layer limit2 threshold" d="M44 25H574"/><text x="56" y="207" text-anchor="middle">1</text><text x="140" y="207" text-anchor="middle">2</text><text x="224" y="207" text-anchor="middle">3</text><text x="308" y="207" text-anchor="middle">4</text><text x="392" y="207" text-anchor="middle">5</text><text x="476" y="207" text-anchor="middle">6</text><text x="560" y="207" text-anchor="middle">7</text><path class="series" d="M56 25L140 25"/><path class="series" d="M140 25L224 85"/><path class="series" d="M476 145L560 165"/><circle class="dot" cx="56" cy="25" r="6"/><circle class="dot" cx="140" cy="25" r="6"/><circle class="dot" cx="224" cy="85" r="6"/><path class="gap" d="M302 165h12"/><path class="gap" d="M386 165h12"/><circle class="dot" cx="476" cy="145" r="6"/><circle class="dot" cx="560" cy="165" r="6"/><g class="layer edition0"><rect x="37" y="6" width="38" height="178" rx="15"/><circle cx="56" cy="25" r="12"/></g><g class="layer edition1"><rect x="121" y="6" width="38" height="178" rx="15"/><circle cx="140" cy="25" r="12"/></g><g class="layer edition2"><rect x="205" y="6" width="38" height="178" rx="15"/><circle cx="224" cy="85" r="12"/></g><g class="layer edition3"><rect x="289" y="6" width="38" height="178" rx="15"/><circle cx="308" cy="165" r="12"/></g><g class="layer edition4"><rect x="373" y="6" width="38" height="178" rx="15"/><circle cx="392" cy="165" r="12"/></g><g class="layer edition5"><rect x="457" y="6" width="38" height="178" rx="15"/><circle cx="476" cy="145" r="12"/></g><g class="layer edition6"><rect x="541" y="6" width="38" height="178" rx="15"/><circle cx="560" cy="165" r="12"/></g>
+</svg>
+<div class="key"><span></span>Minutes per crossing<span class="dash"></span>Upper limit</div>
+<div class="measure">
+<fieldset><legend>Try a limit</legend><div class="pick"><label><input type="radio" name="limit" id="limit0"><span>60 min</span></label><label><input type="radio" name="limit" id="limit1" checked><span>75 min</span></label><label><input type="radio" name="limit" id="limit2"><span>90 min</span></label></div></fieldset>
+<p class="layer limit0" data-limit="60"><strong>2 of 5</strong> clear readings at or below 60 min. No crossing between adjacent editions.</p><p class="layer limit1" data-limit="75"><strong>3 of 5</strong> clear readings at or below 75 min. Edition 3 crosses the limit.</p><p class="layer limit2" data-limit="90"><strong>5 of 5</strong> clear readings at or below 90 min. No crossing between adjacent editions.</p>
+</div>
+</div>
+<article class="layer edition0" data-edition="1">
+        <div class="kicker">Edition 1 &nbsp; / &nbsp; 17 June 2026</div>
+        <h3>The first timetable</h3><strong class="reading">1.5 h</strong>
+        <div class="delta">First reading</div><p>Keep the unit with the number. An hour and a half is 90 minutes.</p>
+        <details><summary>Read this notice</summary><div class="quote">The first timetable
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 1.5 h</mark>
+
+Adult fare: £4.50
+
+Last departure: 18:00
+
+Seats available: 75%</div></details></article><article class="layer edition1" data-edition="2">
+        <div class="kicker">Edition 2 &nbsp; / &nbsp; 18 June 2026</div>
+        <h3>A change of notation</h3><strong class="reading">90 min</strong>
+        <div class="delta">Equivalent value</div><p>The number looks different. Converting hours to minutes gives the same crossing time.</p>
+        <details><summary>Read this notice</summary><div class="quote">A new timetable layout
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 90 min</mark>
+
+Adult fare: £4.50
+
+Last departure: 18:00
+
+Seats available: 75%</div></details></article><article class="layer edition2" data-edition="3">
+        <div class="kicker">Edition 3 &nbsp; / &nbsp; 20 June 2026</div>
+        <h3>A shorter route</h3><strong class="reading">75 min</strong>
+        <div class="delta">−15 min</div><p>The first two notices agree. This is the first change in the stated duration.</p>
+        <details><summary>Read this notice</summary><div class="quote">Shorter route
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 75 min</mark>
+
+Adult fare: GBP 4.50
+
+Last departure: 18:15
+
+Seats available: 60%</div></details></article><article class="layer edition3" data-edition="4">
+        <div class="kicker">Edition 4 &nbsp; / &nbsp; 21 June 2026</div>
+        <h3>A missing field</h3><strong class="reading">No field</strong>
+        <div class="delta">No field</div><p>There is a price and a departure time here. Neither can tell us how long the crossing takes.</p>
+        <details><summary>Read this notice</summary><div class="quote">Crews are checking the new route
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+Adult fare: £5
+
+Last departure: 18:15
+
+Seats available: 45%</div></details></article><article class="layer edition4" data-edition="5">
+        <div class="kicker">Edition 5 &nbsp; / &nbsp; 22 June 2026</div>
+        <h3>Two possible sailings</h3><strong class="reading">2 fields</strong>
+        <div class="delta">Repeated label</div><p>Both times matter. Select either passage in the app to compare it manually.</p>
+        <details><summary>Read this notice</summary><div class="quote">Two weekend sailings
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 65 min</mark>
+
+Evening
+
+<mark>Crossing time: 80 min</mark>
+
+Adult fare: £5
+
+Last departure: 18:30
+
+Seats available: 55%</div></details></article><article class="layer edition5" data-edition="6">
+        <div class="kicker">Edition 6 &nbsp; / &nbsp; 24 June 2026</div>
+        <h3>The series resumes</h3><strong class="reading">60 minutes</strong>
+        <div class="delta">After a gap</div><p>We have one clear duration again. The missing and repeated fields still break the line.</p>
+        <details><summary>Read this notice</summary><div class="quote">Service resumes
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 60 minutes</mark>
+
+Adult fare: £5
+
+Last departure: 18:30
+
+Seats available: 60%</div></details></article><article class="layer edition6" data-edition="7">
+        <div class="kicker">Edition 7 &nbsp; / &nbsp; 25 June 2026</div>
+        <h3>Five minutes faster</h3><strong class="reading">55 min</strong>
+        <div class="delta">−5 min</div><p>Compare the last two clear notices. For a wider comparison, pin edition 3 in the app.</p>
+        <details><summary>Read this notice</summary><div class="quote">Cedar Ferry
+
+Route to Cedar Island. Fictional passenger bulletin.
+
+<mark>Crossing time: 55 min</mark>
+
+Adult fare: £5.25
+
+Last departure: 18:45
+
+Seats available: 40%</div></details></article>
+</div>
+<p class="note">Use Tab and the arrow keys to make a choice. The app counts a crossing only when two adjacent clear readings move between above the limit and at or below it. Try 60 minutes and look at editions 4 and 5.</p>
+</section>
+<section>
+<div class="bar"><span class="index">02</span><h2>Build a reading list</h2></div>
+<div class="route"><p>Explore three stages of a Link Basket. These addresses are fictional. No choice opens a page.</p>
+<fieldset><legend>Preview a stage</legend><div class="pick"><label><input type="radio" name="list" id="list0" checked><span>Original list</span></label><label><input type="radio" name="list" id="list1"><span>After tag review</span></label><label><input type="radio" name="list" id="list2"><span>With saved copies</span></label></div></fieldset></div>
+<div class="layer list0" data-list="0"><ul><li><span>Included</span><code>https://crossing.example.test/cedar</code><b>7 saved</b></li><li><span>Included</span><code>https://shuttle.example.test/express</code><b>2 saved</b></li><li><span>Included</span><code>https://crossing.example.test/cedar?utm_source=paper</code><b>No copies</b></li><li><span>Included</span><code>https://harbour.example.test/cedar</code><b>No copies</b></li></ul><p>The query on the third link makes it a separate address. Nothing has been opened.</p></div><div class="layer list1" data-list="1"><ul><li><span>Included</span><code>https://crossing.example.test/cedar · ×2</code><b>7 saved</b></li><li><span>Included</span><code>https://shuttle.example.test/express</code><b>2 saved</b></li><li><span>Included</span><code>https://harbour.example.test/cedar</code><b>No copies</b></li></ul><p>Approving one tag edit groups the two identical ferry links. Check the result before keeping it.</p></div><div class="layer list2" data-list="2"><ul><li><span>Included</span><code>https://crossing.example.test/cedar · ×2</code><b>7 saved</b></li><li><span>Included</span><code>https://shuttle.example.test/express</code><b>2 saved</b></li><li><span>Left out</span><code>https://harbour.example.test/cedar</code><b>No copies</b></li></ul><p>Two checked addresses have saved copies. Open Number Trails to compare their latest notices offline.</p></div>
+<p class="note">In the app, use <b>Review tags</b> to inspect the original and proposed addresses. A query can change what a site shows. An unfamiliar parameter keeps the whole query intact. Undo restores your list.</p>
+</section>
+<section class="contrast">
+<div class="bar"><span class="index">03</span><h2>Check the alternative</h2></div>
+<p>The last ferry notice gives 55 minutes. The latest express shuttle notice says one hour. Pin the ferry reading, then choose the shuttle under <b>Latest per source</b>.</p>
+<p class="pair">Manual comparison   #9 · 55 min   →   #7 · 1 h   ·   +5 min</p>
+<p>That compares two stated durations. Confirm the departure date, stops and availability before planning a trip.</p>
+<p class="note">Try the same fictional notices in a temporary desktop profile.</p>
+<code>python main.py --numbers-demo</code>
+<p>Click <b>Select only</b>, then <b>Number Trails</b>. The ferry list in the app starts with an exact duplicate already grouped.</p>
+</section>
+</main>
+<footer><b>OctoBrowse &nbsp; / &nbsp; The island crossing</b><span>Original fictional examples · Works offline</span></footer>
+</body>
+</html>

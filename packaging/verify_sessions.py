@@ -81,10 +81,24 @@ def passed(row: dict) -> bool:
                                     for what in ("profiles", "preferences"))
 
 
+def verify_exit(rows: list[dict], *, strict_scratch: bool) -> None:
+    """Match the release check on request. Keep the original profile-only check available."""
+    if not all(map(passed, rows)):
+        raise SystemExit("A launch failed or left a temporary profile or preference file.")
+    delayed = sum(r["delayed"]["scratch_files"] for r in rows)
+    if delayed:
+        message = f"{delayed} scratch file(s) remained after {DELAY_MS} ms. Inspect the saved report."
+        if strict_scratch:
+            raise SystemExit(message)
+        print(message, file=sys.stderr)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New directory under build/")
     parser.add_argument("--rounds", type=int, choices=range(1, 11), default=3)
+    parser.add_argument("--strict-scratch", action="store_true",
+                        help=f"Also require zero temporary files at the existing {DELAY_MS} ms check.")
     args = parser.parse_args()
     if sys.platform != "win32" or sys.flags.optimize:
         raise OSError("Use Windows with Python assertions enabled.")
@@ -98,8 +112,7 @@ def main() -> None:
     with (work / "sessions.json").open("x", encoding="utf-8", newline="\n") as output:
         json.dump(report, output, indent=2, allow_nan=False)
         output.write("\n")
-    if not all(map(passed, rows)):
-        raise SystemExit("A launch failed or left a temporary profile or preference file.")
+    verify_exit(rows, strict_scratch=args.strict_scratch)
     print(f"All {len(rows)} launches passed both checks.")
 
 

@@ -1,0 +1,42 @@
+{
+  "archives": {
+    "pairs": 1,
+    "preserved": 2,
+    "report_sha256": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+    "wrong_password_rejected": false
+  },
+  "decisions": {
+    "complete_chains": {
+      "endpoints": {
+        "correct": 179,
+        "false_positive": 0,
+        "missed": 78
+      },
+      "steps": {
+        "correct": 257,
+        "false_positive": 0,
+        "missed": 0
+      }
+    },
+    "counts": {
+      "chains": 2401,
+      "changes": 1470,
+      "complete": 257,
+      "crossings": 882,
+      "edges": 7203,
+      "equivalent": 294,
+      "returns": 78,
+      "withheld": 4704
+    },
+    "trace_sha256": "b475d499b90bf087a8fce3b94596af1146eef9af73287a2bc585a89c0702a71a"
+  },
+  "histories": {
+    "B continues A": 63,
+    "B ends earlier in A": 63,
+    "Different histories": 1284,
+    "Only in A": 39,
+    "Only in B": 39,
+    "Reordered copies": 72,
+    "Same history": 39
+  }
+}

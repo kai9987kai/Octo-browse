@@ -1,0 +1,41 @@
+{
+  "met_targets": true,
+  "navigation": {
+    "cases": 384,
+    "duplicates": 3,
+    "excluded": 7,
+    "recorded_targets": 2944,
+    "stale_rejected": 381,
+    "trace_sha256": "b04141284d2f1d9ba22c1ca762e23cc86971bade4483925e6100cceb2930c024"
+  },
+  "tags": {
+    "arms": {
+      "drop_query": {
+        "exact": 16,
+        "incorrect": 288,
+        "ineligible_rewritten": 160,
+        "missed_cleanups": 0,
+        "retained_lost": 288
+      },
+      "keep": {
+        "exact": 160,
+        "incorrect": 144,
+        "ineligible_rewritten": 0,
+        "missed_cleanups": 144,
+        "retained_lost": 0
+      },
+      "reviewed": {
+        "exact": 304,
+        "incorrect": 0,
+        "ineligible_rewritten": 0,
+        "missed_cleanups": 0,
+        "retained_lost": 0
+      }
+    },
+    "groups": {
+      "eligible": 144,
+      "protected": 160
+    },
+    "trace_sha256": "50f91c16479dc7b1a42de4914bf37f14357ceba8943e56fa212571fe88c3e9c8"
+  }
+}

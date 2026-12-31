@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between backups · Number Trails</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f39;--green:#00675e;--dim:#455e64;--rust:#9c4118;--rule:#c8d7d2}
+body{margin:0;background:#faf8f1;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:65rem;padding:1.5rem clamp(1rem,4vw,3rem) 4rem;margin:auto;overflow-wrap:anywhere}
+header,section,footer{display:grid;gap:.85rem 1.25rem;align-items:center}
+header{grid-template-columns:1fr auto;padding-bottom:1rem;border-bottom:1px solid var(--rule);color:var(--green)}
+header b{font-size:1.12rem;letter-spacing:-.025em}header b span{display:inline-grid;place-items:center;background:var(--green);color:white;
+width:1.8rem;height:1.8rem;border-radius:50%;margin-right:.5rem}header small{text-align:right}
+small{font-weight:650;letter-spacing:.085em;text-transform:uppercase;font-size:.77rem;color:var(--green)}
+h1,h2,p,ul,ol{margin:0}h1,h2{letter-spacing:-.04em;font-weight:500;font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.35rem,5vw,4rem);margin:1.7rem 0 .55rem}h2{font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.intro{max-width:72ch;color:var(--dim);font-size:1.05rem}.intro b{color:var(--ink)}
+ul{display:grid;grid-template-columns:repeat(4,1fr);padding:0;list-style:none;background:#e1ede9;
+border-radius:1.05rem;margin:1.4rem 0 1.9rem}
+ul li{padding:.9rem clamp(.8rem,2vw,1.5rem);font-size:.92rem;font-weight:550;color:#295754}
+ul b{display:block;font-size:2.1rem;line-height:1.2;color:var(--green)}ul li:last-child b{color:var(--rust)}
+section{grid-template-columns:repeat(2,minmax(0,1fr));background:white;padding:clamp(.85rem,3vw,1.55rem);
+border:1px solid var(--rule);border-radius:1rem;margin-bottom:1rem;break-inside:avoid}
+.state{text-align:right;font-size:.9rem;font-weight:650;color:var(--green)}
+.value{border-left:3px solid var(--rule);padding:.12rem .9rem;color:var(--ink)}
+.value:nth-child(4){border-color:var(--green)}
+.value strong{display:block;font-size:clamp(1.12rem,3vw,1.55rem);line-height:1.28;margin-top:.08rem}
+.summary{font-size:.93rem;font-weight:600;color:var(--dim)}.summary,details{grid-column:1/-1}
+summary{width:fit-content;cursor:pointer;color:var(--green);font-weight:700;padding:.56rem .85rem;
+background:#edf5f2;border-radius:.55rem}summary:hover{background:#deeee9}summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+ol{list-style:none;padding:0;margin-top:.85rem}
+ol li{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:.4rem 1rem;align-items:baseline;
+padding:.73rem .2rem;border-top:1px solid #dce6e1;font-size:.93rem}
+ol b{text-align:right;color:var(--dim)}.change b{color:var(--green)}.gap b{color:var(--rust)}
+footer{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--dim);font-size:.9rem}
+footer b{color:var(--ink)}
+@media(max-width:42rem){
+ul{grid-template-columns:1fr 1fr}ol li{grid-template-columns:1fr 1fr}ol b{grid-column:1/-1;text-align:left}
+header{grid-template-columns:1fr;gap:.4rem}header small{text-align:left}section{column-gap:.6rem}
+.value{padding-left:.55rem;padding-right:.12rem}}
+@media(max-width:24rem){
+ul li{font-size:.84rem}.state{font-size:.85rem}h2{font-size:1.4rem}
+ol li{grid-template-columns:1fr;row-gap:.16rem}.value strong{font-size:1rem}}
+@media print{
+body{font-size:10pt;background:white}main{padding:0;max-width:none}
+ul{margin:.65rem 0}section{padding:.72rem;gap:.45rem}ol li{padding:.28rem 0}
+h1{font-size:2.1rem;margin-top:.7rem}summary{padding:0}footer{margin-top:1rem}}
+</style>
+</head>
+<body>
+<main>
+<header><b><span aria-hidden="true">≈</span>OctoBrowse</b><small>Number Trails &nbsp; / &nbsp; Between backups</small></header>
+<h1><bdi>{{label}}</bdi></h1>
+<p class="intro"><b>{{limit}}</b>. A and B show the last saved copy of each source in the two files.
+Count new steps only where B begins with all of A’s copies in the same order for that source.</p>
+<ul aria-label="Review totals">
+<li><b>{{sources}}</b>Sources</li><li><b>{{continued}}</b>Continued in B</li>
+<li><b>{{changes}}</b>Value changes</li><li><b>{{withheld}}</b>Withheld steps</li>
+</ul>
+{{cards}}
+<footer>
+<p><b>Reading the steps.</b> Each number after # is a position in that backup.
+The steps start at the last common copy and follow consecutive editions of one source.
+Missing, repeated, unsupported or incompatible readings prevent a comparison.
+A return to the starting value requires a complete chain of clear readings with an intervening change.</p>
+<p><b>What the files can establish.</b> Saved order can differ from calendar order.
+A matching prefix cannot establish authorship or prove that B is newer. Open all steps before printing.
+This file includes the chosen label and readings. Titles, addresses and surrounding text are omitted.</p>
+</footer>
+</main>
+</body>
+</html>

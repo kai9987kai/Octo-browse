@@ -7,6 +7,87 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.4 · Number Trails and Link Basket
+
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.4/OctoBrowse-4.4-Setup.exe) ·
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.4/OctoBrowse-4.4.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.4/OctoBrowse-4.4-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.4/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.4)
+
+Both Windows downloads are **unsigned**. Close OctoBrowse and back up your
+profile before upgrading. A normal launch opens your usual profile, even
+from the portable EXE. The lesson below uses a temporary profile.
+
+### Try the island crossing
+
+**Did the ferry get faster?** Extract the source ZIP and open
+[docs/numbers/ISLAND.html](docs/numbers/ISLAND.html) locally in a browser.
+Pick a notice, read its original wording and move the time limit. No install,
+account or internet connection is needed.
+
+With the [desktop dependencies](#install) installed, run
+`python main.py --numbers-demo`. On Windows you can also use
+[try_numbers.cmd](packaging/try_numbers.cmd) from the source folder or run
+`.\OctoBrowse-4.4.exe --numbers-demo` in PowerShell from the portable EXE's
+folder. Choose **Select only**
+and **Number Trails**. **Next crossing** takes you to the change from
+90 to 75 minutes. Pin it and press **End** on the chart to compare it
+with the last notice. The two gaps keep the missing and repeated fields visible.
+
+![A pinned comparison of 75 and 55 minutes across two gaps in the saved notices](docs/numbers/crossing.png)
+
+In a standard tab, press **Ctrl+K** and search for either tool.
+
+- **Number Trails** finds labelled amounts in saved copies. Sort fields
+  by changes, compare the latest readings, follow one source or attach a
+  note to an exact passage. Preview a report and check its bytes later.
+  [Sample HTML report](docs/numbers/CROSSING.html)
+- **Link Basket** brings tabs, saved pages, pasted links and workspaces
+  into one temporary list. See which tabs are missing and which pages
+  have offline copies. Preview optional campaign tag edits and undo them.
+  Review full destinations before opening anything. You can also save a
+  new workspace or export an offline reader.
+
+The source ZIP also includes [Between backups](docs/numbers/BETWEEN.html).
+It shows which sources gained copies, where a field changed and whether
+it returned to its starting value. Run it directly on two backups
+[without importing them](docs/numbers/README.md#compare-two-backups).
+
+### What the checks showed
+
+The changes kept all 925 previous tests and added 90. Four Python
+and Qt combinations passed all 1,015. On a 12-million-character
+fixture, selecting 20 of 250 saved copies reduced peak Python
+allocations from 12.85 to 0.34 MiB. Scanning the whole collection
+also used less memory, with a small time cost. See the
+[paired results and limitations](docs/numbers/VALIDATION.md#memory-and-speed-when-selecting-saved-pages).
+
+### Reproduce the exercise
+
+The first three commands use the Python standard library alone. The last
+one uses Qt to run the restore, undo, link review and report checks in a
+disposable profile.
+
+```bash
+python -I -S -B examples/number_trails.py --example --check docs/numbers/CROSSING.html
+python -I -S -B examples/ferry_workspace.py --check
+python -I -S -B examples/check_number_trails.py --verify
+python -I -B examples/check_ferry_workspace.py
+```
+
+### Integrate with saved research
+
+Start from a selection in **Saved Pages**, or choose **With saved copies**
+in **Link Basket**. Reports omit source details by default. Review all
+copied text, query strings and unencrypted exports for private data.
+These tools use the existing saved text and workspace formats. They do
+not enable Cortex, cloud summaries or background visits.
+
+See the [illustrated workshop and Python API](docs/numbers/README.md),
+[measurements and limits](docs/numbers/VALIDATION.md) and
+[4.4 release notes](RELEASE_NOTES_v4.4.md).
+
 ## OctoBrowse 4.3 · Phrase Timeline
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.3/OctoBrowse-4.3-Setup.exe) ·
@@ -542,8 +623,9 @@ The one-command release pipeline compiles and tests the source, builds both
 application formats and checks versions, modules, icons and QtWebEngine
 resources. It compares each application code object with the current source
 and verifies the bundled assets, runtime files and Python library members.
-Both frozen applications run startup, offline workflow, research boards
-and Cortex lesson tests in temporary profiles. The pipeline then builds the Inno Setup installer and writes
+Both frozen applications run startup, offline workflow, research boards,
+Evidence Trails, temporary profile, Phrase Timeline, Number Trails and
+Cortex lesson tests. The pipeline then builds the Inno Setup installer and writes
 SHA-256 checksums and a JSON build manifest.
 
 ```powershell

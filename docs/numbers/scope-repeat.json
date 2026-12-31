@@ -1,0 +1,129 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "system": "Windows"
+  },
+  "copies": 250,
+  "characters": 12000000,
+  "sparse": {
+    "selected_copies": 20,
+    "selected_characters": 960000,
+    "output_sha256": "15f6b702c78d48fdf1da4f56a781df6b33721e576c67f37086b6bdd1d66dd636",
+    "bodies_unpacked": {
+      "snapshot": 250,
+      "stream": 20
+    },
+    "pairs": [
+      {
+        "first": "snapshot",
+        "snapshot": {
+          "ns": 259098900,
+          "peak_python_bytes": 13478215
+        },
+        "stream": {
+          "ns": 180199400,
+          "peak_python_bytes": 355959
+        }
+      },
+      {
+        "first": "stream",
+        "snapshot": {
+          "ns": 244881500,
+          "peak_python_bytes": 13478163
+        },
+        "stream": {
+          "ns": 192435700,
+          "peak_python_bytes": 355827
+        }
+      },
+      {
+        "first": "snapshot",
+        "snapshot": {
+          "ns": 241188900,
+          "peak_python_bytes": 13477571
+        },
+        "stream": {
+          "ns": 180417300,
+          "peak_python_bytes": 355716
+        }
+      },
+      {
+        "first": "stream",
+        "snapshot": {
+          "ns": 300429800,
+          "peak_python_bytes": 13477726
+        },
+        "stream": {
+          "ns": 232909700,
+          "peak_python_bytes": 355493
+        }
+      }
+    ],
+    "median_relative_time_saved": 0.238356,
+    "median_relative_peak_saved": 0.973603
+  },
+  "whole": {
+    "selected_copies": 250,
+    "selected_characters": 12000000,
+    "output_sha256": "c343748b1a5950ff3a3fee1aebba9befa5f919bdcfa221d9e93dff4612b7e080",
+    "bodies_unpacked": {
+      "snapshot": 250,
+      "stream": 250
+    },
+    "pairs": [
+      {
+        "first": "snapshot",
+        "snapshot": {
+          "ns": 2493314900,
+          "peak_python_bytes": 13604285
+        },
+        "stream": {
+          "ns": 2638786100,
+          "peak_python_bytes": 477069
+        }
+      },
+      {
+        "first": "stream",
+        "snapshot": {
+          "ns": 2691615000,
+          "peak_python_bytes": 13610488
+        },
+        "stream": {
+          "ns": 2985109700,
+          "peak_python_bytes": 480294
+        }
+      },
+      {
+        "first": "snapshot",
+        "snapshot": {
+          "ns": 2548643500,
+          "peak_python_bytes": 13608464
+        },
+        "stream": {
+          "ns": 2097376600,
+          "peak_python_bytes": 478178
+        }
+      },
+      {
+        "first": "stream",
+        "snapshot": {
+          "ns": 2626400300,
+          "peak_python_bytes": 13607746
+        },
+        "stream": {
+          "ns": 2604615200,
+          "peak_python_bytes": 478713
+        }
+      }
+    ],
+    "median_relative_time_saved": -0.025025,
+    "median_relative_peak_saved": 0.964841
+  },
+  "dense": {
+    "matches": 24000,
+    "retained": 12,
+    "cancelled_at_check": 11
+  },
+  "met_allocation_target": true
+}

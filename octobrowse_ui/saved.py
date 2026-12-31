@@ -255,6 +255,10 @@ class SavedPagesDialog(ToolDialog):
         self.match_count = label("")
         left_layout.addWidget(self.match_count)
         left_layout.addWidget(self.results, 1)
+        self.numbers = button("Number Trails…", self.open_numbers)
+        self.numbers.setVisible(not self.private)
+        self.numbers.setToolTip("Trace a field across editions of the selected source.")
+        left_layout.addWidget(self.numbers)
         self.results.currentItemChanged.connect(self._select_source)
         self.splitter.addWidget(left)
         self.content = QStackedWidget()
@@ -293,6 +297,17 @@ class SavedPagesDialog(ToolDialog):
             return
         selected = self.text.textCursor().selectedText().replace("\u2029", "\n") if self.current else ""
         if show_timeline(self.browser, self.current, selected or self.search.text()):
+            self.accept()
+
+    def open_numbers(self) -> None:
+        from octobrowse.measurements import fields
+        from octobrowse_ui.number_trails import show_numbers
+
+        if self.private:
+            return
+        selected = self.text.textCursor().selectedText().replace("\u2029", "\n") if self.current else ""
+        item = next(fields(selected), None) if len(selected) <= MAX_READABLE_CHARS else None
+        if show_numbers(self.browser, self.current, item.name if item else selected):
             self.accept()
 
     def open_backups(self) -> None:
