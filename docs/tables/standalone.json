@@ -1,0 +1,78 @@
+{
+  "architecture": "win-amd64",
+  "artifact_sha256": "c572bef8dac99b02d41deeddfaffe8e44b2ae4d29cf83cf2ae8b99ea6a52fe83",
+  "attempts": [
+    {
+      "arguments": [
+        "--reports-smoke"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 8.141
+    },
+    {
+      "arguments": [
+        "notes.csv"
+      ],
+      "exit": 2,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.797
+    },
+    {
+      "arguments": [
+        "https://example.invalid/"
+      ],
+      "exit": 2,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.656
+    },
+    {
+      "arguments": [
+        "--reports-smoke",
+        "ignored"
+      ],
+      "exit": 2,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.782
+    }
+  ],
+  "build_record": "27667a9e2a3536e4481ec4cf35102f3f0bb6fbb2f2b23da8834f7c683e95e96f",
+  "found_in_system32": true,
+  "pe_subsystem": "GUI",
+  "python_on_path": false,
+  "recipe_lf": "db66b03d6299ecdcd145c5cd02e5556a9245b3fbac0bd78dc1eab472fe3dfb1d",
+  "resource_version": "4.6.0.0",
+  "signature": "NotSigned",
+  "unicode_path": true,
+  "version": "4.6",
+  "warnings": {
+    "AUTHZ.dll": 1,
+    "COMDLG32.dll": 1,
+    "DNSAPI.dll": 1,
+    "DWrite.dll": 1,
+    "IMM32.dll": 1,
+    "IPHLPAPI.DLL": 2,
+    "MPR.dll": 1,
+    "NETAPI32.dll": 1,
+    "SETUPAPI.dll": 1,
+    "SHLWAPI.dll": 1,
+    "Secur32.dll": 1,
+    "UIAutomationCore.DLL": 1,
+    "USERENV.dll": 1,
+    "UxTheme.dll": 3,
+    "VERSION.dll": 2,
+    "WINHTTP.dll": 1,
+    "WINMM.dll": 2,
+    "WTSAPI32.dll": 1,
+    "bcrypt.dll": 2,
+    "d3d11.dll": 1,
+    "d3d12.dll": 1,
+    "d3d9.dll": 1,
+    "dwmapi.dll": 3,
+    "dxgi.dll": 1,
+    "icuuc.dll": 1,
+    "imagehlp.dll": 1,
+    "mscms.dll": 1,
+    "ntdll.dll": 1
+  }
+}

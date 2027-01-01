@@ -1,0 +1,230 @@
+{
+  "parser": "pypdf",
+  "parser_version": "6.9.2",
+  "environments": [
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "windows": {
+        "first": {
+          "sha256": "f33164dc8971e4a3b924662df81c6df9d93d2151d78bba55af3b0d4943d8c865",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "bbd69594b85ccd84fe0b31fd46027a726fc1fab8ff81abc017720d694c871dba",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "67ca525918f23ed5f9c86e7afb6532fe74d347439871b6c6e1ad56d324a7bea4",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      },
+      "offscreen": {
+        "first": {
+          "sha256": "7dab00bf99f592d2fe403b7193252988f1c05d16981210d94aa65f4de386dc5f",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "cbed0e701b01496bc4e42659e55069d520b904389516f3332ef5ed2920b6e1e7",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "bd08fb11c88342c8e10da318ff525b98889b5eb8d664c1f01b2e00c5f7cc9175",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      }
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "windows": {
+        "first": {
+          "sha256": "872610eab1b9906c308f7c8d9cbc16982e49e6ac8b7cba9c430a311ef9af63b8",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "1c37fa05a8bb5f6825a48b339e71b9d894234e76bbb0a94d62d514c413428774",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "9cafd90834538075dd370d1ffe2ea9e4acc7d2b62571302eaa1a95f148e88f3d",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      },
+      "offscreen": {
+        "first": {
+          "sha256": "7ead70690a56e08753191f382be72c7d242d85d75bfbe8a6997d743219eed991",
+          "pages": 4,
+          "nulls": 10,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 0
+        },
+        "final": {
+          "sha256": "dd92eb68509bf3ce165146612805838c6a21b5cae09960641661638899e24749",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "77553ad86e9c96464de48d5a6b1d3d9361987ecc90e4b10546057c388cf5877a",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      }
+    },
+    {
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "windows": {
+        "first": {
+          "sha256": "f7e23a50c0f31ba50ed465d61fae1bfaa3b4c25f4e4026944097da3aeec8457b",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "08b1ce3c77cb44e54d97cff7bf7d87e9601a70640f0bc8f4edb00287854b4391",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "71aeb6468401ec75e7288fd018b58504a3490668756538f00ee896b85a5eda16",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      },
+      "offscreen": {
+        "first": {
+          "sha256": "947dc7ac90c8497b7002293e8683290f613e85469446a9c3dd7faba42e9029b5",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "89d9e1bd02ff0d4d717acc1172ba155594bfd68f4fbdb9ad11e64f6dc5630bec",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "890ba1679f015fca5cd9dab483d49a72c4b690be853ef75813e7806a0c8a1ced",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      }
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "windows": {
+        "first": {
+          "sha256": "f2f78795ecbdd0f4a69cf3b71eb1cd56dac977bd7d5f6d0917f903c7999d7547",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "df39df3884f06a257dcd0d1e2aa70bfc095311cbd881a4b9b9b6b6f39f72ed36",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "24eb2cba1cc8690d76826f676b7bccebfd334975155b81ec727154a5a04d7aa4",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      },
+      "offscreen": {
+        "first": {
+          "sha256": "9d09f6fa640c197c418e5961601a8f60af855861d4c89d04ffa4fd2854caecf9",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "final": {
+          "sha256": "8d85c18d477dbcc76e310985ceaab32f12f91a6b38a05b8a5ba0b29d9ac00c96",
+          "pages": 4,
+          "nulls": 0,
+          "keys": 10,
+          "values_and_cells": 27,
+          "fingerprints": 3
+        },
+        "worksheet": {
+          "sha256": "a1fd3fde8fd8b0422eeae1a23761ae7618f4122e38e5a85d9ac8b5f0374308b8",
+          "pages": 1,
+          "nulls": 0,
+          "questions": 5,
+          "options": 15,
+          "feedback": false
+        }
+      }
+    }
+  ]
+}

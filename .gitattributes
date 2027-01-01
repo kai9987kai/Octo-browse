@@ -18,3 +18,6 @@
 /docs/maps/*.md text eol=lf
 /docs/maps/*.json text eol=lf
 /docs/maps/*.html text eol=lf
+/docs/tables/*.md text eol=lf
+/docs/tables/*.json text eol=lf
+/docs/tables/*.html text eol=lf

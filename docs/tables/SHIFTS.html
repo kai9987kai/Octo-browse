@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';
+base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far from a tie? · Table Lens</title><style>
+:root{--ink:#112e38;--muted:#435962;--line:#c5d4d0;--jade:#006953;--a:#a33e29;--gold:#ffd166;--air:#e3f4e9}
+*{box-sizing:border-box}
+body{font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto;background:#f7f6ef;
+color:var(--ink);padding:clamp(14px,4vw,54px);max-width:1180px;overflow-wrap:anywhere}
+p,h1,h2,h3,fieldset{margin:0}
+header,.line{display:flex;align-items:baseline;justify-content:space-between;gap:.3em 1em;flex-wrap:wrap}
+header,.label{font-weight:750;letter-spacing:.11em;font-size:.8rem;text-transform:uppercase}
+header{border-bottom:3px solid var(--ink);padding-bottom:.65rem;gap:.4em}
+header span:last-child{color:var(--jade)}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,4.1rem);margin:.28em 0 .21em}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:.7em 0 .3em}
+p{max-width:76ch}small,.quiet,footer{color:var(--muted);font-size:.93rem}
+.hero{display:grid;grid-template-columns:2fr 3fr;background:var(--ink);color:#fff;gap:1.4rem 2.2rem;
+padding:clamp(18px,3.4vw,28px);border-radius:16px;margin:1rem 0}
+.big{font:700 clamp(2.3rem,5vw,4.1rem)/1.2 Georgia,serif;display:block;color:var(--gold)}
+.range{align-self:center;min-width:0}
+.scale{height:5px;background:#607a7e;position:relative;margin:1.9rem 9px 1.55rem}
+.band,.dot,.zero,.place{position:absolute;top:50%;transform:translateY(-50%);background:#73e0c0}
+.band{height:9px}.dot,.place{height:16px;width:16px;border-radius:50%;margin-left:-8px}
+.zero{width:2px;margin-left:-1px;height:36px;background:white}
+.place{background:var(--gold);border-radius:2px;transform:translateY(-50%) rotate(45deg);border:2px solid var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em}
+.metrics b{display:block;font-size:clamp(1.1rem,2vw,1.55rem);line-height:1.35}
+.start{color:var(--gold)}
+fieldset{padding:0;border:0;min-width:0;margin:1rem 0}legend{padding:0;margin-bottom:.6rem}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;padding:.55em 1.05em;border:1px solid #657c7b;border-radius:22px;
+background:white;cursor:pointer;font-weight:650;margin:0 .3em .5em 0}
+label:hover{background:var(--air)}
+input:focus-visible+label{outline:3px solid #ab4700;outline-offset:3px}
+input:checked+label{background:var(--jade);border-color:var(--jade);color:white}
+article{display:none;border:1px solid var(--line);background:white;padding:clamp(14px,2vw,24px);border-radius:14px}
+article .metrics{background:#f1f5f4;padding:.8rem 1rem;border-radius:8px;margin:.75em 0}
+.views{margin:.2rem 0 .75rem}h3{font-size:1.15rem}
+.group,.entry{display:grid;gap:.5rem 1rem;align-items:center;border-top:1px solid var(--line);padding:.75em 0}
+.group{grid-template-columns:minmax(8ch,1fr) minmax(10ch,2fr) 9rem 7rem}
+.group>span:last-child{text-align:right;font-weight:700}
+.plus{color:var(--jade)}.minus{color:var(--a)}
+.track{position:relative;height:13px;background:#e5ecea;display:block;border-radius:3px;margin:0 3px}
+.track i{position:absolute;background:var(--jade);height:100%;border-radius:3px}
+.track em{position:absolute;height:21px;width:4px;background:var(--ink);top:-4px;margin-left:-2px}
+.entry{grid-template-columns:1fr 1fr 1fr}.entry small{display:block}
+.note{border-left:4px solid var(--jade);padding-left:1em;margin:1em 0}
+code{font:.88rem/1.6 system-ui,sans-serif;font-variant-numeric:normal;display:block;overflow-wrap:anywhere}
+footer{margin-top:1.6rem;padding-top:.7rem;border-top:2px solid var(--ink)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.group{grid-template-columns:1fr 1fr}
+.track{grid-column:1/-1;grid-row:2}.group>span:last-child{grid-column:2;grid-row:1}
+.group>span:nth-child(3){grid-column:1/-1;grid-row:3}}
+@media(max-width:540px){.metrics{grid-template-columns:1fr}.metrics span{display:flex;flex-wrap:wrap;
+justify-content:space-between;align-items:baseline;gap:.2em}.entry{grid-template-columns:1fr}
+label{font-size:.93rem;padding:.45em .7em}.hero{gap:.85rem}.big{margin:.1em 0}}
+@media(forced-colors:active){input:checked+label{border:3px solid Highlight}.track,.scale{border:1px solid CanvasText}}
+@page{size:A4;margin:12mm}
+@media print{body{padding:0;background:white;font-size:10pt}
+label,input,legend,.track,.scale,.chart-key{display:none!important}
+article{display:block!important;padding:.75em;margin-bottom:1em}.hero,article,.entry,.group{break-inside:avoid}
+.hero,.hero .big,.start{background:white;color:black}.hero{border:1px solid;padding:12px;grid-template-columns:2fr 3fr}
+.group,.metrics,.entry{grid-template-columns:1fr 1fr 1fr}
+.group>span{grid-column:auto!important;grid-row:auto!important}.group,.entry{padding:.42em 0}
+article .metrics{padding:.35em .5em;margin:.3em 0}.metrics b{font-size:13pt}
+h1{font-size:24pt}h2{font-size:18pt}h2,h3{break-after:avoid}footer{margin-top:1em}}
+#s0:checked~.views #p0{display:block}#s1:checked~.views #p1{display:block}#s2:checked~.views #p2{display:block}#s3:checked~.views #p3{display:block}</style></head><body>
+<header><span>OctoBrowse &nbsp; / &nbsp; Table Lens</span>
+<span>3 groups · Share shifts</span></header>
+<main><h1>How far from a tie?</h1>
+<p>Move up to <b>7%</b> of the total between groups. Use the new shares on both sides.
+The rate inside each group stays fixed. A positive gap means B is higher. A negative gap means A is higher.</p>
+<section class="hero"><div><p class="label">Least share to move for a tie</p><strong class="big">6%</strong><p>From <bdi>Town</bdi> to <bdi>Ridge</bdi>. This transfer fits the limit.</p></div><div class="range"><h3>The lead can switch</h3><div class="scale" aria-hidden="true">
+<span class="band" style="left:0.00000%;width:100.00000%"></span>
+<i class="dot" style="left:0.00000%"></i><i class="dot" style="left:100.00000%"></i>
+<span class="zero" style="left:7.14286%"></span>
+<span class="place" style="left:50.00000%"></span></div><div class="metrics"><span>Lowest<b>−0.5 pp</b></span><span class="start">Start<b>+3 pp</b></span><span>Highest<b>+6.5 pp</b></span></div></div></section>
+<p class="quiet chart-key">The line shows the range of possible gaps in percentage points (pp).
+The diamond marks the starting gap. The vertical tick marks zero.</p>
+<h2>Compare the scenarios</h2>
+<p>The starting shares use 50% of A’s mix and 50% of B’s.
+Originally, with separate shares, A was 75%
+and B was 73.5%.</p>
+<fieldset><legend>Choose a common mix. Use the arrow keys to switch.</legend><input id="s0" type="radio" name="mix" checked><label for="s0">Start</label><input id="s1" type="radio" name="mix"><label for="s1">Lowest B − A</label><input id="s2" type="radio" name="mix"><label for="s2">Nearest tie</label><input id="s3" type="radio" name="mix"><label for="s3">Highest B − A</label><div class="views" aria-live="polite"><article id="p0"><div class="line"><h3>Start · B higher</h3><span>Moved 0%</span></div><div class="metrics"><span>Rate A<b>73%</b></span><span>Rate B<b>76%</b></span><span>B − A<b>+3 pp</b></span></div><p class="quiet chart-key">Marker for starting share · Bar for selected share</p><div class="group"><bdi>Town</bdi>
+<span class="track" aria-hidden="true"><i style="width:50.00000%"></i><em style="left:50.00000%"></em></span>
+<span>50% → 50%</span>
+<span class="">0 pp</span></div><div class="group"><bdi>Island</bdi>
+<span class="track" aria-hidden="true"><i style="width:40.00000%"></i><em style="left:40.00000%"></em></span>
+<span>40% → 40%</span>
+<span class="">0 pp</span></div><div class="group"><bdi>Ridge</bdi>
+<span class="track" aria-hidden="true"><i style="width:10.00000%"></i><em style="left:10.00000%"></em></span>
+<span>10% → 10%</span>
+<span class="">0 pp</span></div></article><article id="p1"><div class="line"><h3>Lowest B − A · A higher</h3><span>Moved 7%</span></div><div class="metrics"><span>Rate A<b>73.7%</b></span><span>Rate B<b>73.2%</b></span><span>B − A<b>−0.5 pp</b></span></div><p class="quiet chart-key">Marker for starting share · Bar for selected share</p><div class="group"><bdi>Town</bdi>
+<span class="track" aria-hidden="true"><i style="width:43.00000%"></i><em style="left:50.00000%"></em></span>
+<span>50% → 43%</span>
+<span class="minus">−7 pp</span></div><div class="group"><bdi>Island</bdi>
+<span class="track" aria-hidden="true"><i style="width:40.00000%"></i><em style="left:40.00000%"></em></span>
+<span>40% → 40%</span>
+<span class="">0 pp</span></div><div class="group"><bdi>Ridge</bdi>
+<span class="track" aria-hidden="true"><i style="width:17.00000%"></i><em style="left:10.00000%"></em></span>
+<span>10% → 17%</span>
+<span class="plus">+7 pp</span></div></article><article id="p2"><div class="line"><h3>Nearest tie · Exact tie</h3><span>Moved 6%</span></div><div class="metrics"><span>Rate A<b>73.6%</b></span><span>Rate B<b>73.6%</b></span><span>B − A<b>0 pp</b></span></div><p class="quiet chart-key">Marker for starting share · Bar for selected share</p><div class="group"><bdi>Town</bdi>
+<span class="track" aria-hidden="true"><i style="width:44.00000%"></i><em style="left:50.00000%"></em></span>
+<span>50% → 44%</span>
+<span class="minus">−6 pp</span></div><div class="group"><bdi>Island</bdi>
+<span class="track" aria-hidden="true"><i style="width:40.00000%"></i><em style="left:40.00000%"></em></span>
+<span>40% → 40%</span>
+<span class="">0 pp</span></div><div class="group"><bdi>Ridge</bdi>
+<span class="track" aria-hidden="true"><i style="width:16.00000%"></i><em style="left:10.00000%"></em></span>
+<span>10% → 16%</span>
+<span class="plus">+6 pp</span></div></article><article id="p3"><div class="line"><h3>Highest B − A · B higher</h3><span>Moved 7%</span></div><div class="metrics"><span>Rate A<b>72.3%</b></span><span>Rate B<b>78.8%</b></span><span>B − A<b>+6.5 pp</b></span></div><p class="quiet chart-key">Marker for starting share · Bar for selected share</p><div class="group"><bdi>Town</bdi>
+<span class="track" aria-hidden="true"><i style="width:57.00000%"></i><em style="left:50.00000%"></em></span>
+<span>50% → 57%</span>
+<span class="plus">+7 pp</span></div><div class="group"><bdi>Island</bdi>
+<span class="track" aria-hidden="true"><i style="width:40.00000%"></i><em style="left:40.00000%"></em></span>
+<span>40% → 40%</span>
+<span class="">0 pp</span></div><div class="group"><bdi>Ridge</bdi>
+<span class="track" aria-hidden="true"><i style="width:3.00000%"></i><em style="left:10.00000%"></em></span>
+<span>10% → 3%</span>
+<span class="minus">−7 pp</span></div></article></div></fieldset><p class="note">Gaps use percentage points (pp). A transfer counts once. Some shares can fall to zero. Each scenario gives one possible allocation. Rounding affects the displayed numbers. The decision uses exact fractions.</p><section><h2>Check the source cells</h2><p>Each rate uses the recorded count divided by its total. The addresses count physical rows and cells, including the header.</p><div class="entry"><bdi>Town</bdi><div><b>A</b> &nbsp; 96 / 120 · 80%<small>row 2, cell 2 / row 2, cell 3 · Key row 2, cell 1</small></div><div><b>B</b> &nbsp; 72 / 80 · 90%<small>row 3, cell 3 / row 3, cell 1 · Key row 3, cell 2</small></div></div><div class="entry"><bdi>Island</bdi><div><b>A</b> &nbsp; 36 / 60 · 60%<small>row 3, cell 2 / row 3, cell 3 · Key row 3, cell 1</small></div><div><b>B</b> &nbsp; 65 / 100 · 65%<small>row 4, cell 3 / row 4, cell 1 · Key row 4, cell 2</small></div></div><div class="entry"><bdi>Ridge</bdi><div><b>A</b> &nbsp; 18 / 20 · 90%<small>row 4, cell 2 / row 4, cell 3 · Key row 4, cell 1</small></div><div><b>B</b> &nbsp; 10 / 20 · 50%<small>row 2, cell 3 / row 2, cell 1 · Key row 2, cell 2</small></div></div><code>A · SHA-256 2569da1bc2c3a81b79035f9db5c93ab2d11bd12c82c661024529cd2a41ef1960</code><code>B · SHA-256 069410d6c7cc02047d005b40d507b952c709e04a8d1c3ac6597627c083d92614</code></section></main><footer>Local calculation · Confirm that the groups do not overlap and the counts mean the same thing. These scenarios describe arithmetic and cannot establish cause.</footer></body></html>

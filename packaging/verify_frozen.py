@@ -30,8 +30,8 @@ def profile_file(name: str) -> bool:
     filename = name.replace("\\", "/").rsplit("/", 1)[-1].lower()
     return (
         filename in PROFILE_FILES
-        or filename.endswith((".octopages", ".octopagesx", ".octoresearch"))
-        or filename.startswith((".octopages-", ".octoresearch-", ".cortex-", "cortex-preferences-",
+        or filename.endswith((".octopages", ".octopagesx", ".octoresearch", ".octotable"))
+        or filename.startswith((".octopages-", ".octoresearch-", ".octotable-", ".cortex-", "cortex-preferences-",
                                 "octobrowse-cortex-diagnostics-"))
     )
 

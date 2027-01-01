@@ -1,0 +1,911 @@
+{
+  "programs_lf": {
+    "examples/check_share_shifts.py": "243c4c2bf9145ae00115c07af1b449eab5403c967a49b4e11a8bb69bd283b6d5",
+    "examples/check_shift_page.py": "92c4cb0b325e6b61dfc12fd43150ccddc30d7d3ca8d42ebc821774077fd923ec",
+    "examples/share_shifts.py": "9f64af88401f196651e154d28cd9fb9e894732c9bf4a7a6c5425f6b830b78034",
+    "examples/shift_page.py": "7b16da555d42f7df7df30a5c2927760afed246e3c4f53d2259ad1a6f2d03241c"
+  },
+  "environments": [
+    {
+      "started": "2027-01-01T19:03:04.275994+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "reference.console": {
+          "exit": 0,
+          "seconds": 26.997
+        },
+        "exercise.console": {
+          "exit": 0,
+          "seconds": 0.459
+        },
+        "shift.offscreen": {
+          "exit": 0,
+          "seconds": 11.678
+        },
+        "shift.windows": {
+          "exit": 0,
+          "seconds": 6.177
+        }
+      },
+      "study": {
+        "edges": {
+          "blends": 101,
+          "boundary": 511,
+          "private_keys_omitted": true,
+          "summary": {
+            "blend": "50%",
+            "groups": 3,
+            "high": "+6.5 pp",
+            "limit": "7%",
+            "low": "−0.5 pp",
+            "minimum_input": "6%",
+            "nearest_tie": "6%",
+            "start": "+3 pp",
+            "tie_within_limit": true,
+            "verdict": "The lead can switch"
+          }
+        },
+        "example_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+        "exits": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          3,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "panel": {
+          "budgets": 8750,
+          "classes": {
+            "A stays higher": 1646,
+            "B stays higher": 1646,
+            "Reachable tie, no switch": 1596,
+            "Starts tied": 658,
+            "The lead can switch": 3204
+          },
+          "distances": 1250,
+          "extreme_grid": 28,
+          "orderings": 2,
+          "sha256": "e693b7bfa5bde14084d3c4595436766435f7b5b9ad748b4b741aa7ac6a2ffff5",
+          "tie_grid": 2701
+        }
+      },
+      "sample": {
+        "blend": "50%",
+        "groups": 3,
+        "high": "+6.5 pp",
+        "limit": "7%",
+        "low": "−0.5 pp",
+        "minimum_input": "6%",
+        "nearest_tie": "6%",
+        "start": "+3 pp",
+        "tie_within_limit": true,
+        "verdict": "The lead can switch"
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "f3440748a5b54532fa75369956f84c619d1eb77d38fbbd099b229f12742aadf7",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "d74d8bc2b2c3109c49a60582e51d2f54d74ee5b30ec84f744f195b093d617b2f",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      }
+    },
+    {
+      "started": "2027-01-01T19:03:50.118924+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "reference.console": {
+          "exit": 0,
+          "seconds": 30.324
+        },
+        "exercise.console": {
+          "exit": 0,
+          "seconds": 0.618
+        },
+        "shift.offscreen": {
+          "exit": 0,
+          "seconds": 10.857
+        },
+        "shift.windows": {
+          "exit": 0,
+          "seconds": 4.25
+        }
+      },
+      "study": {
+        "edges": {
+          "blends": 101,
+          "boundary": 511,
+          "private_keys_omitted": true,
+          "summary": {
+            "blend": "50%",
+            "groups": 3,
+            "high": "+6.5 pp",
+            "limit": "7%",
+            "low": "−0.5 pp",
+            "minimum_input": "6%",
+            "nearest_tie": "6%",
+            "start": "+3 pp",
+            "tie_within_limit": true,
+            "verdict": "The lead can switch"
+          }
+        },
+        "example_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+        "exits": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          3,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "panel": {
+          "budgets": 8750,
+          "classes": {
+            "A stays higher": 1646,
+            "B stays higher": 1646,
+            "Reachable tie, no switch": 1596,
+            "Starts tied": 658,
+            "The lead can switch": 3204
+          },
+          "distances": 1250,
+          "extreme_grid": 28,
+          "orderings": 2,
+          "sha256": "e693b7bfa5bde14084d3c4595436766435f7b5b9ad748b4b741aa7ac6a2ffff5",
+          "tie_grid": 2701
+        }
+      },
+      "sample": {
+        "blend": "50%",
+        "groups": 3,
+        "high": "+6.5 pp",
+        "limit": "7%",
+        "low": "−0.5 pp",
+        "minimum_input": "6%",
+        "nearest_tie": "6%",
+        "start": "+3 pp",
+        "tie_within_limit": true,
+        "verdict": "The lead can switch"
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "243661719065a5a30fc4c1c9e9bde8a24f14da3bfe5b8e22ea83a8bbf39b8c87",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "c8248e860efecc9d94e68413eb9411b4d35a00a00630d5b8d3efbf515b5a38b2",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      }
+    },
+    {
+      "started": "2027-01-01T19:04:36.662654+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "reference.console": {
+          "exit": 0,
+          "seconds": 21.586
+        },
+        "exercise.console": {
+          "exit": 0,
+          "seconds": 0.425
+        },
+        "shift.offscreen": {
+          "exit": 0,
+          "seconds": 9.87
+        },
+        "shift.windows": {
+          "exit": 0,
+          "seconds": 5.823
+        }
+      },
+      "study": {
+        "edges": {
+          "blends": 101,
+          "boundary": 511,
+          "private_keys_omitted": true,
+          "summary": {
+            "blend": "50%",
+            "groups": 3,
+            "high": "+6.5 pp",
+            "limit": "7%",
+            "low": "−0.5 pp",
+            "minimum_input": "6%",
+            "nearest_tie": "6%",
+            "start": "+3 pp",
+            "tie_within_limit": true,
+            "verdict": "The lead can switch"
+          }
+        },
+        "example_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+        "exits": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          3,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "panel": {
+          "budgets": 8750,
+          "classes": {
+            "A stays higher": 1646,
+            "B stays higher": 1646,
+            "Reachable tie, no switch": 1596,
+            "Starts tied": 658,
+            "The lead can switch": 3204
+          },
+          "distances": 1250,
+          "extreme_grid": 28,
+          "orderings": 2,
+          "sha256": "e693b7bfa5bde14084d3c4595436766435f7b5b9ad748b4b741aa7ac6a2ffff5",
+          "tie_grid": 2701
+        }
+      },
+      "sample": {
+        "blend": "50%",
+        "groups": 3,
+        "high": "+6.5 pp",
+        "limit": "7%",
+        "low": "−0.5 pp",
+        "minimum_input": "6%",
+        "nearest_tie": "6%",
+        "start": "+3 pp",
+        "tie_within_limit": true,
+        "verdict": "The lead can switch"
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "495ccb5f128a121737f592a5a5f7130c67728b436af24ac4a8716ead28eeae6e",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "d5e7f2fdd59115ebb77e74d1c6f769c3b69c80a10c75c5a5c17b7cea8525de07",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      }
+    },
+    {
+      "started": "2027-01-01T19:05:14.992027+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "reference.console": {
+          "exit": 0,
+          "seconds": 28.344
+        },
+        "exercise.console": {
+          "exit": 0,
+          "seconds": 0.592
+        },
+        "shift.offscreen": {
+          "exit": 0,
+          "seconds": 11.442
+        },
+        "shift.windows": {
+          "exit": 0,
+          "seconds": 5.662
+        }
+      },
+      "study": {
+        "edges": {
+          "blends": 101,
+          "boundary": 511,
+          "private_keys_omitted": true,
+          "summary": {
+            "blend": "50%",
+            "groups": 3,
+            "high": "+6.5 pp",
+            "limit": "7%",
+            "low": "−0.5 pp",
+            "minimum_input": "6%",
+            "nearest_tie": "6%",
+            "start": "+3 pp",
+            "tie_within_limit": true,
+            "verdict": "The lead can switch"
+          }
+        },
+        "example_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+        "exits": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          3,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "panel": {
+          "budgets": 8750,
+          "classes": {
+            "A stays higher": 1646,
+            "B stays higher": 1646,
+            "Reachable tie, no switch": 1596,
+            "Starts tied": 658,
+            "The lead can switch": 3204
+          },
+          "distances": 1250,
+          "extreme_grid": 28,
+          "orderings": 2,
+          "sha256": "e693b7bfa5bde14084d3c4595436766435f7b5b9ad748b4b741aa7ac6a2ffff5",
+          "tie_grid": 2701
+        }
+      },
+      "sample": {
+        "blend": "50%",
+        "groups": 3,
+        "high": "+6.5 pp",
+        "limit": "7%",
+        "low": "−0.5 pp",
+        "minimum_input": "6%",
+        "nearest_tie": "6%",
+        "start": "+3 pp",
+        "tie_within_limit": true,
+        "verdict": "The lead can switch"
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "abd45477f94eff7222b88fbe8ab264474adeb76697cbe143f150512aaa51d327",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          801,
+          800,
+          799,
+          768,
+          621,
+          541,
+          540,
+          539,
+          412,
+          390,
+          360,
+          320
+        ],
+        "states": [
+          [
+            "p0",
+            "+3 pp",
+            "50% → 50%",
+            "10% → 10%"
+          ],
+          [
+            "p1",
+            "−0.5 pp",
+            "50% → 43%",
+            "10% → 17%"
+          ],
+          [
+            "p2",
+            "0 pp",
+            "50% → 44%",
+            "10% → 16%"
+          ],
+          [
+            "p3",
+            "+6.5 pp",
+            "50% → 57%",
+            "10% → 3%"
+          ]
+        ],
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "keyboard": 6,
+        "local": 1,
+        "external": 0,
+        "pdf": true,
+        "print": {
+          "sha256": "9399668cf15955045cbf063b15551398e48639c5dd8942d94ed6b1bf0180f67b",
+          "pages": 2,
+          "nulls": 0,
+          "scenarios": 4,
+          "addresses": 18,
+          "fingerprints": 2
+        }
+      }
+    }
+  ],
+  "pdf_parser": "pypdf 6.9.2"
+}

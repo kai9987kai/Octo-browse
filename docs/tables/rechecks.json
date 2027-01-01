@@ -1,0 +1,400 @@
+{
+  "incomplete_45": {
+    "exits": {
+      "units.offscreen": 3,
+      "coverage-octobrowse.console": 1,
+      "coverage-octobrowse_ui.console": 1,
+      "dependencies.console": 0,
+      "upgrade37.offscreen": 0,
+      "upgrade38.offscreen": 1,
+      "upgrade39.offscreen": 1,
+      "ui.offscreen": 1,
+      "workflows.offscreen": 1,
+      "split.offscreen": 3
+    },
+    "memory_error": [
+      "upgrade38.offscreen",
+      "ui.offscreen",
+      "workflows.offscreen"
+    ]
+  },
+  "pauses": [
+    {
+      "qt": "6.8.2",
+      "threshold_bytes": 490000000,
+      "count": 116,
+      "next": "gaps.windows",
+      "original_sha256": "b192d0be4339702176a16e0314e55d67ff567746045091c714ef5e113e73ab09"
+    },
+    {
+      "qt": "6.8.2",
+      "threshold_bytes": 490000000,
+      "count": 175,
+      "next": "reading.windows",
+      "original_sha256": "d6639bd207471d02f3fc9ed46e5f387877ce6868f3b3be6e59755cf3953d1826"
+    },
+    {
+      "qt": "6.12.1",
+      "threshold_bytes": 490000000,
+      "count": 117,
+      "next": "missing.windows",
+      "original_sha256": "0808b391a47b9447ba90e3a432e6ba814e42b2281158da84866fa26f19160bec"
+    }
+  ],
+  "routes": {
+    "initial": {
+      "exit": 1,
+      "seconds": 15.541,
+      "cmd": [
+        "tests/live_reading_routes.py"
+      ]
+    },
+    "retry": {
+      "exit": 0,
+      "seconds": 13.093,
+      "cmd": [
+        "tests/live_reading_routes.py"
+      ]
+    },
+    "equal_lf": {
+      "tests/live_reading_routes.py": "9714f327b1486bdadcd85940ddcbae44a6234173720545859bd0767993ba5001",
+      "tests/live_revision_smoke.py": "b6bb19c6ddc3d903ae57c1c259f30ed1755b0262f202cfe4a3bcd94ca0b3a961",
+      "tests/live_workflow_smoke.py": "067e12c4ba8342c69da6971728cdd4d78b539dba666bd4f217bf2214b6372069",
+      "octobrowse_ui/revision_map.py": "1ab2eacd64cddd818f8e71541a43a84225ac12cf8412ae2fe80aee22b99c8414",
+      "octobrowse_ui/revision_index.py": "52e9c3074788b4d13af98431d1d506304f734654fa3f6a3f762cc5bcbdff157b",
+      "octobrowse_ui/revision_detail.py": "bc74fc0c171006e7c7930adf3438e81c44b648de2f5d5634ac3a709bc251e7b4",
+      "octobrowse_ui/trail_tools.py": "d53146d21a69b7fc2f19285b597cc43091b571b912afc1d14f2a65d887f45142"
+    },
+    "results": [
+      {
+        "version": "45",
+        "seconds": 9.612,
+        "record": {
+          "saves": 250,
+          "clock_reads": 2,
+          "worker_pending": false,
+          "data": true,
+          "filter_pending": true,
+          "timer": true,
+          "page": false,
+          "completed": true,
+          "visible_rows": 83,
+          "final_page": true
+        }
+      },
+      {
+        "version": "46",
+        "seconds": 10.967,
+        "record": {
+          "saves": 250,
+          "clock_reads": 2,
+          "worker_pending": false,
+          "data": true,
+          "filter_pending": true,
+          "timer": true,
+          "page": false,
+          "completed": true,
+          "visible_rows": 83,
+          "final_page": true
+        }
+      }
+    ]
+  },
+  "basket": {
+    "description": "Timed out waiting for two background navigations",
+    "initial": {
+      "exit": 1,
+      "seconds": 46.863,
+      "cmd": [
+        "tests/live_basket_smoke.py"
+      ]
+    },
+    "python": "3.12.10",
+    "qt": "6.12.1",
+    "display": "windows",
+    "equal_lf": {
+      "tests/live_basket_smoke.py": "9a3441a3b0122e4549352c5e567bed15b1d281f2d4df54f2254f475623b9b45c",
+      "tests/live_workflow_smoke.py": "067e12c4ba8342c69da6971728cdd4d78b539dba666bd4f217bf2214b6372069",
+      "tests/live_workspace_plan.py": "c5ecf4dadf342b7e4c8b0718ab34ed1bfd440045c0cf5f7df454956fa49536d3",
+      "octobrowse/link_basket.py": "ca6d710abb0c056aff6dc9364ebf50c6fec34a5c0617809edd72a980799d7a83",
+      "octobrowse_ui/link_basket.py": "808eeed7601232b5467e5dc4be7d48106a9a4406c7ef92e12da49fb5e657551a",
+      "_wire_browser": "5db447b6d39f330aeb95c643acac71d30980909fca04fe0991c99c8af094d461",
+      "add_tab": "c2dfb858db7c179243167d92acb4bb88b09801478eb2d0591a49fc017a3e0154",
+      "on_load_started": "d320089af38323b1c8d03d26353c9a2c784579f9c550bfd7196c219da4a5d49d",
+      "on_load_finished": "68b93d0ab72af89d3261dc3d2cc0a45b5965a025f90e44a2ee20adef094006d5",
+      "save_settings": "060d7c4fe52327abdfc4165e3755a78f2fd93c72cadadc294cab6cea2eb39e37"
+    },
+    "runs": [
+      {
+        "version": "4.5",
+        "exit": 0,
+        "seconds": 10.223,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.6",
+        "exit": 0,
+        "seconds": 7.403,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.6",
+        "exit": 0,
+        "seconds": 7.378,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.5",
+        "exit": 0,
+        "seconds": 7.24,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.6",
+        "exit": 0,
+        "seconds": 7.898,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.5",
+        "exit": 0,
+        "seconds": 7.154,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.5",
+        "exit": 0,
+        "seconds": 7.182,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      },
+      {
+        "version": "4.6",
+        "exit": 0,
+        "seconds": 7.121,
+        "same_timeout": false,
+        "confirmed_only": true,
+        "no_visits_before_confirmation": true
+      }
+    ],
+    "retry": {
+      "exit": 0,
+      "seconds": 15.829,
+      "cmd": [
+        "tests/live_basket_smoke.py"
+      ]
+    }
+  },
+  "reader": {
+    "python": "3.13.14",
+    "qt": "6.8.2",
+    "equal_lf": {
+      "tests/live_ui_smoke.py": "35293d8a22246402669a26991c6cdb2cf4f5a294330d93c81d0f1fe1dc11778a",
+      "tests/live_39_smoke.py": "988bb655a84446043017229284a8915e1894b5c1424d0ae24e31211fc41df18a",
+      "tests/live_workflow_smoke.py": "067e12c4ba8342c69da6971728cdd4d78b539dba666bd4f217bf2214b6372069",
+      "octobrowse_ui/tab_search.py": "8bbe34929fbde2c4802223c3cfba792f354c1e293aa5b882f762b35aaba7b777",
+      "octobrowse_ui/verification.py": "9ff4e6c1c141c60ba5c212e6501d0dc4ee646d120d3ff69995c171fd227c3d73",
+      "octobrowse/readability.py": "b496b3127acd3e23cb7d1cb5e5bc47c5950092364d1d56c01cd511e48256c84d",
+      "octobrowse/passages.py": "b6c12c3ec6e2a9e0bc1fde02820f1f2d0db5d2ee6a059acfef6766d5e830d105"
+    },
+    "rounds": [
+      {
+        "version": "4.5",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 8.115,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.562,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 11.035,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.6",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.216,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.244,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.278,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.6",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.368,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 4.989,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.37,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.5",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.154,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.318,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.374,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.6",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.29,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.352,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.281,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.5",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.577,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.023,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.444,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.5",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.598,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.177,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.207,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      },
+      {
+        "version": "4.6",
+        "cases": {
+          "workflow.offscreen": {
+            "exit": 0,
+            "seconds": 7.78,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "ui.windows": {
+            "exit": 0,
+            "seconds": 5.417,
+            "repeated_error": false,
+            "confirmed": true
+          },
+          "split.windows": {
+            "exit": 0,
+            "seconds": 10.781,
+            "repeated_error": false,
+            "confirmed": true
+          }
+        }
+      }
+    ]
+  }
+}

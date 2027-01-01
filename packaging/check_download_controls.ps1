@@ -11,7 +11,7 @@ $location = [System.IO.Path]::GetTempPath()
 $root = Join-Path $location ("Octo checksum [test] " + [guid]::NewGuid().ToString('N'))
 $null = [System.IO.Directory]::CreateDirectory($root)
 $manifest = Join-Path $root 'SHA256SUMS.txt'
-$names = @('OctoBrowse-4.5.exe', 'OctoBrowse-4.5-Setup.exe', 'OctoBrowse-4.5-source.zip')
+$names = @('OctoBrowse-4.6.exe', 'OctoBrowse-4.6-Setup.exe', 'OctoBrowse-4.6-source.zip')
 function Assert-OctoBadManifest {
     param([string[]]$Lines)
     [System.IO.File]::WriteAllLines($manifest, $Lines, [System.Text.Encoding]::ASCII)

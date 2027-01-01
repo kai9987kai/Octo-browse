@@ -190,7 +190,7 @@ foreach ($name in @("octobrowse.png", "tab-close.svg", "chevron-down.svg")) {
 function Invoke-SmokeTest {
     param(
         [Parameter(Mandatory = $true)][string]$Executable,
-        [ValidateSet("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke", "--temporary-smoke", "--timeline-smoke", "--numbers-smoke", "--map-smoke")]
+        [ValidateSet("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke", "--temporary-smoke", "--timeline-smoke", "--numbers-smoke", "--map-smoke", "--table-smoke")]
         [string]$Mode = "--smoke-test",
         [ValidateRange(1, 10)][int]$Attempts = 1,
         [ValidateRange(30, 300)][int]$TimeoutSeconds = 90
@@ -241,6 +241,8 @@ if (-not $SkipSmokeTests) {
     Invoke-SmokeTest -Executable $portableExe -Mode "--numbers-smoke" -TimeoutSeconds 180
     Invoke-SmokeTest -Executable $onedirExe -Mode "--map-smoke"
     Invoke-SmokeTest -Executable $portableExe -Mode "--map-smoke" -TimeoutSeconds 180
+    Invoke-SmokeTest -Executable $onedirExe -Mode "--table-smoke"
+    Invoke-SmokeTest -Executable $portableExe -Mode "--table-smoke" -TimeoutSeconds 180
     $previousPico = $env:OCTO_REQUIRE_PICO
     try {
         if ($parity.cortex.adapter_sha256) { $env:OCTO_REQUIRE_PICO = "1" }
@@ -304,6 +306,7 @@ $manifest = [ordered]@{
         isolated_timeline_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         isolated_numbers_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
         isolated_map_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
+        isolated_table_both_formats = if ($SkipSmokeTests) { "skipped" } else { "passed" }
     }
     onedir = [ordered]@{
         files = $onedirFiles.Count

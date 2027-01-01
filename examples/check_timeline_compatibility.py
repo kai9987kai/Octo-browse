@@ -22,7 +22,8 @@ from research.cortex import evolution  # noqa: E402
 from research.cortex.audit import require  # noqa: E402
 
 BEFORE, AFTER = "4.2", "4.3"
-BASES = {"4.2": evolution.RELEASE, "4.3": evolution.TIMELINE_RELEASE, "4.4": evolution.NUMBERS_RELEASE}
+BASES = {"4.2": evolution.RELEASE, "4.3": evolution.TIMELINE_RELEASE, "4.4": evolution.NUMBERS_RELEASE,
+         "4.5": evolution.MAPS_RELEASE}
 GROUPS = {"dashboard": 7, "library": 6, "backup": 2}
 PROGRAMS = {"dashboard": "startup", "library": "library_window", "backup": "saved_pages"}
 CORPORA = ("fts5/ascii", "fts5/unicode", "like/ascii", "like/unicode")
@@ -56,7 +57,7 @@ def compare(previous: Path) -> dict:
     from octobrowse.version import __version__
 
     inventory = evolution.inventory(previous)
-    require(inventory["base"] in BASES.values(), "Supply an unpacked OctoBrowse 4.2, 4.3 or 4.4 tree.")
+    require(inventory["base"] in BASES.values(), "Supply an unpacked OctoBrowse 4.2 through 4.5 tree.")
     evolution.verify(inventory)
     before = next(key for key, value in BASES.items() if value == inventory["base"])
     after = __version__
@@ -169,6 +170,7 @@ if __name__ == "__main__":
     retained = parser.add_mutually_exclusive_group()
     retained.add_argument("--numbers", action="store_true", help="Verify the 4.3 to 4.4 results with --verify.")
     retained.add_argument("--maps", action="store_true", help="Verify the 4.4 to 4.5 results with --verify.")
+    retained.add_argument("--tables", action="store_true", help="Verify the 4.5 to 4.6 results with --verify.")
     args = parser.parse_args()
     if args.verify:
         if args.reference or args.output:
@@ -178,12 +180,15 @@ if __name__ == "__main__":
         if args.maps:
             folder = ROOT / "docs/maps"
             versions = {"before": "4.4", "after": "4.5"}
+        if args.tables:
+            folder = ROOT / "docs/tables"
+            versions = {"before": "4.5", "after": "4.6"}
         results = {name: json.loads((folder / f"{name}.json").read_bytes())
                    for name in ("compatibility", "repeat")}
         verify_runs(*results.values(), **versions)
         print("Both runs agree on the search results and backup contents.")
         print(json.dumps({k: search_times(r, **versions) for k, r in results.items()}, indent=2))
-    elif args.reference and not (args.numbers or args.maps) and not sys.flags.optimize:
+    elif args.reference and not (args.numbers or args.maps or args.tables) and not sys.flags.optimize:
         result = compare(args.reference.resolve(strict=True))
         text = json.dumps(result, indent=2) + "\n"
         if args.output:
@@ -192,4 +197,4 @@ if __name__ == "__main__":
         else:
             print(text, end="")
     else:
-        parser.error("Use --verify or provide a trusted 4.2, 4.3 or 4.4 source tree with assertions enabled.")
+        parser.error("Use --verify or provide a trusted 4.2 through 4.5 source tree with assertions enabled.")

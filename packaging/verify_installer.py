@@ -31,7 +31,7 @@ PACKAGE = RELEASE / f"{NAME}-Setup.exe"
 PORTABLE = RELEASE / f"{NAME}.exe"
 PIN = "851772538a041229102ad9964542d49dc00c74002e3091a70469c079ae368f52"
 MODES = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke", "--temporary-smoke",
-         "--timeline-smoke", "--numbers-smoke", "--map-smoke")
+         "--timeline-smoke", "--numbers-smoke", "--map-smoke", "--table-smoke")
 
 
 def sha(file: Path) -> str:

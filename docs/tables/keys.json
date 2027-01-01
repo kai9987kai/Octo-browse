@@ -1,0 +1,318 @@
+{
+  "python": "3.12.10",
+  "system": "Windows",
+  "cases": {
+    "unique": {
+      "proof": {
+        "recommendations": 12,
+        "sha256": "28044be757ce9e128a471fc1d73e97c9871a726f1da6b7ed165840c1cefe5646"
+      },
+      "rounds": [
+        {
+          "first": "reference",
+          "reference": 123.8788,
+          "picker": 11.4917
+        },
+        {
+          "first": "picker",
+          "picker": 17.1286,
+          "reference": 104.0339
+        },
+        {
+          "first": "reference",
+          "reference": 96.7795,
+          "picker": 11.3205
+        },
+        {
+          "first": "picker",
+          "picker": 12.5802,
+          "reference": 99.4541
+        },
+        {
+          "first": "reference",
+          "reference": 90.0823,
+          "picker": 12.8455
+        },
+        {
+          "first": "picker",
+          "picker": 12.5529,
+          "reference": 106.1379
+        },
+        {
+          "first": "reference",
+          "reference": 93.7363,
+          "picker": 12.3739
+        },
+        {
+          "first": "picker",
+          "picker": 12.5537,
+          "reference": 104.0333
+        },
+        {
+          "first": "reference",
+          "reference": 109.7146,
+          "picker": 19.7203
+        },
+        {
+          "first": "picker",
+          "picker": 11.0356,
+          "reference": 136.4369
+        },
+        {
+          "first": "reference",
+          "reference": 98.2222,
+          "picker": 15.8914
+        },
+        {
+          "first": "picker",
+          "picker": 10.9486,
+          "reference": 100.7984
+        }
+      ],
+      "stats": {
+        "reference": {
+          "median_ms": 102.4159,
+          "p95_ms": 136.4369
+        },
+        "picker": {
+          "median_ms": 12.5533,
+          "p95_ms": 19.7203
+        }
+      }
+    },
+    "duplicates": {
+      "proof": {
+        "recommendations": 50,
+        "sha256": "635bedbb50a8922603401c9a27a7215ae108bf735994e30bc769571523096709"
+      },
+      "rounds": [
+        {
+          "first": "reference",
+          "reference": 111.9652,
+          "picker": 47.3575
+        },
+        {
+          "first": "picker",
+          "picker": 49.8773,
+          "reference": 157.6113
+        },
+        {
+          "first": "reference",
+          "reference": 150.2961,
+          "picker": 53.0424
+        },
+        {
+          "first": "picker",
+          "picker": 54.6837,
+          "reference": 153.7665
+        },
+        {
+          "first": "reference",
+          "reference": 127.5945,
+          "picker": 41.2184
+        },
+        {
+          "first": "picker",
+          "picker": 45.8196,
+          "reference": 113.6558
+        },
+        {
+          "first": "reference",
+          "reference": 117.8806,
+          "picker": 47.3312
+        },
+        {
+          "first": "picker",
+          "picker": 46.7918,
+          "reference": 133.5156
+        },
+        {
+          "first": "reference",
+          "reference": 131.6,
+          "picker": 43.2522
+        },
+        {
+          "first": "picker",
+          "picker": 44.2867,
+          "reference": 124.4713
+        },
+        {
+          "first": "reference",
+          "reference": 126.4822,
+          "picker": 50.0141
+        },
+        {
+          "first": "picker",
+          "picker": 42.4825,
+          "reference": 117.6316
+        }
+      ],
+      "stats": {
+        "reference": {
+          "median_ms": 127.0384,
+          "p95_ms": 157.6113
+        },
+        "picker": {
+          "median_ms": 47.0615,
+          "p95_ms": 54.6837
+        }
+      }
+    },
+    "sparse": {
+      "proof": {
+        "recommendations": 12,
+        "sha256": "50e116b9e97edbd16a10535bbf4609cd1062eb66acf7b0c60a81046d7b1f6ea7"
+      },
+      "rounds": [
+        {
+          "first": "reference",
+          "reference": 103.3968,
+          "picker": 10.746
+        },
+        {
+          "first": "picker",
+          "picker": 8.7868,
+          "reference": 97.1071
+        },
+        {
+          "first": "reference",
+          "reference": 93.3242,
+          "picker": 13.3258
+        },
+        {
+          "first": "picker",
+          "picker": 10.7486,
+          "reference": 106.6895
+        },
+        {
+          "first": "reference",
+          "reference": 140.8091,
+          "picker": 13.4833
+        },
+        {
+          "first": "picker",
+          "picker": 14.7389,
+          "reference": 137.8247
+        },
+        {
+          "first": "reference",
+          "reference": 144.2211,
+          "picker": 13.6663
+        },
+        {
+          "first": "picker",
+          "picker": 12.6059,
+          "reference": 145.2444
+        },
+        {
+          "first": "reference",
+          "reference": 142.2788,
+          "picker": 14.4422
+        },
+        {
+          "first": "picker",
+          "picker": 13.2735,
+          "reference": 124.6429
+        },
+        {
+          "first": "reference",
+          "reference": 144.1081,
+          "picker": 13.9413
+        },
+        {
+          "first": "picker",
+          "picker": 14.5494,
+          "reference": 173.8047
+        }
+      ],
+      "stats": {
+        "reference": {
+          "median_ms": 139.3169,
+          "p95_ms": 173.8047
+        },
+        "picker": {
+          "median_ms": 13.4046,
+          "p95_ms": 14.7389
+        }
+      }
+    },
+    "gaps": {
+      "proof": {
+        "recommendations": 66,
+        "sha256": "b4048efe9ba76bddbe0d8819feba47470905b2c4deeb2cbd28701b188ddc11af"
+      },
+      "rounds": [
+        {
+          "first": "reference",
+          "reference": 167.7177,
+          "picker": 103.1915
+        },
+        {
+          "first": "picker",
+          "picker": 70.0279,
+          "reference": 130.9162
+        },
+        {
+          "first": "reference",
+          "reference": 84.1647,
+          "picker": 44.3973
+        },
+        {
+          "first": "picker",
+          "picker": 62.8303,
+          "reference": 164.587
+        },
+        {
+          "first": "reference",
+          "reference": 164.8281,
+          "picker": 74.244
+        },
+        {
+          "first": "picker",
+          "picker": 70.6429,
+          "reference": 169.6705
+        },
+        {
+          "first": "reference",
+          "reference": 160.3838,
+          "picker": 81.6158
+        },
+        {
+          "first": "picker",
+          "picker": 68.394,
+          "reference": 160.8887
+        },
+        {
+          "first": "reference",
+          "reference": 189.2067,
+          "picker": 73.6185
+        },
+        {
+          "first": "picker",
+          "picker": 73.9633,
+          "reference": 175.909
+        },
+        {
+          "first": "reference",
+          "reference": 167.0535,
+          "picker": 78.185
+        },
+        {
+          "first": "picker",
+          "picker": 70.1148,
+          "reference": 166.3726
+        }
+      ],
+      "stats": {
+        "reference": {
+          "median_ms": 165.6003,
+          "p95_ms": 189.2067
+        },
+        "picker": {
+          "median_ms": 72.1307,
+          "p95_ms": 103.1915
+        }
+      }
+    }
+  }
+}

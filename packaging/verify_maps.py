@@ -16,6 +16,7 @@ sys.path[:0] = [str(ROOT / "packaging"), str(ROOT)]
 import verify_numbers as numbers  # noqa: E402
 import verify_preview as trails  # noqa: E402
 import verify_timeline as timeline  # noqa: E402
+from table_checks import previous_launcher, previous_workflow  # noqa: E402
 from examples.check_landings import receipt as landing_receipt  # noqa: E402
 from examples.check_timeline_compatibility import verify_runs  # noqa: E402
 from examples.check_timing_controls import verify as verify_timings  # noqa: E402
@@ -176,7 +177,7 @@ def profiles(run: dict, baseline: dict, version: str) -> None:
 
 
 def matrix(data: dict) -> None:
-    step = evolution.maps()
+    step = evolution.maps_release()
     before, added = step["prior_tests"], step["added_tests"]
     require(data["version"] == step["version"] == VERSION and data["base"] == step["base"] == evolution.NUMBERS_RELEASE
             and data["tree"] == TREE and data["files"] == 712 and data["source_sha256"] == BASE_ZIP
@@ -621,7 +622,7 @@ def launchers(records: dict) -> None:
         record = records[file.name]
         choices = [[f"OctoBrowse-4.{minor}.exe", "--" + mode] for minor in range(first, 6)]
         choices.append(["python.exe", "main.py|--" + mode])
-        raw = file.read_bytes().replace(b"\r\n", b"\n")
+        raw = previous_launcher(file, mode)
         require(record == dict(sha256_lf=hashlib.sha256(raw).hexdigest(), recorded=choices),
                 "Launcher or selected argument differs.")
 
@@ -630,7 +631,7 @@ def ci_controls(record: dict) -> None:
     """The exit-code simulations are separate from every real browser run."""
     workflow = ROOT / ".github/workflows/quality.yml"
     require(workflow.resolve(strict=True) == workflow and workflow.is_file(), "Missing workflow.")
-    text = workflow.read_text("utf-8")
+    text = previous_workflow(workflow.read_text("utf-8"))
     require(hashlib.sha256(text.encode()).hexdigest() == record["workflow_lf_sha256"], "Different workflow.")
     lines = [line.strip() for line in text.split("  windows:\n", 1)[-1].splitlines() if line.strip()]
     steps = record["commands"]
@@ -753,7 +754,7 @@ def windows(reports: dict, folder: Path | None = None) -> None:
     trails.application(info, maps=True)
     trails.packages(reports, folder, maps=True)
     prior = numbers.read("windows")["application_inputs"]
-    require(info["python_sources"] == prior["python_sources"] + len(evolution.maps()["new_inputs"])
+    require(info["python_sources"] == prior["python_sources"] + len(evolution.maps_release()["new_inputs"])
             and info["assets"] == prior["assets"] and info["deferred_imports"] == prior["deferred_imports"],
             "Incorrect package input inventory.")
 

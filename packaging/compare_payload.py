@@ -46,9 +46,10 @@ def compare(old: Path, new: Path, *, reference: str = "4.1") -> dict:
         "4.2": (ROOT / "docs/trails", "4.3"),
         "4.3": (ROOT / "docs/timeline", "4.4"),
         "4.4": (ROOT / "docs/numbers", "4.5"),
+        "4.5": (ROOT / "docs/maps", "4.6"),
     }
     if reference not in targets:
-        raise ValueError("Expected a verified 4.1, 4.2, 4.3 or 4.4 reference.")
+        raise ValueError("Expected a verified 4.1 through 4.5 reference.")
     directory, candidate = targets[reference]
     if old.samefile(new):
         raise ValueError("Choose separate application folders.")
@@ -108,7 +109,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="Trusted older dist/OctoBrowse directory")
     parser.add_argument("candidate", type=Path, help="Next version's dist/OctoBrowse directory")
-    parser.add_argument("--against", choices=("4.1", "4.2", "4.3", "4.4"), default="4.1")
+    parser.add_argument("--against", choices=("4.1", "4.2", "4.3", "4.4", "4.5"), default="4.1")
     parser.add_argument("--build-log", type=Path, help="Optional complete PowerShell build log in UTF-8")
     args = parser.parse_args()
     report = compare(args.reference.absolute(), args.candidate.absolute(), reference=args.against)

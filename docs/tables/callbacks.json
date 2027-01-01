@@ -1,0 +1,815 @@
+{
+  "probe_sha256_lf": "9fd4a8735d16ec16b7d3b2c6627f9242d3f36bd4b5db2af16a674f4fd8515331",
+  "common_sha256_lf": {
+    "tests/test_cortex_ui.py": "cfdf651350daf035b58d2eb13b6dbeeb7d4ed544c20ded5d5a5afede6dd6b905",
+    "tests/test_cortex_positions.py": "82d6a135d658b95cdfea74645f810edde2d64d47a689649f76a1d504a5a06206",
+    "octobrowse_ui/cortex/rankings.py": "695d7799a50ac03c303c3b985045e00f4e2b520c69ec9e55c5592580c826bbc2",
+    "octobrowse_ui/cortex/live.py": "d923cb9134733601cbf812cc124818bebef38c68ed51f477c15c679d33942fcc",
+    "octobrowse_ui/cortex/tasks.py": "486a7a52bc2a484643c27c6c107dacde547ee19dc332b24afebf1d6b1099d9ea",
+    "octobrowse_ui/cortex/lab.py": "06de25fcd629b005f25208f808f9cc4b493852ae8b17179663ec5dd7ec6969ca",
+    "octobrowse/cortex_positions.py": "829745b3d292c753a0a23f422bf22224937997a3911d37316b430ccc6b1c2a26"
+  },
+  "attempts": [
+    {
+      "version": "4.5",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 3.782
+    },
+    {
+      "version": "4.6",
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 3.594
+    },
+    {
+      "version": "4.6",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 5.14
+    },
+    {
+      "version": "4.5",
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 4.0
+    },
+    {
+      "version": "4.5",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 4.61
+    },
+    {
+      "version": "4.6",
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 4.094
+    },
+    {
+      "version": "4.6",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 4.266
+    },
+    {
+      "version": "4.5",
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "sequences": [
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": true,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "timer": false,
+          "shown_after": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "exit": 0,
+      "seconds": 4.266
+    }
+  ],
+  "first_failure": "FAIL: test_previous_window_callback_cannot_replace_new_dialog (test_cortex_positions.CompareRankingTests)"
+}

@@ -19,6 +19,7 @@ from research.cortex.audit import require  # noqa: E402
 
 VERSIONS = {"A": "4.3", "B": "4.4", "C": "4.3"}
 MAPS = {"A": "4.4", "B": "4.5", "C": "4.4"}
+TABLES = {"A": "4.5", "B": "4.6", "C": "4.5"}
 ORDERS = ["ABC", "CBA", "BCA", "ACB", "CAB", "BAC"]
 SCHEDULE = {"dashboard": ["ABC"] + ORDERS * 2, "backup": ORDERS}
 ARCHIVE = "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46"
@@ -29,23 +30,27 @@ def stage(source: Path, target: Path, version: str) -> str:
     folder = "timeline" if version == "4.3" else "numbers"
     manifest = json.loads((ROOT / "docs" / folder / "windows.json").read_bytes())
     files = dict(manifest["application_inputs"]["application_input_sha256"])
-    prior = "4.4" if version == "4.5" else version
+    prior = "4.4" if version in ("4.5", "4.6") else version
     require(manifest["version"] == prior and len(files) == (150 if prior == "4.3" else 169),
             "Unexpected application inventory.")
-    step = evolution.maps()
-    if version == "4.5":
+    steps = {"4.3": (), "4.4": (), "4.5": (evolution.maps_release(),),
+             "4.6": (evolution.maps_release(), evolution.tables())}
+    for step in steps[version]:
         files.update(step["new_inputs"])
         files.update((name, entry["current_lf"]) for name, entry in step["updated"].items())
     for name in ("tests/benchmark_startup.py", "tests/benchmark_saved_pages.py"):
         files[name] = evolution.digest((ROOT / name).read_bytes())
+    changes = {}
+    if source == ROOT and version in ("4.4", "4.5"):
+        changes = (evolution.maps() if version == "4.4" else evolution.tables())["updated"]
     staged = {}
     for name, expected in files.items():
         src, dst = source / name, target / name
         require(src.resolve(strict=True) == src and src.is_relative_to(source) and src.is_file()
                 and dst.resolve() == dst and dst.is_relative_to(target), "Unexpected input path.")
         data = src.read_bytes()
-        if source == ROOT and version == "4.4" and name in step["updated"]:
-            data = evolution.original(data, step["updated"][name])
+        if name in changes:
+            data = evolution.original(data, changes[name])
         candidates = {audit.digest(data)}
         if src.suffix.lower() in {".py", ".html", ".json", ".svg"}:
             lf = data.replace(b"\r\n", b"\n")
@@ -59,9 +64,11 @@ def stage(source: Path, target: Path, version: str) -> str:
     return audit.digest(json.dumps(staged, sort_keys=True).encode())
 
 
-def measurements(group: str, record: dict, tag: str, warm: bool, system: set, *, maps: bool = False) -> dict:
+def measurements(group: str, record: dict, tag: str, warm: bool, system: set, *,
+                 maps: bool = False, tables: bool = False) -> dict:
     if group == "dashboard":
-        require(record["version"] == (MAPS if maps else VERSIONS)[tag] and record["had_bytecode"] is warm,
+        versions = TABLES if tables else MAPS if maps else VERSIONS
+        require(record["version"] == versions[tag] and record["had_bytecode"] is warm,
                 "Wrong dashboard version or cache state.")
         system.add((record["platform"], record["qt"]))
         values = {k: record[k] for k in DASH}
@@ -77,8 +84,8 @@ def measurements(group: str, record: dict, tag: str, warm: bool, system: set, *,
     return cap["seconds"]
 
 
-def summarize(report: dict, *, maps: bool = False) -> dict:
-    versions = MAPS if maps else VERSIONS
+def summarize(report: dict, *, maps: bool = False, tables: bool = False) -> dict:
+    versions = TABLES if tables else MAPS if maps else VERSIONS
     hashes = report["inputs"]
     require(report["versions"] == versions and hashes.keys() == versions.keys()
             and hashes["A"] == hashes["C"] != hashes["B"], "Mismatched controls.")
@@ -89,7 +96,7 @@ def summarize(report: dict, *, maps: bool = False) -> dict:
         system: set = set()
         samples = []
         for i, row in enumerate(rounds):
-            values = {k: measurements(group, row[k], k, i > 0, system, maps=maps) for k in versions}
+            values = {k: measurements(group, row[k], k, i > 0, system, maps=maps, tables=tables) for k in versions}
             if group == "dashboard" and i == 0:
                 continue  # Each fresh cache has a separate first launch. Retain it outside the warm estimates.
             samples.append(values)
@@ -108,10 +115,10 @@ def summarize(report: dict, *, maps: bool = False) -> dict:
     return summary
 
 
-def run(previous: Path, *, maps: bool = False) -> dict:
+def run(previous: Path, *, maps: bool = False, tables: bool = False) -> dict:
     inventory = evolution.inventory(previous)
-    base = evolution.NUMBERS_RELEASE if maps else evolution.TIMELINE_RELEASE
-    versions = MAPS if maps else VERSIONS
+    base = evolution.MAPS_RELEASE if tables else evolution.NUMBERS_RELEASE if maps else evolution.TIMELINE_RELEASE
+    versions = TABLES if tables else MAPS if maps else VERSIONS
     require(inventory["base"] == base, f"Use the verified {versions['A']} source tree.")
     evolution.verify(inventory)
     report = {"versions": versions, "python": platform.python_version(), "inputs": {}, "rounds": {}}
@@ -131,31 +138,35 @@ def run(previous: Path, *, maps: bool = False) -> dict:
                 for tag in order:
                     row[tag] = sample(group, versions[tag], root / tag, root / ("r" + tag))
                 results.append(row)
-        report["medians"] = summarize(report, maps=maps)
+        report["medians"] = summarize(report, maps=maps, tables=tables)
     return report
 
 
-def verify(report: dict, *, maps: bool = False) -> None:
-    require(report["medians"] == summarize(report, maps=maps), "Timing control statistics changed.")
+def verify(report: dict, *, maps: bool = False, tables: bool = False) -> None:
+    require(report["medians"] == summarize(report, maps=maps, tables=tables), "Timing control statistics changed.")
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("reference", nargs="?", type=Path, help="Trusted prior tree to execute in subprocesses.")
-    cli.add_argument("--maps", action="store_true", help="Compare 4.4 with 4.5 instead of 4.3 with 4.4.")
+    choice = cli.add_mutually_exclusive_group()
+    choice.add_argument("--maps", action="store_true", help="Compare 4.4 with 4.5 instead of 4.3 with 4.4.")
+    choice.add_argument("--tables", action="store_true", help="Compare 4.5 with 4.6.")
     cli.add_argument("--output", type=Path, help="Create a new results file.")
     cli.add_argument("--verify", action="store_true", help="Verify the saved control timings without launching Qt.")
     args = cli.parse_args()
     if args.verify and not args.reference and not args.output:
-        if args.maps:
+        if args.tables:
+            data = json.loads((ROOT / "docs/tables/timing.json").read_bytes())
+        elif args.maps:
             data = json.loads((ROOT / "docs/maps/timing.json").read_bytes())
         else:
             data = json.loads((ROOT / "docs/numbers/offline.json").read_bytes())["timing_controls"]
-        verify(data, maps=args.maps)
+        verify(data, maps=args.maps, tables=args.tables)
     elif args.reference and args.output and not args.verify and not args.output.exists() and __debug__:
         if args.output.suffix.lower() != ".json" or args.output.absolute() != args.output.resolve():
             cli.error("Choose a new local .json file.")
-        data = run(args.reference.resolve(strict=True), maps=args.maps)
+        data = run(args.reference.resolve(strict=True), maps=args.maps, tables=args.tables)
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(data, stream, indent=2, allow_nan=False)
             stream.write("\n")

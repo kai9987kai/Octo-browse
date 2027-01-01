@@ -1,0 +1,231 @@
+{
+  "plan": "95e58738da8b74dafd0facdbbff9e322c6ff4e8c1d8cc41e9393964f7380721e",
+  "matrix": {
+    "312-windows": {
+      "positions": "f4b439c0103915b5d60b46b5d335a9df9554b778ca92198eef0b6233913ff7f2",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "312-offscreen": {
+      "positions": "076a58e8ee9b3e723dcb0fe4db7ecebec511b7af73a7a47f6b7016524fb1f4d3",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "310-windows": {
+      "positions": "2db0a8a36730023f31b7747baf67723bd7a570fd5336491b79cbd64bdb0d967e",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "310-offscreen": {
+      "positions": "81789bcc32e0db6fab42903cd05a399c3b4039d691065a248167d8ab86e5e0f6",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "313-windows": {
+      "positions": "c697c25b033b1f3377ba273436e8a11a84ea89e37a1afd38477e434e815c6391",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "313-offscreen": {
+      "positions": "bddb66aaa57de7f0913a9811fdc74a5dc9792e59054496b3fc5a3a73ab5b5bac",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "68-windows": {
+      "positions": "6e6604ccb77d668b7482081846030e99e33b0903df0a841e593648a48114bd69",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    },
+    "68-offscreen": {
+      "positions": "6b62b52b37d6152975050f41bd6f04f3a83ff1b7ee6bbba142246ce77b4ef79e",
+      "equal": true,
+      "observations": 144,
+      "external": 0,
+      "unrelated": true
+    }
+  },
+  "serial": [
+    {
+      "python": "3.12.10",
+      "version": "4.5",
+      "exit": 0,
+      "seconds": 57.854,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "f4b439c0103915b5d60b46b5d335a9df9554b778ca92198eef0b6233913ff7f2",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.12.10",
+      "version": "4.6",
+      "exit": 0,
+      "seconds": 57.945,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "f4b439c0103915b5d60b46b5d335a9df9554b778ca92198eef0b6233913ff7f2",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.12.10",
+      "version": "4.6",
+      "exit": 0,
+      "seconds": 54.975,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "f4b439c0103915b5d60b46b5d335a9df9554b778ca92198eef0b6233913ff7f2",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.12.10",
+      "version": "4.5",
+      "exit": 0,
+      "seconds": 58.001,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "f4b439c0103915b5d60b46b5d335a9df9554b778ca92198eef0b6233913ff7f2",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.13.14",
+      "version": "4.6",
+      "exit": 0,
+      "seconds": 56.318,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "c697c25b033b1f3377ba273436e8a11a84ea89e37a1afd38477e434e815c6391",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.13.14",
+      "version": "4.5",
+      "exit": 0,
+      "seconds": 57.955,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "c697c25b033b1f3377ba273436e8a11a84ea89e37a1afd38477e434e815c6391",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.13.14",
+      "version": "4.5",
+      "exit": 0,
+      "seconds": 58.212,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "c697c25b033b1f3377ba273436e8a11a84ea89e37a1afd38477e434e815c6391",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    },
+    {
+      "python": "3.13.14",
+      "version": "4.6",
+      "exit": 0,
+      "seconds": 55.24,
+      "families": [
+        "equal",
+        "intro",
+        "heights",
+        "gap",
+        "swapped",
+        "manual"
+      ],
+      "geometry": {
+        "positions": "c697c25b033b1f3377ba273436e8a11a84ea89e37a1afd38477e434e815c6391",
+        "equal": true,
+        "observations": 144,
+        "external": 0,
+        "unrelated": true
+      }
+    }
+  ]
+}

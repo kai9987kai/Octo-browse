@@ -17,6 +17,7 @@ sys.path[:0] = [str(ROOT / "packaging"), str(ROOT)]
 import verify_preview as trails  # noqa: E402
 import verify_sessions  # noqa: E402
 import verify_timeline as timeline  # noqa: E402
+from table_checks import previous_launcher  # noqa: E402
 from examples.check_field_reference import check as check_fields  # noqa: E402
 from examples.check_timeline_compatibility import verify_runs  # noqa: E402
 from examples.check_timing_controls import verify as verify_timings  # noqa: E402
@@ -348,7 +349,7 @@ def offline(data: dict) -> None:
         addition = (f'if exist "%~dp0OctoBrowse-4.5.exe" (\n'
                     f'    start "" "%~dp0OctoBrowse-4.5.exe" --{mode}\n    exit /b\n)\n').encode("ascii")
         require(file.resolve(strict=True) == file, "Redirected launcher.")
-        raw = file.read_bytes().replace(b"\r\n", b"\n")
+        raw = previous_launcher(file, mode)
         require(raw.startswith(head + addition)
                 and record["sha256_lf"] == evolution.digest(head + raw[len(head + addition):])
                 and record["recorded"] == choices, "Changed Windows launcher or lost an older target.")

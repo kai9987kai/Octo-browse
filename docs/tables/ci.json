@@ -1,0 +1,136 @@
+{
+  "workflow_lf_sha256": "3586267c1d3cf32428d9a00f6fed5f02955135af67bad8e0aaa519fdbc77f691",
+  "commands": [
+    "python main.py --table-smoke",
+    "python tests/live_table_safety.py",
+    "python tests/live_tables_smoke.py",
+    "python tests/live_table_lesson.py",
+    "python -I -B examples/check_table_guide.py"
+  ],
+  "simulated": [
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 0,
+      "exit": 0,
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 1,
+      "exit": 81,
+      "visited": [
+        1
+      ]
+    },
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 2,
+      "exit": 82,
+      "visited": [
+        1,
+        2
+      ]
+    },
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 3,
+      "exit": 83,
+      "visited": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 4,
+      "exit": 84,
+      "visited": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "version": "5.1.28000.3816",
+      "fail_at": 5,
+      "exit": 85,
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 0,
+      "exit": 0,
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 1,
+      "exit": 81,
+      "visited": [
+        1
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 2,
+      "exit": 82,
+      "visited": [
+        1,
+        2
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 3,
+      "exit": 83,
+      "visited": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 4,
+      "exit": 84,
+      "visited": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "fail_at": 5,
+      "exit": 85,
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

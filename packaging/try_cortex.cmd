@@ -1,5 +1,9 @@
 @echo off
 setlocal
+if exist "%~dp0OctoBrowse-4.6.exe" (
+    start "" "%~dp0OctoBrowse-4.6.exe" --cortex-demo
+    exit /b
+)
 if exist "%~dp0OctoBrowse-4.5.exe" (
     start "" "%~dp0OctoBrowse-4.5.exe" --cortex-demo
     exit /b

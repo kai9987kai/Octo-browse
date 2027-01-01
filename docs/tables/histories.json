@@ -1,0 +1,714 @@
+{
+  "programs_lf": {
+    "examples/check_history_page.py": "d5db23a39e83ef485bfac5bfed38bea5c4765ef1eefaa8f888a48d112a8a4d8e",
+    "examples/check_table_history.py": "9236e3348cc1665b2c5d24d0f7209d96d7062146242e4d592c1e881ad346de96",
+    "examples/history_page.py": "c088d53232b9bbbe291a4bff4cdbe73ba6d66e78f2bdad6cbb799c4b13f08dd4",
+    "examples/table_history.py": "4d3d7170214b90380022b6da4081841137839758daf8c477f60be3732eb06b36"
+  },
+  "environments": [
+    {
+      "started": "2027-01-01T17:14:18.213480+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "histories.console": {
+          "exit": 0,
+          "seconds": 15.217
+        },
+        "history-report.console": {
+          "exit": 0,
+          "seconds": 0.478
+        },
+        "render.windows": {
+          "exit": 0,
+          "seconds": 6.774
+        },
+        "render.offscreen": {
+          "exit": 0,
+          "seconds": 20.246
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "study": {
+        "case": {
+          "Editions": 3,
+          "Rows": 27,
+          "Keys": 10,
+          "Incomplete key rows": 0,
+          "Returned": 1,
+          "Different": 1,
+          "Steady": 5,
+          "Review": 3,
+          "Changed steps": 3,
+          "Equivalent steps": 10,
+          "Identical steps": 3,
+          "Unit checks": 1,
+          "Missing steps": 3,
+          "Repeated steps": 0,
+          "Blank steps": 0
+        },
+        "rejected": 12,
+        "sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+        "oversize_detail_blocked": true,
+        "panel": {
+          "Absent": 2,
+          "Different": 48,
+          "Returned": 34,
+          "Review": 4494,
+          "Steady": 30,
+          "endpoint_only_misses": 34,
+          "equal_but_unresolved": 440,
+          "equal_endpoints": 504,
+          "false_returns": 0,
+          "steps": 13307,
+          "cases": 4608,
+          "sha256": "18af587be00e06672289c09b81300163481eeb33f4d5d276686a402740633488"
+        },
+        "cli": {
+          "commands": 23,
+          "exits": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            3,
+            0,
+            2,
+            2
+          ]
+        }
+      },
+      "report": {
+        "Blank steps": 0,
+        "Changed steps": 3,
+        "Different": 1,
+        "Editions": 3,
+        "Equivalent steps": 10,
+        "Identical steps": 3,
+        "Incomplete key rows": 0,
+        "Keys": 10,
+        "Missing steps": 3,
+        "Repeated steps": 0,
+        "Returned": 1,
+        "Review": 3,
+        "Rows": 27,
+        "Steady": 5,
+        "Unit checks": 1
+      }
+    },
+    {
+      "started": "2027-01-01T17:15:01.478203+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "histories.console": {
+          "exit": 0,
+          "seconds": 19.043
+        },
+        "history-report.console": {
+          "exit": 0,
+          "seconds": 0.58
+        },
+        "render.windows": {
+          "exit": 0,
+          "seconds": 5.181
+        },
+        "render.offscreen": {
+          "exit": 0,
+          "seconds": 12.408
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "study": {
+        "case": {
+          "Editions": 3,
+          "Rows": 27,
+          "Keys": 10,
+          "Incomplete key rows": 0,
+          "Returned": 1,
+          "Different": 1,
+          "Steady": 5,
+          "Review": 3,
+          "Changed steps": 3,
+          "Equivalent steps": 10,
+          "Identical steps": 3,
+          "Unit checks": 1,
+          "Missing steps": 3,
+          "Repeated steps": 0,
+          "Blank steps": 0
+        },
+        "rejected": 12,
+        "sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+        "oversize_detail_blocked": true,
+        "panel": {
+          "Absent": 2,
+          "Different": 48,
+          "Returned": 34,
+          "Review": 4494,
+          "Steady": 30,
+          "endpoint_only_misses": 34,
+          "equal_but_unresolved": 440,
+          "equal_endpoints": 504,
+          "false_returns": 0,
+          "steps": 13307,
+          "cases": 4608,
+          "sha256": "18af587be00e06672289c09b81300163481eeb33f4d5d276686a402740633488"
+        },
+        "cli": {
+          "commands": 23,
+          "exits": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            3,
+            0,
+            2,
+            2
+          ]
+        }
+      },
+      "report": {
+        "Blank steps": 0,
+        "Changed steps": 3,
+        "Different": 1,
+        "Editions": 3,
+        "Equivalent steps": 10,
+        "Identical steps": 3,
+        "Incomplete key rows": 0,
+        "Keys": 10,
+        "Missing steps": 3,
+        "Repeated steps": 0,
+        "Returned": 1,
+        "Review": 3,
+        "Rows": 27,
+        "Steady": 5,
+        "Unit checks": 1
+      }
+    },
+    {
+      "started": "2027-01-01T17:15:39.191867+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "histories.console": {
+          "exit": 0,
+          "seconds": 17.014
+        },
+        "history-report.console": {
+          "exit": 0,
+          "seconds": 0.564
+        },
+        "render.windows": {
+          "exit": 0,
+          "seconds": 6.544
+        },
+        "render.offscreen": {
+          "exit": 0,
+          "seconds": 20.141
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "study": {
+        "case": {
+          "Editions": 3,
+          "Rows": 27,
+          "Keys": 10,
+          "Incomplete key rows": 0,
+          "Returned": 1,
+          "Different": 1,
+          "Steady": 5,
+          "Review": 3,
+          "Changed steps": 3,
+          "Equivalent steps": 10,
+          "Identical steps": 3,
+          "Unit checks": 1,
+          "Missing steps": 3,
+          "Repeated steps": 0,
+          "Blank steps": 0
+        },
+        "rejected": 12,
+        "sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+        "oversize_detail_blocked": true,
+        "panel": {
+          "Absent": 2,
+          "Different": 48,
+          "Returned": 34,
+          "Review": 4494,
+          "Steady": 30,
+          "endpoint_only_misses": 34,
+          "equal_but_unresolved": 440,
+          "equal_endpoints": 504,
+          "false_returns": 0,
+          "steps": 13307,
+          "cases": 4608,
+          "sha256": "18af587be00e06672289c09b81300163481eeb33f4d5d276686a402740633488"
+        },
+        "cli": {
+          "commands": 23,
+          "exits": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            3,
+            0,
+            2,
+            2
+          ]
+        }
+      },
+      "report": {
+        "Blank steps": 0,
+        "Changed steps": 3,
+        "Different": 1,
+        "Editions": 3,
+        "Equivalent steps": 10,
+        "Identical steps": 3,
+        "Incomplete key rows": 0,
+        "Keys": 10,
+        "Missing steps": 3,
+        "Repeated steps": 0,
+        "Returned": 1,
+        "Review": 3,
+        "Rows": 27,
+        "Steady": 5,
+        "Unit checks": 1
+      }
+    },
+    {
+      "started": "2027-01-01T17:16:24.117033+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "histories.console": {
+          "exit": 0,
+          "seconds": 19.113
+        },
+        "history-report.console": {
+          "exit": 0,
+          "seconds": 0.85
+        },
+        "render.windows": {
+          "exit": 0,
+          "seconds": 9.468
+        },
+        "render.offscreen": {
+          "exit": 0,
+          "seconds": 22.189
+        }
+      },
+      "windows": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "filters": {
+          "all": 10,
+          "returned": 1,
+          "different": 1,
+          "steady": 5,
+          "review": 3
+        },
+        "keyboard": 6,
+        "printed_while_filtered": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "study": {
+        "case": {
+          "Editions": 3,
+          "Rows": 27,
+          "Keys": 10,
+          "Incomplete key rows": 0,
+          "Returned": 1,
+          "Different": 1,
+          "Steady": 5,
+          "Review": 3,
+          "Changed steps": 3,
+          "Equivalent steps": 10,
+          "Identical steps": 3,
+          "Unit checks": 1,
+          "Missing steps": 3,
+          "Repeated steps": 0,
+          "Blank steps": 0
+        },
+        "rejected": 12,
+        "sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+        "oversize_detail_blocked": true,
+        "panel": {
+          "Absent": 2,
+          "Different": 48,
+          "Returned": 34,
+          "Review": 4494,
+          "Steady": 30,
+          "endpoint_only_misses": 34,
+          "equal_but_unresolved": 440,
+          "equal_endpoints": 504,
+          "false_returns": 0,
+          "steps": 13307,
+          "cases": 4608,
+          "sha256": "18af587be00e06672289c09b81300163481eeb33f4d5d276686a402740633488"
+        },
+        "cli": {
+          "commands": 23,
+          "exits": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            0,
+            3,
+            0,
+            2,
+            2
+          ]
+        }
+      },
+      "report": {
+        "Blank steps": 0,
+        "Changed steps": 3,
+        "Different": 1,
+        "Editions": 3,
+        "Equivalent steps": 10,
+        "Identical steps": 3,
+        "Incomplete key rows": 0,
+        "Keys": 10,
+        "Missing steps": 3,
+        "Repeated steps": 0,
+        "Returned": 1,
+        "Review": 3,
+        "Rows": 27,
+        "Steady": 5,
+        "Unit checks": 1
+      }
+    }
+  ]
+}

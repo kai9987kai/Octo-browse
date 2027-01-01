@@ -150,6 +150,17 @@ jobs:
           python -I -S -B examples/check_timeline_compatibility.py --verify --maps
           python -I -S -B packaging/verify_maps.py
           python -I -S -B packaging/check_map_controls.py
+      - name: Check Table Lens examples, controls and compatibility
+        run: |
+          python -I -S -B examples/check_table_lens.py --verify
+          python -I -S -B examples/check_reversals.py --verify
+          python -I -S -B examples/check_table_keys.py --verify
+          python -I -S -B examples/check_table_review.py
+          python -I -S -B examples/table_guide.py --check
+          python -I -S -B examples/check_timeline_compatibility.py --verify --tables
+          python -I -S -B examples/check_timing_controls.py --verify --tables
+          python -I -S -B packaging/verify_tables.py
+          python -I -S -B packaging/check_table_controls.py
 
   windows:
     name: Windows smoke
@@ -356,6 +367,19 @@ jobs:
           python -I -B examples/check_reading_exercise.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -I -B examples/check_field_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test Table Lens on Windows
+        shell: pwsh
+        run: |
+          python main.py --table-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_table_safety.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_tables_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_table_lesson.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_table_guide.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Check complete and partial package checksum handling
         shell: pwsh

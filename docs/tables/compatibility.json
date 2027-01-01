@@ -1,0 +1,1892 @@
+{
+  "python": "3.12.10",
+  "host": "Windows-11-10.0.28120-SP0",
+  "sqlite": "3.49.1",
+  "base": "4c20eb2a3cd824f62c331165476f3602b427f661",
+  "scale": "0.666667",
+  "pairs": {
+    "dashboard": [
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": false,
+          "import_ms": 3127.99,
+          "construct_and_show_ms": 555.87,
+          "dashboard_after_show_ms": 472.72,
+          "total_ms": 4156.58
+        },
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": false,
+          "import_ms": 2026.91,
+          "construct_and_show_ms": 560.12,
+          "dashboard_after_show_ms": 442.87,
+          "total_ms": 3029.89
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 519.03,
+          "construct_and_show_ms": 575.79,
+          "dashboard_after_show_ms": 470.24,
+          "total_ms": 1565.07
+        },
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 682.45,
+          "construct_and_show_ms": 648.39,
+          "dashboard_after_show_ms": 564.9,
+          "total_ms": 1895.75
+        }
+      },
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 594.63,
+          "construct_and_show_ms": 608.77,
+          "dashboard_after_show_ms": 633.37,
+          "total_ms": 1836.77
+        },
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 562.65,
+          "construct_and_show_ms": 637.02,
+          "dashboard_after_show_ms": 461.51,
+          "total_ms": 1661.18
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 594.97,
+          "construct_and_show_ms": 681.52,
+          "dashboard_after_show_ms": 579.61,
+          "total_ms": 1856.11
+        },
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 660.14,
+          "construct_and_show_ms": 714.45,
+          "dashboard_after_show_ms": 510.08,
+          "total_ms": 1884.67
+        }
+      },
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 516.42,
+          "construct_and_show_ms": 524.93,
+          "dashboard_after_show_ms": 495.62,
+          "total_ms": 1536.97
+        },
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 523.53,
+          "construct_and_show_ms": 529.43,
+          "dashboard_after_show_ms": 457.32,
+          "total_ms": 1510.28
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 552.59,
+          "construct_and_show_ms": 625.38,
+          "dashboard_after_show_ms": 421.3,
+          "total_ms": 1599.27
+        },
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 676.65,
+          "construct_and_show_ms": 713.38,
+          "dashboard_after_show_ms": 561.19,
+          "total_ms": 1951.22
+        }
+      },
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 665.85,
+          "construct_and_show_ms": 762.29,
+          "dashboard_after_show_ms": 468.86,
+          "total_ms": 1897.0
+        },
+        "4.6": {
+          "version": "4.6",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 594.49,
+          "construct_and_show_ms": 612.04,
+          "dashboard_after_show_ms": 653.65,
+          "total_ms": 1860.18
+        }
+      }
+    ],
+    "library": [
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 342.6396,
+            "fts5/ascii/selective": 2.12,
+            "fts5/ascii/absent": 0.3225,
+            "fts5/ascii/topic": 143.6205,
+            "fts5/unicode/common": 331.904,
+            "fts5/unicode/selective": 2.5389,
+            "fts5/unicode/absent": 0.1725,
+            "fts5/unicode/topic": 151.7443,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 434.9889,
+            "like/ascii/selective": 285.0259,
+            "like/ascii/absent": 125.4649,
+            "like/ascii/topic": 276.5855,
+            "like/unicode/common": 663.6407,
+            "like/unicode/selective": 583.7704,
+            "like/unicode/absent": 232.3642,
+            "like/unicode/topic": 434.5676,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 326.8828,
+            "fts5/ascii/selective": 2.2499,
+            "fts5/ascii/absent": 0.4456,
+            "fts5/ascii/topic": 120.3696,
+            "fts5/unicode/common": 389.9836,
+            "fts5/unicode/selective": 2.6508,
+            "fts5/unicode/absent": 0.2789,
+            "fts5/unicode/topic": 149.5574,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 430.5792,
+            "like/ascii/selective": 277.4197,
+            "like/ascii/absent": 112.5274,
+            "like/ascii/topic": 239.1005,
+            "like/unicode/common": 587.9084,
+            "like/unicode/selective": 495.2915,
+            "like/unicode/absent": 200.847,
+            "like/unicode/topic": 381.808,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 316.407,
+            "fts5/ascii/selective": 2.2108,
+            "fts5/ascii/absent": 0.4243,
+            "fts5/ascii/topic": 116.0165,
+            "fts5/unicode/common": 403.2586,
+            "fts5/unicode/selective": 2.4792,
+            "fts5/unicode/absent": 0.2806,
+            "fts5/unicode/topic": 156.4306,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 481.3234,
+            "like/ascii/selective": 297.1658,
+            "like/ascii/absent": 153.5527,
+            "like/ascii/topic": 268.9328,
+            "like/unicode/common": 666.7371,
+            "like/unicode/selective": 570.89,
+            "like/unicode/absent": 239.2374,
+            "like/unicode/topic": 465.9746,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 345.2003,
+            "fts5/ascii/selective": 3.4015,
+            "fts5/ascii/absent": 0.5185,
+            "fts5/ascii/topic": 108.465,
+            "fts5/unicode/common": 424.0259,
+            "fts5/unicode/selective": 2.3996,
+            "fts5/unicode/absent": 0.4408,
+            "fts5/unicode/topic": 165.2949,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 384.1866,
+            "like/ascii/selective": 221.7008,
+            "like/ascii/absent": 102.9881,
+            "like/ascii/topic": 235.6431,
+            "like/unicode/common": 615.957,
+            "like/unicode/selective": 783.7024,
+            "like/unicode/absent": 218.3024,
+            "like/unicode/topic": 443.7137,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      },
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 313.5794,
+            "fts5/ascii/selective": 2.1226,
+            "fts5/ascii/absent": 0.4385,
+            "fts5/ascii/topic": 130.378,
+            "fts5/unicode/common": 435.7056,
+            "fts5/unicode/selective": 2.1343,
+            "fts5/unicode/absent": 0.3152,
+            "fts5/unicode/topic": 172.6344,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 433.9904,
+            "like/ascii/selective": 270.329,
+            "like/ascii/absent": 116.3512,
+            "like/ascii/topic": 246.6659,
+            "like/unicode/common": 605.6188,
+            "like/unicode/selective": 537.9244,
+            "like/unicode/absent": 217.3433,
+            "like/unicode/topic": 437.2975,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 362.1445,
+            "fts5/ascii/selective": 2.651,
+            "fts5/ascii/absent": 0.4395,
+            "fts5/ascii/topic": 132.372,
+            "fts5/unicode/common": 439.6911,
+            "fts5/unicode/selective": 2.4191,
+            "fts5/unicode/absent": 0.4469,
+            "fts5/unicode/topic": 149.4532,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 452.5608,
+            "like/ascii/selective": 279.2002,
+            "like/ascii/absent": 123.3801,
+            "like/ascii/topic": 284.3993,
+            "like/unicode/common": 638.2942,
+            "like/unicode/selective": 547.6636,
+            "like/unicode/absent": 240.8155,
+            "like/unicode/topic": 407.265,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 342.3962,
+            "fts5/ascii/selective": 3.7006,
+            "fts5/ascii/absent": 0.4432,
+            "fts5/ascii/topic": 135.5067,
+            "fts5/unicode/common": 466.6218,
+            "fts5/unicode/selective": 5.4133,
+            "fts5/unicode/absent": 0.4502,
+            "fts5/unicode/topic": 174.1656,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 497.0243,
+            "like/ascii/selective": 291.7896,
+            "like/ascii/absent": 109.6207,
+            "like/ascii/topic": 263.1902,
+            "like/unicode/common": 650.3005,
+            "like/unicode/selective": 484.0079,
+            "like/unicode/absent": 222.9848,
+            "like/unicode/topic": 433.3257,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 329.3903,
+            "fts5/ascii/selective": 2.2346,
+            "fts5/ascii/absent": 0.4441,
+            "fts5/ascii/topic": 137.4596,
+            "fts5/unicode/common": 433.3192,
+            "fts5/unicode/selective": 2.3826,
+            "fts5/unicode/absent": 0.4413,
+            "fts5/unicode/topic": 181.6011,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 393.5239,
+            "like/ascii/selective": 277.2306,
+            "like/ascii/absent": 119.1665,
+            "like/ascii/topic": 251.8368,
+            "like/unicode/common": 578.0496,
+            "like/unicode/selective": 539.1358,
+            "like/unicode/absent": 224.2037,
+            "like/unicode/topic": 398.2408,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      },
+      {
+        "first": "4.5",
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 387.9783,
+            "fts5/ascii/selective": 2.207,
+            "fts5/ascii/absent": 0.4602,
+            "fts5/ascii/topic": 145.6698,
+            "fts5/unicode/common": 618.0965,
+            "fts5/unicode/selective": 2.5588,
+            "fts5/unicode/absent": 0.5683,
+            "fts5/unicode/topic": 177.1164,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 449.4949,
+            "like/ascii/selective": 268.9335,
+            "like/ascii/absent": 105.716,
+            "like/ascii/topic": 198.0461,
+            "like/unicode/common": 641.1922,
+            "like/unicode/selective": 498.859,
+            "like/unicode/absent": 215.9359,
+            "like/unicode/topic": 357.2096,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 346.2131,
+            "fts5/ascii/selective": 3.6019,
+            "fts5/ascii/absent": 0.3672,
+            "fts5/ascii/topic": 88.1222,
+            "fts5/unicode/common": 340.0634,
+            "fts5/unicode/selective": 2.2949,
+            "fts5/unicode/absent": 0.4358,
+            "fts5/unicode/topic": 116.2968,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 495.8476,
+            "like/ascii/selective": 294.7855,
+            "like/ascii/absent": 120.7859,
+            "like/ascii/topic": 291.4251,
+            "like/unicode/common": 650.7225,
+            "like/unicode/selective": 594.0336,
+            "like/unicode/absent": 225.4405,
+            "like/unicode/topic": 493.892,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "version": "4.6",
+          "samples": {
+            "fts5/ascii/common": 318.4622,
+            "fts5/ascii/selective": 2.2754,
+            "fts5/ascii/absent": 0.4415,
+            "fts5/ascii/topic": 134.3344,
+            "fts5/unicode/common": 414.0568,
+            "fts5/unicode/selective": 2.2166,
+            "fts5/unicode/absent": 0.4261,
+            "fts5/unicode/topic": 186.1019,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 478.4743,
+            "like/ascii/selective": 272.531,
+            "like/ascii/absent": 113.9227,
+            "like/ascii/topic": 239.8737,
+            "like/unicode/common": 592.4289,
+            "like/unicode/selective": 518.118,
+            "like/unicode/absent": 215.1974,
+            "like/unicode/topic": 395.0821,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        "4.5": {
+          "version": "4.5",
+          "samples": {
+            "fts5/ascii/common": 383.4673,
+            "fts5/ascii/selective": 2.2935,
+            "fts5/ascii/absent": 0.4305,
+            "fts5/ascii/topic": 130.0201,
+            "fts5/unicode/common": 411.0729,
+            "fts5/unicode/selective": 2.4345,
+            "fts5/unicode/absent": 0.3759,
+            "fts5/unicode/topic": 157.1573,
+            "fts5/long/peak_bytes": 531051,
+            "like/ascii/common": 447.6163,
+            "like/ascii/selective": 300.3025,
+            "like/ascii/absent": 137.3136,
+            "like/ascii/topic": 272.3683,
+            "like/unicode/common": 618.3505,
+            "like/unicode/selective": 530.2391,
+            "like/unicode/absent": 247.0999,
+            "like/unicode/topic": 433.3408,
+            "like/long/peak_bytes": 542153
+          },
+          "result_sha256": "2e381ff5f4aa30519ea217e590f539e8c4dc2fa2166d08c13c96bc5a2eed8efd",
+          "counts": {
+            "fts5/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "fts5/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fts5/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "fts5/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/ascii/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/ascii/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/ascii/topic": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/common": [
+              50,
+              50,
+              50,
+              50
+            ],
+            "like/unicode/selective": [
+              11,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "like/unicode/absent": [
+              0,
+              0,
+              0
+            ],
+            "like/unicode/topic": [
+              50,
+              50,
+              50,
+              50
+            ]
+          }
+        }
+      }
+    ],
+    "backup": [
+      {
+        "first": "4.5",
+        "4.5": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 5.863,
+              "write_and_verify": 0.6641,
+              "read": 0.3677,
+              "protected_write_and_verify": 1.9933,
+              "protected_read": 1.6432,
+              "restore": 0.5379,
+              "undo": 0.3471
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "4.6": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 5.6169,
+              "write_and_verify": 0.7125,
+              "read": 0.4945,
+              "protected_write_and_verify": 2.7076,
+              "protected_read": 1.3052,
+              "restore": 0.7164,
+              "undo": 0.4733
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "first": "4.6",
+        "4.6": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 5.9511,
+              "write_and_verify": 0.7058,
+              "read": 0.4045,
+              "protected_write_and_verify": 2.4048,
+              "protected_read": 1.1545,
+              "restore": 0.4718,
+              "undo": 0.3598
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "4.5": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 5.7016,
+              "write_and_verify": 0.7548,
+              "read": 0.443,
+              "protected_write_and_verify": 2.6114,
+              "protected_read": 1.3918,
+              "restore": 0.6217,
+              "undo": 0.5146
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      }
+    ]
+  },
+  "medians": {
+    "4.5": {
+      "dashboard": {
+        "construct_and_show_ms": 680.885,
+        "dashboard_after_show_ms": 535.635,
+        "import_ms": 662.995,
+        "total_ms": 1890.21
+      },
+      "library": {
+        "fts5/ascii/absent": 0.4413,
+        "fts5/ascii/common": 343.91995,
+        "fts5/ascii/selective": 2.2208,
+        "fts5/ascii/topic": 133.9188,
+        "fts5/long/peak_bytes": 531051.0,
+        "fts5/unicode/absent": 0.40835,
+        "fts5/unicode/common": 428.67255,
+        "fts5/unicode/selective": 2.41705,
+        "fts5/unicode/topic": 168.96465,
+        "like/ascii/absent": 117.75885,
+        "like/ascii/common": 434.48965,
+        "like/ascii/selective": 273.7798,
+        "like/ascii/topic": 249.25135,
+        "like/long/peak_bytes": 542153.0,
+        "like/unicode/absent": 221.25305,
+        "like/unicode/common": 617.15375,
+        "like/unicode/selective": 538.5301,
+        "like/unicode/topic": 433.9542
+      },
+      "backup": {
+        "protected_read": 1.5175,
+        "protected_write_and_verify": 2.30235,
+        "read": 0.40535,
+        "restore": 0.5798,
+        "seed": 5.7823,
+        "undo": 0.43085,
+        "write_and_verify": 0.70945
+      }
+    },
+    "4.6": {
+      "dashboard": {
+        "construct_and_show_ms": 618.71,
+        "dashboard_after_show_ms": 465.875,
+        "import_ms": 557.62,
+        "total_ms": 1630.225
+      },
+      "library": {
+        "fts5/ascii/absent": 0.4405,
+        "fts5/ascii/common": 334.6395,
+        "fts5/ascii/selective": 2.4632,
+        "fts5/ascii/topic": 126.3708,
+        "fts5/long/peak_bytes": 531051.0,
+        "fts5/unicode/absent": 0.43095,
+        "fts5/unicode/common": 408.6577,
+        "fts5/unicode/selective": 2.44915,
+        "fts5/unicode/topic": 152.994,
+        "like/ascii/absent": 117.3543,
+        "like/ascii/common": 479.89885,
+        "like/ascii/selective": 285.4949,
+        "like/ascii/topic": 266.0615,
+        "like/long/peak_bytes": 542153.0,
+        "like/unicode/absent": 224.21265,
+        "like/unicode/common": 644.29735,
+        "like/unicode/selective": 532.8908,
+        "like/unicode/topic": 420.29535
+      },
+      "backup": {
+        "protected_read": 1.22985,
+        "protected_write_and_verify": 2.5562,
+        "read": 0.4495,
+        "restore": 0.5941,
+        "seed": 5.784,
+        "undo": 0.41655,
+        "write_and_verify": 0.70915
+      }
+    }
+  }
+}

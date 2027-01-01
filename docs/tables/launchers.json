@@ -1,0 +1,206 @@
+{
+  "try_boards.cmd": {
+    "sha256_lf": "232f1d71a2293e0bd2e2f74b50309b79f0b082a4190b1c61456d30e916fe6fad",
+    "recorded": [
+      [
+        "OctoBrowse-4.0.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.1.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.2.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.3.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.4.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--research-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--research-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--research-demo"
+      ]
+    ]
+  },
+  "try_cortex.cmd": {
+    "sha256_lf": "9beb2b4ed61ca5ee2131db15859c4fd6886dfecb2496c9ce04f6947bf4b5d3b7",
+    "recorded": [
+      [
+        "OctoBrowse-4.1.exe",
+        "--cortex-demo"
+      ],
+      [
+        "OctoBrowse-4.2.exe",
+        "--cortex-demo"
+      ],
+      [
+        "OctoBrowse-4.3.exe",
+        "--cortex-demo"
+      ],
+      [
+        "OctoBrowse-4.4.exe",
+        "--cortex-demo"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--cortex-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--cortex-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--cortex-demo"
+      ]
+    ]
+  },
+  "try_temporary.cmd": {
+    "sha256_lf": "893352a2f3a0a391ef8f35202c2f91a53c942eef158b6227f9ee602124dda9ff",
+    "recorded": [
+      [
+        "OctoBrowse-4.2.exe",
+        "--temporary"
+      ],
+      [
+        "OctoBrowse-4.3.exe",
+        "--temporary"
+      ],
+      [
+        "OctoBrowse-4.4.exe",
+        "--temporary"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--temporary"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--temporary"
+      ],
+      [
+        "python.exe",
+        "main.py|--temporary"
+      ]
+    ]
+  },
+  "try_trails.cmd": {
+    "sha256_lf": "c37f2b7f3da096b30713ac8e621db5fcbfc69c2f732ef9cbca6c0c2c58646f7d",
+    "recorded": [
+      [
+        "OctoBrowse-4.2.exe",
+        "--trails-demo"
+      ],
+      [
+        "OctoBrowse-4.3.exe",
+        "--trails-demo"
+      ],
+      [
+        "OctoBrowse-4.4.exe",
+        "--trails-demo"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--trails-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--trails-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--trails-demo"
+      ]
+    ]
+  },
+  "try_timeline.cmd": {
+    "sha256_lf": "48f64eb48d8510b4da0c31c81a54196edc8bcdf5043d687f67ef58996a9bbde9",
+    "recorded": [
+      [
+        "OctoBrowse-4.3.exe",
+        "--timeline-demo"
+      ],
+      [
+        "OctoBrowse-4.4.exe",
+        "--timeline-demo"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--timeline-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--timeline-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--timeline-demo"
+      ]
+    ]
+  },
+  "try_numbers.cmd": {
+    "sha256_lf": "b9869a5ede4cf76d1a7038723eed41a42a4308dd1fe151da6721c1c00ee121cb",
+    "recorded": [
+      [
+        "OctoBrowse-4.4.exe",
+        "--numbers-demo"
+      ],
+      [
+        "OctoBrowse-4.5.exe",
+        "--numbers-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--numbers-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--numbers-demo"
+      ]
+    ]
+  },
+  "try_map.cmd": {
+    "sha256_lf": "620d8ae1abaab21bf199048da8e844fbf2c64541c73bb71d055122ebc22c8166",
+    "recorded": [
+      [
+        "OctoBrowse-4.5.exe",
+        "--map-demo"
+      ],
+      [
+        "OctoBrowse-4.6.exe",
+        "--map-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--map-demo"
+      ]
+    ]
+  },
+  "try_tables.cmd": {
+    "sha256_lf": "201408d19fffc35ffaafb13f0a0b24f56638f11502a584e9ca1f74d5a348f032",
+    "recorded": [
+      [
+        "OctoBrowse-4.6.exe",
+        "--table-demo"
+      ],
+      [
+        "python.exe",
+        "main.py|--table-demo"
+      ]
+    ]
+  }
+}

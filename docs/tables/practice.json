@@ -1,0 +1,538 @@
+{
+  "programs_lf": {
+    "examples/check_harbor_workspace.py": "db9f75706dfa188b0e84ef17ef3ec41bbf3f157547739da6319fff1bb6d1b02f",
+    "examples/check_table_idle.py": "6b6285961f49716162a14a439c26ab108ec3374ae90938486cf76a1c7e4657e4",
+    "examples/check_table_returns.py": "b05c4995abe9bdf4c5beac3cce5785dbc8d69b4726a6161127ab93a7bcc6e8a5",
+    "examples/harbor_workspace.py": "bc35c7f438089afa1a7e0b5d0f2d5a652d335941ca4d29170e91d81420f2e0bb"
+  },
+  "environments": [
+    {
+      "started": "2027-01-01T16:32:44.609148+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "puzzle.console": {
+          "exit": 0,
+          "seconds": 0.773
+        },
+        "checks.console": {
+          "exit": 0,
+          "seconds": 0.247
+        },
+        "returns.console": {
+          "exit": 0,
+          "seconds": 0.725
+        },
+        "practice.windows": {
+          "exit": 0,
+          "seconds": 8.209
+        },
+        "practice.offscreen": {
+          "exit": 0,
+          "seconds": 14.654
+        }
+      },
+      "windows": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "offscreen": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "puzzle": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e"
+      }
+    },
+    {
+      "started": "2027-01-01T16:33:10.593657+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "puzzle.console": {
+          "exit": 0,
+          "seconds": 0.869
+        },
+        "checks.console": {
+          "exit": 0,
+          "seconds": 0.545
+        },
+        "returns.console": {
+          "exit": 0,
+          "seconds": 0.914
+        },
+        "practice.windows": {
+          "exit": 0,
+          "seconds": 15.778
+        },
+        "practice.offscreen": {
+          "exit": 0,
+          "seconds": 20.377
+        }
+      },
+      "windows": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "offscreen": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "puzzle": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e"
+      }
+    },
+    {
+      "started": "2027-01-01T16:33:50.338447+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "puzzle.console": {
+          "exit": 0,
+          "seconds": 0.958
+        },
+        "checks.console": {
+          "exit": 0,
+          "seconds": 0.333
+        },
+        "returns.console": {
+          "exit": 0,
+          "seconds": 1.815
+        },
+        "practice.windows": {
+          "exit": 0,
+          "seconds": 18.269
+        },
+        "practice.offscreen": {
+          "exit": 0,
+          "seconds": 25.361
+        }
+      },
+      "windows": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "offscreen": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "puzzle": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e"
+      }
+    },
+    {
+      "started": "2027-01-01T16:34:37.978872+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "puzzle.console": {
+          "exit": 0,
+          "seconds": 0.764
+        },
+        "checks.console": {
+          "exit": 0,
+          "seconds": 0.263
+        },
+        "returns.console": {
+          "exit": 0,
+          "seconds": 0.737
+        },
+        "practice.windows": {
+          "exit": 0,
+          "seconds": 19.585
+        },
+        "practice.offscreen": {
+          "exit": 0,
+          "seconds": 16.033
+        }
+      },
+      "windows": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "offscreen": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "dashboard_unchanged": true,
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "html_pages": 2,
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e",
+        "other_requests": 0,
+        "previews": 8,
+        "widths": [
+          1200,
+          821,
+          820,
+          660,
+          540,
+          390,
+          320
+        ]
+      },
+      "puzzle": {
+        "counts": {
+          "Affected pairs": 2,
+          "Changed": 4,
+          "Check units": 0,
+          "Identical": 9,
+          "Incomplete keys": 0,
+          "Only A": 1,
+          "Only B": 1,
+          "Paired": 8,
+          "Repeated keys": 0,
+          "Rows in A": 9,
+          "Rows in B": 9,
+          "Same amount": 11,
+          "Shared fields": 3,
+          "Unpaired fields": 0
+        },
+        "files": 12,
+        "grams": [
+          "5400 g",
+          "5500 g",
+          "5600 g"
+        ],
+        "manifest_sha256": "8ae1c7c34fbd11b912b9b90555d5f6a11a998a43e606b2d66cdbff2499d5f14e"
+      }
+    }
+  ]
+}

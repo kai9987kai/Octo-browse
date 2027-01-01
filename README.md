@@ -7,6 +7,65 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.6 · Table Lens
+
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/OctoBrowse-4.6.exe) ·
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/OctoBrowse-4.6-Setup.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/OctoBrowse-4.6-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.6)
+
+The Windows executables are **unsigned**. Close OctoBrowse and back up your
+profile before upgrading. A normal portable launch uses your usual profile.
+For a disposable lesson, open PowerShell in the download folder and run
+`.\OctoBrowse-4.6.exe --table-demo`.
+
+**Both routes got better. Why did the district’s on-time rate fall from 83% to 37%?**
+Open [Harbor Post](docs/tables/START.html) locally. Give April and May the same
+mix of deliveries, work out which shifts added 200 g of mail, then find a tie
+in the storm log. The three interactive puzzles work offline in a modern browser.
+For all five exercises and the earlier field guide, extract the
+[offline workshop ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/OctoBrowse-4.6-Workshop.zip)
+and open `OPEN.html`. To build the workshop from source, run
+`python -I -S examples/table_workshop.py --output TableWorkshop` and open
+`TableWorkshop/OPEN.html`. This workshop needs only Python to create its files.
+
+**Try it in the desktop app.** From a source checkout with the existing dependencies,
+run `python main.py --table-demo`. This opens two fictional pages in a disposable
+profile. The ordinary browser also has **Data → Table Lens** and **Ctrl+K → Table Lens**.
+Opening the tool leaves your tabs untouched until you explicitly request a read.
+
+- Filter by a value such as `1 kg`, review blanks and repeats, then open the source
+  cell behind a group subtotal.
+- Use **View → Compare Pane Tables** for two public pages or open local CSV, TSV
+  and `.octotable` files. Match rows by up to three fields and inspect changed,
+  missing, ambiguous and equivalent values. Try a subset of changes in **Totals**.
+- In **Mix Check**, compare two sets of rates using the same group shares. Inspect
+  the contribution from each group and the effect of changing the mix.
+- Save and recheck a local report. Reports show counts by default. A full snapshot
+  includes the normalized table, even rows hidden by the current filter.
+
+**Reproduce** a comparison with `python -I -S examples/table_lens.py --example mail`.
+For 3–12 ordered files, the source companion [Between editions](docs/tables/BETWEEN.md)
+can reveal a change hidden by matching endpoints. Open its [example report](docs/tables/BETWEEN.html)
+locally, select **Returned** and follow the blue bag through three months.
+To see whether the lead survives a change in group shares, open
+[How far from a tie?](docs/tables/SHIFTS.html) locally and select **Nearest tie**.
+The [Share shifts calculator](docs/tables/SHIFTS.md) works with your own two tables.
+
+**Use a file picker.** [Table Reports](docs/tables/REPORTS.md) lets you order the
+inputs, match renamed columns and check a saved HTML report. Select **Compare fields**
+to see what else changed on the same row, with both original positions.
+Download the separate [Table Reports EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.6/OctoBrowse-4.6-Table-Reports.exe)
+for Windows x64. From source, run `python -I examples/table_reports.py`
+or open [table_reports.cmd](packaging/table_reports.cmd) with the desktop dependencies.
+
+See [measurements and limitations](docs/tables/MEASUREMENTS.md) for the table checks.
+**Integrate** it with your files using the [Table Lens guide](docs/tables/README.md).
+The [4.6 checks](docs/tables/VALIDATION.md) cover the 4.5 comparison, migrations,
+initial failures, repeated runs and Windows packaging.
+See the [4.6 release notes](RELEASE_NOTES_v4.6.md) for controls, optional download checksums and privacy boundaries.
+
 ## OctoBrowse 4.5 · Page Map, Revision Map and Tab Journey
 
 [Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.5/OctoBrowse-4.5.exe) ·

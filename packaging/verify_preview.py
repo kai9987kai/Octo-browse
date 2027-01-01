@@ -154,7 +154,9 @@ def studies() -> None:
                             f"Different timing median for {key}.")
 
 
-def application(info: dict, *, timeline: bool = False, numbers: bool = False, maps: bool = False) -> None:
+def application(info: dict, *, timeline: bool = False, numbers: bool = False, maps: bool = False,
+                tables: bool = False) -> None:
+    maps = maps or tables
     prior = audit.read("windows")["application_inputs"]
     # audit() independently enumerates files and checks the sidecar against
     # the original package. A report never gets to pick paths to open.
@@ -171,9 +173,15 @@ def application(info: dict, *, timeline: bool = False, numbers: bool = False, ma
         require(changes.keys() <= paths, "Unexpected 4.4 application comparison.")
     expected = 169 if numbers else 150 if timeline else 134
     if maps:
-        additions = evolution.maps()["new_inputs"]
+        additions = evolution.maps_release()["new_inputs"]
         paths.update(additions)
         expected = 169 + len(additions)
+        changes = evolution.tables()["updated"]
+        require(changes.keys() <= paths, "Unexpected 4.5 application comparison.")
+    if tables:
+        additions = evolution.tables()["new_inputs"]
+        paths.update(additions)
+        expected += len(additions)
         changes = {}
     hashes = info["application_input_sha256"]
     require(info["cortex"] == prior["cortex"] and hashes.keys() == paths
@@ -193,9 +201,10 @@ def application(info: dict, *, timeline: bool = False, numbers: bool = False, ma
 
 
 def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numbers: bool = False,
-             maps: bool = False) -> None:
+             maps: bool = False, tables: bool = False) -> None:
     """Check each retained release independently, with a fixed set of probes for each."""
-    version = "4.5" if maps else "4.4" if numbers else "4.3" if timeline else "4.2"
+    maps = maps or tables
+    version = "4.6" if tables else "4.5" if maps else "4.4" if numbers else "4.3" if timeline else "4.2"
     exe, setup = f"OctoBrowse-{version}.exe", f"OctoBrowse-{version}-Setup.exe"
     modes = MODES | {"--timeline-smoke"} if timeline or numbers or maps else MODES
     validation = {
@@ -212,6 +221,9 @@ def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numb
     if maps:
         modes = modes | {"--map-smoke"}
         validation.add("isolated_map_both_formats")
+    if tables:
+        modes = modes | {"--table-smoke"}
+        validation.add("isolated_table_both_formats")
     build, installer, diff = (reports[n] for n in ("windows", "installer", "distribution"))
     paths, fallback = reports["paths"], reports["fallback"]
     require({r["version"] for r in (build, installer, paths, fallback)} == {version}
@@ -241,6 +253,8 @@ def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numb
         previous = json.loads((ROOT / "docs/timeline/installer.json").read_bytes())
     if maps:
         previous = json.loads((ROOT / "docs/numbers/installer.json").read_bytes())
+    if tables:
+        previous = json.loads((ROOT / "docs/maps/installer.json").read_bytes())
     changed = diff["changed"]
     require(diff["reference"] == previous["version"] and diff["candidate"] == version
             and installer["unpacker_archive_sha256"] == previous["unpacker_archive_sha256"]

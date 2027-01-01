@@ -1,0 +1,92 @@
+{
+  "inventory": {
+    "Qt6QmlWorkerScript.dll": {
+      "bytes": 78648,
+      "sha256": "caf27d33c5dd9610f2e8cee2c00118ff2975187482887fa1970f41f5d3ef1997"
+    },
+    "QtWebEngineProcess.exe": {
+      "bytes": 802104,
+      "sha256": "a459679920b5ac3b993b0042bfdf815425a4aec1a5216ec64bc35885e89f73f9"
+    },
+    "Qt6QmlModels.dll": {
+      "bytes": 1013560,
+      "sha256": "696f65db3e7c35fd3237e517f163a3239f08dad3dcc2d2e967903aad673e90c6"
+    },
+    "Qt6Quick.dll": {
+      "bytes": 6717240,
+      "sha256": "f85658739078bee02de20ce515bc905741da0b0d1ca9bcd3586cb4f3c520a207"
+    },
+    "Qt6Network.dll": {
+      "bytes": 1753912,
+      "sha256": "33a483d772f327303c6992da5c4e6fa36d77f4f72e1d144ba1388e5fa07b2dcf"
+    },
+    "Qt6Gui.dll": {
+      "bytes": 9795896,
+      "sha256": "b78e2fd6e66abe4965cec8fe5d70b386aa5e54fc703b248176bc153d8b6c947f"
+    },
+    "Qt6WebEngineCore.dll": {
+      "bytes": 204372792,
+      "sha256": "d79c133d94cc1500bc22dbbd9cd457981e58efaa12790a84d850e2e6f166b084"
+    },
+    "Qt6Qml.dll": {
+      "bytes": 5369144,
+      "sha256": "d8597781b867360372aa10521c729b76cef00ff66d8a84a1bd6995562f0c898e"
+    },
+    "Qt6Core.dll": {
+      "bytes": 10501944,
+      "sha256": "3b803976495efa3f9e53b95d1dbdeec78504d6a6c9136665f119f8c6f37602a2"
+    },
+    "Qt6QmlMeta.dll": {
+      "bytes": 157496,
+      "sha256": "1b04f164702e0011e4959fb756aaf80120ca78c83840d54c36ccb8e273443d1e"
+    },
+    "Qt6WebChannel.dll": {
+      "bytes": 255800,
+      "sha256": "ea5931b0ab777e3e49c10243103c1ac7dc63112e71085c1384bcbff56209de93"
+    },
+    "Qt6Positioning.dll": {
+      "bytes": 513848,
+      "sha256": "8af1e83d95e856d640c91fb2900568da8a9cfe31ab113e823936654b8dc6d84e"
+    },
+    "Qt6OpenGL.dll": {
+      "bytes": 1987384,
+      "sha256": "2d27ed200708de661376a1a143528500e8d2e2a3e693339dfa747badf9149c34"
+    }
+  },
+  "observations": [
+    {
+      "app": "portable",
+      "mode": "--temporary-smoke",
+      "exit_code": 0,
+      "seconds": 153.021,
+      "files": [
+        "Qt6WebEngineCore.dll"
+      ],
+      "total_bytes": 204372792
+    },
+    {
+      "app": "portable",
+      "mode": "--map-smoke",
+      "exit_code": 0,
+      "seconds": 60.658,
+      "files": [
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Network.dll",
+        "Qt6OpenGL.dll",
+        "Qt6Positioning.dll",
+        "Qt6Qml.dll",
+        "Qt6QmlMeta.dll",
+        "Qt6QmlModels.dll",
+        "Qt6QmlWorkerScript.dll",
+        "Qt6Quick.dll",
+        "Qt6WebChannel.dll",
+        "Qt6WebEngineCore.dll",
+        "QtWebEngineProcess.exe"
+      ],
+      "total_bytes": 243319768
+    }
+  ],
+  "probe_lf": "949a23e67f708bc46aa20b59876c99976113ac0167558e5270b6797c5eadd954",
+  "plan_lf": "da8d0dd486de675a29381afeef2ae884f48ff999fdf069da6c336569ed5bb8f9"
+}

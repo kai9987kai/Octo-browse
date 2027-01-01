@@ -1,0 +1,338 @@
+{
+  "comparison": "A and B are 4.5. H is 4.6. Each order once, separate process and profile. Windows parent at dashboard ready + 500 ms. Byte units.",
+  "added_modules": [
+    "octobrowse.mix_check",
+    "octobrowse.post_lesson",
+    "octobrowse.table_audit",
+    "octobrowse.table_files",
+    "octobrowse.table_groups",
+    "octobrowse.table_match",
+    "octobrowse.table_report",
+    "octobrowse.table_values",
+    "octobrowse.tables",
+    "octobrowse_ui.table_audit",
+    "octobrowse_ui.table_compare",
+    "octobrowse_ui.table_demo",
+    "octobrowse_ui.table_exchange",
+    "octobrowse_ui.table_explore",
+    "octobrowse_ui.table_groups",
+    "octobrowse_ui.table_lens",
+    "octobrowse_ui.table_mix",
+    "octobrowse_ui.table_script",
+    "octobrowse_ui.table_session",
+    "octobrowse_ui.table_start",
+    "octobrowse_ui.table_totals",
+    "octobrowse_ui.table_widgets"
+  ],
+  "attempts": [
+    {
+      "A": {
+        "exit": 0,
+        "seconds": 4.365,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278478848,
+        "peak": 278478848,
+        "private": 210157568,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "B": {
+        "exit": 0,
+        "seconds": 3.9,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278429696,
+        "peak": 278429696,
+        "private": 210432000,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "H": {
+        "exit": 0,
+        "seconds": 4.182,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277139456,
+        "peak": 278425600,
+        "private": 209477632,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    },
+    {
+      "A": {
+        "exit": 0,
+        "seconds": 3.95,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278614016,
+        "peak": 278614016,
+        "private": 210608128,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "H": {
+        "exit": 0,
+        "seconds": 3.988,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278433792,
+        "peak": 278433792,
+        "private": 210399232,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "B": {
+        "exit": 0,
+        "seconds": 4.189,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277958656,
+        "peak": 277958656,
+        "private": 210599936,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    },
+    {
+      "B": {
+        "exit": 0,
+        "seconds": 4.205,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277368832,
+        "peak": 278376448,
+        "private": 209223680,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "A": {
+        "exit": 0,
+        "seconds": 4.241,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278581248,
+        "peak": 278581248,
+        "private": 210968576,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "H": {
+        "exit": 0,
+        "seconds": 4.052,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277745664,
+        "peak": 278188032,
+        "private": 209727488,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    },
+    {
+      "B": {
+        "exit": 0,
+        "seconds": 4.133,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278077440,
+        "peak": 278077440,
+        "private": 209727488,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "H": {
+        "exit": 0,
+        "seconds": 3.909,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277782528,
+        "peak": 277782528,
+        "private": 209547264,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "A": {
+        "exit": 0,
+        "seconds": 4.383,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277868544,
+        "peak": 277868544,
+        "private": 209752064,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    },
+    {
+      "H": {
+        "exit": 0,
+        "seconds": 4.363,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278044672,
+        "peak": 278044672,
+        "private": 210325504,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "A": {
+        "exit": 0,
+        "seconds": 4.15,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277983232,
+        "peak": 277983232,
+        "private": 209940480,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "B": {
+        "exit": 0,
+        "seconds": 4.327,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 278089728,
+        "peak": 278687744,
+        "private": 209870848,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    },
+    {
+      "H": {
+        "exit": 0,
+        "seconds": 4.083,
+        "version": "4.6",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277987328,
+        "peak": 277987328,
+        "private": 210477056,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "B": {
+        "exit": 0,
+        "seconds": 4.389,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277757952,
+        "peak": 277757952,
+        "private": 209870848,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      },
+      "A": {
+        "exit": 0,
+        "seconds": 4.29,
+        "version": "4.5",
+        "qt": "6.12.1",
+        "platform": "windows",
+        "visible": true,
+        "working": 277909504,
+        "peak": 277909504,
+        "private": 210456576,
+        "imported": 47,
+        "imported_sha256": "7e139e48718ac5c4b834b27293c67166a0d9793d58c55875a1e21546597d8e4d",
+        "added_imports": []
+      }
+    }
+  ],
+  "import_change": {
+    "added": [],
+    "absent": []
+  },
+  "bytes": {
+    "working": {
+      "medians": {
+        "A": 278231040.0,
+        "B": 278018048.0,
+        "H": 277884928.0
+      },
+      "median_paired_delta": -91136.0,
+      "range_paired_delta": [
+        -1314816.0,
+        153600.0
+      ],
+      "median_control_difference": 180224.0
+    },
+    "private": {
+      "medians": {
+        "A": 210307072.0,
+        "B": 209870848.0,
+        "H": 210026496.0
+      },
+      "median_paired_delta": -198656.0,
+      "range_paired_delta": [
+        -817152.0,
+        419840.0
+      ],
+      "median_control_difference": 172032.0
+    },
+    "peak": {
+      "medians": {
+        "A": 278231040.0,
+        "B": 278226944.0,
+        "H": 278116352.0
+      },
+      "median_paired_delta": -109568.0,
+      "range_paired_delta": [
+        -290816.0,
+        153600.0
+      ],
+      "median_control_difference": 206848.0
+    }
+  }
+}

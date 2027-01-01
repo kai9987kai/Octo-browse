@@ -1,0 +1,9 @@
+# Returning to a physical cell
+
+This is an extra test of the browser behavior after the in-memory key and arithmetic experiments. The existing smoke tests exercise the small Harbor Post grids. This panel asks whether the target and its surroundings remain correct on longer, reordered pages when a cell spans multiple data rows.
+
+Fix three sizes of **24, 180 and 510** body rows before measuring. Use a single heading row, six fields and one merged cell per two-row group. Build a forward and a reversed member order. Both use original public fictional data and the same case-sensitive two-field row identity. Capture both displayed panes simultaneously in a temporary browser profile. Record capture time, pairing and trial changes. Never exercise a user's tabs or a live server.
+
+- Test the first, second, middle pair and final pair of source rows in each pane. Visit three fields per row, including the repeated label whose physical cell belongs to the first row of the group. This is 36 observed cell returns per size, 108 per display mode. Require the independently marked original cell at the center of the viewport within two CSS pixels, visible across its height. Padding above and below the table makes the endpoints reachable. Check no scroll movement on the other side.
+- Check equivalent units independently from changed amounts. Require all unique pairs and unchanged snapshots throughout the visits. A detached cell replaced by an identical copy must refuse the jump and invalidate the session. Require no network requests outside the local fixture and no automatic page navigation.
+- Exercise the Windows and offscreen Qt backends. Retain timings, failures and any follow-up checks. These measurements include Qt command delivery on one host. They do not characterize every site, layout or CPU. They do not establish latency for rendering an entire web page.

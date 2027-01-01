@@ -1,0 +1,280 @@
+{
+  "binaries": {
+    "4.5": "e4a0e41671a7ed92014c97ddcef124558a7ab5d43a2102101d29ca203e7e2aae",
+    "4.6": "1d83d0882a1abba5fd57010386e1e924b5bb8c71c3284d859007117ab5ae5e4d"
+  },
+  "attempts": [
+    {
+      "version": "4.5",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 15.25,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.766,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 17.985,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 17.047,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 17.359,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 16.938,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.094,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.0,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 15.468,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.75,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 18.453,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 22.875,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 22.938,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--map-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 22.062,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 5,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.5",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 15.688,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    },
+    {
+      "version": "4.6",
+      "arguments": [
+        "--temporary-smoke"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 16.453,
+      "files_after_exit": {
+        "temp": 0,
+        "graphics": 3,
+        "other": 0
+      },
+      "profile_or_preferences_left": false,
+      "timed_out": false,
+      "unpack_folders": 0
+    }
+  ]
+}

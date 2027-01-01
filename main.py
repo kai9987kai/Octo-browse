@@ -2046,6 +2046,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(view_menu, "Toggle Split View", "Pair two tabs or end the current split", self.toggle_split_view, "Ctrl+Shift+E")
         self._add_menu_action(view_menu, "Focus Other Pane", "Switch sides in split view", self.tabs.focus_other, "Ctrl+Shift+Space")
         self._add_menu_action(view_menu, "Compare Pane Text", "Show wording differences and shared passages", self.compare_panes, "Ctrl+Shift+X")
+        self._add_menu_action(view_menu, "Compare Pane Tables…", "Read public tables in this split", self.compare_pane_tables)
         self._add_menu_action(view_menu, "Page Map", "Browse headings and pin places on this page", self.open_page_map)
         self._add_menu_action(view_menu, "Tab Journey…", "Search this tab’s Back and Forward entries", self.open_tab_journey)
         self._add_menu_action(view_menu, "Match Pane Scrolling", "Align visible passages in a split pair", self.match_pane_scrolling)
@@ -2073,6 +2074,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
         self._add_menu_action(data_menu, "Phrase Timeline…", "Compare one or two phrases across saved editions", self.open_phrase_timeline)
         self._add_menu_action(data_menu, "Number Trails…", "Trace values and limits in saved editions", self.open_number_trails)
+        self._add_menu_action(data_menu, "Table Lens…", "Explore public tables, compare rows and check rates", self.open_table_lens)
         self._add_menu_action(data_menu, "Revision Map…", "Trace paragraph returns and order changes", self.open_revision_map)
         self._add_menu_action(data_menu, "Saved Pages Backup…", "Back up or restore saved pages", self.open_page_backups, "Ctrl+Alt+B")
         self._add_menu_action(data_menu, "Research Boards", "Arrange notes and highlights beside a page", self.toggle_boards, "Ctrl+Alt+R")
@@ -2208,6 +2210,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
             BrowserCommand("Phrase Timeline", "saved versions wording compare phrase history count changes occurrences", self.open_phrase_timeline),
             BrowserCommand("Number Trails", "saved editions values units chart prices times changes limit crossing report pin", self.open_number_trails),
+            BrowserCommand("Table Lens", "CSV TSV data filter spreadsheet columns groups totals rates mix check rows", self.open_table_lens),
             BrowserCommand("Revision Map", "saved paragraphs interval return order evidence history report", self.open_revision_map),
             BrowserCommand("Saved pages backup", "restore merge copies archive undo Ctrl+Alt+B", self.open_page_backups),
             BrowserCommand("Research boards", "arrange notes highlights cards quote history export Ctrl+Alt+R", self.toggle_boards),
@@ -2253,6 +2256,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Focus other pane", "split tab switch sides Ctrl+Shift+Space", self.tabs.focus_other),
             BrowserCommand("Compare pane text", "split side by side wording differences common passages Ctrl+Shift+X", self.compare_panes),
             BrowserCommand("Page Map", "outline heading passage reading jump back pin place navigation", self.open_page_map),
+            BrowserCommand("Compare Pane Tables", "split two tables match rows by key side by side", self.compare_pane_tables),
             BrowserCommand("Tab Journey", "history back forward path origin return visit this tab", self.open_tab_journey),
             BrowserCommand("Match Pane Scrolling", "map align split common passage link sync reading", self.match_pane_scrolling),
             BrowserCommand("Browser identity", "user agent navigator brands", self.open_browser_identity_page),
@@ -2781,6 +2785,16 @@ class OctoBrowse(QMainWindow):
 
         show_map(self)
 
+    def open_table_lens(self) -> None:
+        from octobrowse_ui.table_lens import show_tables
+
+        show_tables(self)
+
+    def compare_pane_tables(self) -> None:
+        from octobrowse_ui.table_lens import show_tables
+
+        show_tables(self, both=True)
+
     def match_pane_scrolling(self) -> None:
         from octobrowse_ui.page_map import show_map
 
@@ -2929,6 +2943,7 @@ li {{ margin: 7px 0; }}
                 "Evidence Trails for quotation history across saved versions, including returns and possible edits",
                 "Phrase Timeline with original saved passages, occurrence counts and offline reports",
                 "Number Trails with unit-aware charts, limit crossings, cited comparisons and offline reports",
+                "Table Lens with exact row keys, source cells, trial sums and shared-weight rate comparisons",
                 "Revision Map for paragraph histories, repeated text and witnessed changes in reading order",
                 "Link Basket for reversible address selection, saved coverage and reviewed background opening",
                 "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
@@ -6524,6 +6539,7 @@ code, pre {{
             if browser.property("private") is False:
                 menu.addAction("Tab Journey…", self.open_tab_journey)
                 menu.addAction("Page Map", self.open_page_map)
+                menu.addAction("Table Lens", self.open_table_lens)
                 if self.tabs.active_pair:
                     menu.addAction("Match Pane Scrolling", self.match_pane_scrolling)
 
@@ -7839,15 +7855,18 @@ def main() -> int:
     maps_demo = not (workflow_test or demo or cortex_demo or trails_demo or session or timeline_demo or numbers_demo) and (
         "--map-demo" in sys.argv or "--map-smoke" in sys.argv
     )
+    tables_demo = not any((workflow_test, demo, cortex_demo, trails_demo, session, timeline_demo, numbers_demo, maps_demo)) and (
+        "--table-demo" in sys.argv or "--table-smoke" in sys.argv
+    )
     smoke_flags = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
-                   "--temporary-smoke", "--timeline-smoke", "--numbers-smoke", "--map-smoke")
+                   "--temporary-smoke", "--timeline-smoke", "--numbers-smoke", "--map-smoke", "--table-smoke")
     smoke_test = any(flag in sys.argv for flag in smoke_flags)
-    example = demo or cortex_demo or trails_demo or timeline_demo or numbers_demo or maps_demo
+    example = demo or cortex_demo or trails_demo or timeline_demo or numbers_demo or maps_demo or tables_demo
     temporary = smoke_test or session or example
     if temporary:
         QStandardPaths.setTestModeEnabled(True)
     controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary", "--timeline-demo",
-                "--numbers-demo", "--map-demo")
+                "--numbers-demo", "--map-demo", "--table-demo")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7872,7 +7891,9 @@ def main() -> int:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
         if example:
-            if maps_demo:
+            if tables_demo:
+                from octobrowse_ui.table_demo import DemoProbe, start
+            elif maps_demo:
                 from octobrowse_ui.map_demo import DemoProbe, start
             elif numbers_demo:
                 from octobrowse_ui.number_demo import DemoProbe, start

@@ -1,0 +1,1694 @@
+{
+  "plan": "dfdb183eacf0d2c528af1e0c5d2d6f9aa45eb5c1ad7a6525fe7251edb82cba18",
+  "rates": {
+    "cases": 6561,
+    "reversals": 0,
+    "sha256": "77f08f43b5cfac41ebb955ebe8e6b164c0530d0fdad6684a086fe576c2c7c21c",
+    "unique_ties": 872
+  },
+  "rows": {
+    "cases": [
+      {
+        "change": "same",
+        "family": "piers",
+        "inputs": [
+          "6035fbc8d1fee48a553bd84b525a85a1942baa40f230de321b838e42aefa4f5f",
+          "a5812383f17509ecf17393266854cfc93983d2315c5dbaee292431fae36931d4"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "piers",
+        "inputs": [
+          "6035fbc8d1fee48a553bd84b525a85a1942baa40f230de321b838e42aefa4f5f",
+          "12e9099043fa4ff82587f304ad1c8e236b69545f8a2cefe803ae47a57b8c9b0b"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "piers",
+        "inputs": [
+          "6035fbc8d1fee48a553bd84b525a85a1942baa40f230de321b838e42aefa4f5f",
+          "92c4afed5804ec5293316089e9429108188b2cf538a7137ec914936ff98d3831"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "piers",
+        "inputs": [
+          "6035fbc8d1fee48a553bd84b525a85a1942baa40f230de321b838e42aefa4f5f",
+          "425fc6459775627f4fa467b6725fd67a942e5f55094eb5796461519753014385"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "piers",
+        "inputs": [
+          "834a7020499a1d87839bc7e72c000efb135b36033aaab4bc1108c5c273282e4a",
+          "a5812383f17509ecf17393266854cfc93983d2315c5dbaee292431fae36931d4"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "piers",
+        "inputs": [
+          "6035fbc8d1fee48a553bd84b525a85a1942baa40f230de321b838e42aefa4f5f",
+          "466d1cf513e739d4ed6b5635c5ce214d4755058ec27e44adf56d8e64db27c512"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "piers",
+        "inputs": [
+          "00839e9d0306575ccddc0231f47ec9d5e84c1e7f9be2b9fc29ea2634f9740a98",
+          "1431c57c2ecb150868ffc3aa8be6aa620227cd5f59a0418e25279953be47c7b5"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "piers",
+        "inputs": [
+          "485243e076d825f6b3335ccf0651b89ce71451f522c45b04f51d37b684b31221",
+          "460da4e90dfaee09a3d3b59931864a0f8e417de99a884badf9baa4eec96cdbad"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "case",
+        "inputs": [
+          "700e70fdb8fbc45357d1ea31dea2bcad0464b29e0d237b99173d4980a6eba538",
+          "5dfceec28c69fceb26b5f630e527abca869bd29f804f1f1bced982599aa5f21a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "case",
+        "inputs": [
+          "700e70fdb8fbc45357d1ea31dea2bcad0464b29e0d237b99173d4980a6eba538",
+          "8cc940c6d4481886bf7b63a2ea1d85682922f5eb00f0822e2d2c1ff3ec653e80"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "case",
+        "inputs": [
+          "700e70fdb8fbc45357d1ea31dea2bcad0464b29e0d237b99173d4980a6eba538",
+          "f6018c31efc2691cedfad9791f80c19337b6696f151bdb7ced8dabe5fb571f93"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "case",
+        "inputs": [
+          "700e70fdb8fbc45357d1ea31dea2bcad0464b29e0d237b99173d4980a6eba538",
+          "98f550562c20892a527935f1d99c938ee626934d12c1cf1647baa0b7e2837d73"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "case",
+        "inputs": [
+          "fbe6aa14bf51c3ce118fe00bd03a1f14840b5dc52b0f1e3cd99c4e6bb33a85c1",
+          "5dfceec28c69fceb26b5f630e527abca869bd29f804f1f1bced982599aa5f21a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "case",
+        "inputs": [
+          "700e70fdb8fbc45357d1ea31dea2bcad0464b29e0d237b99173d4980a6eba538",
+          "eca639d9b9a608e7424df2e151c416d68a3b6929635abaae43b9bbd3e47aabcb"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "case",
+        "inputs": [
+          "403983cd86659fc3e0910e4504894d4607a136edb81ca8859cfd15540afba20d",
+          "229efafd3fe2a3d54493f03880616fad2e4200b6989463364e282f92fd702f4f"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "case",
+        "inputs": [
+          "54a10328d34891fb610ad394488df347d9bb5efae5139713082163d204740c9d",
+          "3dcc05b85c953742c82540192ce92a48592445ec641e9fbec7a4ab41e7e23ef7"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "scripts",
+        "inputs": [
+          "55a0f281aaedeabc33a722937d8b92b608f2491c1929f1d4620d910f25953a1f",
+          "92b26251730e1c039503ef2d547e099063b59372fa4a3065a68f63e5bee37211"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "scripts",
+        "inputs": [
+          "55a0f281aaedeabc33a722937d8b92b608f2491c1929f1d4620d910f25953a1f",
+          "2681f7796d34b5e0ec096808ad8e6296bebc5c31775e03a304dad7ad4360e98c"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "scripts",
+        "inputs": [
+          "55a0f281aaedeabc33a722937d8b92b608f2491c1929f1d4620d910f25953a1f",
+          "3e7c5e12d1bf8e0e54ed05c8147b279d3d1524326dadab9069c1a01afb336692"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "scripts",
+        "inputs": [
+          "55a0f281aaedeabc33a722937d8b92b608f2491c1929f1d4620d910f25953a1f",
+          "cffa566a67faaedef99bf782880ead6a725cd29adb72c6dd1df83fe0c515aa3a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "scripts",
+        "inputs": [
+          "3bd4bc2bb7c9c916d786aa94c3464df241842047b3b02db7564e96008074cd6a",
+          "92b26251730e1c039503ef2d547e099063b59372fa4a3065a68f63e5bee37211"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "scripts",
+        "inputs": [
+          "55a0f281aaedeabc33a722937d8b92b608f2491c1929f1d4620d910f25953a1f",
+          "d241beb3f74923a6a5e66ed907ec0961f853e676f417067474d31783acd6b954"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "scripts",
+        "inputs": [
+          "d36d9a0d1487e5d48a824ebb6fcda6f54cd6f33f2603cdf75a22960fdb0eebed",
+          "e62b5f6bb166db72ae6b53069f439e248f8a701078a2b75dced1a9c378d3c608"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "scripts",
+        "inputs": [
+          "3a20afb2bc973bd34d32cbb0d3be4134a2cdce3f04d6507741bcf6fa5d6684ab",
+          "ada0d8aac518bd4a99decd5e7d3746f55da6c9f3d45ff01415c8810e83c6a7bd"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "accents",
+        "inputs": [
+          "a083f753be859e20785a1db3dbbe8ca5e53ce886e9ac689b1b40b7e40efdfcd4",
+          "18848e0ec2e07222e515067d1cad5edc92cb3660a354658a01c115788a89d96e"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "accents",
+        "inputs": [
+          "a083f753be859e20785a1db3dbbe8ca5e53ce886e9ac689b1b40b7e40efdfcd4",
+          "119c09ac422505b3e1553e5c60a0a359975b161b17ff4730a00eda5a0c931e6b"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "accents",
+        "inputs": [
+          "a083f753be859e20785a1db3dbbe8ca5e53ce886e9ac689b1b40b7e40efdfcd4",
+          "e1ecb30cf485bf15b84e64df040b8ef757afa5f030e7576682f68002deed5e63"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "accents",
+        "inputs": [
+          "a083f753be859e20785a1db3dbbe8ca5e53ce886e9ac689b1b40b7e40efdfcd4",
+          "26def3af0b6fc24edc20fdb599f07922a56b522a1600efc4772926d9dd98d5b1"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "accents",
+        "inputs": [
+          "ba1b0a9253ff8d40f41cea3f5c90361f0b08027e89da0b2ff053978ac8f1738c",
+          "18848e0ec2e07222e515067d1cad5edc92cb3660a354658a01c115788a89d96e"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "accents",
+        "inputs": [
+          "a083f753be859e20785a1db3dbbe8ca5e53ce886e9ac689b1b40b7e40efdfcd4",
+          "8c4b73ce9a84b05f96766379966af1aa947e59d171a7790fead6d6caa4f439ef"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "accents",
+        "inputs": [
+          "7cf965459fef1674c9275be4f36b532dda3b0b1961150798eda9164b9330e1ad",
+          "d19c81923c61d22a62de82263b8b110c2323356c90991b6878f071f97708455b"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "accents",
+        "inputs": [
+          "13c34eb8297a381c67733ec73d173fffb7a482ddea9e5d458b545a91c57107ff",
+          "006ccb0337097dc360cfb49048ca398bd8c8301af2b01e3dd1e2caf08baca5dc"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "codes",
+        "inputs": [
+          "fe8dfa2bc2e345b3b62f934e5ea8af40815de8c0684ca9f21b9d005097bf6053",
+          "f4470e935aa5e66648448b2619262dcb953fc959d5486f764cad5f20162892da"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "codes",
+        "inputs": [
+          "fe8dfa2bc2e345b3b62f934e5ea8af40815de8c0684ca9f21b9d005097bf6053",
+          "66923c500071337d42df1cbb506d1134a48d49c2306d6cfe5b7e4e612bbda473"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "codes",
+        "inputs": [
+          "fe8dfa2bc2e345b3b62f934e5ea8af40815de8c0684ca9f21b9d005097bf6053",
+          "b8ba45aeccd383c9dcfcad3e8a5987c345be74e21d3a2ece3e298ec91763becc"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "codes",
+        "inputs": [
+          "fe8dfa2bc2e345b3b62f934e5ea8af40815de8c0684ca9f21b9d005097bf6053",
+          "be59cd1b2b82d3f52e1191c110eb94405f474617e0a62ba985c7d8d1845e688f"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "codes",
+        "inputs": [
+          "ac9b247a8518566cf7cb8ad5a7a96ffbd54510a6d854ab0185a2beb116868b90",
+          "f4470e935aa5e66648448b2619262dcb953fc959d5486f764cad5f20162892da"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "codes",
+        "inputs": [
+          "fe8dfa2bc2e345b3b62f934e5ea8af40815de8c0684ca9f21b9d005097bf6053",
+          "829c9e45372c1f84126a78380343d50baf730d8849b52e94732e097d9a272e51"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "codes",
+        "inputs": [
+          "c88700eabd88da099e8b3310d8c246ac2a800111f93dfed4c00632f9490c16e3",
+          "1d29f310accbb82bab817920c44a0ee0a08608ee853555f1d0ad2c60432249c9"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "codes",
+        "inputs": [
+          "64a246172c0cba12f84a9ece987b53c7c42a953bd6521f352431b7d5f27e50e4",
+          "26f5916e7b90785a229efad2193a2aa5142c0d713b7c89b953ac53a627bae12d"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "literal",
+        "inputs": [
+          "092b51cbc0cdf1fa7a7dfbd4e325bd2a75b84d1fea706f182ca29dc11d98f163",
+          "636f21170e27022dde94ebcfdfb4bbb154d1f7bfb664625c430bb713d53c4e00"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "literal",
+        "inputs": [
+          "092b51cbc0cdf1fa7a7dfbd4e325bd2a75b84d1fea706f182ca29dc11d98f163",
+          "8e91a01b17a699f2b8e7065a1abba4d2a9aec0a4a0e208c81b747b61cc8df0bb"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "literal",
+        "inputs": [
+          "092b51cbc0cdf1fa7a7dfbd4e325bd2a75b84d1fea706f182ca29dc11d98f163",
+          "cae5c426ffc35d24d5362051bd0bec191d9e7f1bcc44efdb4d1ddbdc55282846"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "literal",
+        "inputs": [
+          "092b51cbc0cdf1fa7a7dfbd4e325bd2a75b84d1fea706f182ca29dc11d98f163",
+          "6dd40fef32872720606dd71273083478d2d252c732c4cd2aebcf878b1d8e9d19"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "literal",
+        "inputs": [
+          "ad86669881aafde1716ed78da083a1fb544eeac57724836407bc3d5183b5b1a7",
+          "636f21170e27022dde94ebcfdfb4bbb154d1f7bfb664625c430bb713d53c4e00"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "literal",
+        "inputs": [
+          "092b51cbc0cdf1fa7a7dfbd4e325bd2a75b84d1fea706f182ca29dc11d98f163",
+          "d8d7b17a2fc6965616da8b26330001277622bbfa5192dd54b25a116f7659054e"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "literal",
+        "inputs": [
+          "d5a9704714ee539cea1d2a7bf7c34db0c944b268f5b9daa122ca979df838c3b4",
+          "5ff8e18754cdeef16ea99e057ec91718de32400ce74229dcfd5a4e8e7cc33889"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "literal",
+        "inputs": [
+          "a81fde5f9d65bdcc61240c10d008e8fe6861767e6caaa5ac6a7e60bb520e9667",
+          "b6e185abf75d90e2a75211a9283b11485b2e16be2b6b01969c45665d2535e973"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "compound",
+        "inputs": [
+          "8073ad638714067cea0325346f04a852a64dd6c27f93e3e082cb31ae410a0b75",
+          "89b817aca8e56627fcfb992f5e58ddc5ef8c6001372717ffa4613ca2e86c2dac"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "compound",
+        "inputs": [
+          "8073ad638714067cea0325346f04a852a64dd6c27f93e3e082cb31ae410a0b75",
+          "a3f349085d8b4a63f217b340423442ce8c4beb80061aa0b1818fe0c52587c1e4"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "compound",
+        "inputs": [
+          "8073ad638714067cea0325346f04a852a64dd6c27f93e3e082cb31ae410a0b75",
+          "3fdb529e751912837dbe0843be4b6751a15605bcfe9bf85237062826aee3e13f"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "compound",
+        "inputs": [
+          "8073ad638714067cea0325346f04a852a64dd6c27f93e3e082cb31ae410a0b75",
+          "1347f0a98f0a62354abf2c13808c3edc7a431fef34a507d2ec4694cd1119f4a4"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "compound",
+        "inputs": [
+          "fb45354f5341dee7770158ea3b81b3d939b02008ec5defb87ee69932ae65eca3",
+          "89b817aca8e56627fcfb992f5e58ddc5ef8c6001372717ffa4613ca2e86c2dac"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "compound",
+        "inputs": [
+          "8073ad638714067cea0325346f04a852a64dd6c27f93e3e082cb31ae410a0b75",
+          "1b7cd53d8ab3e20a5edf103f3c500f8cea4eae9449e82b81edeed81bd2449d91"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "compound",
+        "inputs": [
+          "249d868d73dce7ef96c7b9a999e067ea74618f59306a5ecadbe6e666a72c7848",
+          "716992a144597aecda754623835a6f16706c4b12f572748eb63d3a0127b5c289"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "compound",
+        "inputs": [
+          "2bf3beca60f76d59171c626444c8dc6052f3b3ed06d1906be9869f38f6d498b1",
+          "cbbfe87faa55c7abea10a050ef05f0d3cbde50733810b8f380b1d17008f2c6d8"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      },
+      {
+        "change": "same",
+        "family": "separator",
+        "inputs": [
+          "069df7dd6af0a02c6228eac674fe4f22b6de061b08033b1f41300318d5ea6bb6",
+          "86bda054252c4c359774e16aa36b53b9380c6ddfd894fbb29264bee0895e884a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "reverse",
+        "family": "separator",
+        "inputs": [
+          "069df7dd6af0a02c6228eac674fe4f22b6de061b08033b1f41300318d5ea6bb6",
+          "4c2ca5d871b82b4a2a68bf80574e82115246b318cb2c1ca208fe7ce02fd56207"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "moved",
+        "family": "separator",
+        "inputs": [
+          "069df7dd6af0a02c6228eac674fe4f22b6de061b08033b1f41300318d5ea6bb6",
+          "4a400c8174315786ffdbc8e2eb4035803e0099ffe86a9f0bbbc520fc1f81e493"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 0,
+            "missed": 6,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 6,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 6
+      },
+      {
+        "change": "replace",
+        "family": "separator",
+        "inputs": [
+          "069df7dd6af0a02c6228eac674fe4f22b6de061b08033b1f41300318d5ea6bb6",
+          "47688081da3e867f888135441bb66fade210f446f8b72b6e29bbbf820010a15a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          },
+          "position": {
+            "correct": 3,
+            "missed": 1,
+            "wrong": 2
+          },
+          "unique": {
+            "correct": 4,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 4
+      },
+      {
+        "change": "duplicate A",
+        "family": "separator",
+        "inputs": [
+          "b6f704b538b49c70fa92e1b804543518aaa41e47818b4c7051f41f13dd56b219",
+          "86bda054252c4c359774e16aa36b53b9380c6ddfd894fbb29264bee0895e884a"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 2
+          },
+          "position": {
+            "correct": 1,
+            "missed": 4,
+            "wrong": 5
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "duplicate B",
+        "family": "separator",
+        "inputs": [
+          "069df7dd6af0a02c6228eac674fe4f22b6de061b08033b1f41300318d5ea6bb6",
+          "a9938445abc5272e5b1643cdb75153948f0c86e471f8faf660d8715013eca254"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "blanks",
+        "family": "separator",
+        "inputs": [
+          "60fd4d5445ec39e5a4c77fee7d718d5203349ba06510a7c51c2d31a9d73cf987",
+          "e7e6faa3ea194e1d1c94e7c659fcfa501c1ace30b866dcae236c30314d535cd9"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 1
+          },
+          "position": {
+            "correct": 0,
+            "missed": 5,
+            "wrong": 6
+          },
+          "unique": {
+            "correct": 5,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 5
+      },
+      {
+        "change": "mixed",
+        "family": "separator",
+        "inputs": [
+          "345cef6b0480dda579f43f94da825089e54e401bcf44900abfb0c5f1f5174cd7",
+          "1d89649c8928c889f12faab309307286bccd3fe5839b77751d9975aff2c39951"
+        ],
+        "pairs": {
+          "first": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 4
+          },
+          "position": {
+            "correct": 0,
+            "missed": 2,
+            "wrong": 7
+          },
+          "unique": {
+            "correct": 2,
+            "missed": 0,
+            "wrong": 0
+          }
+        },
+        "usable": 2
+      }
+    ],
+    "methods": {
+      "first": {
+        "correct": 312,
+        "missed": 0,
+        "wrong": 64
+      },
+      "position": {
+        "correct": 80,
+        "missed": 232,
+        "wrong": 304
+      },
+      "unique": {
+        "correct": 312,
+        "missed": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

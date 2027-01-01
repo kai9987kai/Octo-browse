@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbor Post · Table Lens · OctoBrowse 4.6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ec;--paper:#fffefa;--ink:#103845;--quiet:#49636a;
+ --accent:#006b60;--soft:#dbefe8;--line:#cbd8d1;--other:#a74720;--peach:#ffebd7;
+ --chart:#116f69;--day:#b75024;--on:#fff;--focus:#3262d9}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0d1e26;--paper:#162d35;--ink:#edf5f3;--quiet:#b1caca;--accent:#8ee0c8;--soft:#193f3d;
+--line:#36535b;--other:#ffc389;--peach:#4e3426;--chart:#78c9bb;--day:#f3a768;--on:#0b272f;--focus:#9bbcff}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:0 clamp(14px,4vw,48px) 36px}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0}
+fieldset{border:none;min-width:0}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:730;letter-spacing:-.025em}
+.brand b{background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 7px;font-size:14px;margin-right:7px}
+.brand i{font-weight:400;font-style:normal;color:var(--quiet)}
+.meta,.topic{font-size:12px;font-weight:730;text-transform:uppercase;letter-spacing:.11em;color:var(--accent)}
+.meta{text-align:right;color:var(--quiet);letter-spacing:.07em}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:24px 0 22px}
+.mast svg{width:30%;max-width:300px;flex:none}
+h1,h2,.num{font-family:Georgia,Cambria,serif;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(42px,6.2vw,72px);margin-bottom:5px}
+p{color:var(--quiet);max-width:66ch}
+label,summary,input{cursor:pointer;touch-action:manipulation}
+label{position:relative}
+.hide,.pick input,.switch input{position:absolute;width:1px;height:1px;overflow:hidden;margin:0;clip-path:inset(50%)}
+.pick,.switch{display:grid;gap:5px}
+.switch{grid-template-columns:repeat(3,1fr);padding:5px;border:1px solid var(--line);
+ border-radius:13px;background:var(--paper)}
+.switch span,.pick span{display:flex;gap:.55em;align-items:center;justify-content:center;
+ border-radius:8px;min-height:44px;text-align:center;font-weight:660;line-height:1.25;padding:7px;color:var(--quiet)}
+.switch i{font-size:12px;font-style:normal;letter-spacing:.05em}
+label:hover span,.entry:hover{background:var(--soft)}
+input:checked+span{background:var(--ink);color:var(--bg)}
+input:focus-visible+span,summary:focus-visible,input[type=checkbox]:focus-visible{
+ outline:3px solid var(--focus);outline-offset:2px}
+section{margin-top:28px}
+h2{font-size:clamp(29px,3.6vw,41px);max-width:36ch;margin:6px 0 10px}
+h3,legend{font-size:18px;line-height:1.35;font-weight:690;letter-spacing:-.012em}
+.panel{display:grid;gap:20px;grid-template-columns:1.16fr 1fr;margin:21px 0;align-items:start}
+.panel>*{min-width:0}
+.card{border-radius:18px;border:1px solid var(--line);background:var(--paper);padding:clamp(16px,2.5vw,28px)}
+.small,small{font-size:14px;color:var(--quiet)}
+.card p{margin-top:7px}
+.pick{grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}
+.pick span{font-size:15px;background:var(--bg);padding:5px 2px;border:1px solid var(--line)}
+.pick input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.box{background:var(--soft);padding:14px 16px;border-radius:10px;margin-top:20px;color:var(--accent)}
+.box b{font-size:21px;line-height:1.2}
+.box p{color:inherit;font-size:14px;margin-top:4px}
+.pair{font-size:14px;color:var(--quiet);margin:0 0 14px}
+.meter{height:15px;border-radius:5px;background:var(--bg);margin-top:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:var(--level);background:var(--chart);border-radius:4px}
+.second .meter i{background:var(--day)}
+.num{font-size:29px;font-weight:700;color:var(--accent)}
+.second .num{color:var(--other)}
+.score+.score{margin-top:13px}
+.score .between{align-items:baseline}
+.log{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:10px 4px}
+th{font-size:14px;color:var(--quiet);font-weight:620}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.log tr:last-child{font-weight:700}
+.rate{font-size:14px;display:block;color:var(--quiet)}
+.strip{display:flex;align-items:stretch;gap:5px;margin:7px 0 16px}
+.strip div{flex:1;padding:10px 9px;background:var(--soft);color:var(--accent);border-radius:8px;line-height:1.3}
+.strip b{display:block;font-size:20px;margin-top:4px}
+.strip .warm{background:var(--peach);color:var(--other)}
+.entry{display:grid;grid-template-columns:26px 1fr auto;align-items:center;column-gap:7px;
+ padding:10px 0;border-bottom:1px solid var(--line)}
+.entry input{width:19px;height:19px;accent-color:var(--accent)}
+.entry small{display:block}
+.entry strong{color:var(--accent);font-variant-numeric:tabular-nums}
+.entry.minus strong{color:var(--other)}
+details{margin:12px 0;border-top:1px solid var(--line)}
+summary{padding:14px 0 3px;color:var(--accent);font-weight:670}
+details p{margin:8px 0}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.data table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;font-weight:700;margin:12px 0 0}
+.data th,.data td{border:1px solid var(--line);padding:7px}
+.data th{background:var(--soft);color:var(--ink)}
+footer{margin-top:23px;border-top:1px solid var(--line);padding-top:15px;
+ color:var(--quiet);font-size:13px;flex-wrap:wrap}
+kbd{display:inline-block;font:inherit;font-size:90%;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+@media(max-width:820px){
+.panel,.data{grid-template-columns:1fr;gap:14px}
+main{max-width:650px}
+.mast svg{width:31%}
+.mast{gap:4px;padding:18px 0}
+.mast p{font-size:14px}
+}
+@media(max-width:540px){
+.mast{position:relative;display:block}
+.mast svg{position:absolute;right:0;top:14px;width:25%}
+.mast p{margin-top:10px}
+.brand{font-size:15px}
+.brand i,.switch i{display:none}
+.meta{font-size:10px}
+.switch span{font-size:14px;padding:4px}
+.switch{padding:3px;gap:1px}
+section{margin-top:20px}
+h1{font-size:clamp(32px,9.15vw,44px)}
+h2{font-size:29px}
+.panel{margin:15px 0}
+.strip{font-size:14px}
+.strip b{font-size:18px}
+.pick span{font-size:13px;padding:0}
+.pick{gap:3px}
+.data table,.data th{font-size:13px}
+.data td,.data th{padding:6px 3px}
+.entry{column-gap:4px;font-size:15px}
+.box{margin-top:15px;padding:12px}
+.small,small{font-size:13px}
+}
+@media(forced-colors:active){
+input:checked+span{border:3px solid Highlight}
+.meter i{background:Highlight;forced-color-adjust:none}
+}
+@media print{
+*{color:#142f36!important;background:#fff!important}
+label:has(input:checked) span{border:2px solid}
+main{max-width:none;padding:0}body{font-size:11pt}
+.switch,details,.mast svg,.meter,footer{display:none}
+.mast{padding:10px 0}h1{font-size:28pt}
+h2{font-size:22pt}
+section+section{break-before:page}
+.panel{grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:12px} .pick span{font-size:12px}
+}
+
+@supports selector(:has(*)){
+@media screen{main:not(:has(#story0:checked)) #chapter0{display:none}}
+@media screen{main:not(:has(#story1:checked)) #chapter1{display:none}}
+@media screen{main:not(:has(#story2:checked)) #chapter2{display:none}}
+.out{display:none}
+main:not(:has(#post0:checked)) #postresult0{display:none}
+main:not(:has(#post1:checked)) #postresult1{display:none}
+main:not(:has(#post2:checked)) #postresult2{display:none}
+main:not(:has(#post3:checked)) #postresult3{display:none}
+main:not(:has(#post4:checked)) #postresult4{display:none}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum0{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum1{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum2{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum3{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:checked):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum4{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:checked):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum5{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:checked):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum6{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:checked):has(#e3:not(:checked)):has(#e4:not(:checked)) #sum7{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:checked):has(#e4:not(:checked)) #sum8{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:checked):has(#e4:not(:checked)) #sum9{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:not(:checked)):has(#e3:checked):has(#e4:not(:checked)) #sum10{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:not(:checked)):has(#e3:checked):has(#e4:not(:checked)) #sum11{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:checked):has(#e3:checked):has(#e4:not(:checked)) #sum12{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:checked):has(#e3:checked):has(#e4:not(:checked)) #sum13{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:checked):has(#e3:checked):has(#e4:not(:checked)) #sum14{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:checked):has(#e3:checked):has(#e4:not(:checked)) #sum15{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:checked) #sum16{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:checked) #sum17{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:checked) #sum18{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:not(:checked)):has(#e3:not(:checked)):has(#e4:checked) #sum19{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:checked):has(#e3:not(:checked)):has(#e4:checked) #sum20{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:checked):has(#e3:not(:checked)):has(#e4:checked) #sum21{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:checked):has(#e3:not(:checked)):has(#e4:checked) #sum22{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:checked):has(#e3:not(:checked)):has(#e4:checked) #sum23{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:checked):has(#e4:checked) #sum24{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:not(:checked)):has(#e3:checked):has(#e4:checked) #sum25{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:not(:checked)):has(#e3:checked):has(#e4:checked) #sum26{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:not(:checked)):has(#e3:checked):has(#e4:checked) #sum27{display:block}
+main:has(#e0:not(:checked)):has(#e1:not(:checked)):has(#e2:checked):has(#e3:checked):has(#e4:checked) #sum28{display:block}
+main:has(#e0:checked):has(#e1:not(:checked)):has(#e2:checked):has(#e3:checked):has(#e4:checked) #sum29{display:block}
+main:has(#e0:not(:checked)):has(#e1:checked):has(#e2:checked):has(#e3:checked):has(#e4:checked) #sum30{display:block}
+main:has(#e0:checked):has(#e1:checked):has(#e2:checked):has(#e3:checked):has(#e4:checked) #sum31{display:block}
+main:not(:has(#storm0:checked)) #stormresult0{display:none}
+main:not(:has(#storm1:checked)) #stormresult1{display:none}
+main:not(:has(#storm2:checked)) #stormresult2{display:none}
+main:not(:has(#storm3:checked)) #stormresult3{display:none}
+main:not(:has(#storm4:checked)) #stormresult4{display:none}
+}
+@supports not selector(:has(*)){.out{display:none}#sum7{display:block}.pick,.entry,.switch{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>4.6</b>OctoBrowse <i>&nbsp;/&nbsp; Table Lens</i></div>
+<div class="meta">Offline exercise</div></header>
+<div class="mast"><div><h1>Harbor Post</h1>
+<p>Three puzzles from a fictional mail service. Try one, then check the source tables.</p></div><svg aria-hidden="true" viewBox="0 0 330 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+<circle cx="223" cy="58" r="43" fill="#ffba61"/>
+<path d="M8 98Q34 52 78 74Q114 41 164 81Q212 79 254 63Q296 58 326 99" fill="#88c1af"/>
+<path d="M15 92Q45 75 88 87T182 95Q222 78 282 76L325 99Z" fill="#44988f"/>
+<g stroke="#103845"><path d="M46 88L53 30H72L80 89Z" fill="#fff6de"/>
+<path d="M52 39H73L75 58H50Z" fill="#e57146" stroke="none"/>
+<path d="M50 30H75V17H50ZM46 17L62 6L79 17Z" fill="#ffce78"/>
+<path d="M46 30H79M61 88V77H66V88" fill="#103845"/>
+<path d="M98 26q7 -4 13 4q5 -10 13 -8M133 48q6 -1 9 5q5 -7 10 -5M292 40q5 -5 10 2q6 -8 11 -5"/>
+<path d="M191 95V29L165 34L191 41Z" fill="#e57146"/>
+<path d="M160 94V69H181V55H217L226 73H247V96Z" fill="#fff7de"/>
+<path d="M185 62H195V70H185ZM202 62H213L216 70H202Z" fill="#103845"/>
+<path d="M120 86H223L231 80H265L239 109H136Z" fill="#e57146"/>
+<path d="M134 96H244" stroke="#fff7de"/>
+<path d="M21 99H123M258 99H317M94 110H271M51 110H71M283 110h20M107 120H148M182 120H230"/>
+</g></g></svg></div>
+<fieldset class="switch"><legend class="hide">Choose a puzzle</legend><label><input type="radio" name="story" id="story0" checked><span><i>01</i> Delivery rates</span></label><label><input type="radio" name="story" id="story1"><span><i>02</i> Pier log</span></label><label><input type="radio" name="story" id="story2"><span><i>03</i> Storm watch</span></label></fieldset>
+<section id="chapter0"><div class="topic">01 · Delivery rates</div>
+<h2>Both routes improved. Why did the total fall?</h2><p>Each route delivered more reliably in May. Yet the district’s on-time rate fell from 83% to 37%. Try holding the share of Town deliveries steady.</p><div class="panel">
+<div class="card"><fieldset><legend>Share going to Town</legend>
+<p class="small">Choose the same share for both months.</p>
+<div class="pick"><label><input type="radio" name="post" id="post0"><span>90%</span></label><label><input type="radio" name="post" id="post1"><span>70%</span></label><label><input type="radio" name="post" id="post2" checked><span>50%</span></label><label><input type="radio" name="post" id="post3"><span>30%</span></label><label><input type="radio" name="post" id="post4"><span>10%</span></label></div></fieldset><div aria-live="polite" aria-atomic="true"><div id="postresult0" class="answer">
+<div class="pair">90% Town &nbsp;·&nbsp; 10% Island</div>
+<div class="score"><div class="between">April<span class="num">83%</span></div><div aria-hidden="true" class="meter"><i style="--level:83%"></i></div></div><div class="score second"><div class="between">May<span class="num">93%</span></div><div aria-hidden="true" class="meter"><i style="--level:93%"></i></div></div>
+<div class="box"><b>May leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div><div id="postresult1" class="answer">
+<div class="pair">70% Town &nbsp;·&nbsp; 30% Island</div>
+<div class="score"><div class="between">April<span class="num">69%</span></div><div aria-hidden="true" class="meter"><i style="--level:69%"></i></div></div><div class="score second"><div class="between">May<span class="num">79%</span></div><div aria-hidden="true" class="meter"><i style="--level:79%"></i></div></div>
+<div class="box"><b>May leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div><div id="postresult2" class="answer">
+<div class="pair">50% Town &nbsp;·&nbsp; 50% Island</div>
+<div class="score"><div class="between">April<span class="num">55%</span></div><div aria-hidden="true" class="meter"><i style="--level:55%"></i></div></div><div class="score second"><div class="between">May<span class="num">65%</span></div><div aria-hidden="true" class="meter"><i style="--level:65%"></i></div></div>
+<div class="box"><b>May leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div><div id="postresult3" class="answer">
+<div class="pair">30% Town &nbsp;·&nbsp; 70% Island</div>
+<div class="score"><div class="between">April<span class="num">41%</span></div><div aria-hidden="true" class="meter"><i style="--level:41%"></i></div></div><div class="score second"><div class="between">May<span class="num">51%</span></div><div aria-hidden="true" class="meter"><i style="--level:51%"></i></div></div>
+<div class="box"><b>May leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div><div id="postresult4" class="answer">
+<div class="pair">10% Town &nbsp;·&nbsp; 90% Island</div>
+<div class="score"><div class="between">April<span class="num">27%</span></div><div aria-hidden="true" class="meter"><i style="--level:27%"></i></div></div><div class="score second"><div class="between">May<span class="num">37%</span></div><div aria-hidden="true" class="meter"><i style="--level:37%"></i></div></div>
+<div class="box"><b>May leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div></div></div>
+<aside class="card"><h3>What happened</h3><p class="small">On time / sent · observed rates</p>
+<table class="log"><thead><tr><th>Route</th><th>April</th><th>May</th></tr></thead>
+<tbody><tr><th scope="row">Town</th><td>81 / 90<span class="rate">90%</span></td><td>10 / 10<span class="rate">100%</span></td></tr><tr><th scope="row">Island</th><td>2 / 10<span class="rate">20%</span></td><td>27 / 90<span class="rate">30%</span></td></tr><tr><th scope="row">District</th><td>83 / 100<span class="rate">83%</span></td><td>37 / 100<span class="rate">37%</span></td></tr></tbody></table><div class="strip"><div>Within routes<b>+10 pp</b></div>
+<div class="warm">Route mix<b>−56 pp</b></div></div>
+<p>May sent nine in ten deliveries to the slower Island route. In April it was one in ten.
+The shift in workload outweighed the gains on both routes.</p></aside></div>
+<p class="small">pp means percentage points. This comparison describes the arithmetic. It cannot establish a cause.</p>
+<details><summary>Inspect both source tables</summary>
+<div class="data"><table><caption>Deliveries · April</caption><thead><tr><th>Route</th><th>On time</th><th>Sent</th><th>Journey</th></tr></thead><tbody><tr><td>Town</td><td>81</td><td>90</td><td>25 min</td></tr><tr><td>Island</td><td>2</td><td>10</td><td>1.5 h</td></tr></tbody></table><table><caption>Deliveries · May</caption><thead><tr><th>Route</th><th>Sent</th><th>Journey</th><th>On time</th></tr></thead><tbody><tr><td>Island</td><td>90</td><td>90 min</td><td>27</td></tr><tr><td>Town</td><td>10</td><td>20 min</td><td>10</td></tr></tbody></table></div></details>
+<details><summary>Try this in OctoBrowse 4.6</summary>
+<p>Open <b>Data → Table Lens</b> or search for Table Lens with <kbd>Ctrl+K</kbd>. Choose <b>Try Mix Check</b>. Open <b>Mix Check</b> and use the arrow keys on the chart. Its slider blends April’s and May’s route shares. The midpoint gives Town half the deliveries.</p>
+<p>To work with two public pages, split them with <kbd>Ctrl+Shift+E</kbd> and choose
+<b>View → Compare Pane Tables</b>. Verify the keys, headings and units before drawing conclusions.</p>
+</details></section>
+<section id="chapter1"><div class="topic">02 · Pier log</div>
+<h2>Where did the extra 200 grams come from?</h2>
+<p>North has two shifts. Matching by pier alone would mix them up. Use both pier and shift,
+then try adding each change to April’s 4,200 g.</p>
+<div class="panel">
+<div class="card"><fieldset><legend>Include changes</legend>
+<p class="small">Start with just the three shifts in both months.</p>
+<label class="entry minus"><input type="checkbox" id="e0" checked>
+<div>North · Dawn<small>2 kg → 1700 g</small></div>
+<strong>−300 g</strong></label><label class="entry"><input type="checkbox" id="e1" checked>
+<div>North · Dusk<small>800 g → 0.8 kg</small></div>
+<strong>0 g</strong></label><label class="entry"><input type="checkbox" id="e2" checked>
+<div>West · Dawn<small>1 kg → 1.4 kg</small></div>
+<strong>+400 g</strong></label><label class="entry minus"><input type="checkbox" id="e3">
+<div>South · Dusk<small>400 g → absent</small></div>
+<strong>−400 g</strong></label><label class="entry"><input type="checkbox" id="e4">
+<div>East · Dawn<small>absent → 500 g</small></div>
+<strong>+500 g</strong></label></fieldset><div class="box" aria-live="polite" aria-atomic="true"><div class="out" id="sum0">
+<b>4200 g</b> trial total
+<p>0 g vs April &nbsp;·&nbsp; 0 of 5 selected</p></div><div class="out" id="sum1">
+<b>3900 g</b> trial total
+<p>−300 g vs April &nbsp;·&nbsp; 1 of 5 selected</p></div><div class="out" id="sum2">
+<b>4200 g</b> trial total
+<p>0 g vs April &nbsp;·&nbsp; 1 of 5 selected</p></div><div class="out" id="sum3">
+<b>3900 g</b> trial total
+<p>−300 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum4">
+<b>4600 g</b> trial total
+<p>+400 g vs April &nbsp;·&nbsp; 1 of 5 selected</p></div><div class="out" id="sum5">
+<b>4300 g</b> trial total
+<p>+100 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum6">
+<b>4600 g</b> trial total
+<p>+400 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum7">
+<b>4300 g</b> trial total
+<p>+100 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum8">
+<b>3800 g</b> trial total
+<p>−400 g vs April &nbsp;·&nbsp; 1 of 5 selected</p></div><div class="out" id="sum9">
+<b>3500 g</b> trial total
+<p>−700 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum10">
+<b>3800 g</b> trial total
+<p>−400 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum11">
+<b>3500 g</b> trial total
+<p>−700 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum12">
+<b>4200 g</b> trial total
+<p>0 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum13">
+<b>3900 g</b> trial total
+<p>−300 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum14">
+<b>4200 g</b> trial total
+<p>0 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum15">
+<b>3900 g</b> trial total
+<p>−300 g vs April &nbsp;·&nbsp; 4 of 5 selected</p></div><div class="out" id="sum16">
+<b>4700 g</b> trial total
+<p>+500 g vs April &nbsp;·&nbsp; 1 of 5 selected</p></div><div class="out" id="sum17">
+<b>4400 g</b> trial total
+<p>+200 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum18">
+<b>4700 g</b> trial total
+<p>+500 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum19">
+<b>4400 g</b> trial total
+<p>+200 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum20">
+<b>5100 g</b> trial total
+<p>+900 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum21">
+<b>4800 g</b> trial total
+<p>+600 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum22">
+<b>5100 g</b> trial total
+<p>+900 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum23">
+<b>4800 g</b> trial total
+<p>+600 g vs April &nbsp;·&nbsp; 4 of 5 selected</p></div><div class="out" id="sum24">
+<b>4300 g</b> trial total
+<p>+100 g vs April &nbsp;·&nbsp; 2 of 5 selected</p></div><div class="out" id="sum25">
+<b>4000 g</b> trial total
+<p>−200 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum26">
+<b>4300 g</b> trial total
+<p>+100 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum27">
+<b>4000 g</b> trial total
+<p>−200 g vs April &nbsp;·&nbsp; 4 of 5 selected</p></div><div class="out" id="sum28">
+<b>4700 g</b> trial total
+<p>+500 g vs April &nbsp;·&nbsp; 3 of 5 selected</p></div><div class="out" id="sum29">
+<b>4400 g</b> trial total
+<p>+200 g vs April &nbsp;·&nbsp; 4 of 5 selected</p></div><div class="out" id="sum30">
+<b>4700 g</b> trial total
+<p>+500 g vs April &nbsp;·&nbsp; 4 of 5 selected</p></div><div class="out" id="sum31">
+<b>4400 g</b> trial total
+<p>+200 g vs April &nbsp;·&nbsp; 5 of 5 selected</p></div></div></div>
+<aside class="card"><h3>All shifts together</h3>
+<table class="log"><tbody>
+<tr><th>April</th><td>4200 g</td></tr>
+<tr><th>Paired shifts</th><td>+100 g</td></tr>
+<tr><th>South dropped out</th><td>−400 g</td></tr>
+<tr><th>East joined</th><td>+500 g</td></tr>
+<tr><th>May</th><td>4400 g</td></tr>
+</tbody></table>
+<p>The three paired shifts account for half the increase. East carried 100 g more than South.</p>
+<p>Try clearing North at dusk. Its units changed, but 800 g and 0.8 kg weigh the same.</p></aside></div>
+<p class="small">The trial only changes the arithmetic on this page. Both original tables stay intact.</p>
+<details><summary>Inspect both source tables</summary>
+<div class="data"><table><caption>Pier log · April</caption><thead><tr><th rowspan="2">Pier</th><th rowspan="2">Shift</th><th colspan="2">Mail</th></tr><tr><th>Mass</th><th>Bags</th></tr></thead><tbody><tr><td rowspan="2">North</td><td>Dawn</td><td>2 kg</td><td>4</td></tr><tr><td>Dusk</td><td>800 g</td><td>3</td></tr><tr><td>West</td><td>Dawn</td><td>1 kg</td><td>2</td></tr><tr><td>South</td><td>Dusk</td><td>400 g</td><td>1</td></tr></tbody></table><table><caption>Pier log · May</caption><thead><tr><th rowspan="2">Pier</th><th rowspan="2">Shift</th><th colspan="2">Mail</th></tr><tr><th>Mass</th><th>Bags</th></tr></thead><tbody><tr><td>West</td><td>Dawn</td><td>1.4 kg</td><td>3</td></tr><tr><td rowspan="2">North</td><td>Dusk</td><td>0.8 kg</td><td>3</td></tr><tr><td>Dawn</td><td>1700 g</td><td>5</td></tr><tr><td>East</td><td>Dawn</td><td>500 g</td><td>1</td></tr></tbody></table></div></details>
+<details><summary>Try this in OctoBrowse 4.6</summary>
+<p>Open <b>Data → Table Lens</b> or search for Table Lens with <kbd>Ctrl+K</kbd>. Choose <b>Reconcile mail totals</b>. Compare the Mail / Mass column using Pier and Shift together. In <b>Totals</b>, press Space in the first column to include or exclude a change. In <b>Groups</b>, inspect the two original North rows.</p>
+<p>To work with two public pages, split them with <kbd>Ctrl+Shift+E</kbd> and choose
+<b>View → Compare Pane Tables</b>. Verify the keys, headings and units before drawing conclusions.</p>
+</details></section>
+<section id="chapter2"><div class="topic">03 · Storm watch</div>
+<h2>Which shift handled the storm better?</h2><p>Morning had the higher overall rate. Try giving both shifts the same mix of routes. Find the point where neither shift leads.</p><div class="panel">
+<div class="card"><fieldset><legend>Share going to Town</legend>
+<p class="small">Choose the same share for both shifts.</p>
+<div class="pick"><label><input type="radio" name="storm" id="storm0" checked><span>75%</span></label><label><input type="radio" name="storm" id="storm1"><span>62.5%</span></label><label><input type="radio" name="storm" id="storm2"><span>50%</span></label><label><input type="radio" name="storm" id="storm3"><span>37.5%</span></label><label><input type="radio" name="storm" id="storm4"><span>25%</span></label></div></fieldset><div aria-live="polite" aria-atomic="true"><div id="stormresult0" class="answer">
+<div class="pair">75% Town &nbsp;·&nbsp; 25% Island</div>
+<div class="score"><div class="between">Morning<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div><div class="score second"><div class="between">Evening<span class="num">70%</span></div><div aria-hidden="true" class="meter"><i style="--level:70%"></i></div></div>
+<div class="box"><b>Evening leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div><div id="stormresult1" class="answer">
+<div class="pair">62.5% Town &nbsp;·&nbsp; 37.5% Island</div>
+<div class="score"><div class="between">Morning<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div><div class="score second"><div class="between">Evening<span class="num">65%</span></div><div aria-hidden="true" class="meter"><i style="--level:65%"></i></div></div>
+<div class="box"><b>Evening leads by 5 pp</b><p>Both rates use the same route shares.</p></div></div><div id="stormresult2" class="answer">
+<div class="pair">50% Town &nbsp;·&nbsp; 50% Island</div>
+<div class="score"><div class="between">Morning<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div><div class="score second"><div class="between">Evening<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div>
+<div class="box"><b>The shifts tie</b><p>Both rates use the same route shares.</p></div></div><div id="stormresult3" class="answer">
+<div class="pair">37.5% Town &nbsp;·&nbsp; 62.5% Island</div>
+<div class="score"><div class="between">Morning<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div><div class="score second"><div class="between">Evening<span class="num">55%</span></div><div aria-hidden="true" class="meter"><i style="--level:55%"></i></div></div>
+<div class="box"><b>Morning leads by 5 pp</b><p>Both rates use the same route shares.</p></div></div><div id="stormresult4" class="answer">
+<div class="pair">25% Town &nbsp;·&nbsp; 75% Island</div>
+<div class="score"><div class="between">Morning<span class="num">60%</span></div><div aria-hidden="true" class="meter"><i style="--level:60%"></i></div></div><div class="score second"><div class="between">Evening<span class="num">50%</span></div><div aria-hidden="true" class="meter"><i style="--level:50%"></i></div></div>
+<div class="box"><b>Morning leads by 10 pp</b><p>Both rates use the same route shares.</p></div></div></div></div>
+<aside class="card"><h3>What happened</h3><p class="small">On time / sent · observed rates</p>
+<table class="log"><thead><tr><th>Route</th><th>Morning</th><th>Evening</th></tr></thead>
+<tbody><tr><th scope="row">Town</th><td>18 / 30<span class="rate">60%</span></td><td>8 / 10<span class="rate">80%</span></td></tr><tr><th scope="row">Island</th><td>6 / 10<span class="rate">60%</span></td><td>12 / 30<span class="rate">40%</span></td></tr><tr><th scope="row">District</th><td>24 / 40<span class="rate">60%</span></td><td>20 / 40<span class="rate">50%</span></td></tr></tbody></table><p>Morning delivered 60% on time on each route. Evening had the better Town rate
+and the lower Island rate. Giving Town more weight favours Evening.</p>
+<p>The shifts tie when each route carries half the deliveries. A tie at one mix does not mean the routes agree.</p></aside></div>
+<p class="small">pp means percentage points. This comparison describes the arithmetic. It cannot establish a cause.</p>
+<details><summary>Inspect both source tables</summary>
+<div class="data"><table><caption>Storm · Morning</caption><thead><tr><th>Route</th><th>On time</th><th>Sent</th></tr></thead><tbody><tr><td>Town</td><td>18</td><td>30</td></tr><tr><td>Island</td><td>6</td><td>10</td></tr></tbody></table><table><caption>Storm · Evening</caption><thead><tr><th>Route</th><th>On time</th><th>Sent</th></tr></thead><tbody><tr><td>Town</td><td>8</td><td>10</td></tr><tr><td>Island</td><td>12</td><td>30</td></tr></tbody></table></div></details>
+<details><summary>Try this in OctoBrowse 4.6</summary>
+<p>Open <b>Data → Table Lens</b> or search for Table Lens with <kbd>Ctrl+K</kbd>. Choose <b>Find a tie</b>. In <b>Mix Check</b>, select the tie. The slider blends both shifts’ route shares. The buttons here show Town’s share directly.</p>
+<p>To work with two public pages, split them with <kbd>Ctrl+Shift+E</kbd> and choose
+<b>View → Compare Pane Tables</b>. Verify the keys, headings and units before drawing conclusions.</p>
+</details></section>
+<footer><span>Tab to a choice. Use the arrow keys or Space to change it.</span>
+<span>Local examples &nbsp;·&nbsp; No scripts or uploads</span></footer>
+</main></body>
+</html>

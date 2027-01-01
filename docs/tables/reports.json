@@ -1,0 +1,398 @@
+{
+  "programs_lf": {
+    "examples/table_reports.py": "af6da17ce456767b106f6ab78079ba3de381cc9de5ddc85e8628e855ae801c63",
+    "examples/report_forms.py": "a813c7f942894f42d8f9397060b40c23b0f744ba24e1072a328b7cf442e999a2",
+    "examples/check_table_reports.py": "97a5acbc37bb932c767c92d5192183629b6d6775b366ef83f238948bb4d1029a",
+    "packaging/table_reports.cmd": "f52857a4b99a84c8801c81cd394478f666663e489b32cc915e3e1de59fa1e861"
+  },
+  "launchers": [
+    {
+      "selected": "source",
+      "arguments": [
+        "python.exe",
+        "-I|-B|examples\\table_reports.py"
+      ]
+    },
+    {
+      "selected": "virtual",
+      "arguments": [
+        "python.exe",
+        "-I|-B|examples\\table_reports.py"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "started": "2027-01-01T19:06:06.766760+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "report.offscreen": {
+          "exit": 0,
+          "seconds": 4.747
+        },
+        "report.windows": {
+          "exit": 0,
+          "seconds": 5.591
+        }
+      },
+      "offscreen": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      },
+      "windows": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      }
+    },
+    {
+      "started": "2027-01-01T19:06:17.796350+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "report.offscreen": {
+          "exit": 0,
+          "seconds": 4.73
+        },
+        "report.windows": {
+          "exit": 0,
+          "seconds": 4.529
+        }
+      },
+      "offscreen": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      },
+      "windows": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      }
+    },
+    {
+      "started": "2027-01-01T19:06:27.491997+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "report.offscreen": {
+          "exit": 0,
+          "seconds": 5.06
+        },
+        "report.windows": {
+          "exit": 0,
+          "seconds": 5.475
+        }
+      },
+      "offscreen": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      },
+      "windows": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      }
+    },
+    {
+      "started": "2027-01-01T19:06:38.644270+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "report.offscreen": {
+          "exit": 0,
+          "seconds": 4.739
+        },
+        "report.windows": {
+          "exit": 0,
+          "seconds": 5.374
+        }
+      },
+      "offscreen": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      },
+      "windows": {
+        "history": {
+          "overview_sha256": "a1a88628dfe5a8b5ec218d9103eb7ca5115b250872cb9468c895b4d54e3a419a",
+          "detail_sha256": "db5d41b961e879439e292cf5851105cec93cdbaddbe481971cb5a62b00965fa6",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "rates": {
+          "overview_sha256": "54bd60ef5cb7e8fc071cf8a56628f73c6ad126422ff4f3978394c6db3dae49a9",
+          "detail_sha256": "5020f4cb97778345d4aebc484d47ebdc17321668797ac687d675aab3b7ce3f86",
+          "widths": [
+            1040,
+            800,
+            680,
+            540,
+            1040
+          ],
+          "selected": 3,
+          "cancelled": true,
+          "modified_refused": true,
+          "source_dialog": true,
+          "keys": 5
+        },
+        "no_web_engine": true,
+        "close_during_work": true,
+        "themes": 2
+      }
+    }
+  ]
+}

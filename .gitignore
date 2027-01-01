@@ -6,8 +6,14 @@ octobrowse_settings.json
 *.octopages
 *.octopagesx
 *.octoresearch
+*.octotable
+/HarborPost/
+/BetweenEditions/
+/TableWorkshop/
+/SharePractice/
 .octopages-*
 .octoresearch-*
+.octotable-*
 cortex-preferences-v*.json
 cortex-preferences-v*.lock
 .cortex-*

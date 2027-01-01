@@ -1,0 +1,404 @@
+{
+  "programs_lf": {
+    "examples/check_table_workshop.py": "bfb555431ecb2642df03e292d2ee3aae865a28288ca3b9c02c2fb943e24289c0",
+    "examples/table_workshop.py": "bc9b05864c1166d34c011a4cde77547f7c474d5ff3d249b561c1de7e77503e61"
+  },
+  "environments": [
+    {
+      "started": "2027-01-01T17:17:10.739389+00:00",
+      "python": "3.12.10",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.49.1",
+      "cases": {
+        "create.console": {
+          "exit": 0,
+          "seconds": 1.055
+        },
+        "verify.console": {
+          "exit": 0,
+          "seconds": 1.156
+        },
+        "quiz.windows": {
+          "exit": 0,
+          "seconds": 14.122
+        },
+        "quiz.offscreen": {
+          "exit": 0,
+          "seconds": 15.216
+        }
+      },
+      "create": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "verify": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "windows": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      }
+    },
+    {
+      "started": "2027-01-01T17:17:42.899659+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.8.2",
+      "pyqt": "6.8.1",
+      "webengine": "6.8.2",
+      "sqlite": "3.50.4",
+      "cases": {
+        "create.console": {
+          "exit": 0,
+          "seconds": 1.077
+        },
+        "verify.console": {
+          "exit": 0,
+          "seconds": 0.669
+        },
+        "quiz.windows": {
+          "exit": 0,
+          "seconds": 12.641
+        },
+        "quiz.offscreen": {
+          "exit": 0,
+          "seconds": 10.35
+        }
+      },
+      "create": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "verify": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "windows": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      }
+    },
+    {
+      "started": "2027-01-01T17:18:08.498694+00:00",
+      "python": "3.10.22",
+      "host": "Windows-10-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.53.1",
+      "cases": {
+        "create.console": {
+          "exit": 0,
+          "seconds": 1.617
+        },
+        "verify.console": {
+          "exit": 0,
+          "seconds": 0.793
+        },
+        "quiz.windows": {
+          "exit": 0,
+          "seconds": 8.071
+        },
+        "quiz.offscreen": {
+          "exit": 0,
+          "seconds": 14.263
+        }
+      },
+      "create": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "verify": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "windows": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      }
+    },
+    {
+      "started": "2027-01-01T17:18:33.858999+00:00",
+      "python": "3.13.14",
+      "host": "Windows-11-10.0.28120-SP0",
+      "qt": "6.12.1",
+      "pyqt": "6.12.2",
+      "webengine": "6.140.1",
+      "sqlite": "3.50.4",
+      "cases": {
+        "create.console": {
+          "exit": 0,
+          "seconds": 0.762
+        },
+        "verify.console": {
+          "exit": 0,
+          "seconds": 0.642
+        },
+        "quiz.windows": {
+          "exit": 0,
+          "seconds": 7.188
+        },
+        "quiz.offscreen": {
+          "exit": 0,
+          "seconds": 12.508
+        }
+      },
+      "create": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "verify": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd"
+      },
+      "windows": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      },
+      "offscreen": {
+        "files": 31,
+        "tree_sha256_lf": "a7c7cc8717ab99af391009afb83608930c4ae0fdfee032fa862b608e9c96dadd",
+        "pages": 19,
+        "links": 26,
+        "choices": 243,
+        "widths": [
+          1320,
+          1040,
+          821,
+          820,
+          768,
+          621,
+          540,
+          501,
+          500,
+          499,
+          412,
+          390,
+          360,
+          320
+        ],
+        "keyboard": 5,
+        "pdf": true,
+        "painted": [
+          1320,
+          768,
+          390
+        ],
+        "local": 1,
+        "external": 0
+      }
+    }
+  ]
+}
