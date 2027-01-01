@@ -145,17 +145,19 @@ def offline(data: dict) -> None:
     previous_exercises(data)
 
 
-def disposable(data: dict, *, numbers: bool = False) -> None:
+def disposable(data: dict, *, numbers: bool = False, maps: bool = False) -> None:
     """Share the same shutdown, lock and replay requirements with the next preview."""
     modes = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
              "--temporary-smoke", "--timeline-smoke")
-    if numbers:
+    if numbers or maps:
         modes += ("--numbers-smoke",)
+    if maps:
+        modes += ("--map-smoke",)
     sessions = data["sessions"]
     expected = {(mode, qt, i) for mode in modes for qt in ("offscreen", "windows") for i in range(1, 4)}
     runs = sessions["runs"]
     require(sessions["rounds"] == 3 and sessions["delay_ms"] == 350
-            and len(runs) == len(expected) == (48 if numbers else 42)
+            and len(runs) == len(expected) == (54 if maps else 48 if numbers else 42)
             and {(r["mode"], r["qt"], r["round"]) for r in runs} == expected, "Missing shutdown probe.")
     for row in runs:
         now = row["immediate"]

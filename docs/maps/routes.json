@@ -1,0 +1,175 @@
+{
+  "coordinated": {
+    "examples": {
+      "original": {
+        "plans": 3,
+        "stops": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "through": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          3
+        ]
+      },
+      "v2": {
+        "plans": 1,
+        "stops": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "through": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "v2+v5": {
+        "plans": 2,
+        "stops": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "through": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "v5": {
+        "plans": 1,
+        "stops": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "through": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "totals": {
+      "append_visits": 240,
+      "every": 198,
+      "extra": 48,
+      "fewer": 19,
+      "minimum_visits": 219,
+      "no_single_swap": 4,
+      "requests": 48,
+      "scopes": 1,
+      "solutions": 69,
+      "some": 42,
+      "stop_menus": 312,
+      "ties": 18
+    }
+  },
+  "large": {
+    "all_included": 250,
+    "minimum": 85,
+    "plans": 2660558929458226619689497783714899356818,
+    "saves": 250,
+    "unchanged": 2
+  },
+  "mismatches": 0,
+  "panels": [
+    {
+      "append_visits": 186,
+      "every": 186,
+      "extra": 0,
+      "fewer": 0,
+      "histories": 36,
+      "minimum_visits": 186,
+      "no_single_swap": 0,
+      "requests": 93,
+      "scopes": 93,
+      "solutions": 93,
+      "some": 0,
+      "stop_menus": 186,
+      "ties": 0
+    },
+    {
+      "append_visits": 3391,
+      "every": 3391,
+      "extra": 311,
+      "fewer": 0,
+      "histories": 216,
+      "minimum_visits": 3391,
+      "no_single_swap": 0,
+      "requests": 1234,
+      "scopes": 617,
+      "solutions": 1234,
+      "some": 0,
+      "stop_menus": 3391,
+      "ties": 0
+    },
+    {
+      "append_visits": 54112,
+      "every": 53308,
+      "extra": 7088,
+      "fewer": 402,
+      "histories": 1296,
+      "minimum_visits": 53710,
+      "no_single_swap": 0,
+      "requests": 15300,
+      "scopes": 3825,
+      "solutions": 15702,
+      "some": 804,
+      "stop_menus": 54916,
+      "ties": 402
+    },
+    {
+      "append_visits": 805812,
+      "every": 783384,
+      "extra": 122986,
+      "fewer": 11986,
+      "histories": 7776,
+      "minimum_visits": 793826,
+      "no_single_swap": 0,
+      "requests": 185608,
+      "scopes": 23201,
+      "solutions": 196836,
+      "some": 21670,
+      "stop_menus": 835510,
+      "ties": 10442
+    }
+  ],
+  "plan_lf_sha256": "1cfc73085b32d7bbd2429c0e81e719edf8a434c0fba9bb22ad3293066afb0e0e",
+  "total": {
+    "append_visits": 863501,
+    "every": 840269,
+    "extra": 130385,
+    "fewer": 12388,
+    "histories": 9324,
+    "minimum_visits": 851113,
+    "no_single_swap": 0,
+    "requests": 202235,
+    "scopes": 27736,
+    "solutions": 213865,
+    "some": 22474,
+    "stop_menus": 894003,
+    "ties": 10844
+  }
+}

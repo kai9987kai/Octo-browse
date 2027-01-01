@@ -340,6 +340,38 @@ class CredentialStore:
             return False
 
 
+_SETTINGS_REPLACE_LOCK = threading.Lock()
+
+
+def _write_settings_json(path: Path, content: str) -> None:
+    """Publish a complete file, even if a Windows reader briefly holds the previous one."""
+    pending: Path | None = None
+    try:
+        # A failed or concurrent save must never share another writer's stage.
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=".settings.", suffix=".tmp", delete=False,
+        ) as stream:
+            pending = Path(stream.name)
+            stream.write(content)
+        # Retry only the rename. In particular, never repeat credential operations.
+        delays = (0.01, 0.025, 0.05)
+        with _SETTINGS_REPLACE_LOCK:
+            for attempt in range(len(delays) + 1):
+                try:
+                    pending.replace(path)
+                except PermissionError as error:
+                    if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == len(delays):
+                        raise
+                    time.sleep(delays[attempt])
+                else:
+                    pending = None
+                    return
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+
+
 class SettingsStore:
     """JSON settings store with migration from the original cwd file."""
 
@@ -509,9 +541,7 @@ class SettingsStore:
             payload["reader_style"] = asdict(settings.reader_style)
         if pins := load_pins(settings.pinned_commands):
             payload["pinned_commands"] = list(pins)
-        tmp_path = self.path.with_suffix(".tmp")
-        tmp_path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
-        tmp_path.replace(self.path)
+        _write_settings_json(self.path, json.dumps(payload, indent=2, sort_keys=True))
 
     def _load_secret(
         self,
@@ -2016,6 +2046,9 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(view_menu, "Toggle Split View", "Pair two tabs or end the current split", self.toggle_split_view, "Ctrl+Shift+E")
         self._add_menu_action(view_menu, "Focus Other Pane", "Switch sides in split view", self.tabs.focus_other, "Ctrl+Shift+Space")
         self._add_menu_action(view_menu, "Compare Pane Text", "Show wording differences and shared passages", self.compare_panes, "Ctrl+Shift+X")
+        self._add_menu_action(view_menu, "Page Map", "Browse headings and pin places on this page", self.open_page_map)
+        self._add_menu_action(view_menu, "Tab Journey…", "Search this tab’s Back and Forward entries", self.open_tab_journey)
+        self._add_menu_action(view_menu, "Match Pane Scrolling", "Align visible passages in a split pair", self.match_pane_scrolling)
         self._add_menu_action(view_menu, "Next Tab", "Switch to the next tab", self.next_tab, "Ctrl+Tab")
         self._add_menu_action(view_menu, "Previous Tab", "Switch to the previous tab", self.previous_tab, "Ctrl+Shift+Tab")
         for tab_number in range(1, 10):
@@ -2040,6 +2073,7 @@ class OctoBrowse(QMainWindow):
         self._add_menu_action(data_menu, "Saved Pages", "Read, compare, export or delete saved text", self.open_saved_pages, "Ctrl+Shift+Y")
         self._add_menu_action(data_menu, "Phrase Timeline…", "Compare one or two phrases across saved editions", self.open_phrase_timeline)
         self._add_menu_action(data_menu, "Number Trails…", "Trace values and limits in saved editions", self.open_number_trails)
+        self._add_menu_action(data_menu, "Revision Map…", "Trace paragraph returns and order changes", self.open_revision_map)
         self._add_menu_action(data_menu, "Saved Pages Backup…", "Back up or restore saved pages", self.open_page_backups, "Ctrl+Alt+B")
         self._add_menu_action(data_menu, "Research Boards", "Arrange notes and highlights beside a page", self.toggle_boards, "Ctrl+Alt+R")
         self._add_menu_action(data_menu, "Cortex Research Lab", "Explore selected sources locally", self.open_cortex)
@@ -2126,6 +2160,8 @@ class OctoBrowse(QMainWindow):
             panel.apply_colors(self.colors)
         if (dock := vars(self).get("_cortex_dock")) is not None:
             dock.apply_colors()
+        if (navigator := vars(self).get("_page_map")) is not None:
+            navigator.apply_colors()
         self.tabs.refresh_split()
         for index in range(self.tabs.count()):
             self._update_tab_icon(self.tabs.widget(index))
@@ -2172,6 +2208,7 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Saved pages", "offline text versions compare changes Ctrl+Shift+Y", self.open_saved_pages),
             BrowserCommand("Phrase Timeline", "saved versions wording compare phrase history count changes occurrences", self.open_phrase_timeline),
             BrowserCommand("Number Trails", "saved editions values units chart prices times changes limit crossing report pin", self.open_number_trails),
+            BrowserCommand("Revision Map", "saved paragraphs interval return order evidence history report", self.open_revision_map),
             BrowserCommand("Saved pages backup", "restore merge copies archive undo Ctrl+Alt+B", self.open_page_backups),
             BrowserCommand("Research boards", "arrange notes highlights cards quote history export Ctrl+Alt+R", self.toggle_boards),
             BrowserCommand("Cortex Research Lab", "local question evidence passages compare visual preview PICO", self.open_cortex),
@@ -2215,6 +2252,9 @@ class OctoBrowse(QMainWindow):
             BrowserCommand("Toggle split view", "compare two tabs side by side Ctrl+Shift+E", self.toggle_split_view),
             BrowserCommand("Focus other pane", "split tab switch sides Ctrl+Shift+Space", self.tabs.focus_other),
             BrowserCommand("Compare pane text", "split side by side wording differences common passages Ctrl+Shift+X", self.compare_panes),
+            BrowserCommand("Page Map", "outline heading passage reading jump back pin place navigation", self.open_page_map),
+            BrowserCommand("Tab Journey", "history back forward path origin return visit this tab", self.open_tab_journey),
+            BrowserCommand("Match Pane Scrolling", "map align split common passage link sync reading", self.match_pane_scrolling),
             BrowserCommand("Browser identity", "user agent navigator brands", self.open_browser_identity_page),
             BrowserCommand("Test browser identity online", "what browser site", self.open_browser_identity_test),
             BrowserCommand(
@@ -2731,6 +2771,21 @@ class OctoBrowse(QMainWindow):
             dialog.deleteLater()
         self.split_action.setChecked(self.tabs.active_pair is not None)
 
+    def open_tab_journey(self) -> None:
+        from octobrowse_ui.journey import show_journey
+
+        show_journey(self)
+
+    def open_page_map(self) -> None:
+        from octobrowse_ui.page_map import show_map
+
+        show_map(self)
+
+    def match_pane_scrolling(self) -> None:
+        from octobrowse_ui.page_map import show_map
+
+        show_map(self, match=True)
+
     def compare_panes(self) -> None:
         if not self.tabs.active_pair or self.tabs.page_fullscreen:
             self.set_status("Open two web tabs in split view first (Ctrl+Shift+E).")
@@ -2834,6 +2889,8 @@ li {{ margin: 7px 0; }}
                 "Independent split pairs with same-profile tabs, adjustable panes, swap and keyboard focus",
                 "Open web links, bookmarks, reading list and history entries beside the current tab",
                 "Optional proportional scrolling between visible split panes until navigation",
+                "Page Map with searchable headings, temporary reading pins and a separate jump history",
+                "Matched pane scrolling with shared passages, manual pairs and an optional pause in gaps",
                 "Compare wording and shared passages across two live web pages without saving either",
                 "HTML5 fullscreen support for video players",
                 "Built-in PDF viewer",
@@ -2848,6 +2905,7 @@ li {{ margin: 7px 0; }}
                 "Left workspace rail and focused side panels",
                 "Tab overview",
                 "Search and manage tabs by profile, activity, duplicate address and recently closed status",
+                "Tab Journey searches the active tab’s own Back and Forward list, including repeated visits",
                 "Find passages across loaded tabs, preview excerpts and compare results side by side",
                 "Named research workspaces with restore, pinned state, Markdown, and research-pack export",
                 "Workspace coverage and on-device quote checks across the latest saved copies",
@@ -2871,6 +2929,7 @@ li {{ margin: 7px 0; }}
                 "Evidence Trails for quotation history across saved versions, including returns and possible edits",
                 "Phrase Timeline with original saved passages, occurrence counts and offline reports",
                 "Number Trails with unit-aware charts, limit crossings, cited comparisons and offline reports",
+                "Revision Map for paragraph histories, repeated text and witnessed changes in reading order",
                 "Link Basket for reversible address selection, saved coverage and reviewed background opening",
                 "Guided Transfer with compact source selection, verified backups, conflict review and two-step undo",
                 "Transfer gap review with per-copy limits, change coverage and reversible additions",
@@ -3938,6 +3997,11 @@ code, pre {{
         from octobrowse_ui.number_trails import show_numbers
 
         show_numbers(self)
+
+    def open_revision_map(self) -> None:
+        from octobrowse_ui.revision_map import show_revisions
+
+        show_revisions(self)
 
     def open_page_backups(self) -> bool:
         dialog = BackupDialog(self)
@@ -5660,6 +5724,8 @@ code, pre {{
         """Let pages (video players) enter real fullscreen by hiding browser chrome."""
         request.accept()
         entering = request.toggleOn()
+        if entering and (navigator := vars(self).get("_page_map")) is not None:
+            navigator.hide()
         for widget in (self.toolbar, self.workspace_rail, self.menuBar(), self.statusBar(), self.tabs.tabBar()):
             widget.setVisible(not entering)
         self.tabs.page_fullscreen = entering
@@ -6455,6 +6521,11 @@ code, pre {{
             pin_action.triggered.connect(self.toggle_pin_current_tab)
             menu.addAction(pin_action)
             menu.addAction("End Split" if self.tabs.active_pair else "Split with Another Tab…", self.toggle_split_view)
+            if browser.property("private") is False:
+                menu.addAction("Tab Journey…", self.open_tab_journey)
+                menu.addAction("Page Map", self.open_page_map)
+                if self.tabs.active_pair:
+                    menu.addAction("Match Pane Scrolling", self.match_pane_scrolling)
 
         close_action = QAction("Close Tab", self)
         close_action.triggered.connect(lambda: self.close_tab(self.tabs.currentIndex()))
@@ -7695,6 +7766,8 @@ code, pre {{
         dock = vars(self).get("_cortex_dock")
         if dock is not None:
             dock.shutdown()
+        if (navigator := vars(self).get("_page_map")) is not None:
+            navigator.session.clear()
         self.hibernation_timer.stop()
         self.session_autosave_timer.stop()
         workers = (
@@ -7763,14 +7836,18 @@ def main() -> int:
     numbers_demo = not (workflow_test or demo or cortex_demo or trails_demo or session or timeline_demo) and (
         "--numbers-demo" in sys.argv or "--numbers-smoke" in sys.argv
     )
+    maps_demo = not (workflow_test or demo or cortex_demo or trails_demo or session or timeline_demo or numbers_demo) and (
+        "--map-demo" in sys.argv or "--map-smoke" in sys.argv
+    )
     smoke_flags = ("--smoke-test", "--workflow-smoke", "--demo-smoke", "--cortex-smoke", "--trails-smoke",
-                   "--temporary-smoke", "--timeline-smoke", "--numbers-smoke")
+                   "--temporary-smoke", "--timeline-smoke", "--numbers-smoke", "--map-smoke")
     smoke_test = any(flag in sys.argv for flag in smoke_flags)
-    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo or numbers_demo
+    example = demo or cortex_demo or trails_demo or timeline_demo or numbers_demo or maps_demo
+    temporary = smoke_test or session or example
     if temporary:
         QStandardPaths.setTestModeEnabled(True)
     controls = (*smoke_flags, "--research-demo", "--cortex-demo", "--trails-demo", "--temporary", "--timeline-demo",
-                "--numbers-demo")
+                "--numbers-demo", "--map-demo")
     app_args = [argument for argument in sys.argv if argument not in controls]
     app = QApplication(app_args)
     app.setApplicationName(OCTO_BROWSER_NAME)
@@ -7794,8 +7871,10 @@ def main() -> int:
         if smoke_test:
             browser.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
             browser.move(-4000, -4000)
-        if demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:
-            if numbers_demo:
+        if example:
+            if maps_demo:
+                from octobrowse_ui.map_demo import DemoProbe, start
+            elif numbers_demo:
                 from octobrowse_ui.number_demo import DemoProbe, start
             elif timeline_demo:
                 from octobrowse_ui.timeline_demo import DemoProbe, start
@@ -7824,7 +7903,7 @@ def main() -> int:
                 from octobrowse_ui.verification import WorkflowProbe
 
                 probe = WorkflowProbe(browser)
-            elif demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:
+            elif example:
                 probe = DemoProbe(browser)
             elif session:
                 from octobrowse_ui.temporary import TemporaryProbe

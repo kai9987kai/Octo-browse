@@ -1,0 +1,93 @@
+{
+  "plan_lf_sha256": "2c69c3b2d458ba4537c4abaa587058b1a23e685d418c3d761bff4a172950ea11",
+  "lengths": [
+    {
+      "length": 1,
+      "candidates": 2,
+      "every": 1,
+      "fixed": 1,
+      "orders": 2,
+      "permutations": 1,
+      "several_orders": 0,
+      "trials": 2
+    },
+    {
+      "length": 2,
+      "blocked": 10,
+      "candidates": 24,
+      "every": 4,
+      "fixed": 8,
+      "orders": 11,
+      "other_ties": 1,
+      "permutations": 2,
+      "selected_ties": 1,
+      "several_orders": 1,
+      "tie": 2,
+      "trials": 10
+    },
+    {
+      "length": 3,
+      "blocked": 108,
+      "candidates": 216,
+      "every": 41,
+      "fixed": 54,
+      "orders": 66,
+      "other_ties": 6,
+      "permutations": 6,
+      "selected_ties": 5,
+      "several_orders": 5,
+      "shorter": 2,
+      "tie": 11,
+      "trials": 60
+    },
+    {
+      "length": 4,
+      "blocked": 1008,
+      "candidates": 1920,
+      "every": 362,
+      "fixed": 384,
+      "orders": 484,
+      "other_ties": 76,
+      "permutations": 24,
+      "selected_ties": 70,
+      "several_orders": 66,
+      "shorter": 20,
+      "tie": 146,
+      "trials": 408
+    },
+    {
+      "length": 5,
+      "blocked": 9600,
+      "candidates": 18000,
+      "every": 3413,
+      "fixed": 3000,
+      "orders": 4025,
+      "other_ties": 900,
+      "permutations": 120,
+      "selected_ties": 794,
+      "several_orders": 751,
+      "shorter": 293,
+      "tie": 1694,
+      "trials": 3120
+    },
+    {
+      "length": 6,
+      "blocked": 97200,
+      "candidates": 181440,
+      "every": 34192,
+      "fixed": 25920,
+      "orders": 37363,
+      "other_ties": 10595,
+      "permutations": 720,
+      "selected_ties": 9123,
+      "several_orders": 8346,
+      "shorter": 4410,
+      "tie": 19718,
+      "trials": 26640
+    }
+  ],
+  "swaps": 4294967296,
+  "fixed": 2147483648,
+  "descending": 800,
+  "mismatches": 0
+}

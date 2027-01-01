@@ -11,7 +11,7 @@ Source for a partial download. Works in Windows PowerShell 5.1 and PowerShell 7.
 param(
     [string]$Directory = $PSScriptRoot,
     [ValidatePattern('^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$')]
-    [string]$Version = '4.4',
+    [string]$Version = '4.5',
     [ValidateSet('All', 'Portable', 'Installer', 'Source')]
     [string]$Part = 'All'
 )

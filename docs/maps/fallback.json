@@ -1,0 +1,114 @@
+{
+  "version": "4.5",
+  "staged_payload_sha256": "725a1aac47f2106b033e85f48732a2fdabbf1e4ff6f4cb93ad0ed23a51522a14",
+  "checks": [
+    {
+      "mode": "--smoke-test",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 5.762
+    },
+    {
+      "mode": "--workflow-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 12.586
+    },
+    {
+      "mode": "--demo-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.441
+    },
+    {
+      "mode": "--trails-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.295
+    },
+    {
+      "mode": "--temporary-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 1.317
+    },
+    {
+      "mode": "--timeline-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.295
+    },
+    {
+      "mode": "--numbers-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.19
+    },
+    {
+      "mode": "--map-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 3.125
+    },
+    {
+      "mode": "--cortex-smoke",
+      "model_present": false,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 1,
+      "exit_code": 1,
+      "seconds": 2.573
+    },
+    {
+      "mode": "--cortex-smoke",
+      "model_present": true,
+      "dll_present": false,
+      "require_native": false,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.87
+    },
+    {
+      "mode": "--cortex-smoke",
+      "model_present": true,
+      "dll_present": false,
+      "require_native": true,
+      "expected": 1,
+      "exit_code": 1,
+      "seconds": 2.471
+    },
+    {
+      "mode": "--cortex-smoke",
+      "model_present": true,
+      "dll_present": true,
+      "require_native": true,
+      "expected": 0,
+      "exit_code": 0,
+      "seconds": 2.788
+    }
+  ]
+}

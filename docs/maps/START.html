@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctoBrowse 4.5 · Offline field guide</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f31;--paper:#f5f3eb;--muted:#466260;--border:#c7d2c9;--focus:#0548b7}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.42 'Segoe UI',system-ui,sans-serif}
+main{max-width:74rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem) 2rem}
+header,.brand,.bar,.route h2,footer,.tools{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between}
+header{margin-bottom:1.2rem;gap:1rem}
+.brand{font-size:1.15rem;font-weight:800;letter-spacing:-.04em;gap:.5rem}
+.brand svg{width:1.85rem;height:auto}
+.tag,.number,.kind,.hint,.badge{font:700 .74rem/1.4 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+.tag{color:var(--muted);text-align:right}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:1.35rem;background:#103735;color:#fffae9}
+.hero div{width:53%;padding:clamp(1.45rem,3.4vw,2.65rem);padding-right:0}
+.hero svg{position:absolute;z-index:-1;width:48%;right:0;top:0;height:100%}
+.badge{color:#98e3bf}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:bold;line-height:1.04;letter-spacing:-.035em}
+h1{font-size:clamp(2.4rem,4.1vw,3.6rem);margin:.6rem 0 1rem}
+.hero p{max-width:26rem;line-height:1.52;color:#e2f3eb}
+.bar{gap:.65rem 1.1rem;margin:1.65rem 0 1.2rem;flex-wrap:wrap}
+fieldset{min-width:0;border:none;margin:0;padding:0;display:flex;gap:.38rem;flex-wrap:wrap}
+legend,input{position:absolute;width:1px;height:1px;clip-path:inset(100%);margin:0}
+label{cursor:pointer;position:relative}
+label span{border:1px solid var(--border);border-radius:2em;display:flex;align-items:center;justify-content:center;gap:.66em;
+ padding:.55rem .99rem;font-size:.93rem;font-weight:650;min-height:2.8rem}
+label b{font-size:.84rem;font-weight:500;opacity:.85}
+label:hover span{background:#e1e9dd}
+input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible,input:focus-visible+span{outline:.18rem solid var(--focus);outline-offset:.17rem}
+.hint{letter-spacing:.04em;color:var(--muted)}
+.routes{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.route{--accent:#8b3817;--panel:#f5ddc1;overflow:hidden;border-radius:1rem;background:#fffef9;border:1px solid var(--border)}
+.sea{--accent:#105767;--panel:#cfebeb}
+.city{--accent:#513878;--panel:#e8dff1}
+.route h2{background:var(--panel);font-size:1.72rem;gap:.72rem;padding:1.04rem 1.25rem}
+.number{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;color:#fff;background:var(--accent);font-size:.91rem}
+a{position:relative;color:inherit;text-decoration:none;border-top:1px solid #dce2d9;display:block;padding:.94rem 2.5rem 1rem 1.25rem}
+a::after{position:absolute;right:1rem;top:1.88rem;content:"";width:.45rem;height:.45rem;border-style:solid;
+ border-color:var(--accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
+a:hover,a:focus-visible{background:color-mix(in srgb,var(--panel) 40%,#fff)}
+a:focus-visible{outline-offset:-.29rem}
+a:hover strong,a:focus-visible strong{text-decoration:underline;text-underline-offset:.18em}
+.kind{color:var(--accent);letter-spacing:.06em;font-size:.72rem}
+strong{display:block;font-size:1.04rem;margin:.08rem 0 .21rem;font-weight:700;line-height:1.3;letter-spacing:-.012em}
+small{display:block;font-size:.92rem;color:var(--muted)}
+main:has(#try:checked) a:not(.try),main:has(#study:checked) a:not(.study),
+main:has(#report:checked) a:not(.report),main:has(#study:checked) .sea{display:none}
+main:has(#study:checked) .routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.note{margin-top:1.55rem;border-top:1px solid var(--border);padding-top:1.4rem}
+.note h2{font-size:1.55rem}
+.note p{margin-top:.48rem;font-size:.95rem;max-width:54rem}
+kbd,code{font:600 .92em/1.5 Consolas,monospace;overflow-wrap:anywhere}
+kbd{border:1px solid var(--border);background:white;padding:.1rem .35rem;border-radius:.28rem}
+details{margin-top:.75rem;max-width:57rem}
+summary{font-weight:bold;cursor:pointer;color:#146054;padding:.42rem .2rem}
+.tools{gap:.4rem 1.9rem;flex-wrap:wrap;margin:1rem 0}
+footer{margin-top:1.4rem;border-top:1px solid var(--border);padding-top:.85rem;gap:.4rem 1.2rem;
+ flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+@media(max-width:54rem){
+ main{padding:1.2rem}
+ .routes{gap:.65rem}
+ a{padding:.9rem 1.6rem .9rem .9rem}
+ a::after{right:.65rem}
+ .route h2{font-size:1.38rem;gap:.5rem;padding:.8rem}
+ .number{width:1.8rem;height:1.8rem;font-size:.75rem}
+ .hero div{width:57%}
+ .hero svg{width:43%}
+ .hint{display:none}
+}
+@media(max-width:45rem){
+ main{max-width:37rem;padding:.9rem}
+ header{margin-bottom:.9rem}
+ .hero div{width:auto;padding:1.4rem 1.3rem .65rem}
+ .hero svg{position:static;width:100%;display:block;height:clamp(8.8rem,42vw,14rem)}
+ .hero p{font-size:.95rem}
+ h1{font-size:clamp(2.1rem,7vw,2.55rem);margin:.5rem 0 .75rem}
+ .bar{margin:1rem 0}
+ fieldset{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ label span{padding:.5rem .3rem;font-size:.89rem;gap:.35rem}
+ .routes,main:has(#study:checked) .routes{grid-template-columns:1fr;gap:1rem}
+ .route h2{padding:.85rem 1.15rem;font-size:1.6rem;gap:.7rem}
+ a{padding:.9rem 2.35rem .95rem 1.15rem}
+ a::after{right:1.2rem}
+ .tag{font-size:.67rem;letter-spacing:.03em}
+ .brand{font-size:1.03rem}
+}
+@media(forced-colors:active){
+ input:checked+span{outline:2px solid SelectedItem}
+ a{border:1px solid LinkText}
+}
+@media print{
+ @page{margin:12mm;size:A4}
+ body{background:white;font:10pt/1.25 Arial,sans-serif}
+ main{max-width:none;padding:0}
+ header{margin:0}
+ .bar,.hero svg,details,a::after,.hero .badge{display:none}
+ .hero div{width:100%;padding:0}
+ .hero,.hero p,.tag,small,.kind,.number,footer{color:#111}
+ .hero p{max-width:none}
+ h1{font-size:23pt;margin:.6rem 0 .35rem}
+ .routes,main:has(#study:checked) .routes{display:block}
+ .route{margin-top:.8em;break-inside:avoid;border-radius:0}
+ .route h2{font-size:15pt;padding:.18rem .35rem}
+ .number{height:auto;width:auto;font-size:10pt}
+ a{padding:.37rem .4rem}
+ .kind{font-size:8pt;float:right}
+ strong{font-size:10pt;margin:0}
+ small{font-size:9pt}
+ .note{padding-top:.55rem;margin-top:.7rem}
+ .note p,footer{font-size:9pt}
+ .note h2{font-size:14pt}
+ footer{margin-top:.7rem;padding-top:.5rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+<path fill="#133f3a" d="M5 19V16a15 15 0 0 1 30 0v3c0 6-5 10-15 10S5 25 5 19"/>
+<path stroke="#133f3a" stroke-linecap="round" stroke-width="4" d="M9 23Q8 33 2 30 M15 26Q16 38 9 36 M25 26Q24 38 31 36 M31 23Q32 33 38 30"/>
+<g fill="#fff9dc"><circle cx="14" cy="16" r="3"/><circle cx="26" cy="16" r="3"/></g>
+</svg>OctoBrowse</div><span class="tag">4.5 &nbsp; / &nbsp; Offline field guide</span>
+</header>
+<section class="hero" aria-labelledby="title">
+<div><span class="badge">Three journeys · 13 examples</span>
+<h1 id="title">What changed<br>between visits?</h1>
+<p>Trace a missing carriage, a shorter crossing or an earlier tram. Choose a local example and use Back to return here.</p></div>
+<svg aria-hidden="true" viewBox="0 0 550 320" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#faad74"/><stop offset=".55" stop-color="#ffe6aa"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#accdb4"/><stop offset="1" stop-color="#318988"/></linearGradient>
+  <path id="fir" d="M0 0l8-20H4l8-18H8l8-28 8 28h-4l8 18h-4L32 0Z"/>
+  <g id="wheel"><circle r="5" fill="#152e32"/><circle r="2" fill="#bab99c"/></g>
+  <g id="car">
+    <rect y="-37" width="94" height="33" rx="5" fill="#b63523"/>
+    <path d="M-2-35h98l-6-4H3Z" fill="#2b3331"/><path d="M0-33h94v16H0Z" fill="#ffe9b3"/>
+    <path stroke="#183637" stroke-width="12" stroke-dasharray="11 4" d="M4-25h86"/>
+    <path stroke="#fd8751" stroke-width="2" d="M0-12h94"/>
+    <path d="M31-33v25h16v-25Z" fill="#df5b31"/><path d="M34-30h10v10H34Z" fill="#184043"/>
+    <use href="#wheel" x="10" y="-4"/><use href="#wheel" x="22" y="-4"/>
+    <use href="#wheel" x="72" y="-4"/><use href="#wheel" x="84" y="-4"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M550 0H180Q12 11 59 160Q95 317 19 320H550Z"/>
+<circle cx="380" cy="98" r="62" fill="#ffefb5"/>
+<path d="M94 64h106q-11-6-20-5-15-17-36-3-9-3-17 3ZM406 92h119l-25-6q-11-13-28-5-11-7-19 3Z" fill="#ffefd1"/>
+<path fill="#c78960" d="M77 133l107-68 45 27 47-58 87 85 75-31 39 20 73-48v135H74Z"/>
+<path fill="#fff1c8" d="m147 89 37-24 29 18-28-7-11 8-6-3Zm87-4 42-51 46 45-30-17 3 13-21-14-22 17 6-14Z"/>
+<path fill="#619184" d="M62 111l88-20 69 34 52-42 55 26 50 40 79-36 27 2 68-32v144H53Z"/>
+<path fill="#28635d" d="M49 130l103-24 99 56 62 23 125-51 62-8 50-45v166H61Z"/>
+<path fill="url(#water)" d="M40 180h510v140H20Z"/>
+<g fill="none" stroke="#f5e3a0" stroke-width="3">
+  <path d="M338 184h80m-132 9h160m-100 9h63m-125 12h91m-54 14h82m-7 15h61m-302 22h109m13 15h116m-77 19h151"/>
+  <path stroke="#297979" d="M463 200h63m-50 12h51m-46 30h85m-124 36h83m-294 15h30m-61 16h155"/>
+</g>
+<path fill="#193f3e" fill-rule="evenodd" d="M73 151h339v80H73Zm33 80h82v-19a41 41 0 0 0-82 0Zm99 0h82v-19a41 41 0 0 0-82 0Zm99 0h82v-19a41 41 0 0 0-82 0Z"/>
+<path d="M85 152h331" stroke="#ffd897" stroke-width="3"/>
+<path stroke="#132e30" stroke-width="4" d="M65 148h387"/>
+<path fill="none" stroke="#173f3e" stroke-width="2.3" d="M111 148v-54h-7m204 54V94h-7m130 54V94h-7M94 98q95 7 212 0 60 5 145 0"/>
+<use href="#car" x="190" y="146"/><use href="#car" x="288" y="146"/>
+<path fill="none" stroke="#0d3838" stroke-width="2" d="m301 107 6-5-6-4h11"/>
+<path fill="#103735" d="M0 0H174Q57 17 92 119l54 26 48 80 78 25-36 10-146 24-90 36Z"/>
+<g fill="#103735">
+ <path d="M550 82 455 136l-46 3-30 32 2 42 44-4 45-35 80 12Z"/>
+ <use href="#fir" x="407" y="153"/><use href="#fir" x="435" y="154"/><use href="#fir" x="459" y="143"/>
+ <use href="#fir" x="151" y="190"/><use href="#fir" x="129" y="135"/>
+</g>
+<g transform="translate(326 271)">
+ <path d="M-108-8l71 6h183l49 3H-35Z" fill="#e9e4aa"/>
+ <path d="M-13-17h135l-14 15H-6Z" fill="#102e36"/><path d="M-10-13h128l-3 3H-9Z" fill="#e85c2f"/>
+ <path fill="#fff1bc" d="M0-18v-13h70v-11h22l10 24Z"/>
+ <path d="M4-25h90" stroke="#154746" stroke-width="6" stroke-dasharray="8 4"/>
+ <path fill="#1c4342" d="M74-39h15l3 7H74Z"/>
+ <path fill="#d74626" d="M17-31v-15h13v15Z"/><path d="M17-45h13M66-30v-33h-2" stroke="#14353a" stroke-width="3"/>
+ <path d="M64-61 48-57 64-53Z" fill="#e1532a"/>
+</g>
+<path fill="#103735" d="M0 230h40l177 61 120 29H0Z"/>
+<g fill="#245b55"><use href="#fir" transform="translate(31 264) scale(2.7)"/><use href="#fir" transform="translate(121 271) scale(1.5)"/></g>
+<g fill="#0c292b"><use href="#fir" transform="translate(47 320) scale(2.3)"/><use href="#fir" transform="translate(132 326) scale(1.4)"/>
+ <use href="#fir" transform="translate(457 321) scale(1.1)"/><use href="#fir" transform="translate(486 322) scale(2.1)"/></g>
+<path d="M332 49q9-4 17 5 8-12 20-11m16 24q6-4 11 2 6-8 13-8" fill="none" stroke="#304742" stroke-width="2.7"/>
+</svg>
+</section>
+<div class="bar">
+<fieldset><legend>Show examples by type</legend>
+<label><input id="all" type="radio" name="group" checked><span>All examples <b>13</b></span></label>
+<label><input id="try" type="radio" name="group"><span>Exercises <b>5</b></span></label>
+<label><input id="report" type="radio" name="group"><span>Reports <b>6</b></span></label>
+<label><input id="study" type="radio" name="group"><span>Studies <b>2</b></span></label>
+</fieldset>
+<span class="hint">Tab to move · Arrows to filter</span>
+</div>
+<div class="routes">
+<section class="route">
+<h2><span class="number">01</span>Ridge Line</h2>
+<a class="try" href="RIDGE.html"><span class="kind">Exercise · Page Map</span>
+<strong>Find the glass carriage</strong><small>Check the middle guides for an interruption to Sunday service.</small></a>
+<a class="try" href="STOPS.html"><span class="kind">Exercise · Reading plan</span>
+<strong>Which guides can you skip?</strong><small>Pick the fewest stops that show every change. Ask for a clue if you get stuck.</small></a>
+<a class="report" href="RETURN.html"><span class="kind">Report · Revision Map</span>
+<strong>When did service return?</strong><small>Read the counts without including the text of the notices.</small></a>
+<a class="report" href="ORDER.html"><span class="kind">Report · Revision Map</span>
+<strong>Flags first or clock first?</strong><small>Compare the same two paragraphs on either side of a change in order.</small></a>
+<a class="study" href="PAUSES.html"><span class="kind">Study · Split view</span>
+<strong>When should a pane wait?</strong><small>Compare two ways of lining up pages across six different layouts.</small></a>
+</section>
+<section class="route sea">
+<h2><span class="number">02</span>Cedar Island</h2>
+<a class="try" href="../numbers/ISLAND.html"><span class="kind">Exercise · Number Trails</span>
+<strong>Did the ferry get faster?</strong><small>Compare seven editions in minutes and try a 60-minute limit.</small></a>
+<a class="report" href="../numbers/CROSSING.html"><span class="kind">Report · Number Trails</span>
+<strong>Where does the record break?</strong><small>Look for the two gaps in the series before comparing crossing times.</small></a>
+<a class="report" href="../numbers/BETWEEN.html"><span class="kind">Report · Number Trails</span>
+<strong>What did the next backup add?</strong><small>Separate changes in value from steps with too little evidence.</small></a>
+</section>
+<section class="route city">
+<h2><span class="number">03</span>Alder Square</h2>
+<a class="try" href="../timeline/TIMELINE.html"><span class="kind">Exercise · Phrase Timeline</span>
+<strong>Catch the last tram</strong><small>Find the notice that moved departure from 23:40 to 23:15.</small></a>
+<a class="try" href="../trails/TRAM.html"><span class="kind">Exercise · Evidence Trails</span>
+<strong>Take the quotes with you</strong><small>Choose which saved copies to send with six research notes.</small></a>
+<a class="report" href="../timeline/REPORT.html"><span class="kind">Report · Phrase Timeline</span>
+<strong>Check the old departure time</strong><small>Follow both phrases through the saved notices.</small></a>
+<a class="report" href="../timeline/BACKUPS.html"><span class="kind">Report · Saved Pages</span>
+<strong>Which copies survived?</strong><small>Compare two backups without restoring either of them.</small></a>
+<a class="study" href="../trails/TRANSFERS.html"><span class="kind">Study · Evidence Trails</span>
+<strong>How many copies are enough?</strong><small>Compare transfer choices across 1,920 simulated notices.</small></a>
+</section>
+</div>
+<section class="note">
+<h2>Try the desktop tools</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> in a standard tab and search for the tool above.
+Try <b>Match Pane Scrolling</b> in a split view or <b>Tab Journey</b> to retrace one tab’s history.</p>
+<details>
+<summary>Open a lesson in a temporary profile</summary>
+<p>On Windows, use the matching launcher beside a trusted portable build, or in the source folder under <code>packaging</code> with the desktop dependencies installed.</p>
+<div class="tools"><code>try_map.cmd</code><code>try_numbers.cmd</code><code>try_timeline.cmd</code><code>try_trails.cmd</code></div>
+<p>From source, you can also run <code>python main.py --map-demo</code>. Close the lesson to finish.
+Exports and clipboard contents can remain. A normal launch of the portable EXE uses your usual profile.</p>
+</details>
+</section>
+<footer><span>Fictional examples · No sign-in or network required</span><span>Printing keeps the selected group.</span></footer>
+</main>
+</body>
+</html>

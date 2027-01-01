@@ -22,7 +22,7 @@ from research.cortex import evolution  # noqa: E402
 from research.cortex.audit import require  # noqa: E402
 
 BEFORE, AFTER = "4.2", "4.3"
-BASES = {"4.2": evolution.RELEASE, "4.3": evolution.TIMELINE_RELEASE}
+BASES = {"4.2": evolution.RELEASE, "4.3": evolution.TIMELINE_RELEASE, "4.4": evolution.NUMBERS_RELEASE}
 GROUPS = {"dashboard": 7, "library": 6, "backup": 2}
 PROGRAMS = {"dashboard": "startup", "library": "library_window", "backup": "saved_pages"}
 CORPORA = ("fts5/ascii", "fts5/unicode", "like/ascii", "like/unicode")
@@ -56,7 +56,7 @@ def compare(previous: Path) -> dict:
     from octobrowse.version import __version__
 
     inventory = evolution.inventory(previous)
-    require(inventory["base"] in BASES.values(), "Supply an unpacked OctoBrowse 4.2 or 4.3 tree.")
+    require(inventory["base"] in BASES.values(), "Supply an unpacked OctoBrowse 4.2, 4.3 or 4.4 tree.")
     evolution.verify(inventory)
     before = next(key for key, value in BASES.items() if value == inventory["base"])
     after = __version__
@@ -163,22 +163,27 @@ def verify_runs(first: dict, repeat: dict, *, before: str = BEFORE, after: str =
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reference", type=Path, nargs="?", help="Trusted 4.2 or 4.3 tree to execute in subprocesses.")
+    parser.add_argument("reference", type=Path, nargs="?", help="Trusted prior tree to execute in subprocesses.")
     parser.add_argument("--output", type=Path, help="New JSON file, created only after successful validation.")
     parser.add_argument("--verify", action="store_true", help="Check the saved results without executing other trees.")
-    parser.add_argument("--numbers", action="store_true", help="Verify the 4.3 to 4.4 results with --verify.")
+    retained = parser.add_mutually_exclusive_group()
+    retained.add_argument("--numbers", action="store_true", help="Verify the 4.3 to 4.4 results with --verify.")
+    retained.add_argument("--maps", action="store_true", help="Verify the 4.4 to 4.5 results with --verify.")
     args = parser.parse_args()
     if args.verify:
         if args.reference or args.output:
             parser.error("Use --verify without a reference or output.")
         folder = ROOT / ("docs/numbers" if args.numbers else "docs/timeline")
         versions = {"before": "4.3", "after": "4.4"} if args.numbers else {}
+        if args.maps:
+            folder = ROOT / "docs/maps"
+            versions = {"before": "4.4", "after": "4.5"}
         results = {name: json.loads((folder / f"{name}.json").read_bytes())
                    for name in ("compatibility", "repeat")}
         verify_runs(*results.values(), **versions)
         print("Both runs agree on the search results and backup contents.")
         print(json.dumps({k: search_times(r, **versions) for k, r in results.items()}, indent=2))
-    elif args.reference and not args.numbers and not sys.flags.optimize:
+    elif args.reference and not (args.numbers or args.maps) and not sys.flags.optimize:
         result = compare(args.reference.resolve(strict=True))
         text = json.dumps(result, indent=2) + "\n"
         if args.output:
@@ -187,4 +192,4 @@ if __name__ == "__main__":
         else:
             print(text, end="")
     else:
-        parser.error("Use --verify or provide a trusted 4.2 or 4.3 source tree with assertions enabled.")
+        parser.error("Use --verify or provide a trusted 4.2, 4.3 or 4.4 source tree with assertions enabled.")

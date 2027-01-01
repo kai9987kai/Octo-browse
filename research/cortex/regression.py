@@ -1,4 +1,4 @@
-"""Compare a trusted, unpacked v4.0, v4.1 or v4.2 tree with this checkout without editing either.
+"""Compare a trusted, unpacked v4.0 through v4.4 tree with this checkout without editing either.
 
 Use only trusted source trees. Signature comparison runs their Python modules
 in separate processes. No installed browser profile is used.
@@ -72,9 +72,9 @@ def compare(old: Path) -> dict[str, object]:
         ], cwd=tree, timeout=120))
 
     before, after = signatures(old), signatures(ROOT)
-    counts = {"4.0": 519, "4.1": 706, "4.2": 839, "4.3": 925}
+    counts = {"4.0": 519, "4.1": 706, "4.2": 839, "4.3": 925, "4.4": 1015}
     if old == ROOT or before["version"] not in counts:
-        raise ValueError("Choose a separate, trusted 4.0, 4.1, 4.2 or 4.3 reference tree.")
+        raise ValueError("Choose a separate, trusted 4.0 through 4.4 reference tree.")
     old_tests, new_tests = tests(old), tests(ROOT)
     expected = counts[before["version"]]
     if len(old_tests) != expected:

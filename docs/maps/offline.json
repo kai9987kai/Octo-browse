@@ -1,0 +1,2187 @@
+{
+  "sessions": {
+    "python": "3.12.10",
+    "delay_ms": 350,
+    "rounds": 3,
+    "runs": [
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.136,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 4.285,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 5.289,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 8.63,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 1.506,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.71,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.331,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.903,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 1.487,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.809,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 1.244,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 1.471,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 1.908,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.658,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.029,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.806,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "offscreen",
+        "round": 1,
+        "exit": 0,
+        "seconds": 2.719,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "windows",
+        "round": 1,
+        "exit": 0,
+        "seconds": 3.438,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.567,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 3.231,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.208,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.761,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 1.926,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.751,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 1.295,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 1.505,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 1.656,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 3.155,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.556,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.831,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 1.634,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 2.718,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 5.009,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 8.452,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 2,
+        "exit": 0,
+        "seconds": 4.14,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 2,
+        "exit": 0,
+        "seconds": 4.35,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.144,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--smoke-test",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.354,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 4.969,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--workflow-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 8.495,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 1.512,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--demo-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.96,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.392,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--cortex-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.951,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 1.594,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--trails-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 3.211,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 1.304,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--temporary-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 1.549,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 1.908,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--timeline-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.68,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.07,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--numbers-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.72,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "offscreen",
+        "round": 3,
+        "exit": 0,
+        "seconds": 2.71,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      },
+      {
+        "mode": "--map-smoke",
+        "qt": "windows",
+        "round": 3,
+        "exit": 0,
+        "seconds": 3.322,
+        "immediate": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        },
+        "delayed": {
+          "profiles": 0,
+          "preferences": 0,
+          "scratch_files": 0
+        }
+      }
+    ]
+  },
+  "locks": [
+    {
+      "hold_seconds": 0.45,
+      "cleanup_seconds": 0.5521,
+      "removed": true,
+      "held_file_left": false,
+      "unrelated_left": 0,
+      "clean_after_release": true
+    },
+    {
+      "hold_seconds": 2.1,
+      "cleanup_seconds": 2.248,
+      "removed": true,
+      "held_file_left": false,
+      "unrelated_left": 0,
+      "clean_after_release": true
+    },
+    {
+      "hold_seconds": null,
+      "cleanup_seconds": 5.24,
+      "removed": false,
+      "held_file_left": true,
+      "unrelated_left": 0,
+      "clean_after_release": true
+    }
+  ],
+  "replay": {
+    "reproduce": {
+      "exit": 0,
+      "seconds": 0.578
+    },
+    "payload": {
+      "exit": 0,
+      "seconds": 0.563
+    },
+    "serving": {
+      "exit": 0,
+      "seconds": 0.312
+    },
+    "serving_checks": {
+      "exit": 0,
+      "seconds": 16.25
+    },
+    "check_reprints": {
+      "exit": 0,
+      "seconds": 0.656
+    },
+    "reprints": {
+      "exit": 0,
+      "seconds": 1.032
+    },
+    "check_two": {
+      "exit": 0,
+      "seconds": 0.562
+    },
+    "two_questions": {
+      "exit": 0,
+      "seconds": 0.578
+    },
+    "review_checks": {
+      "exit": 0,
+      "seconds": 4.578,
+      "matched_reference": true
+    },
+    "report": {
+      "exit": 0,
+      "seconds": 0.329
+    },
+    "lesson": {
+      "exit": 0,
+      "seconds": 0.281
+    },
+    "trails": {
+      "exit": 0,
+      "seconds": 0.297
+    },
+    "changes": {
+      "exit": 0,
+      "seconds": 1.14
+    },
+    "histories": {
+      "exit": 0,
+      "seconds": 2.188
+    },
+    "transfer_plans": {
+      "exit": 0,
+      "seconds": 4.031
+    },
+    "transfer_files": {
+      "exit": 0,
+      "seconds": 9.234
+    },
+    "audit_controls": {
+      "exit": 0,
+      "seconds": 56.516,
+      "negative_controls": 40,
+      "unchanged": 2
+    }
+  },
+  "launchers": {
+    "try_boards.cmd": {
+      "sha256_lf": "09c73c3489c240b8ab483cf3d55464af0b5006bdb1bec5dbaf75b1f1e59ee4f2",
+      "recorded": [
+        [
+          "OctoBrowse-4.0.exe",
+          "--research-demo"
+        ],
+        [
+          "OctoBrowse-4.1.exe",
+          "--research-demo"
+        ],
+        [
+          "OctoBrowse-4.2.exe",
+          "--research-demo"
+        ],
+        [
+          "OctoBrowse-4.3.exe",
+          "--research-demo"
+        ],
+        [
+          "OctoBrowse-4.4.exe",
+          "--research-demo"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--research-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--research-demo"
+        ]
+      ]
+    },
+    "try_cortex.cmd": {
+      "sha256_lf": "97037e16f2e91bc07a6af62d159b3562aad1d5759aab3b8d25656c6a711f19b4",
+      "recorded": [
+        [
+          "OctoBrowse-4.1.exe",
+          "--cortex-demo"
+        ],
+        [
+          "OctoBrowse-4.2.exe",
+          "--cortex-demo"
+        ],
+        [
+          "OctoBrowse-4.3.exe",
+          "--cortex-demo"
+        ],
+        [
+          "OctoBrowse-4.4.exe",
+          "--cortex-demo"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--cortex-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--cortex-demo"
+        ]
+      ]
+    },
+    "try_temporary.cmd": {
+      "sha256_lf": "f008b65f92b20c6ee89bb456d391ac11217f2dcdeea8567da3fae31d09a2ea11",
+      "recorded": [
+        [
+          "OctoBrowse-4.2.exe",
+          "--temporary"
+        ],
+        [
+          "OctoBrowse-4.3.exe",
+          "--temporary"
+        ],
+        [
+          "OctoBrowse-4.4.exe",
+          "--temporary"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--temporary"
+        ],
+        [
+          "python.exe",
+          "main.py|--temporary"
+        ]
+      ]
+    },
+    "try_trails.cmd": {
+      "sha256_lf": "eb9b155450083579dbdf6839093a66d121d99a346b607704d66babd99fcc3364",
+      "recorded": [
+        [
+          "OctoBrowse-4.2.exe",
+          "--trails-demo"
+        ],
+        [
+          "OctoBrowse-4.3.exe",
+          "--trails-demo"
+        ],
+        [
+          "OctoBrowse-4.4.exe",
+          "--trails-demo"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--trails-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--trails-demo"
+        ]
+      ]
+    },
+    "try_timeline.cmd": {
+      "sha256_lf": "8c3ebfe43f497c0618ab2508089a0e71bf7b6c74577b0a0f2ca4f5293444f0a8",
+      "recorded": [
+        [
+          "OctoBrowse-4.3.exe",
+          "--timeline-demo"
+        ],
+        [
+          "OctoBrowse-4.4.exe",
+          "--timeline-demo"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--timeline-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--timeline-demo"
+        ]
+      ]
+    },
+    "try_numbers.cmd": {
+      "sha256_lf": "87cf81b5f7c0d2b4975d8439f23ba8e1f7d3b9b96f21582ef9cd1d9ef43539ee",
+      "recorded": [
+        [
+          "OctoBrowse-4.4.exe",
+          "--numbers-demo"
+        ],
+        [
+          "OctoBrowse-4.5.exe",
+          "--numbers-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--numbers-demo"
+        ]
+      ]
+    },
+    "try_map.cmd": {
+      "sha256_lf": "9a821d03251e0d54c99fba71b977c1d757870554c6230205090fe1d62de128ab",
+      "recorded": [
+        [
+          "OctoBrowse-4.5.exe",
+          "--map-demo"
+        ],
+        [
+          "python.exe",
+          "main.py|--map-demo"
+        ]
+      ]
+    }
+  },
+  "documentation": {
+    "python -I -S -B examples/revision_map.py --example --list changed": {
+      "exit": 0,
+      "stdout_sha256": "9856fe53617bc9d882e06ba6feb6b6e96ed7c33957625ee6348a4ffd210030bf"
+    },
+    "python -I -S -B examples/revision_map.py --example --row 9 --turn 2 --details --check docs/maps/ORDER.html": {
+      "exit": 0,
+      "stdout_sha256": "444813cb862052f09c20d7526d7758731194a66ed9e6947fca00df72f1021034"
+    },
+    "python -I -S -B examples/ridge_workspace.py --output RidgePractice": {
+      "exit": 0,
+      "stdout_sha256": "04d0577555f9020f127b6f644f304e8e8ef5d2f5ef061cf12667c016f186f0f2"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/01-Ends.octopages --list returned": {
+      "exit": 0,
+      "stdout_sha256": "9b43deb580290d43ba4e97e1174195b84611a77ba336311d92235248acc3186a"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --list returned": {
+      "exit": 0,
+      "stdout_sha256": "c1d32dd422717e49f430777b0eeeac31783a046e454e32f8519c8d612806d5b8"
+    },
+    "python -I -S -B examples/revision_map.py --example --plan": {
+      "exit": 0,
+      "stdout_sha256": "195ff99f6f2b9bccc4708f764e8240b777ad2229e22e1b4accb15a087e65028d"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --row 4 --plan": {
+      "exit": 0,
+      "stdout_sha256": "1d747136e08ef498f336cad5ec5c552f9f6a3fd893215979f5adca0cbdab2008"
+    },
+    "python -I -S -B examples/revision_map.py --example --list order --plan": {
+      "exit": 0,
+      "stdout_sha256": "c8a72cc1e57e78975455ab5284706bd6bb53686d7a8b8a74dfe164fe832099e2"
+    },
+    "python -I -S -B examples/revision_map.py --example --routes": {
+      "exit": 0,
+      "stdout_sha256": "2ef8b3bf77f3909d25011b74ddf03b17e395d7edc337eef3bc97587e3939cf7e"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --row 4 --routes 3 4": {
+      "exit": 0,
+      "stdout_sha256": "4d9fefa2d1d188bc6d1f0efeeed33d13162ebaff5903fcc4adfb7dc7db5510ab"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --sources": {
+      "exit": 0,
+      "stdout_sha256": "5e328cc52be208d5a089206e0ce049a7338ae0357a54c6b13106108ca4bf1565"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --source 1 --interval 1 6 --list order": {
+      "exit": 0,
+      "stdout_sha256": "6ada565bcabb5e843868dc053afbdce685594d1155c1572cf113bf7c99603a8c"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --row 9 --turn 2 --html Flags.html": {
+      "exit": 0,
+      "stdout_sha256": "9708711cb819912944d89700408ac6a73567aef09eced3f655e99578d9c49a35"
+    },
+    "python -I -S -B examples/revision_map.py --backup RidgePractice/02-All-six.octopages --row 9 --turn 2 --check Flags.html": {
+      "exit": 0,
+      "stdout_sha256": "444813cb862052f09c20d7526d7758731194a66ed9e6947fca00df72f1021034"
+    },
+    "python_example": {
+      "exit": 0,
+      "program_sha256": "2552918ce40b70b539f10ce656343433ea9b2c6684c36b30375f1bebe9a6c52c"
+    }
+  },
+  "ci_exit_controls": {
+    "workflow_lf_sha256": "12fe874d0a0fbe7fd6687baf7add7f1244b8df64a362bd83325eaeabc0e21f3d",
+    "commands": [
+      "python main.py --map-smoke",
+      "python tests/live_map_smoke.py",
+      "python tests/live_map_safety.py",
+      "python tests/live_revision_smoke.py",
+      "python tests/live_journey_smoke.py",
+      "python tests/live_map_lesson.py",
+      "python tests/live_pair_review.py",
+      "python tests/live_map_limits.py",
+      "python tests/live_map_benchmark.py",
+      "python -I -B examples/check_map_guide.py",
+      "python tests/live_map_lesson.py --stall",
+      "python -I -B examples/check_ridge_workspace.py",
+      "python tests/live_reading_plan.py",
+      "python tests/live_map_queue.py",
+      "python -I -B examples/check_pause_guide.py",
+      "python tests/live_reading_routes.py",
+      "python -I -B examples/check_reading_exercise.py",
+      "python -I -B examples/check_field_guide.py"
+    ],
+    "simulated": [
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 0,
+        "exit": 0,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 1,
+        "exit": 81,
+        "visited": [
+          1
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 2,
+        "exit": 82,
+        "visited": [
+          1,
+          2
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 3,
+        "exit": 83,
+        "visited": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 4,
+        "exit": 84,
+        "visited": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 5,
+        "exit": 85,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 6,
+        "exit": 86,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 7,
+        "exit": 87,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 8,
+        "exit": 88,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 9,
+        "exit": 89,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 10,
+        "exit": 90,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 11,
+        "exit": 91,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 12,
+        "exit": 92,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 13,
+        "exit": 93,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 14,
+        "exit": 94,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 15,
+        "exit": 95,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 16,
+        "exit": 96,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 17,
+        "exit": 97,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "version": "5.1.28000.3816",
+        "fail_at": 18,
+        "exit": 98,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 0,
+        "exit": 0,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 1,
+        "exit": 81,
+        "visited": [
+          1
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 2,
+        "exit": 82,
+        "visited": [
+          1,
+          2
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 3,
+        "exit": 83,
+        "visited": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 4,
+        "exit": 84,
+        "visited": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 5,
+        "exit": 85,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 6,
+        "exit": 86,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 7,
+        "exit": 87,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 8,
+        "exit": 88,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 9,
+        "exit": 89,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 10,
+        "exit": 90,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 11,
+        "exit": 91,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 12,
+        "exit": 92,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 13,
+        "exit": 93,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 14,
+        "exit": 94,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 15,
+        "exit": 95,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 16,
+        "exit": 96,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 17,
+        "exit": 97,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "version": "7.7.0",
+        "fail_at": 18,
+        "exit": 98,
+        "visited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    ]
+  },
+  "delayed_scroll": {
+    "offscreen": {
+      "before": {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": true,
+            "arrived": false
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": false
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": false
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": false
+          }
+        ],
+        "external_requests": 0
+      },
+      "after": {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0
+      }
+    },
+    "windows": {
+      "before": {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": true,
+            "arrived": false
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": false
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": false
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": false
+          }
+        ],
+        "external_requests": 0
+      },
+      "after": {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0
+      }
+    }
+  },
+  "legacy_comparison": {
+    "baseline": "4.4",
+    "candidate": "4.5",
+    "python": "3.12.10",
+    "qt": "6.12.1",
+    "unchanged_commands": 111,
+    "groups": {
+      "additional_tests": [
+        "units.offscreen"
+      ],
+      "coverage_totals": [
+        "coverage-octobrowse.console",
+        "coverage-octobrowse_ui.console"
+      ],
+      "only_process_thread_time": [
+        "numbers.offscreen",
+        "crossing.offscreen",
+        "basket.offscreen",
+        "timeline.offscreen",
+        "phrases.offscreen",
+        "missing.offscreen",
+        "guide-old.offscreen",
+        "trails.offscreen",
+        "organizer.offscreen",
+        "ui.offscreen",
+        "tour.offscreen",
+        "reading.offscreen",
+        "demo.offscreen",
+        "demo-probe.offscreen",
+        "cortex.offscreen",
+        "lab.offscreen",
+        "lesson.offscreen",
+        "bridge.offscreen",
+        "lifecycle.offscreen"
+      ],
+      "only_gpu_diagnostics": [
+        "island.offscreen",
+        "between.offscreen",
+        "gaps.offscreen",
+        "guide-new.offscreen",
+        "guide-choices.offscreen",
+        "guide-report.offscreen",
+        "guide-backups.offscreen",
+        "exchange.offscreen",
+        "temporary.offscreen",
+        "session.offscreen",
+        "workflows.offscreen",
+        "split.offscreen",
+        "boards.offscreen",
+        "workflow.offscreen"
+      ],
+      "byte_identical": [
+        "numbers.windows",
+        "crossing.windows",
+        "basket.windows",
+        "island.windows",
+        "ferry-files.console",
+        "scope.console",
+        "amounts.console",
+        "addresses.console",
+        "number-report.console",
+        "between.windows",
+        "compare-numbers.console",
+        "encrypted-numbers.console",
+        "timeline.windows",
+        "phrases.windows",
+        "gaps.windows",
+        "missing.windows",
+        "guide-new.windows",
+        "guide-timeline.console",
+        "guide-trails.console",
+        "guide-transfer.console",
+        "budget.console",
+        "streaming.console",
+        "previous.console",
+        "guards.console",
+        "previous43.console",
+        "guards43.console",
+        "retention43.console",
+        "compare-backups.console",
+        "protected-backups.console",
+        "large-history.console",
+        "retention42.console",
+        "lesson42.console",
+        "study42.console",
+        "dependencies.console",
+        "ui.windows",
+        "privacy.offscreen",
+        "privacy.windows",
+        "stdlib.console",
+        "tables.console",
+        "assets.console"
+      ],
+      "versioned_wrapper": [
+        "transfer43.console",
+        "transfer42.console",
+        "transfer41.console"
+      ],
+      "version_inventory": [
+        "inputs43.console",
+        "public43.console",
+        "inputs42.console",
+        "public42.console",
+        "inputs41.console",
+        "public41.console",
+        "public40.console",
+        "upgrade37.offscreen",
+        "upgrade38.offscreen",
+        "upgrade39.offscreen",
+        "receipts.console",
+        "signatures.console"
+      ],
+      "planning_durations": [
+        "planning.console"
+      ],
+      "only_windows_0x8001010d_diagnostic": [
+        "trails.windows",
+        "exchange.windows",
+        "organizer.windows",
+        "temporary.windows",
+        "session.windows",
+        "workflows.windows",
+        "split.windows",
+        "tour.windows",
+        "boards.windows",
+        "reading.windows",
+        "demo.windows",
+        "demo-probe.windows",
+        "workflow.windows",
+        "alpha.windows",
+        "main.windows",
+        "recovery.windows",
+        "cortex.windows",
+        "lab.windows",
+        "lesson.windows",
+        "bridge.windows",
+        "lifecycle.windows"
+      ],
+      "migration_version_and_per_transfer_hashes": [
+        "migration.windows"
+      ]
+    }
+  }
+}

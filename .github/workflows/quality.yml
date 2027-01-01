@@ -128,6 +128,28 @@ jobs:
           python -I -S -B examples/check_timeline_compatibility.py --verify --numbers
           python -I -S -B packaging/verify_numbers.py
           python -I -S -B packaging/check_number_controls.py
+      - name: Check 4.5 map evidence, saved editions, practice restore and package records
+        run: |
+          python -I -S -B examples/map_guide.py --check
+          python -I -S -B examples/ridge_workspace.py --check
+          python -I -S -B examples/revision_map.py --example --check docs/maps/RETURN.html
+          python -I -S -B examples/revision_map.py --example --row 9 --turn 2 --details --check docs/maps/ORDER.html
+          python -I -S -B examples/check_alignment.py --verify
+          python -I -S -B examples/check_reflow.py --verify
+          python -I -S -B examples/check_revisions.py --verify
+          python -I -S -B examples/check_context.py --verify
+          python -I -S -B examples/check_choices.py --verify
+          python -I -S -B examples/check_reading_plan.py --verify
+          python -I -S -B examples/check_reading_routes.py --verify
+          python -I -S -B examples/reading_exercise.py --check
+          python -I -S -B examples/field_guide.py --check
+          python -I -S -B examples/check_landings.py --verify
+          python -I -S -B examples/pause_report.py --verify
+          python -I -S -B examples/pause_guide.py --check
+          python -I -S -B tests/benchmark_maps.py --verify
+          python -I -S -B examples/check_timeline_compatibility.py --verify --maps
+          python -I -S -B packaging/verify_maps.py
+          python -I -S -B packaging/check_map_controls.py
 
   windows:
     name: Windows smoke
@@ -292,6 +314,48 @@ jobs:
           python -I -B examples/check_number_guide.py --between
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -I -B examples/check_ferry_workspace.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test Page Map, saved version history, Tab Journey and the Ridge Line walkthrough
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_CHROMIUM_FLAGS: "--disable-gpu"
+          QT_QUICK_BACKEND: software
+        run: |
+          python main.py --map-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_safety.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_revision_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_journey_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_lesson.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_pair_review.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_limits.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_benchmark.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_map_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_lesson.py --stall
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_ridge_workspace.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_reading_plan.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_map_queue.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_pause_guide.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/live_reading_routes.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_reading_exercise.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I -B examples/check_field_guide.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Check complete and partial package checksum handling
         shell: pwsh

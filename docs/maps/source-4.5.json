@@ -1,0 +1,326 @@
+{
+  "added_tests": 149,
+  "base": "a1e8366e4abc8c21ad9f997d15996b29b6a00011",
+  "new_inputs": {
+    "octobrowse/journey.py": "254421543e4a32b60ae8eaf87e16e8837543a45f2778280fe988f55f78ba87ce",
+    "octobrowse/landmarks.py": "c34187e98f1756ff505afe14236108a6f752ecad6057c9809b3d190ba525aee3",
+    "octobrowse/pair_choices.py": "24255c9758122bdcb005b0590f7b4171201a88ec9dbdcc77e1f1a9baa5486290",
+    "octobrowse/reading_plan.py": "a43720c5032cce807da40f40296475af4aa18d58bfb720a59fcaf6e7d9c18007",
+    "octobrowse/reading_routes.py": "32b51e5c093bc042342c82ca7cf766c35fddb6e71072f0ffc96415797cbbd9d7",
+    "octobrowse/revision_map.py": "65ff0d31e74ccb21245e972a473cc31182b580d7caff1770baa6081d7c4bf5d4",
+    "octobrowse/revision_report.py": "08b92b47d3d2044a17fc940fa805a1283f5f1d3322824b1ec8fb504a8e170fc0",
+    "octobrowse/ridge_article.py": "6a048b22c1de3b031d8865b1ba5fcbb8d9ec62f459eb96316d5b1428d1c7dce0",
+    "octobrowse/ridge_lesson.py": "2a21fc2eeef6cdb6ab914395874348f6ee323d1d3f7ac9a8a8aed3bbb84c42bc",
+    "octobrowse/section_history.py": "74d136a277dfc6fecea008961ece64fd556993b05b3537b6602c46111362b506",
+    "octobrowse_ui/article_guard.py": "75e6f6af28b7e1cd9abe895508118f31910ff893d21b2088a5fa0ff6e8764b4e",
+    "octobrowse_ui/journey.py": "be04e0a5f4e1fc4a462b5a67d68b1ea1484206fa53f3aaf4c0e2f318da889101",
+    "octobrowse_ui/map_demo.py": "9cc651088ad53b9c38a200b1c86ac8c316b752b39241c1bb046ba00b459524f2",
+    "octobrowse_ui/map_ribbon.py": "27ae72dd86098349282fb5b34297319255fe1b44d4bc88c9bdbe053d9e8ab759",
+    "octobrowse_ui/map_script.py": "4c55f4d8921ed2f264b313b7c88318ce1ab7b5f03191dca3ec48566fc2c25a07",
+    "octobrowse_ui/map_session.py": "2cb2193f236d9a1115d5dc4ba70d8f81c22512c4d981e2527969a1d7d536c47f",
+    "octobrowse_ui/page_map.py": "19b7e699e208bb3a13db92cf778c200dfe6af1351f4536c89d64c6509e49febd",
+    "octobrowse_ui/pair_review.py": "aa22d491fd5f4cb4a28e5ad0ed055a4bc1f7c4ac67b022ef752dd7ddd73f74f1",
+    "octobrowse_ui/reading_plan.py": "62e88eedf6a6083b9a49b2c989d822472c4bc12f565d1e54dfef3e743aaa6f24",
+    "octobrowse_ui/reading_routes.py": "55560dec2e7ca65ae4604af04dae8c29b93de0c84ce37186bb7dc63e7e8cd51d",
+    "octobrowse_ui/revision_detail.py": "bc74fc0c171006e7c7930adf3438e81c44b648de2f5d5634ac3a709bc251e7b4",
+    "octobrowse_ui/revision_index.py": "52e9c3074788b4d13af98431d1d506304f734654fa3f6a3f762cc5bcbdff157b",
+    "octobrowse_ui/revision_map.py": "1ab2eacd64cddd818f8e71541a43a84225ac12cf8412ae2fe80aee22b99c8414",
+    "octobrowse_ui/revision_report.py": "1fc155fb0fb8bf1b78b27fb46c3cb172c6f0d0c105376b96b3e040f43ccefb54",
+    "octobrowse_ui/revision_scope.py": "2b1e277738d332efdf74e84b9dca163dd2e11704dfb374091fd4a9a9fcc414c9",
+    "octobrowse_ui/section_history.py": "f2ea252044d339e44641be0af6db092cd9a46e8a039da8826cdca93d319e5a7a"
+  },
+  "new_test_files": {
+    "tests/benchmark_maps.py": "0240d136f504682085b74d1b726c899d196092e31870702cc5a0febcb295d208",
+    "tests/live_journey_smoke.py": "7ca17a883f356c0336c2b246145316d440699df7a778d69d012147acd3a616f7",
+    "tests/live_map_benchmark.py": "6044e0dec813e452ef102e829977d72e34cadc3090a299c916c45ca083d673cd",
+    "tests/live_map_lesson.py": "bafd8b86230cbafa93c5c459bd0d485642f9e74d96b45118ddd8672e31d77412",
+    "tests/live_map_limits.py": "12041fc71a15a30f3d4053fb53508866d93cc67d2fdeeb1d0ac8474c0ac19654",
+    "tests/live_map_queue.py": "89da4ee5dcaf85fdbbff6cbac16182ce1740fb9a9b0e700d0fb7d469efdfd9b2",
+    "tests/live_map_safety.py": "5883b1c9b99357b77d9007c80ac2c125c9a0fbc282dbda68a831c44150fc6e5f",
+    "tests/live_map_smoke.py": "a7ae521f36556ba485dbe5a2f3407af08f7e4e185c117c5af6a3349b11770afa",
+    "tests/live_pair_review.py": "b9143fb9bb235a80e27c3fcf260392a8cb59e715633f0c9a5c8ee074e46db662",
+    "tests/live_reading_plan.py": "c90b39f087c0466522c99c35c9e9610d1321493d9473ac5fca737bb26c1e0848",
+    "tests/live_reading_routes.py": "9714f327b1486bdadcd85940ddcbae44a6234173720545859bd0767993ba5001",
+    "tests/live_revision_smoke.py": "b6bb19c6ddc3d903ae57c1c259f30ed1755b0262f202cfe4a3bcd94ca0b3a961",
+    "tests/test_journey.py": "113c487f93245a707caec8bcff250c530375b1f192f6c37268631bc3f02921cd",
+    "tests/test_journey_ui.py": "f2f82e92ab761783a8a5c234a479f674e265e3b2154acbe245a1ee490bc9a5eb",
+    "tests/test_landmarks.py": "93acbdd21389ce1a85f6ddf3c5c24d600dab53543c17b8bc65f97142a84a96c7",
+    "tests/test_map_lineage.py": "e9517f0ae8666ca6314aa2a0305628c139aa3ac85e0634aae1981a164245f448",
+    "tests/test_map_session.py": "9fcd50de16a29e05b921108c4ad1555ca17a163025bd63eb152d76fae961fce1",
+    "tests/test_map_workflows.py": "934399fb356919ce7e9cb4e56742c35b87ce55a0e4fb8a5d037a00b4c86fa184",
+    "tests/test_number_resize.py": "b566610c58bc8406a04ea3c07e86a20a002c76c23f7c00518c1e92ccb0e6e7eb",
+    "tests/test_pair_choices.py": "6cf598c3ebf0587ca1033c7cc45df34a66db5ec2d1fa12a356fc5487ef23df0f",
+    "tests/test_reading_plan.py": "6d4da0654d6e0f01649df550e1c81c36937328c45bc21d6b40872f079278ece9",
+    "tests/test_reading_plan_ui.py": "665c89b376bfb48ef433686f4d8482e42d5eccd4e40b986ea64591b9c3c22da2",
+    "tests/test_reading_routes.py": "0f579d8ecbeda529b7b46424e323c50de4e78c01b987af6fe912eb164b65b100",
+    "tests/test_reading_routes_ui.py": "e99ddcf398840890fb444211a3937d90988e92ed02d5492dfc3d3e07f6eeac91",
+    "tests/test_revision_cli.py": "338a0f1f2bfbacec1baf4509c6f866e28f34bc04915b765d7974215c17323b00",
+    "tests/test_revision_map.py": "d16bedcbff89807aa9bdb7f430909426e0998b02f4d4560f47bb6f1be4a63064",
+    "tests/test_revision_report.py": "c4acf04d0fb3b9423f11fda642a8037cd0064bde45c6209da00a1656c2b212e0",
+    "tests/test_revision_ui.py": "75e137a02140bc5376c1a2e375342b8da7a751e9f1bfc5fd786660cf77a5b120",
+    "tests/test_section_history.py": "9d344379edd2fc60661fee240dc30db8ec20faa23eb7c0827aaaf133f5a684d7",
+    "tests/test_settings_writes.py": "a7394a398b08612d281a22f0585fb0c9e9a03c8b7e3b855df80b9223bf0ca10d",
+    "tests/upgrade_maps_smoke.py": "5c36d32f896b04862b70ca6bcb9d6a47e749f0e1c6450762d860fd22c59dec08"
+  },
+  "prior_tests": 1015,
+  "updated": {
+    "main.py": {
+      "current_lf": "66f3737ce72fe2bff1b2cbcecf382e505fd15f6f02b2f82797a0442e683ed6ed",
+      "previous_lf": "452759ea2bb54a21913aee83ed3e09550b48ad5c1130d581447f7c1bd83cfb72",
+      "reverse": [
+        [
+          342,
+          374,
+          ""
+        ],
+        [
+          543,
+          544,
+          "        tmp_path = self.path.with_suffix(\".tmp\")\n        tmp_path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding=\"utf-8\")\n        tmp_path.replace(self.path)\n"
+        ],
+        [
+          2048,
+          2051,
+          ""
+        ],
+        [
+          2075,
+          2076,
+          ""
+        ],
+        [
+          2162,
+          2164,
+          ""
+        ],
+        [
+          2210,
+          2211,
+          ""
+        ],
+        [
+          2254,
+          2257,
+          ""
+        ],
+        [
+          2773,
+          2788,
+          ""
+        ],
+        [
+          2891,
+          2893,
+          ""
+        ],
+        [
+          2907,
+          2908,
+          ""
+        ],
+        [
+          2931,
+          2932,
+          ""
+        ],
+        [
+          3999,
+          4004,
+          ""
+        ],
+        [
+          5726,
+          5728,
+          ""
+        ],
+        [
+          6523,
+          6528,
+          ""
+        ],
+        [
+          7768,
+          7770,
+          ""
+        ],
+        [
+          7838,
+          7841,
+          ""
+        ],
+        [
+          7842,
+          7843,
+          "                   \"--temporary-smoke\", \"--timeline-smoke\", \"--numbers-smoke\")\n"
+        ],
+        [
+          7844,
+          7846,
+          "    temporary = smoke_test or demo or cortex_demo or trails_demo or session or timeline_demo or numbers_demo\n"
+        ],
+        [
+          7849,
+          7850,
+          "                \"--numbers-demo\")\n"
+        ],
+        [
+          7873,
+          7877,
+          "        if demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:\n            if numbers_demo:\n"
+        ],
+        [
+          7905,
+          7906,
+          "            elif demo or cortex_demo or trails_demo or timeline_demo or numbers_demo:\n"
+        ]
+      ]
+    },
+    "octobrowse/version.py": {
+      "current_lf": "669a7df3828166d84bafebb5e499de2be484e2d55c21ab36e68ba4428e61d44c",
+      "previous_lf": "270e1b5bcc8bbc76ed71d3961fbdbf9b0bc281a54588c5d0bc14a94ad66b0643",
+      "reverse": [
+        [
+          2,
+          3,
+          "__version__ = \"4.4\"\n"
+        ]
+      ]
+    },
+    "octobrowse_ui/commands.py": {
+      "current_lf": "620a9ff2faf5931443bf6287d717be0a2e444d7aced92431a682d1ff42e12930",
+      "previous_lf": "13c5354394d0a7b71b37ee0a3fdfe008ed5968920aff222c595451a104f45b77",
+      "reverse": [
+        [
+          24,
+          25,
+          ""
+        ],
+        [
+          29,
+          30,
+          ""
+        ],
+        [
+          35,
+          36,
+          ""
+        ],
+        [
+          66,
+          67,
+          ""
+        ],
+        [
+          80,
+          84,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/cortex/live.py": {
+      "current_lf": "d923cb9134733601cbf812cc124818bebef38c68ed51f477c15c679d33942fcc",
+      "previous_lf": "2c37fbb4bec3d4b137a920658fffe3f9ae64d54589be3332f849b05501fb9134",
+      "reverse": [
+        [
+          5,
+          5,
+          "import re\n"
+        ],
+        [
+          10,
+          10,
+          "from urllib.parse import unquote, urlsplit\n"
+        ],
+        [
+          15,
+          18,
+          "from octobrowse.cortex.sources import Document, Kind, Passage, check_plain, safe_address\nfrom octobrowse.readability import MAX_READABLE_CHARS, MAX_READABLE_TITLE_CHARS\n"
+        ],
+        [
+          23,
+          23,
+          "_RESTRICTED = re.compile(\n    r\"\\b(?:sign[ _-]?in|log[ _-]?in|checkout|check out|enter passcode|one.time (?:code|password)|\"\n    r\"verify (?:your )?(?:identity|account)|billing details|payment|credit card|bank transfer|\"\n    r\"auth|oauth2?|authentication|reset password|two.factor|passkey|my account)\\b\", re.I\n)\n\n"
+        ],
+        [
+          25,
+          26,
+          "    \"\"\"Refuse common sensitive routes before accessing even the isolated top-frame reader.\"\"\"\n    safe_address(live.address)\n    title = live.view.title() or \"Untitled article\"\n    check_plain(title, MAX_READABLE_TITLE_CHARS)\n    route = unquote(unquote(urlsplit(live.address).query)).replace(\"+\", \" \")\n    if _RESTRICTED.search(title) or _RESTRICTED.search(route):\n        raise ValueError(\"Choose a public web article outside account or payment pages.\")\n    return title\n"
+        ],
+        [
+          33,
+          34,
+          "    const denied = 'input[type=\"password\" i],[autocomplete*=\"cc-\" i],[autocomplete*=\"password\" i],'\n       + '[autocomplete*=\"one-time-code\" i],[autocomplete~=\"username\" i],input[name*=\"password\" i],'\n       + 'input[name*=\"cardnumber\" i],input[name*=\"card-number\" i],input[name*=\"card_number\" i],'\n       + 'form[action*=\"checkout\" i],form[action*=\"login\" i],form[action*=\"signin\" i],'\n       + 'form[action*=\"payment\" i],form[action*=\"authorize\" i],form[action*=\"purchase\" i],'\n       + 'input[name*=\"passcode\" i],input[name*=\"securitycode\" i],input[name*=\"cvv\" i],'\n       + 'input[name*=\"cvc\" i],input[name*=\"otp\" i],input[autocomplete~=\"webauthn\" i],'\n       + 'iframe[src*=\"stripe\" i],iframe[src*=\"payment\" i],iframe[src*=\"login\" i],'\n       + 'iframe[src*=\"checkout\" i],iframe[src*=\"signin\" i],iframe[src*=\"captcha\" i],'\n       + 'iframe[title*=\"payment\" i],iframe[title*=\"card number\" i],iframe[title*=\"sign in\" i],'\n       + '[data-stripe],[data-payment],[data-authentication],[data-credential],'\n       + 'form[id*=\"login\" i],form[id*=\"checkout\" i],form[action*=\"oauth\" i],'\n       + '[aria-label*=\"password\" i],[aria-label*=\"security code\" i],[aria-label*=\"card number\" i],'\n       + '[aria-label*=\"one-time code\" i],input[placeholder*=\"password\" i],input[placeholder*=\"card number\" i],'\n       + 'input[id*=\"password\" i],input[id*=\"cardnumber\" i],input[id*=\"passcode\" i],input[name*=\"passkey\" i]';\n    const doc = document;\n    if (!doc.body || doc.body.isContentEditable || doc.designMode === 'on' || doc.querySelector(denied)) return null;\n"
+        ],
+        [
+          35,
+          36,
+          "    // A role may have whitespace and fallback tokens. Exclude the whole\n    // control subtree, including light-DOM text outside a native form.\n    const controls = ['form','button','switch','listbox','option','checkbox','radio','radiogroup',\n        'textbox','searchbox','combobox','spinbutton','slider','scrollbar','tab','tablist','treeitem',\n        'menu','menuitem','menuitemradio','menuitemcheckbox','dialog','alertdialog']\n        .map(role => '[role~=\"' + role + '\" i]').join(',');\n    const excluded = 'script,style,noscript,template,svg,canvas,object,embed,iframe,form,fieldset,button,'\n      + 'input,textarea,select,option,label,output,datalist,[hidden],[inert],[aria-hidden~=\"true\" i],'\n      + 'summary,details:not([open]),[contenteditable],dialog,[aria-modal~=\"true\" i],[aria-autocomplete],'\n      + '[aria-pressed],[aria-checked],[aria-valuenow],[aria-valuetext],'\n      + 'nav,footer,aside,[data-private],[data-sensitive],' + controls;\n"
+        ],
+        [
+          77,
+          78,
+          "        attributeFilter:['class','style','hidden','aria-hidden','type','autocomplete','contenteditable',\n            'role','open','aria-modal','aria-autocomplete','aria-pressed','aria-checked','aria-valuenow','aria-valuetext',\n            'data-private','data-sensitive','inert','src','name','action',\n            'aria-label','title','id','placeholder','data-stripe','data-payment','data-authentication','data-credential']});\n"
+        ],
+        [
+          96,
+          98,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/linked_scroll.py": {
+      "current_lf": "5bbbfa7bf17bc3e967286d834f25a95cb21bb10c2491b5650bb9f819b660e352",
+      "previous_lf": "d58f50191643cd263562c35ded688b85b342c40364858a2b5a989a586bce9802",
+      "reverse": [
+        [
+          5,
+          6,
+          ""
+        ],
+        [
+          32,
+          33,
+          ""
+        ],
+        [
+          57,
+          59,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/number_trails.py": {
+      "current_lf": "765cb971659a67efb0295165b2b90aa554c8a98cb9b3a9fd8712f3b34a488cba",
+      "previous_lf": "aca6fa6ac0e54350862e07ff08109a1436a41a9bd7ed2621564d4aca46e6d210",
+      "reverse": [
+        [
+          7,
+          8,
+          "from PyQt6.QtCore import QSignalBlocker, QTimer\n"
+        ],
+        [
+          89,
+          97,
+          ""
+        ]
+      ]
+    },
+    "octobrowse_ui/saved.py": {
+      "current_lf": "7c01ed54bda17650bfc786a7fb795d86bc3af050ab53245a46d8d1bbdb032d1d",
+      "previous_lf": "9db7a4380df02e9d0d0c9a2d9ba37de18d18897278ec04e8e02f16bda6719fb5",
+      "reverse": [
+        [
+          261,
+          265,
+          ""
+        ],
+        [
+          314,
+          323,
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "4.5"
+}

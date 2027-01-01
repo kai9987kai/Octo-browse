@@ -1,0 +1,89 @@
+{
+  "editions": [
+    "",
+    "A",
+    "B",
+    "AB",
+    "BA",
+    "AAB"
+  ],
+  "mismatches": 0,
+  "panels": [
+    {
+      "accepted_choices": 186,
+      "alternative_sets": 186,
+      "cases": 93,
+      "disjoint_reasons": 0,
+      "endpoints": 93,
+      "full": 186,
+      "histories": 36,
+      "reads": 186,
+      "several": 0,
+      "shorter": 0,
+      "solutions": 93,
+      "spaced": 93,
+      "subsets": 93
+    },
+    {
+      "accepted_choices": 1540,
+      "alternative_sets": 1540,
+      "cases": 617,
+      "disjoint_reasons": 306,
+      "endpoints": 311,
+      "full": 1851,
+      "histories": 216,
+      "reads": 1540,
+      "several": 0,
+      "shorter": 311,
+      "solutions": 617,
+      "spaced": 617,
+      "subsets": 1234
+    },
+    {
+      "accepted_choices": 13766,
+      "alternative_sets": 12962,
+      "cases": 3825,
+      "disjoint_reasons": 4106,
+      "endpoints": 985,
+      "full": 15300,
+      "histories": 1296,
+      "reads": 11756,
+      "several": 402,
+      "shorter": 2559,
+      "solutions": 4227,
+      "spaced": 3239,
+      "subsets": 15300
+    },
+    {
+      "accepted_choices": 122024,
+      "alternative_sets": 107708,
+      "cases": 23201,
+      "disjoint_reasons": 39046,
+      "endpoints": 3121,
+      "full": 116005,
+      "histories": 7776,
+      "reads": 85448,
+      "several": 5586,
+      "shorter": 18037,
+      "solutions": 29573,
+      "spaced": 15581,
+      "subsets": 185608
+    }
+  ],
+  "plan_lf_sha256": "187125c88231b0126a7893444908421b615471f4ec0a2fadfba5c44a0b5a3d48",
+  "total": {
+    "accepted_choices": 137516,
+    "alternative_sets": 122396,
+    "cases": 27736,
+    "disjoint_reasons": 43458,
+    "endpoints": 4510,
+    "full": 133342,
+    "histories": 9324,
+    "reads": 98930,
+    "several": 5988,
+    "shorter": 20907,
+    "solutions": 34510,
+    "spaced": 19530,
+    "subsets": 202235
+  }
+}

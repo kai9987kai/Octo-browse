@@ -1,0 +1,862 @@
+{
+  "protocol": "0fe1e91c1fd2611d838d387b5c7b808106baf24c3ec1f9bc47b590a431fd0700",
+  "first_attempt": {
+    "sha256": "a5bfba74297d7fea898b1d92a52c6faca51b1fa20d7d8ee1d7af2ccdbfa3f71f",
+    "observations": 216,
+    "rejected": true,
+    "missed": {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "before": 2379
+    },
+    "landed": 2379
+  },
+  "measurement": "4bf28a1fb20e00517543736a435634f57c21ec3efd62ebb3520656be577dc788",
+  "fixtures": "6044e0dec813e452ef102e829977d72e34cadc3090a299c916c45ca083d673cd",
+  "windows": {
+    "sha256": "52916f4b358997db32d48eca907ef3fb533d8eba4658aa51482cb8b93f4c1d08",
+    "summary": {
+      "equal": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 8,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "matched": {
+              "n": 8,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "intro": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 610.49975,
+              "p95": 854.5195,
+              "maximum": 854.5195
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 8,
+              "median": 587.49975,
+              "p95": 892.5195,
+              "maximum": 892.5195
+            },
+            "matched": {
+              "n": 8,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "heights": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 259.9999,
+              "p95": 426.5198,
+              "maximum": 426.5198
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 30.49995,
+              "p95": 41.5199,
+              "maximum": 41.5199
+            },
+            "fraction": {
+              "n": 8,
+              "median": 329.99985,
+              "p95": 654.5196,
+              "maximum": 654.5196
+            },
+            "matched": {
+              "n": 8,
+              "median": 30.49995,
+              "p95": 41.5199,
+              "maximum": 41.5199
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "gap": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 559.4798,
+              "p95": 972.5195,
+              "maximum": 972.5195
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 6,
+          "paused": 2,
+          "same_positions": {
+            "default": {
+              "n": 6,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 6,
+              "median": 574.9997,
+              "p95": 1071.5194,
+              "maximum": 1071.5194
+            },
+            "matched": {
+              "n": 6,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 2,
+              "median": 563.49975,
+              "p95": 662.4798,
+              "maximum": 662.4798
+            },
+            "matched": {
+              "n": 2,
+              "median": 439.9998,
+              "p95": 748.4797,
+              "maximum": 748.4797
+            }
+          }
+        }
+      },
+      "swapped": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 4,
+          "paused": 4,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 4,
+              "median": 531.9997,
+              "p95": 631.4798,
+              "maximum": 631.4798
+            },
+            "matched": {
+              "n": 4,
+              "median": 507.9798,
+              "p95": 917.5195,
+              "maximum": 917.5195
+            }
+          }
+        }
+      },
+      "manual": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            },
+            "fraction": {
+              "n": 4,
+              "median": 840.4996,
+              "p95": 1003.5195,
+              "maximum": 1003.5195
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.4801,
+              "p95": 0.4801,
+              "maximum": 0.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 110.49995,
+              "p95": 370.5198,
+              "maximum": 370.5198
+            },
+            "fraction": {
+              "n": 8,
+              "median": 898.97965,
+              "p95": 1355.5193,
+              "maximum": 1355.5193
+            },
+            "matched": {
+              "n": 8,
+              "median": 110.49995,
+              "p95": 370.5198,
+              "maximum": 370.5198
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "all": {
+        "headings": {
+          "total": 24,
+          "moved": 24,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 24,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            },
+            "fraction": {
+              "n": 24,
+              "median": 398.99985,
+              "p95": 972.5195,
+              "maximum": 1003.5195
+            },
+            "matched": {
+              "n": 24,
+              "median": 0.4801,
+              "p95": 1.4801,
+              "maximum": 1.4801
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 48,
+          "moved": 42,
+          "paused": 6,
+          "same_positions": {
+            "default": {
+              "n": 42,
+              "median": 0.4801,
+              "p95": 113.5199,
+              "maximum": 370.5198
+            },
+            "fraction": {
+              "n": 42,
+              "median": 416.47985,
+              "p95": 1074.5194,
+              "maximum": 1355.5193
+            },
+            "matched": {
+              "n": 42,
+              "median": 0.4801,
+              "p95": 113.5199,
+              "maximum": 370.5198
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 6,
+              "median": 547.51965,
+              "p95": 662.4798,
+              "maximum": 662.4798
+            },
+            "matched": {
+              "n": 6,
+              "median": 507.9798,
+              "p95": 917.5195,
+              "maximum": 917.5195
+            }
+          }
+        }
+      }
+    }
+  },
+  "offscreen": {
+    "sha256": "f792566b61e24531977fc35a88fbb4283a122b5b56bab2d301d4189c95ece389",
+    "summary": {
+      "equal": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 8,
+              "median": 0.5,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "matched": {
+              "n": 8,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "intro": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 629.59,
+              "p95": 858.5,
+              "maximum": 858.5
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 8,
+              "median": 607.59,
+              "p95": 893.5,
+              "maximum": 893.5
+            },
+            "matched": {
+              "n": 8,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "heights": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 270.09,
+              "p95": 443.5,
+              "maximum": 443.5
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 31.09,
+              "p95": 41.32,
+              "maximum": 41.32
+            },
+            "fraction": {
+              "n": 8,
+              "median": 350.09,
+              "p95": 662.5,
+              "maximum": 662.5
+            },
+            "matched": {
+              "n": 8,
+              "median": 31.09,
+              "p95": 41.32,
+              "maximum": 41.32
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "gap": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 580.59,
+              "p95": 1021.5,
+              "maximum": 1021.5
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 6,
+          "paused": 2,
+          "same_positions": {
+            "default": {
+              "n": 6,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 6,
+              "median": 639.59,
+              "p95": 1113.5,
+              "maximum": 1113.5
+            },
+            "matched": {
+              "n": 6,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 2,
+              "median": 549.91,
+              "p95": 640.5,
+              "maximum": 640.5
+            },
+            "matched": {
+              "n": 2,
+              "median": 437.91,
+              "p95": 744.5,
+              "maximum": 744.5
+            }
+          }
+        }
+      },
+      "swapped": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 4,
+          "paused": 4,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 0.5,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 4,
+              "median": 532.0,
+              "p95": 631.68,
+              "maximum": 631.68
+            },
+            "matched": {
+              "n": 4,
+              "median": 507.59,
+              "p95": 917.5,
+              "maximum": 917.5
+            }
+          }
+        }
+      },
+      "manual": {
+        "headings": {
+          "total": 4,
+          "moved": 4,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 4,
+              "median": 871.09,
+              "p95": 1009.5,
+              "maximum": 1009.5
+            },
+            "matched": {
+              "n": 4,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 8,
+          "moved": 8,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 8,
+              "median": 110.5,
+              "p95": 371.5,
+              "maximum": 371.5
+            },
+            "fraction": {
+              "n": 8,
+              "median": 923.68,
+              "p95": 1375.5,
+              "maximum": 1375.5
+            },
+            "matched": {
+              "n": 8,
+              "median": 110.5,
+              "p95": 371.5,
+              "maximum": 371.5
+            }
+          },
+          "controls_when_paused": {}
+        }
+      },
+      "all": {
+        "headings": {
+          "total": 24,
+          "moved": 24,
+          "paused": 0,
+          "same_positions": {
+            "default": {
+              "n": 24,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            },
+            "fraction": {
+              "n": 24,
+              "median": 409.59,
+              "p95": 1009.5,
+              "maximum": 1021.5
+            },
+            "matched": {
+              "n": 24,
+              "median": 0.59,
+              "p95": 0.68,
+              "maximum": 0.68
+            }
+          },
+          "controls_when_paused": {}
+        },
+        "inside": {
+          "total": 48,
+          "moved": 42,
+          "paused": 6,
+          "same_positions": {
+            "default": {
+              "n": 42,
+              "median": 0.68,
+              "p95": 115.5,
+              "maximum": 371.5
+            },
+            "fraction": {
+              "n": 42,
+              "median": 451.18,
+              "p95": 1113.5,
+              "maximum": 1375.5
+            },
+            "matched": {
+              "n": 42,
+              "median": 0.68,
+              "p95": 115.5,
+              "maximum": 371.5
+            }
+          },
+          "controls_when_paused": {
+            "fraction": {
+              "n": 6,
+              "median": 545.41,
+              "p95": 640.5,
+              "maximum": 640.5
+            },
+            "matched": {
+              "n": 6,
+              "median": 507.59,
+              "p95": 917.5,
+              "maximum": 917.5
+            }
+          }
+        }
+      }
+    }
+  }
+}

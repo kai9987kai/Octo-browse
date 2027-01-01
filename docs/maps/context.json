@@ -1,0 +1,29 @@
+{
+  "plan_lf_sha256": "10b66bd1a62624ee31a6f0e7932e5865fc12d006cf5a11be71b5c7836c782f3d",
+  "vocabulary": {
+    "L": "\u00c9t\u00e9",
+    "A": "The crossing",
+    "B": "A blue boat \ud83d\udef6",
+    "C": "A grey boat \ud83d\udef6",
+    "R": "\u7aef"
+  },
+  "options": [
+    "LABR",
+    "LACR",
+    "LARB",
+    "LBABR",
+    "ABR",
+    "LR"
+  ],
+  "observations": {
+    "declined": 15184,
+    "empty": 2956,
+    "exact_locations": 20460,
+    "histories": 1296,
+    "later_occurrences": 3616,
+    "references": 19008,
+    "sequences": 15296,
+    "supported": 3824
+  },
+  "all_checks_matched": true
+}

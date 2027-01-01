@@ -15,3 +15,6 @@
 /docs/numbers/*.html text eol=lf
 /docs/numbers/*.json text eol=lf
 /docs/numbers/*.md text eol=lf
+/docs/maps/*.md text eol=lf
+/docs/maps/*.json text eol=lf
+/docs/maps/*.html text eol=lf

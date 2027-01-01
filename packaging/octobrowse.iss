@@ -1,7 +1,7 @@
 ; Inno Setup script for OctoBrowse. build_inno.ps1 supplies MyAppVersion.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "4.4"
+  #define MyAppVersion "4.5"
 #endif
 #define MyAppName "OctoBrowse"
 #define MyAppPublisher "OctoBrowse"

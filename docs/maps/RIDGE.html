@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';
+base-uri 'none'; form-action 'none'">
+<title>Ridge Line · Six guides, four clues · OctoBrowse</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fbf7eb;--ink:#133630;--muted:#49635d;--panel:#fffcf5;
+ --accent:#a63819;--line:#b5c6ba;--tag:#dfece3;--mark:#ffe4a5;--on:#fffcf5;--button:#15564b;
+ --sky:#f2d493;--sun:#fff6cf;--range:#ccb274;--ridge:#739787;--forest:#235952;--base:#113c38;--car:#c64223}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 'Segoe UI',sans-serif}
+main{width:min(74rem,93%);margin:auto;padding-block:1.25rem 3rem}
+small,.tag,footer,legend,.mast{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.13em}
+.mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem;color:var(--muted)}
+header{display:grid;grid-template-columns:5fr 6fr;align-items:center;background:var(--sky);color:#153733;
+ margin:1rem 0 1.55rem;border-radius:1.1rem;overflow:hidden}
+header div{padding:clamp(1rem,3vw,2.8rem);padding-right:0}
+header p{font-weight:500;line-height:1.4;max-width:26rem}
+svg{width:100%;height:auto;display:block;align-self:end}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;letter-spacing:-.04em;margin:.3rem 0 .65rem}
+h1{font-size:clamp(3.3rem,7.1vw,6.35rem);line-height:.95}
+h2{font-size:clamp(1.7rem,2.9vw,2.6rem)}
+h3{font-size:1.53rem}
+p{margin:.54rem 0}
+fieldset{margin:0;min-width:0;padding:0;border:none}
+legend,.tag{color:var(--accent);padding:0}
+legend{margin-bottom:.6rem}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.1vw,3.1rem)}
+.board>*{min-width:0}
+.pick,.rail{display:grid;gap:6px;margin-bottom:1.4rem}
+.pick{grid-template-columns:repeat(4,1fr)}
+.rail{grid-template-columns:repeat(6,1fr)}
+label{position:relative;cursor:pointer;min-width:0;text-align:center}
+input{width:100%;height:100%;opacity:0;position:absolute;inset:0;margin:0;cursor:pointer}
+label span{height:100%;min-height:2.8rem;font-size:.93rem;font-weight:600;display:grid;align-items:center;
+ border:1px solid var(--line);border-radius:.55rem;padding:.44rem .2rem}
+input:hover+span{border-color:var(--accent)}
+input:checked+span{color:var(--on);background:var(--button);border-color:var(--button);
+ box-shadow:inset 0 -4px 0 var(--sun)}
+input:focus-visible+span,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+b{font-variant-numeric:tabular-nums}
+.rail span{gap:.12rem;line-height:1.3}
+.rail b{font-size:1.26rem}
+.clue{margin-bottom:1.4rem}
+.clue p,.note,footer{color:var(--muted)}
+blockquote{margin:.94rem 0 0;border-left:3px solid var(--accent);padding:.65rem .85rem;
+ background:var(--tag);font:1.1rem/1.42 Georgia,serif}
+article{padding:clamp(1rem,2.3vw,2rem);background:var(--panel);border:1px solid var(--line);border-radius:1rem}
+.where{margin:1.3rem 0 0;font-weight:600}
+article section{padding:.7rem 0;border-bottom:1px solid var(--line)}
+article section:last-child{border:none;padding-bottom:0}
+article p{position:relative;padding-left:2.2rem}
+article small{position:absolute;left:0;top:.2em;color:var(--muted)}
+mark{background:none;color:inherit}
+details{margin-top:1.4rem;border-block:1px solid var(--line);padding:.75rem 0}
+summary{font-weight:650;cursor:pointer}
+li+li{margin-top:.55rem}
+footer{margin-top:1.5rem}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#f4efdf;--paper:#11262a;--panel:#193538;--line:#4b6d6e;--tag:#24484a;
+       --muted:#b6cdc4;--accent:#ffb68e;--button:#8bd8c7;--on:#0b272c}}
+@media(max-width:54rem){
+ .board{grid-template-columns:1fr}
+ header{grid-template-columns:1fr 1fr}
+ header div{padding-right:1rem}
+ header p{margin-bottom:0}
+ article{padding-inline:4vw}}
+@media(max-width:40rem){
+ header{grid-template-columns:1fr}
+ header div{padding-bottom:0}
+ .mast,small,legend,.tag,footer{font-size:.7rem}
+ .rail{gap:3px}.rail b{font-size:1rem}
+ .pick{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ :root{color-scheme:light;--ink:#111;--muted:#222;--accent:#111;--panel:white;--paper:white}
+ main{width:100%;padding:0}header{display:block;margin:0}header div{padding:.5rem 0}h1{font-size:2rem}
+ svg,details,footer,.note{display:none}input:checked+span{color:black;outline:2px solid black}
+ .board{display:block}article{padding:.6rem 1rem;margin-top:1rem}section{break-inside:avoid}}
+
+@supports selector(main:has(input:checked)){
+.clue,.where,.rail b,article{display:none}
+main:has(#t0:checked) .t0{display:block}
+main:has(#t0:checked) mark.t0{display:inline;color:#17302b;background:var(--mark)}
+main:has(#t1:checked) .t1{display:block}
+main:has(#t1:checked) mark.t1{display:inline;color:#17302b;background:var(--mark)}
+main:has(#t2:checked) .t2{display:block}
+main:has(#t2:checked) mark.t2{display:inline;color:#17302b;background:var(--mark)}
+main:has(#t3:checked) .t3{display:block}
+main:has(#t3:checked) mark.t3{display:inline;color:#17302b;background:var(--mark)}
+main:has(#v1:checked) .v1{display:block}
+main:has(#v2:checked) .v2{display:block}
+main:has(#v3:checked) .v3{display:block}
+main:has(#v4:checked) .v4{display:block}
+main:has(#v5:checked) .v5{display:block}
+main:has(#v6:checked) .v6{display:block}
+}
+</style></head><body><main>
+<div class="mast"><span>OctoBrowse / Field notes</span><span>Offline exercise · 01</span></div>
+<header><div><small>Museum railway</small><h1>Ridge Line</h1>
+<p>Six editions of one fictional guide. What changed between the first and last?</p></div>
+<svg viewBox="0 0 640 268" xmlns="http://www.w3.org/2000/svg" role="img"
+aria-label="A small red funicular climbing past pine trees toward a sunlit ridge">
+<circle cx="470" cy="73" r="44" fill="var(--sun)"/>
+<path fill="var(--sun)" d="M49 58H184L144 55 119 49 92 56ZM325 91H414L375 85Z"/>
+<path fill="var(--range)" d="M0 155L98 93 126 101 185 65 208 69 233 54 321 139 370 117
+ 397 123 507 76 588 110 640 75V268H0Z"/>
+<path fill="var(--sun)" d="M173 73L185 65 208 69 233 54 262 82 235 66 220 81 215 71 202 77
+ 187 69ZM472 91L507 76 533 87 512 84 502 89 498 84Z"/>
+<path fill="var(--ridge)" d="M0 61L42 80 83 87 199 141 255 151 323 187 640 250V268H0Z"/>
+<path fill="var(--forest)" d="M0 212L177 195 312 147 431 121 533 77 598 63 640 37V268H0Z"/>
+<path fill="var(--base)" d="M0 261L640 81V268H0Z"/>
+<path stroke="var(--ink)" stroke-width="5" d="M-5 252L650 68"/>
+<path stroke="var(--sun)" stroke-width="2" d="M-5 249L650 65"/>
+<g transform="translate(326 156) rotate(-15.7)">
+<rect x="-57" y="-42" width="114" height="39" rx="5" fill="var(--car)"/>
+<path stroke="var(--ink)" stroke-width="5" d="M-59 -41H58M-52 -3H52"/>
+<path stroke="var(--sun)" stroke-width="2" d="M-57 -13H57"/>
+<path fill="var(--sun)" d="M-50 -35H-28V-19H-50ZM-22 -35H-3V-19H-22ZM3 -35H22V-19H3ZM28 -35H50V-19H28Z"/>
+</g><g fill="var(--base)"><path transform="translate(0 277) scale(1.51)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(40 270) scale(1.10)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(68 270) scale(1.34)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(116 274) scale(0.64)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(152 272) scale(1.10)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(489 216) scale(0.83)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(531 197) scale(0.58)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(574 190) scale(0.97)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(638 160) scale(1.51)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/></g></svg></header>
+<div class="board"><div>
+<fieldset><legend>01 &nbsp; Pick a clue</legend><div class="pick"><label><input type="radio" name="clue" id="t0" checked><span>Carriage</span></label><label><input type="radio" name="clue" id="t1"><span>Lanterns</span></label><label><input type="radio" name="clue" id="t2"><span>Tickets</span></label><label><input type="radio" name="clue" id="t3"><span>Order</span></label></div></fieldset>
+<div aria-live="polite"><div class="clue t0"><h2>When did the glass carriage return?</h2><p>The first and last guides say the same thing. Read editions 3 and 4 to find the workshop notice.</p><blockquote>The glass carriage runs on Sundays. Look for a blue star on its door.</blockquote></div><div class="clue t1"><h2>What did both ends leave out?</h2><p>An exhibition appeared in edition 2 and was gone by edition 5. Try the “Only between” filter.</p><blockquote>The paper lanterns are here for the midsummer exhibition only.</blockquote></div><div class="clue t2"><h2>Which editions print this line twice?</h2><p>Look under both Field notes and The print room. An identical sentence can have two different locations.</p><blockquote>Take a folded paper ticket from the brass tray.</blockquote></div><div class="clue t3"><h2>Which exhibit comes first?</h2><p>The flags and clock each appear once per guide. Read editions 4 and 5 to see their order reverse.</p><blockquote>A · The upper gallery displays signal flags from the first winter service.<br>B · A glass case holds a clock that lost a minute on every climb.</blockquote></div></div>
+<fieldset><legend>02 &nbsp; Inspect an edition</legend><div class="rail"><label><input type="radio" name="edition" id="v1"><span>v1<b class="t0">1</b><b class="t1">0</b><b class="t2">1</b><b class="t3">AB</b></span></label><label><input type="radio" name="edition" id="v2"><span>v2<b class="t0">1</b><b class="t1">1</b><b class="t2">2</b><b class="t3">AB</b></span></label><label><input type="radio" name="edition" id="v3" checked><span>v3<b class="t0">0</b><b class="t1">1</b><b class="t2">2</b><b class="t3">AB</b></span></label><label><input type="radio" name="edition" id="v4"><span>v4<b class="t0">0</b><b class="t1">1</b><b class="t2">1</b><b class="t3">AB</b></span></label><label><input type="radio" name="edition" id="v5"><span>v5<b class="t0">1</b><b class="t1">0</b><b class="t2">1</b><b class="t3">BA</b></span></label><label><input type="radio" name="edition" id="v6"><span>v6<b class="t0">1</b><b class="t1">0</b><b class="t2">2</b><b class="t3">BA</b></span></label></div></fieldset>
+<p class="note">The strip counts exact copies of the selected paragraph. For Order it shows which
+exhibit comes first. Use Tab and the arrow keys to explore.</p>
+<details><summary>Try it in OctoBrowse</summary><ol>
+<li>Launch <b>try_map.cmd</b> or run <b>python main.py --map-demo</b> from the source folder.</li>
+<li>Press <b>Next stop</b> to compare the two panes. Look for the longer map room description.</li>
+<li>Choose <b>Explore six saves</b>. Search for <b>glass carriage</b> and inspect the returned paragraph.</li>
+<li>Choose the order filter and inspect the flags. Compare editions 4 and 5. Check the exact lines in
+each copy before drawing a conclusion.</li></ol></details>
+</div><div aria-live="polite"><article class="v1"><div class="tag">Guide 1 of 6 · Saved text</div><p class="where t0">Found at ¶4</p><p class="where t1">No copy of that paragraph in this save</p><p class="where t2">Found at ¶7</p><p class="where t3">Flags A at ¶9  ·  Clock B at ¶10</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p></section><section><h3>The carriage shed</h3><p><small>¶4</small><mark class="t0">The glass carriage runs on Sundays. Look for a blue star on its door.</mark></p><p><small>¶5</small>Journey time: 18 min</p></section><section><h3>Field notes</h3><p><small>¶7</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶9</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p><p><small>¶10</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p></section><section><h3>The clock room</h3><p><small>¶12</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶14</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p></section><section><h3>Field notes</h3><p><small>¶16</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶18</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article><article class="v2"><div class="tag">Guide 2 of 6 · Saved text</div><p class="where t0">Found at ¶4</p><p class="where t1">Found at ¶11</p><p class="where t2">Found at ¶7 and ¶16</p><p class="where t3">Flags A at ¶9  ·  Clock B at ¶10</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p></section><section><h3>The carriage shed</h3><p><small>¶4</small><mark class="t0">The glass carriage runs on Sundays. Look for a blue star on its door.</mark></p><p><small>¶5</small>Journey time: 18 min</p></section><section><h3>Field notes</h3><p><small>¶7</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶9</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p><p><small>¶10</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p><p><small>¶11</small><mark class="t1">The paper lanterns are here for the midsummer exhibition only.</mark></p></section><section><h3>The clock room</h3><p><small>¶13</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶15</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p><p><small>¶16</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Field notes</h3><p><small>¶18</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶20</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article><article class="v3"><div class="tag">Guide 3 of 6 · Saved text</div><p class="where t0">No copy of that paragraph in this save</p><p class="where t1">Found at ¶12</p><p class="where t2">Found at ¶8 and ¶17</p><p class="where t3">Flags A at ¶10  ·  Clock B at ¶11</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p><p><small>¶3</small>The large model is back in the map room. A hand-painted strip of cloud can be drawn across the hills. At each end of the strip a tiny boat marks a different tide.</p></section><section><h3>The carriage shed</h3><p><small>¶5</small>The glass carriage is in the workshop this month.</p><p><small>¶6</small>Journey time: 18 min</p></section><section><h3>Field notes</h3><p><small>¶8</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶10</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p><p><small>¶11</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p><p><small>¶12</small><mark class="t1">The paper lanterns are here for the midsummer exhibition only.</mark></p></section><section><h3>The clock room</h3><p><small>¶14</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶16</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p><p><small>¶17</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Field notes</h3><p><small>¶19</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶21</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article><article class="v4"><div class="tag">Guide 4 of 6 · Saved text</div><p class="where t0">No copy of that paragraph in this save</p><p class="where t1">Found at ¶12</p><p class="where t2">Found at ¶8</p><p class="where t3">Flags A at ¶10  ·  Clock B at ¶11</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p><p><small>¶3</small>The large model is back in the map room. A hand-painted strip of cloud can be drawn across the hills. At each end of the strip a tiny boat marks a different tide.</p></section><section><h3>The carriage shed</h3><p><small>¶5</small>The glass carriage is in the workshop this month.</p><p><small>¶6</small>Journey time: 18 min</p></section><section><h3>Field notes</h3><p><small>¶8</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶10</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p><p><small>¶11</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p><p><small>¶12</small><mark class="t1">The paper lanterns are here for the midsummer exhibition only.</mark></p></section><section><h3>The clock room</h3><p><small>¶14</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶16</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p></section><section><h3>Field notes</h3><p><small>¶18</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶20</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article><article class="v5"><div class="tag">Guide 5 of 6 · Saved text</div><p class="where t0">Found at ¶5</p><p class="where t1">No copy of that paragraph in this save</p><p class="where t2">Found at ¶8</p><p class="where t3">Flags A at ¶11  ·  Clock B at ¶10</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p><p><small>¶3</small>The large model is back in the map room. A hand-painted strip of cloud can be drawn across the hills. At each end of the strip a tiny boat marks a different tide.</p></section><section><h3>The carriage shed</h3><p><small>¶5</small><mark class="t0">The glass carriage runs on Sundays. Look for a blue star on its door.</mark></p><p><small>¶6</small>Journey time: 15 min</p></section><section><h3>Field notes</h3><p><small>¶8</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶10</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p><p><small>¶11</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p></section><section><h3>The clock room</h3><p><small>¶13</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶15</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p></section><section><h3>Field notes</h3><p><small>¶17</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶19</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article><article class="v6"><div class="tag">Guide 6 of 6 · Saved text</div><p class="where t0">Found at ¶5</p><p class="where t1">No copy of that paragraph in this save</p><p class="where t2">Found at ¶8 and ¶16</p><p class="where t3">Flags A at ¶11  ·  Clock B at ¶10</p><section><h3>A map of the ridge</h3><p><small>¶2</small>Two rails trace the slope above a miniature port. One carriage rises into the light as the other disappears behind a line of painted pines.</p><p><small>¶3</small>The large model is back in the map room. A hand-painted strip of cloud can be drawn across the hills. At each end of the strip a tiny boat marks a different tide.</p></section><section><h3>The carriage shed</h3><p><small>¶5</small><mark class="t0">The glass carriage runs on Sundays. Look for a blue star on its door.</mark></p><p><small>¶6</small>Journey time: 15 min</p></section><section><h3>Field notes</h3><p><small>¶8</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Inside the station</h3><p><small>¶10</small><mark class="t3">A glass case holds a clock that lost a minute on every climb.</mark></p><p><small>¶11</small><mark class="t3">The upper gallery displays signal flags from the first winter service.</mark></p></section><section><h3>The clock room</h3><p><small>¶13</small>A dial cut from a single sheet of copper turns once for every twelve journeys.</p></section><section><h3>The print room</h3><p><small>¶15</small>The old ticket press still uses the outline of a swallow to mark the return journey.</p><p><small>¶16</small><mark class="t2">Take a folded paper ticket from the brass tray.</mark></p></section><section><h3>Field notes</h3><p><small>¶18</small>Compare the stamped time on the ticket with the time drawn by the station artist.</p></section><section><h3>At the summit</h3><p><small>¶20</small>At the window, line up the white dots on the glass with the three peaks. The smallest peak is the only one with a weather vane.</p></section></article></div></div>
+<footer>Fictional guides · Save order only · Paragraph numbers include headings</footer>
+</main></body></html>

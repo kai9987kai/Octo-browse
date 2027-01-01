@@ -1,0 +1,534 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';
+base-uri 'none'; form-action 'none'">
+<title>Ridge Line · Reading plan exercise · OctoBrowse 4.5</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fffdf7;--sheet:#f2efe6;--ink:#143e3c;--muted:#486562;--line:#bbcdc3;
+ --wash:#e5eee8;--green:#116450;--on:#fff;--orange:#a43d16;--tan:#f8e8d8;--focus:#175dbe}
+body{margin:0;color:var(--ink);background:var(--sheet);font:16px/1.45 "Segoe UI",sans-serif}
+main{--side:clamp(1rem,3vw,2.2rem);max-width:1060px;margin:0 auto;padding:25px 26px 44px}
+header{border-radius:18px 18px 0 0;background:#123d3b;color:#fffae9;display:grid;align-items:center;
+ grid-template-columns:1fr 32%;gap:24px;padding:23px var(--side)}
+header svg{width:100%;display:block;border-radius:80px 80px 9px 9px;background:#ffdf9f;
+ --sun:#fff6cf;--range:#d4a968;--ridge:#739787;--forest:#235952;--base:#0a302d;--ink:#091e23;--car:#ee5926}
+h1,h2,h3,p,fieldset{margin:0}
+.stamp,legend,.status,.caption{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em}
+.stamp{color:#ffdd97;letter-spacing:.14em}
+h1{font:600 clamp(1.9rem,3.4vw,2.79rem)/1.1 Georgia,serif;margin:.22em 0;letter-spacing:-.027em}
+.intro{max-width:57ch;color:#e1ece4}
+.board{background:var(--paper);padding:20px var(--side) 24px;border-radius:0 0 18px 18px}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0;color:var(--muted);margin:0 0 6px}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+label{position:relative;cursor:pointer;display:block}
+input{opacity:0;position:absolute;left:50%;top:50%;width:1px;height:1px;margin:0}
+input:focus-visible+span,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topics span{display:grid;place-content:center;border:1px solid var(--line);border-radius:9px;
+ height:100%;padding:9px 5px;text-align:center;font-weight:600;font-size:.93rem}
+label:hover span{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+input:checked+span{background:var(--green);color:var(--on);border-color:var(--green)}
+.pick{margin-top:19px}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+.rail::before{content:"";position:absolute;top:35%;left:3%;right:3%;height:4px;border-block:2px solid var(--line)}
+.rail span{display:block;position:relative;background:var(--paper);border-radius:10px;
+ text-align:center;padding:7px 0;line-height:1.12;border:1px solid var(--line)}
+.rail b{font:600 1.65rem/1.1 Georgia,serif}
+.rail small{font-weight:600;font-size:.78rem;line-height:1.5;display:block}
+span.fixed{color:var(--ink);background:var(--wash);border:1px dashed var(--muted)}
+.rail .included,input:checked+span .skipped{display:none}
+input:checked+span .included{display:block}
+.panel,.answer,.found,.hint{display:none}
+.panel{margin-top:24px;border-top:1px dashed var(--line);padding-top:21px}
+h2{font:600 1.48rem/1.12 Georgia,serif;letter-spacing:-.012em}
+.answer{margin:13px 0 10px;background:var(--tan);color:var(--orange);border-radius:11px;padding:12px 18px;
+ grid-template-columns:minmax(0,1fr) auto;gap:4px 15px;align-items:center}
+.answer.done{background:var(--wash);color:var(--green)}
+.answer strong{font-size:1.08rem}
+.meter{height:7px;display:flex;align-self:center;gap:3px;min-width:150px}
+.meter b{background:var(--paper);box-shadow:inset 0 0 0 1px currentColor;flex:1;border-radius:2px}
+.meter b.lit{background:currentColor}
+.caption{letter-spacing:.04em;font-size:.75rem;text-align:right}
+.answer p{font-size:.93rem;color:var(--ink)}
+.legend,.explain p,footer{font-size:.9rem;color:var(--muted)}
+.legend{margin:12px 0 6px}
+.hint{margin-top:0;font-size:.91rem}
+.hint p{margin:6px 0;color:var(--muted);font-size:.94rem}
+.challenge{display:grid;align-items:center;gap:14px;grid-template-columns:minmax(0,1fr) 13.6rem 5rem;
+ border-bottom:1px solid var(--line);padding:10px 0;break-inside:avoid}
+h3{font-weight:650;font-size:1rem}
+.challenge p{font-size:.9rem;color:var(--muted)}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-variant-numeric:tabular-nums}
+.stops b,.stops i{font-size:1rem;font-weight:650;text-align:center;font-style:normal;
+ color:var(--green);padding:4px 0;border-radius:8px}
+.stops b{display:block;box-shadow:inset 0 0 0 1px var(--green)}
+.stops label:hover b{outline:2px solid var(--green);outline-offset:1px}
+.stops i{color:var(--line)}
+.status{font-size:.69rem;letter-spacing:.06em;text-align:right}
+.found{color:var(--green)}
+.missing{color:var(--orange)}
+details{margin-top:16px}
+summary{font-weight:650;cursor:pointer;color:var(--green)}
+.explain p{margin:8px 0 0;max-width:80ch}
+ol.routes{list-style:none;margin:12px 0;padding:0}
+.routes li{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.routes span{font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.routes small{color:var(--muted);font-weight:600}
+footer{padding:15px 3px}
+@supports selector(:has(input:checked)){
+ .fallback{display:none}
+ main:has(#all:checked) .panel.all{display:block}
+main:has(#glass:checked) .panel.glass{display:block}
+main:has(#ticket:checked) .panel.ticket{display:block}
+main:has(#order:checked) .panel.order{display:block}
+main:not(:has(#s2:checked)):not(:has(#s3:checked)):not(:has(#s4:checked)):not(:has(#s5:checked)) .answer.route0{display:grid}main:not(:has(#s2:checked)):not(:has(#s3:checked)):not(:has(#s4:checked)):not(:has(#s5:checked)) .hint.route0{display:block}
+main:has(#s2:checked):not(:has(#s3:checked)):not(:has(#s4:checked)):not(:has(#s5:checked)) .answer.route1{display:grid}main:has(#s2:checked):not(:has(#s3:checked)):not(:has(#s4:checked)):not(:has(#s5:checked)) .hint.route1{display:block}
+main:not(:has(#s2:checked)):has(#s3:checked):not(:has(#s4:checked)):not(:has(#s5:checked)) .answer.route2{display:grid}main:not(:has(#s2:checked)):has(#s3:checked):not(:has(#s4:checked)):not(:has(#s5:checked)) .hint.route2{display:block}
+main:has(#s2:checked):has(#s3:checked):not(:has(#s4:checked)):not(:has(#s5:checked)) .answer.route3{display:grid}main:has(#s2:checked):has(#s3:checked):not(:has(#s4:checked)):not(:has(#s5:checked)) .hint.route3{display:block}
+main:not(:has(#s2:checked)):not(:has(#s3:checked)):has(#s4:checked):not(:has(#s5:checked)) .answer.route4{display:grid}main:not(:has(#s2:checked)):not(:has(#s3:checked)):has(#s4:checked):not(:has(#s5:checked)) .hint.route4{display:block}
+main:has(#s2:checked):not(:has(#s3:checked)):has(#s4:checked):not(:has(#s5:checked)) .answer.route5{display:grid}main:has(#s2:checked):not(:has(#s3:checked)):has(#s4:checked):not(:has(#s5:checked)) .hint.route5{display:block}
+main:not(:has(#s2:checked)):has(#s3:checked):has(#s4:checked):not(:has(#s5:checked)) .answer.route6{display:grid}main:not(:has(#s2:checked)):has(#s3:checked):has(#s4:checked):not(:has(#s5:checked)) .hint.route6{display:block}
+main:has(#s2:checked):has(#s3:checked):has(#s4:checked):not(:has(#s5:checked)) .answer.route7{display:grid}main:has(#s2:checked):has(#s3:checked):has(#s4:checked):not(:has(#s5:checked)) .hint.route7{display:block}
+main:not(:has(#s2:checked)):not(:has(#s3:checked)):not(:has(#s4:checked)):has(#s5:checked) .answer.route8{display:grid}main:not(:has(#s2:checked)):not(:has(#s3:checked)):not(:has(#s4:checked)):has(#s5:checked) .hint.route8{display:block}
+main:has(#s2:checked):not(:has(#s3:checked)):not(:has(#s4:checked)):has(#s5:checked) .answer.route9{display:grid}main:has(#s2:checked):not(:has(#s3:checked)):not(:has(#s4:checked)):has(#s5:checked) .hint.route9{display:block}
+main:not(:has(#s2:checked)):has(#s3:checked):not(:has(#s4:checked)):has(#s5:checked) .answer.route10{display:grid}main:not(:has(#s2:checked)):has(#s3:checked):not(:has(#s4:checked)):has(#s5:checked) .hint.route10{display:block}
+main:has(#s2:checked):has(#s3:checked):not(:has(#s4:checked)):has(#s5:checked) .answer.route11{display:grid}main:has(#s2:checked):has(#s3:checked):not(:has(#s4:checked)):has(#s5:checked) .hint.route11{display:block}
+main:not(:has(#s2:checked)):not(:has(#s3:checked)):has(#s4:checked):has(#s5:checked) .answer.route12{display:grid}main:not(:has(#s2:checked)):not(:has(#s3:checked)):has(#s4:checked):has(#s5:checked) .hint.route12{display:block}
+main:has(#s2:checked):not(:has(#s3:checked)):has(#s4:checked):has(#s5:checked) .answer.route13{display:grid}main:has(#s2:checked):not(:has(#s3:checked)):has(#s4:checked):has(#s5:checked) .hint.route13{display:block}
+main:not(:has(#s2:checked)):has(#s3:checked):has(#s4:checked):has(#s5:checked) .answer.route14{display:grid}main:not(:has(#s2:checked)):has(#s3:checked):has(#s4:checked):has(#s5:checked) .hint.route14{display:block}
+main:has(#s2:checked):has(#s3:checked):has(#s4:checked):has(#s5:checked) .answer.route15{display:grid}main:has(#s2:checked):has(#s3:checked):has(#s4:checked):has(#s5:checked) .hint.route15{display:block}
+main:has(#s2:checked) .stop2{background:var(--green);color:var(--on);text-decoration:underline}
+main:has(#s2:checked) .uses2 .found{display:block}
+main:has(#s2:checked) .uses2 .missing{display:none}
+main:has(#s3:checked) .stop3{background:var(--green);color:var(--on);text-decoration:underline}
+main:has(#s3:checked) .uses3 .found{display:block}
+main:has(#s3:checked) .uses3 .missing{display:none}
+main:has(#s4:checked) .stop4{background:var(--green);color:var(--on);text-decoration:underline}
+main:has(#s4:checked) .uses4 .found{display:block}
+main:has(#s4:checked) .uses4 .missing{display:none}
+main:has(#s5:checked) .stop5{background:var(--green);color:var(--on);text-decoration:underline}
+main:has(#s5:checked) .uses5 .found{display:block}
+main:has(#s5:checked) .uses5 .missing{display:none}
+}
+@supports not selector(:has(input:checked)){
+ fieldset{display:none}
+ .panel:first-child{display:block}
+}
+@media(prefers-color-scheme:dark){
+ :root{--sheet:#0d2121;--paper:#152e2f;--ink:#faf4df;--muted:#bad4cd;--line:#43605d;
+ --wash:#203f3c;--green:#99e7cc;--on:#102827;--orange:#ffc190;--tan:#44342c;--focus:#ffdb86}
+}
+@media(max-width:800px){
+ main{padding:14px}
+ header{grid-template-columns:1fr 28%;gap:12px}
+ .challenge{grid-template-columns:minmax(0,1fr) 10rem 4.7rem;gap:10px}
+ .intro{font-size:.95rem}
+}
+@media(max-width:660px){
+ main{padding:10px;--side:16px}
+ header{display:block;padding:18px var(--side)}
+ header svg{display:none}
+ .stamp,legend{font-size:.66rem}
+ .topics{grid-template-columns:1fr 1fr}
+ .rail{gap:5px}
+ .rail b{font-size:1.35rem}
+ .rail small{font-size:.72rem}
+ .answer{grid-template-columns:1fr;padding:12px;gap:6px}
+ .answer .meter{grid-row:4}
+ .caption{text-align:left}
+ .challenge{grid-template-columns:1fr auto;gap:8px}
+ .challenge div:first-child{grid-column:1/-1}
+ .stops{max-width:210px}
+ .panel{margin-top:18px;padding-top:17px}
+ .routes li{gap:5px 12px}
+}
+@media(forced-colors:active){
+ input:checked+span{outline:3px solid Highlight;outline-offset:-4px}
+ .stops b{outline:1px solid}
+}
+@media print{
+ :root{color-scheme:light;--sheet:white;--paper:white;--ink:#111;--muted:#222;--line:#777;
+ --wash:#ddd;--green:#111;--on:white;--orange:#111;--tan:white}
+ main{padding:0}
+ header,header *{background:none;color:#111;padding:0}
+ header{display:block}
+ fieldset,details,header svg,.intro,.stamp,footer,.meter{display:none}
+ .board{padding:0}
+ .panel{border:0}
+ .answer{border:1px solid;display:none}
+ .answer .caption{display:block}
+ .hint{display:none!important}
+ .stops b{border:1px solid;color:#111!important;background:none!important}
+ .tap{display:none}
+ .challenge{padding:6px 0}
+}
+</style></head>
+<body><main>
+<header><div><div class="stamp">Ridge Line &nbsp; / &nbsp; Reading plan</div>
+<h1>Which guides can you skip?</h1>
+<p class="intro">Six editions of one railway guide. Read as few as possible while covering each change.
+The first and last stops are fixed.</p></div><svg viewBox="0 0 640 268" xmlns="http://www.w3.org/2000/svg" role="img"
+aria-label="A small red funicular climbing past pine trees toward a sunlit ridge">
+<circle cx="470" cy="73" r="44" fill="var(--sun)"/>
+<path fill="var(--sun)" d="M49 58H184L144 55 119 49 92 56ZM325 91H414L375 85Z"/>
+<path fill="var(--range)" d="M0 155L98 93 126 101 185 65 208 69 233 54 321 139 370 117
+ 397 123 507 76 588 110 640 75V268H0Z"/>
+<path fill="var(--sun)" d="M173 73L185 65 208 69 233 54 262 82 235 66 220 81 215 71 202 77
+ 187 69ZM472 91L507 76 533 87 512 84 502 89 498 84Z"/>
+<path fill="var(--ridge)" d="M0 61L42 80 83 87 199 141 255 151 323 187 640 250V268H0Z"/>
+<path fill="var(--forest)" d="M0 212L177 195 312 147 431 121 533 77 598 63 640 37V268H0Z"/>
+<path fill="var(--base)" d="M0 261L640 81V268H0Z"/>
+<path stroke="var(--ink)" stroke-width="5" d="M-5 252L650 68"/>
+<path stroke="var(--sun)" stroke-width="2" d="M-5 249L650 65"/>
+<g transform="translate(326 156) rotate(-15.7)">
+<rect x="-57" y="-42" width="114" height="39" rx="5" fill="var(--car)"/>
+<path stroke="var(--ink)" stroke-width="5" d="M-59 -41H58M-52 -3H52"/>
+<path stroke="var(--sun)" stroke-width="2" d="M-57 -13H57"/>
+<path fill="var(--sun)" d="M-50 -35H-28V-19H-50ZM-22 -35H-3V-19H-22ZM3 -35H22V-19H3ZM28 -35H50V-19H28Z"/>
+</g><g fill="var(--base)"><path transform="translate(0 277) scale(1.51)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(40 270) scale(1.10)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(68 270) scale(1.34)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(116 274) scale(0.64)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(152 272) scale(1.10)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(489 216) scale(0.83)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(531 197) scale(0.58)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(574 190) scale(0.97)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/><path transform="translate(638 160) scale(1.51)" d="M0 -100L-14 -51H-8L-24 -14H-4V0H4V-14H24L8 -51H14Z"/></g></svg></header>
+<div class="board">
+<fieldset><legend>Choose a question</legend><div class="topics"><label><input type="radio" name="focus" id="all" checked><span>All changes</span></label><label><input type="radio" name="focus" id="glass"><span>Carriage</span></label><label><input type="radio" name="focus" id="ticket"><span>Ticket</span></label><label><input type="radio" name="focus" id="order"><span>Flags &amp; clock</span></label></div></fieldset>
+<fieldset class="pick"><legend>Pick your stops · Select again to remove</legend><div class="rail"><span class="fixed"><b>1</b><small>Fixed</small></span><label><input type="checkbox" id="s2" aria-label="Read guide 2"><span><b>2</b><small class="skipped">Add</small><small class="included">In</small></span></label><label><input type="checkbox" id="s3" aria-label="Read guide 3"><span><b>3</b><small class="skipped">Add</small><small class="included">In</small></span></label><label><input type="checkbox" id="s4" aria-label="Read guide 4"><span><b>4</b><small class="skipped">Add</small><small class="included">In</small></span></label><label><input type="checkbox" id="s5" aria-label="Read guide 5"><span><b>5</b><small class="skipped">Add</small><small class="included">In</small></span></label><span class="fixed"><b>6</b><small>Fixed</small></span></div></fieldset>
+<p class="fallback">For the interactive exercise, open this file in a browser with CSS :has support.
+The solutions below also work on paper.</p>
+<div class="panels"><article class="panel all" id="task-all">
+<h2>Cover all nine changed paragraphs</h2>
+<div class="summary" aria-live="polite" aria-atomic="true"><section class="answer route0" data-mask="0">
+<strong>6 more checks to cover</strong><span class="caption">2 guides · 0 of 6 covered</span>
+<p>Your stops · 1 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></span></section>
+<details class="hint route0"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route1" data-mask="1">
+<strong>4 more checks to cover</strong><span class="caption">3 guides · 2 of 6 covered</span>
+<p>Your stops · 1 → 2 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b></b><b></b><b></b><b></b></span></section>
+<details class="hint route1"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route2" data-mask="2">
+<strong>3 more checks to cover</strong><span class="caption">3 guides · 3 of 6 covered</span>
+<p>Your stops · 1 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b><b></b><b></b></span></section>
+<details class="hint route2"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route3" data-mask="3">
+<strong>3 more checks to cover</strong><span class="caption">4 guides · 3 of 6 covered</span>
+<p>Your stops · 1 → 2 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b><b></b><b></b></span></section>
+<details class="hint route3"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route4" data-mask="4">
+<strong>2 more checks to cover</strong><span class="caption">3 guides · 4 of 6 covered</span>
+<p>Your stops · 1 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b><b></b></span></section>
+<details class="hint route4"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route5" data-mask="5">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 2 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route5"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route6" data-mask="6">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route6"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route7" data-mask="7">
+<strong>1 more check to cover</strong><span class="caption">5 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route7"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route8" data-mask="8">
+<strong>4 more checks to cover</strong><span class="caption">3 guides · 2 of 6 covered</span>
+<p>Your stops · 1 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b></b><b></b><b></b><b></b></span></section>
+<details class="hint route8"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route9" data-mask="9">
+<strong>2 more checks to cover</strong><span class="caption">4 guides · 4 of 6 covered</span>
+<p>Your stops · 1 → 2 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b><b></b></span></section>
+<details class="hint route9"><summary>Give me one clue</summary><p>Try one guide from 3 to 4 for “Carriage in the workshop”.</p></details>
+<section class="answer route10" data-mask="10">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route10"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route11" data-mask="11">
+<strong>1 more check to cover</strong><span class="caption">5 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 2 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route11"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route12" data-mask="12">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 5 of 6 covered</span>
+<p>Your stops · 1 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b></b></span></section>
+<details class="hint route12"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route13 done" data-mask="13">
+<strong>You found a shortest route</strong><span class="caption">5 guides · 6 of 6 covered</span>
+<p>Your stops · 1 → 2 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route13"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route14 done" data-mask="14">
+<strong>You found a shortest route</strong><span class="caption">5 guides · 6 of 6 covered</span>
+<p>Your stops · 1 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route14"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route15 done" data-mask="15">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">6 guides · 6 of 6 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route15"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details></div>
+<p class="legend">Each row needs one of the guides shown. An underlined number is in your plan.
+<span class="tap">Select any number to update all rows.</span></p>
+<div class="challenge uses2 uses3">
+<div><h3>Two ticket notices</h3><p>The print room repeats the ticket line.</p></div>
+<div class="stops"><label for="s2" title="Toggle guide 2 across all checks"><b class="stop2">2</b></label><label for="s3" title="Toggle guide 3 across all checks"><b class="stop3">3</b></label><i aria-hidden="true">·</i><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses4 uses5">
+<div><h3>Back to one notice</h3><p>The extra line disappears before returning in guide 6.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><label for="s5" title="Toggle guide 5 across all checks"><b class="stop5">5</b></label></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses3 uses4">
+<div><h3>Carriage in the workshop</h3><p>The Sunday service notice is missing.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><label for="s3" title="Toggle guide 3 across all checks"><b class="stop3">3</b></label><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses2 uses3 uses4">
+<div><h3>Lantern exhibition</h3><p>The exhibition is absent at both ends.</p></div>
+<div class="stops"><label for="s2" title="Toggle guide 2 across all checks"><b class="stop2">2</b></label><label for="s3" title="Toggle guide 3 across all checks"><b class="stop3">3</b></label><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses4">
+<div><h3>Flags before the clock</h3><p>The last guide before the change in order.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses5">
+<div><h3>Clock before the flags</h3><p>The first guide after the change in order.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s5" title="Toggle guide 5 across all checks"><b class="stop5">5</b></label></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<details class="explain"><summary>See the shortest plans</summary>
+<ol class="routes"><li><span>1 › 2 › 4 › 5 › 6</span><small>Another shortest plan</small></li><li><span>1 › 3 › 4 › 5 › 6</span><small>Desktop suggestion</small></li></ol><p>Some passages change only once. The first and last guides cover those. The two sides of the exhibition swap require 4 and 5. The double ticket still needs 2 or 3.</p></details>
+</article>
+<article class="panel glass" id="task-glass">
+<h2>When did Sunday service disappear?</h2>
+<div class="summary" aria-live="polite" aria-atomic="true"><section class="answer route0" data-mask="0">
+<strong>1 more check to cover</strong><span class="caption">2 guides · 0 of 1 covered</span>
+<p>Your stops · 1 → 6</p><span class="meter" aria-hidden="true"><b></b></span></section>
+<details class="hint route0"><summary>Give me one clue</summary><p>Try one guide from 3 to 4 for “Carriage in the workshop”.</p></details>
+<section class="answer route1" data-mask="1">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 0 of 1 covered</span>
+<p>Your stops · 1 → 2 → 6</p><span class="meter" aria-hidden="true"><b></b></span></section>
+<details class="hint route1"><summary>Give me one clue</summary><p>Try one guide from 3 to 4 for “Carriage in the workshop”.</p></details>
+<section class="answer route2 done" data-mask="2">
+<strong>You found a shortest route</strong><span class="caption">3 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route2"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route3 done" data-mask="3">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">4 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route3"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route4 done" data-mask="4">
+<strong>You found a shortest route</strong><span class="caption">3 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route4"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route5 done" data-mask="5">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">4 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route5"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route6 done" data-mask="6">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">4 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route6"><summary>Give me one clue</summary><p>Try dropping guide 3. Its checks are covered by other stops.</p></details>
+<section class="answer route7 done" data-mask="7">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route7"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route8" data-mask="8">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 0 of 1 covered</span>
+<p>Your stops · 1 → 5 → 6</p><span class="meter" aria-hidden="true"><b></b></span></section>
+<details class="hint route8"><summary>Give me one clue</summary><p>Try one guide from 3 to 4 for “Carriage in the workshop”.</p></details>
+<section class="answer route9" data-mask="9">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 0 of 1 covered</span>
+<p>Your stops · 1 → 2 → 5 → 6</p><span class="meter" aria-hidden="true"><b></b></span></section>
+<details class="hint route9"><summary>Give me one clue</summary><p>Try one guide from 3 to 4 for “Carriage in the workshop”.</p></details>
+<section class="answer route10 done" data-mask="10">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">4 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route10"><summary>Give me one clue</summary><p>Try dropping guide 5. Its checks are covered by other stops.</p></details>
+<section class="answer route11 done" data-mask="11">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route11"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route12 done" data-mask="12">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">4 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route12"><summary>Give me one clue</summary><p>Try dropping guide 5. Its checks are covered by other stops.</p></details>
+<section class="answer route13 done" data-mask="13">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route13"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route14 done" data-mask="14">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route14"><summary>Give me one clue</summary><p>Try dropping guide 3. Its checks are covered by other stops.</p></details>
+<section class="answer route15 done" data-mask="15">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">6 guides · 1 of 1 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b></span></section>
+<details class="hint route15"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details></div>
+<p class="legend">Each row needs one of the guides shown. An underlined number is in your plan.
+<span class="tap">Select any number to update all rows.</span></p>
+<div class="challenge uses3 uses4">
+<div><h3>Carriage in the workshop</h3><p>The Sunday service notice is missing.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><label for="s3" title="Toggle guide 3 across all checks"><b class="stop3">3</b></label><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<details class="explain"><summary>See the shortest plans</summary>
+<ol class="routes"><li><span>1 › 3 › 6</span><small>Another shortest plan</small></li><li><span>1 › 4 › 6</span><small>Desktop suggestion</small></li></ol><p>The service appears in the first and last guides. Either 3 or 4 shows its absence. You need a guide from that stretch even though both endpoints agree.</p></details>
+</article>
+<article class="panel ticket" id="task-ticket">
+<h2>How often was the ticket line printed?</h2>
+<div class="summary" aria-live="polite" aria-atomic="true"><section class="answer route0" data-mask="0">
+<strong>2 more checks to cover</strong><span class="caption">2 guides · 0 of 2 covered</span>
+<p>Your stops · 1 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b></span></section>
+<details class="hint route0"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route1" data-mask="1">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route1"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route2" data-mask="2">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route2"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route3" data-mask="3">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route3"><summary>Give me one clue</summary><p>Try one guide from 4 to 5 for “Back to one notice”.</p></details>
+<section class="answer route4" data-mask="4">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route4"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route5 done" data-mask="5">
+<strong>You found a shortest route</strong><span class="caption">4 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route5"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route6 done" data-mask="6">
+<strong>You found a shortest route</strong><span class="caption">4 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route6"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route7 done" data-mask="7">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route7"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route8" data-mask="8">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route8"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route9 done" data-mask="9">
+<strong>You found a shortest route</strong><span class="caption">4 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route9"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route10 done" data-mask="10">
+<strong>You found a shortest route</strong><span class="caption">4 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route10"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route11 done" data-mask="11">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route11"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route12" data-mask="12">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route12"><summary>Give me one clue</summary><p>Try one guide from 2 to 3 for “Two ticket notices”.</p></details>
+<section class="answer route13 done" data-mask="13">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route13"><summary>Give me one clue</summary><p>Try dropping guide 4. Its checks are covered by other stops.</p></details>
+<section class="answer route14 done" data-mask="14">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route14"><summary>Give me one clue</summary><p>Try dropping guide 4. Its checks are covered by other stops.</p></details>
+<section class="answer route15 done" data-mask="15">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">6 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route15"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details></div>
+<p class="legend">Each row needs one of the guides shown. An underlined number is in your plan.
+<span class="tap">Select any number to update all rows.</span></p>
+<div class="challenge uses2 uses3">
+<div><h3>Two ticket notices</h3><p>The print room repeats the ticket line.</p></div>
+<div class="stops"><label for="s2" title="Toggle guide 2 across all checks"><b class="stop2">2</b></label><label for="s3" title="Toggle guide 3 across all checks"><b class="stop3">3</b></label><i aria-hidden="true">·</i><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses4 uses5">
+<div><h3>Back to one notice</h3><p>The extra line disappears before returning in guide 6.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><label for="s5" title="Toggle guide 5 across all checks"><b class="stop5">5</b></label></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<details class="explain"><summary>See the shortest plans</summary>
+<ol class="routes"><li><span>1 › 2 › 4 › 6</span><small>Another shortest plan</small></li><li><span>1 › 2 › 5 › 6</span><small>Another shortest plan</small></li><li><span>1 › 3 › 4 › 6</span><small>Another shortest plan</small></li><li><span>1 › 3 › 5 › 6</span><small>Desktop suggestion</small></li></ol><p>The counts run 1, 2, 2, 1, 1, 2. Read one guide from each uninterrupted stretch. Seeing both counts at the endpoints still misses two stretches in the middle.</p></details>
+</article>
+<article class="panel order" id="task-order">
+<h2>Where did the exhibits trade places?</h2>
+<div class="summary" aria-live="polite" aria-atomic="true"><section class="answer route0" data-mask="0">
+<strong>2 more checks to cover</strong><span class="caption">2 guides · 0 of 2 covered</span>
+<p>Your stops · 1 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b></span></section>
+<details class="hint route0"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route1" data-mask="1">
+<strong>2 more checks to cover</strong><span class="caption">3 guides · 0 of 2 covered</span>
+<p>Your stops · 1 → 2 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b></span></section>
+<details class="hint route1"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route2" data-mask="2">
+<strong>2 more checks to cover</strong><span class="caption">3 guides · 0 of 2 covered</span>
+<p>Your stops · 1 → 3 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b></span></section>
+<details class="hint route2"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route3" data-mask="3">
+<strong>2 more checks to cover</strong><span class="caption">4 guides · 0 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 6</p><span class="meter" aria-hidden="true"><b></b><b></b></span></section>
+<details class="hint route3"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route4" data-mask="4">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route4"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route5" data-mask="5">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route5"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route6" data-mask="6">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route6"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route7" data-mask="7">
+<strong>1 more check to cover</strong><span class="caption">5 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route7"><summary>Give me one clue</summary><p>Try guide 5 for “Clock before the flags”.</p></details>
+<section class="answer route8" data-mask="8">
+<strong>1 more check to cover</strong><span class="caption">3 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route8"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route9" data-mask="9">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route9"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route10" data-mask="10">
+<strong>1 more check to cover</strong><span class="caption">4 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route10"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route11" data-mask="11">
+<strong>1 more check to cover</strong><span class="caption">5 guides · 1 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b></b></span></section>
+<details class="hint route11"><summary>Give me one clue</summary><p>Try guide 4 for “Flags before the clock”.</p></details>
+<section class="answer route12 done" data-mask="12">
+<strong>You found a shortest route</strong><span class="caption">4 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route12"><summary>Give me one clue</summary><p>Compare your stops with the plans below.</p></details>
+<section class="answer route13 done" data-mask="13">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route13"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details>
+<section class="answer route14 done" data-mask="14">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">5 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route14"><summary>Give me one clue</summary><p>Try dropping guide 3. Its checks are covered by other stops.</p></details>
+<section class="answer route15 done" data-mask="15">
+<strong>All checks covered. Can you use fewer stops?</strong><span class="caption">6 guides · 2 of 2 covered</span>
+<p>Your stops · 1 → 2 → 3 → 4 → 5 → 6</p><span class="meter" aria-hidden="true"><b class="lit"></b><b class="lit"></b></span></section>
+<details class="hint route15"><summary>Give me one clue</summary><p>Try dropping guide 2. Its checks are covered by other stops.</p></details></div>
+<p class="legend">Each row needs one of the guides shown. An underlined number is in your plan.
+<span class="tap">Select any number to update all rows.</span></p>
+<div class="challenge uses4">
+<div><h3>Flags before the clock</h3><p>The last guide before the change in order.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s4" title="Toggle guide 4 across all checks"><b class="stop4">4</b></label><i aria-hidden="true">·</i></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<div class="challenge uses5">
+<div><h3>Clock before the flags</h3><p>The first guide after the change in order.</p></div>
+<div class="stops"><i aria-hidden="true">·</i><i aria-hidden="true">·</i><i aria-hidden="true">·</i><label for="s5" title="Toggle guide 5 across all checks"><b class="stop5">5</b></label></div><div class="status"><span class="found">Covered</span>
+<span class="missing">Missing</span></div></div>
+<details class="explain"><summary>See the shortest plans</summary>
+<ol class="routes"><li><span>1 › 4 › 5 › 6</span><small>Desktop suggestion</small></li></ol><p>Both paragraphs appear once in every guide. Guides 4 and 5 are the adjacent pair that pinpoints the reversal. A more distant comparison cannot locate it exactly.</p></details>
+</article></div>
+<details class="explain"><summary>How does this match OctoBrowse?</summary>
+<p>In Revision Map choose <b>Try Ridge Line</b>, set the filter to <b>All changes</b> and
+open <b>Reading plan</b>. For the carriage or ticket, select its sentence first, then use
+<b>This paragraph only</b>. For the flags and clock choose <b>Order reversed</b>.</p>
+<p>Read at least one guide from every uninterrupted run of the same paragraph count,
+including zero. When two unique paragraphs switch places, read both adjacent guides.
+The table combines checks needing the same stops and leaves out those already covered by the endpoints.</p>
+<p>The plan covers these particular checks. Other wording, illustrations and unsaved changes can still be missed.</p>
+</details></div>
+<footer>OctoBrowse 4.5 · Fictional exercise · Use Tab to move, arrow keys to change question and Space
+to toggle a stop. Printing keeps the current plan.</footer>
+</main></body></html>

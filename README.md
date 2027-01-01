@@ -7,6 +7,64 @@ text-to-speech, voice commands, on-device and cited AI page research,
 weather/news side panels, named research workspaces, a session password
 scratchpad, and opt-in trusted Python automation.
 
+## OctoBrowse 4.5 · Page Map, Revision Map and Tab Journey
+
+[Portable EXE](https://github.com/kai9987kai/Octo-browse/releases/download/v4.5/OctoBrowse-4.5.exe) ·
+[Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.5/OctoBrowse-4.5-Setup.exe) ·
+[Source ZIP](https://github.com/kai9987kai/Octo-browse/releases/download/v4.5/OctoBrowse-4.5-source.zip) ·
+[SHA-256 checksums](https://github.com/kai9987kai/Octo-browse/releases/download/v4.5/SHA256SUMS.txt) ·
+[Release page](https://github.com/kai9987kai/Octo-browse/releases/tag/v4.5)
+
+Both Windows downloads are **unsigned**. Close OctoBrowse and back up
+your profile before upgrading. A normal portable launch uses your usual
+profile. For a temporary lesson, open PowerShell in the download folder
+and run `.\OctoBrowse-4.5.exe --map-demo`.
+
+**What happened between two identical notices?** In the fictional Ridge
+Line guides, a glass carriage vanishes for two editions and returns. Two
+other paragraphs swap places without changing a word. Open
+[Ridge Line](docs/maps/RIDGE.html) **locally** and choose **Carriage**
+or **Order**. The six editions, diagrams and controls work offline
+without installing OctoBrowse.
+
+To start the same lesson from source, install the
+[dependencies](#install) and run `python main.py --map-demo`. On
+Windows you can also use [try_map.cmd](packaging/try_map.cmd).
+Choose **Next stop** twice, then **Review pairs** to inspect the two
+ways of lining up the guides. **Explore six saves** opens the same
+material in Revision Map.
+
+In **Revision Map**, select the glass carriage and open **Reading plan**.
+You can cover all nine changed paragraphs in five of the six saves. Try
+**This paragraph only** to see why three visits are enough for the
+carriage. **Include saves** lets you pick the dates you care about.
+Compare your current visits with the shortest plan through all your
+choices, then use **Show in map** to follow it. The library stays intact.
+You can also [try all 64 choices offline](docs/maps/STOPS.html) and
+check your stops against the shortest plans.
+
+![Two editions of the Ridge Line guide in a split, linked at matching passages](docs/maps/ridge.png)
+
+Press **Ctrl+K** in a standard tab to find the four new commands.
+
+| Command | What you can do |
+| --- | --- |
+| **Page Map** | Find a heading, pin a passage and jump back to the same occurrence without leaving the page. |
+| **Match Pane Scrolling** | Line up common passages in split panes. Review crossing matches, skip ties or pair passages yourself. |
+| **Revision Map** | Trace exact passages through saved versions. Plan which copies to inspect, compare the surrounding text and check a local report. |
+| **Tab Journey** | Search this tab’s Back and Forward list. Find a repeat visit or a change of origin and choose which entry to revisit. |
+
+The ordinary split link, per-tab Find, page comparison, saved-page search
+and existing shortcuts remain available. Maps are temporary. A jump may
+trigger a site's normal loading behavior. Review both passages when
+matching pages, especially when the order or meaning has changed.
+
+[Browse all 13 offline examples](docs/maps/START.html) ·
+[Walkthrough and keyboard controls](docs/maps/README.md) ·
+[Interactive scrolling comparison](docs/maps/PAUSES.html) ·
+[Measurements and limits](docs/maps/VALIDATION.md) ·
+[4.5 release notes](RELEASE_NOTES_v4.5.md)
+
 ## OctoBrowse 4.4 · Number Trails and Link Basket
 
 [Windows x64 installer](https://github.com/kai9987kai/Octo-browse/releases/download/v4.4/OctoBrowse-4.4-Setup.exe) ·

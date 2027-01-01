@@ -5,7 +5,7 @@ from __future__ import annotations
 from contextlib import closing
 from typing import TYPE_CHECKING
 
-from PyQt6.QtCore import QSignalBlocker, QTimer
+from PyQt6.QtCore import QCoreApplication, QEvent, QSignalBlocker, QTimer
 from PyQt6.QtWidgets import QApplication
 
 from octobrowse.evidence import capture_quote_anchor
@@ -87,6 +87,14 @@ class NumberDialog(TrailWindow):
         super().resizeEvent(event)
         if hasattr(self, "results"):
             self.fit()
+            if self.index.isVisible() and event.size().width() < event.oldSize().width():
+                # Showing the vertical bar can leave the field list one scrollbar
+                # wider than its viewport until a later layout pass. Settle that
+                # width before returning, without dispatching unrelated events.
+                self.search.layout().activate()
+                self.index.layout().activate()
+                self.content.activate()
+                QCoreApplication.sendEvent(self.scroll, QEvent(QEvent.Type.LayoutRequest))
 
     def fit(self) -> None:
         width = self.width() - 66

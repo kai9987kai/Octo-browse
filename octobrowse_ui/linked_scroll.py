@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import weakref
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from PyQt6 import sip
@@ -29,6 +30,7 @@ class ScrollLink(QObject):
         self.pair = pair
         self.sender_view: QWidget | None = None
         self.enabled = False
+        self.map_driver: Callable[[QWidget], None] | None = None
         self.generation = 0
         self.waiting = False
         self.dirty = False
@@ -53,6 +55,8 @@ class ScrollLink(QObject):
     def driver(self, view: QWidget) -> None:
         # Only the active or directly manipulated side may drive the link.
         # Ignore programmatic scroll events from the following pane.
+        if self.map_driver is not None:
+            self.map_driver(view)
         if self.enabled and self.sender_view is not view:
             self.cancel()
             self.sender_view = view

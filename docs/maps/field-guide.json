@@ -1,0 +1,385 @@
+{
+  "pages_lf_sha256": {
+    "RIDGE": "44afae42e11bcb247f771e4c040256fc374585027118285065625ef281ecb8d7",
+    "STOPS": "67b1fd127c4af69275bb5a614d3b7fbe1169752631905aeacbfd69bfa71998e2",
+    "RETURN": "937a1b79f4c7911119940f3896bd20ede1e04bef59dccc2694d9bc86f7b44921",
+    "ORDER": "0fca1d99e83f72c069c5a07b8ce742b8dd74fb783716be627f80e61f5626c668",
+    "PAUSES": "775d4c1e84f7b9a163bfdbcb4f2105cdcec8fa9b08ce111110f98ca5f85827c7",
+    "ISLAND": "bb71501e4118460ba45405ffc226c0ede345609bf2475ac500967ab66d8bcac5",
+    "CROSSING": "b17cd67fb0fa734c5026c2e14929b96e661d0cbc7d43dc0970d2c78811ad6e86",
+    "BETWEEN": "b5ed3aefe455fa462f714f1e55c4d8a3db610d6cfd516000d7b805a854b0d12d",
+    "TIMELINE": "fcebff63e02e52a6525f24c9806629e27a6032d5ec6572093b88a6c9421af5ec",
+    "REPORT": "fc6cd964719080fd4b02e1bea2e6113a3b4f6824672a263d485cd9e7a919e6ac",
+    "BACKUPS": "9d4b6710e534e04912e67c290f6193ca67818237f11b79c2ebc18a7885e07f19",
+    "TRAM": "47d395e8bd7c48965277be24766991b2d28a318f5bb2e3b7c0b3dfb6cd32c0ac",
+    "TRANSFERS": "d2bbe9cea290b5330b76282b64c338955ec7f65f4777e3b3fd9e70bdb8691534",
+    "source": "6bcf1be4b1abd06684cb828c62c96094e8f9e4e6b15a42ad0c0861b89a439ef4",
+    "portable": "dac498e61f10a3eb34fa789a5b29aa9196bbcb262b68da8d6305866e2d1e22e3"
+  },
+  "scripts_lf_sha256": {
+    "field_guide.py": "7494a55c7bb898089b4186e655e34e34a4ca2bd0f97f83fe7747aa140e21a24d",
+    "check_field_guide.py": "1f531e4db7b2702d73c579858bb3f7e20da723f9a7e954c8da98a610b548f9ba"
+  },
+  "runs": [
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "display": "offscreen",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 17.451
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "display": "windows",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 11.086
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "display": "offscreen",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 31.201
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.8.2",
+      "display": "windows",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 12.462
+    },
+    {
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "display": "offscreen",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 16.447
+    },
+    {
+      "python": "3.10.22",
+      "qt": "6.12.1",
+      "display": "windows",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 37.175
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "display": "offscreen",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 26.305
+    },
+    {
+      "python": "3.13.14",
+      "qt": "6.12.1",
+      "display": "windows",
+      "layout": "source",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 12.183
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "display": "offscreen",
+      "layout": "portable",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 33.811
+    },
+    {
+      "python": "3.12.10",
+      "qt": "6.12.1",
+      "display": "windows",
+      "layout": "portable",
+      "results": {
+        "widths": [
+          1320,
+          960,
+          865,
+          864,
+          863,
+          768,
+          721,
+          720,
+          719,
+          390,
+          360,
+          320
+        ],
+        "links": 13,
+        "returns": 13,
+        "keyboard": 5,
+        "prints": 4,
+        "groups": [
+          13,
+          5,
+          6,
+          2
+        ],
+        "local_requests": 27,
+        "other_requests": 0
+      },
+      "exit": 0,
+      "seconds": 12.743
+    }
+  ]
+}

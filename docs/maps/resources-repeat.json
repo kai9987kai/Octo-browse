@@ -1,0 +1,256 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows",
+  "repeats": 5,
+  "units": "Wall and process milliseconds. Python bytes in a separate traced run. Excludes input.",
+  "maps": [
+    {
+      "blocks": 12,
+      "characters_per_page": 384,
+      "build": {
+        "wall_ms": [
+          0.4112,
+          0.1701,
+          0.1578,
+          0.1504,
+          0.1462
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_ms": 0.1578,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 3968,
+        "peak_python_bytes": 7912
+      },
+      "project_1000": {
+        "wall_ms": [
+          1.6448,
+          1.6252,
+          1.6212,
+          1.6244,
+          1.677
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_ms": 1.6252,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 232,
+        "peak_python_bytes": 736
+      }
+    },
+    {
+      "blocks": 800,
+      "characters_per_page": 120000,
+      "build": {
+        "wall_ms": [
+          6.0963,
+          5.774,
+          6.817,
+          6.2228,
+          5.7097
+        ],
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "median_ms": 6.0963,
+        "median_cpu_ms": 15.625,
+        "retained_python_bytes": 179232,
+        "peak_python_bytes": 607328
+      },
+      "project_1000": {
+        "wall_ms": [
+          1.4679,
+          1.4646,
+          1.4662,
+          1.7262,
+          1.4693
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          15.625
+        ],
+        "median_ms": 1.4679,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 232,
+        "peak_python_bytes": 796
+      }
+    }
+  ],
+  "saved": {
+    "example": {
+      "versions": 6,
+      "characters": 6511,
+      "occurrences": 118,
+      "paragraphs": 21,
+      "scan": {
+        "wall_ms": [
+          0.9269,
+          0.8927,
+          0.9014,
+          0.8864,
+          0.8864
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          15.625,
+          0.0
+        ],
+        "median_ms": 0.8927,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 27073,
+        "peak_python_bytes": 31662
+      },
+      "filter": {
+        "wall_ms": [
+          0.0264,
+          0.021,
+          0.019,
+          0.0179,
+          0.0183
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_ms": 0.019,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 288,
+        "peak_python_bytes": 1431
+      }
+    },
+    "repeated": {
+      "versions": 250,
+      "characters": 2399500,
+      "occurrences": 80000,
+      "paragraphs": 320,
+      "context": {
+        "wall_ms": [
+          17.885,
+          18.2687,
+          19.1042,
+          17.0614,
+          18.341
+        ],
+        "cpu_ms": [
+          15.625,
+          15.625,
+          15.625,
+          15.625,
+          15.625
+        ],
+        "median_ms": 18.2687,
+        "median_cpu_ms": 15.625,
+        "retained_python_bytes": 47456,
+        "peak_python_bytes": 65976
+      },
+      "scan": {
+        "wall_ms": [
+          289.9781,
+          295.0709,
+          295.4654,
+          296.0966,
+          293.0867
+        ],
+        "cpu_ms": [
+          296.875,
+          281.25,
+          296.875,
+          281.25,
+          296.875
+        ],
+        "median_ms": 295.0709,
+        "median_cpu_ms": 296.875,
+        "retained_python_bytes": 10793549,
+        "peak_python_bytes": 11565526
+      },
+      "filter": {
+        "wall_ms": [
+          0.3639,
+          0.298,
+          0.2806,
+          0.3023,
+          0.3011
+        ],
+        "cpu_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_ms": 0.3011,
+        "median_cpu_ms": 0.0,
+        "retained_python_bytes": 288,
+        "peak_python_bytes": 1706
+      }
+    },
+    "distinct": {
+      "versions": 100,
+      "characters": 11999800,
+      "occurrences": 20000,
+      "paragraphs": 20000,
+      "scan": {
+        "wall_ms": [
+          841.8253,
+          838.485,
+          842.2276,
+          847.6044,
+          846.8073
+        ],
+        "cpu_ms": [
+          828.125,
+          781.25,
+          828.125,
+          828.125,
+          812.5
+        ],
+        "median_ms": 842.2276,
+        "median_cpu_ms": 828.125,
+        "retained_python_bytes": 31828696,
+        "peak_python_bytes": 36219885
+      },
+      "filter": {
+        "wall_ms": [
+          164.1195,
+          168.0162,
+          167.8765,
+          165.9653,
+          164.8397
+        ],
+        "cpu_ms": [
+          156.25,
+          171.875,
+          156.25,
+          140.625,
+          156.25
+        ],
+        "median_ms": 165.9653,
+        "median_cpu_ms": 156.25,
+        "retained_python_bytes": 292,
+        "peak_python_bytes": 9686
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Compare 4.4 with two independent copies of 4.3 in every execution order. Only run trusted code."""
+"""Compare a release with two independent copies of its predecessor. Only run trusted code."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from research.cortex import audit, evolution  # noqa: E402
 from research.cortex.audit import require  # noqa: E402
 
 VERSIONS = {"A": "4.3", "B": "4.4", "C": "4.3"}
+MAPS = {"A": "4.4", "B": "4.5", "C": "4.4"}
 ORDERS = ["ABC", "CBA", "BCA", "ACB", "CAB", "BAC"]
 SCHEDULE = {"dashboard": ["ABC"] + ORDERS * 2, "backup": ORDERS}
 ARCHIVE = "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46"
@@ -28,8 +29,13 @@ def stage(source: Path, target: Path, version: str) -> str:
     folder = "timeline" if version == "4.3" else "numbers"
     manifest = json.loads((ROOT / "docs" / folder / "windows.json").read_bytes())
     files = dict(manifest["application_inputs"]["application_input_sha256"])
-    require(manifest["version"] == version and len(files) == (150 if version == "4.3" else 169),
+    prior = "4.4" if version == "4.5" else version
+    require(manifest["version"] == prior and len(files) == (150 if prior == "4.3" else 169),
             "Unexpected application inventory.")
+    step = evolution.maps()
+    if version == "4.5":
+        files.update(step["new_inputs"])
+        files.update((name, entry["current_lf"]) for name, entry in step["updated"].items())
     for name in ("tests/benchmark_startup.py", "tests/benchmark_saved_pages.py"):
         files[name] = evolution.digest((ROOT / name).read_bytes())
     staged = {}
@@ -38,6 +44,8 @@ def stage(source: Path, target: Path, version: str) -> str:
         require(src.resolve(strict=True) == src and src.is_relative_to(source) and src.is_file()
                 and dst.resolve() == dst and dst.is_relative_to(target), "Unexpected input path.")
         data = src.read_bytes()
+        if source == ROOT and version == "4.4" and name in step["updated"]:
+            data = evolution.original(data, step["updated"][name])
         candidates = {audit.digest(data)}
         if src.suffix.lower() in {".py", ".html", ".json", ".svg"}:
             lf = data.replace(b"\r\n", b"\n")
@@ -51,9 +59,9 @@ def stage(source: Path, target: Path, version: str) -> str:
     return audit.digest(json.dumps(staged, sort_keys=True).encode())
 
 
-def measurements(group: str, record: dict, tag: str, warm: bool, system: set) -> dict:
+def measurements(group: str, record: dict, tag: str, warm: bool, system: set, *, maps: bool = False) -> dict:
     if group == "dashboard":
-        require(record["version"] == VERSIONS[tag] and record["had_bytecode"] is warm,
+        require(record["version"] == (MAPS if maps else VERSIONS)[tag] and record["had_bytecode"] is warm,
                 "Wrong dashboard version or cache state.")
         system.add((record["platform"], record["qt"]))
         values = {k: record[k] for k in DASH}
@@ -69,9 +77,10 @@ def measurements(group: str, record: dict, tag: str, warm: bool, system: set) ->
     return cap["seconds"]
 
 
-def summarize(report: dict) -> dict:
+def summarize(report: dict, *, maps: bool = False) -> dict:
+    versions = MAPS if maps else VERSIONS
     hashes = report["inputs"]
-    require(report["versions"] == VERSIONS and hashes.keys() == VERSIONS.keys()
+    require(report["versions"] == versions and hashes.keys() == versions.keys()
             and hashes["A"] == hashes["C"] != hashes["B"], "Mismatched controls.")
     summary = {}
     for group, orders in SCHEDULE.items():
@@ -80,13 +89,13 @@ def summarize(report: dict) -> dict:
         system: set = set()
         samples = []
         for i, row in enumerate(rounds):
-            values = {k: measurements(group, row[k], k, i > 0, system) for k in VERSIONS}
+            values = {k: measurements(group, row[k], k, i > 0, system, maps=maps) for k in versions}
             if group == "dashboard" and i == 0:
                 continue  # Each fresh cache has a separate first launch. Retain it outside the warm estimates.
             samples.append(values)
         require(len(system) == 1, "Runtime or archive size changed.")
         for key in sorted(samples[0]["A"]):
-            columns = {k: round(statistics.median(row[k][key] for row in samples), 6) for k in VERSIONS}
+            columns = {k: round(statistics.median(row[k][key] for row in samples), 6) for k in versions}
             changes, spread = [], []
             for row in samples:
                 a, b, c = (row[k][key] for k in "ABC")
@@ -99,48 +108,54 @@ def summarize(report: dict) -> dict:
     return summary
 
 
-def run(previous: Path) -> dict:
+def run(previous: Path, *, maps: bool = False) -> dict:
     inventory = evolution.inventory(previous)
-    require(inventory["base"] == evolution.TIMELINE_RELEASE, "Use the verified 4.3 source tree.")
+    base = evolution.NUMBERS_RELEASE if maps else evolution.TIMELINE_RELEASE
+    versions = MAPS if maps else VERSIONS
+    require(inventory["base"] == base, f"Use the verified {versions['A']} source tree.")
     evolution.verify(inventory)
-    report = {"versions": VERSIONS, "python": platform.python_version(), "inputs": {}, "rounds": {}}
+    report = {"versions": versions, "python": platform.python_version(), "inputs": {}, "rounds": {}}
     # The cache prefix includes the complete absolute path of each source
     # file a second time. Leave room for Python's temporary write suffix.
     with tempfile.TemporaryDirectory(prefix="oc") as folder:
         root = Path(folder).resolve()
-        for tag, version in VERSIONS.items():
-            source = previous if version == "4.3" else ROOT
+        for tag, version in versions.items():
+            source = previous if tag != "B" else ROOT
             report["inputs"][tag] = stage(source, root / tag, version)
-        require(report["inputs"]["A"] == report["inputs"]["C"], "4.3 copies differ.")
+        require(report["inputs"]["A"] == report["inputs"]["C"], "The two reference copies differ.")
         for group, orders in SCHEDULE.items():
             results = report["rounds"][group] = []
             for i, order in enumerate(orders, 1):
                 print(group, i, "of", len(orders), order, file=sys.stderr, flush=True)
                 row = {"order": order}
                 for tag in order:
-                    row[tag] = sample(group, VERSIONS[tag], root / tag, root / ("r" + tag))
+                    row[tag] = sample(group, versions[tag], root / tag, root / ("r" + tag))
                 results.append(row)
-        report["medians"] = summarize(report)
+        report["medians"] = summarize(report, maps=maps)
     return report
 
 
-def verify(report: dict) -> None:
-    require(report["medians"] == summarize(report), "Timing control statistics changed.")
+def verify(report: dict, *, maps: bool = False) -> None:
+    require(report["medians"] == summarize(report, maps=maps), "Timing control statistics changed.")
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("reference", nargs="?", type=Path, help="Trusted 4.3 source tree to execute in subprocesses.")
+    cli.add_argument("reference", nargs="?", type=Path, help="Trusted prior tree to execute in subprocesses.")
+    cli.add_argument("--maps", action="store_true", help="Compare 4.4 with 4.5 instead of 4.3 with 4.4.")
     cli.add_argument("--output", type=Path, help="Create a new results file.")
     cli.add_argument("--verify", action="store_true", help="Verify the saved control timings without launching Qt.")
     args = cli.parse_args()
     if args.verify and not args.reference and not args.output:
-        data = json.loads((ROOT / "docs/numbers/offline.json").read_bytes())["timing_controls"]
-        verify(data)
+        if args.maps:
+            data = json.loads((ROOT / "docs/maps/timing.json").read_bytes())
+        else:
+            data = json.loads((ROOT / "docs/numbers/offline.json").read_bytes())["timing_controls"]
+        verify(data, maps=args.maps)
     elif args.reference and args.output and not args.verify and not args.output.exists() and __debug__:
         if args.output.suffix.lower() != ".json" or args.output.absolute() != args.output.resolve():
             cli.error("Choose a new local .json file.")
-        data = run(args.reference.resolve(strict=True))
+        data = run(args.reference.resolve(strict=True), maps=args.maps)
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(data, stream, indent=2, allow_nan=False)
             stream.write("\n")

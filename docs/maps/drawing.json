@@ -1,0 +1,150 @@
+{
+  "note": "Engineering check on an 800 by 800 paragraph pair. First of twelve Qt widget grabs is cold. Each configuration ran once. Different runs and machine load. Excludes live page compositing and is not a whole-browser timing.",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "qt": "6.12.1",
+  "before": {
+    "offscreen": {
+      "display": "offscreen",
+      "landmarks": 800,
+      "read_ms": 370.71,
+      "warm_and_cold_grab_ms": [
+        53.453,
+        55.228,
+        61.39,
+        43.653,
+        35.01,
+        34.286,
+        37.153,
+        32.964,
+        32.741,
+        33.861,
+        34.706,
+        36.819
+      ],
+      "filter_ms": [
+        12.113,
+        11.534,
+        9.021,
+        13.068,
+        15.724,
+        12.423
+      ],
+      "revisions": {
+        "characters": 11999800,
+        "rows": 20000,
+        "ticks": 72,
+        "total_ms": 795.11,
+        "max_gap_ms": 18.48
+      },
+      "warm_median_ms": 35.01
+    },
+    "windows": {
+      "display": "windows",
+      "landmarks": 800,
+      "read_ms": 332.33,
+      "warm_and_cold_grab_ms": [
+        66.008,
+        43.924,
+        42.968,
+        40.054,
+        37.024,
+        38.414,
+        38.798,
+        44.004,
+        44.71,
+        37.445,
+        35.992,
+        34.488
+      ],
+      "filter_ms": [
+        9.29,
+        11.765,
+        12.016,
+        13.357,
+        17.787,
+        15.596
+      ],
+      "revisions": {
+        "characters": 11999800,
+        "rows": 20000,
+        "ticks": 73,
+        "total_ms": 900.2,
+        "max_gap_ms": 25.94
+      },
+      "warm_median_ms": 38.798
+    }
+  },
+  "cached": {
+    "offscreen": {
+      "display": "offscreen",
+      "landmarks": 800,
+      "read_ms": 330.17,
+      "warm_and_cold_grab_ms": [
+        6.647,
+        0.462,
+        0.425,
+        0.395,
+        0.38,
+        0.373,
+        0.369,
+        0.37,
+        0.364,
+        0.37,
+        0.363,
+        0.369
+      ],
+      "filter_ms": [
+        7.306,
+        9.442,
+        9.172,
+        9.801,
+        13.818,
+        10.971
+      ],
+      "revisions": {
+        "characters": 11999800,
+        "rows": 20000,
+        "ticks": 60,
+        "total_ms": 741.07,
+        "max_gap_ms": 21.52
+      },
+      "warm_median_ms": 0.37
+    },
+    "windows": {
+      "display": "windows",
+      "landmarks": 800,
+      "read_ms": 307.13,
+      "warm_and_cold_grab_ms": [
+        40.214,
+        0.974,
+        0.575,
+        0.527,
+        0.525,
+        0.504,
+        1.274,
+        0.989,
+        0.925,
+        0.813,
+        0.522,
+        0.505
+      ],
+      "filter_ms": [
+        10.539,
+        17.179,
+        13.414,
+        14.133,
+        21.407,
+        14.458
+      ],
+      "revisions": {
+        "characters": 11999800,
+        "rows": 20000,
+        "ticks": 82,
+        "total_ms": 1035.44,
+        "max_gap_ms": 19.77
+      },
+      "warm_median_ms": 0.575
+    }
+  }
+}

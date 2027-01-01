@@ -259,6 +259,10 @@ class SavedPagesDialog(ToolDialog):
         self.numbers.setVisible(not self.private)
         self.numbers.setToolTip("Trace a field across editions of the selected source.")
         left_layout.addWidget(self.numbers)
+        self.revisions = button("Revision Map…", self.open_revisions)
+        self.revisions.setVisible(not self.private)
+        self.revisions.setToolTip("Follow paragraphs and changes in order across saved versions.")
+        left_layout.addWidget(self.revisions)
         self.results.currentItemChanged.connect(self._select_source)
         self.splitter.addWidget(left)
         self.content = QStackedWidget()
@@ -308,6 +312,15 @@ class SavedPagesDialog(ToolDialog):
         selected = self.text.textCursor().selectedText().replace("\u2029", "\n") if self.current else ""
         item = next(fields(selected), None) if len(selected) <= MAX_READABLE_CHARS else None
         if show_numbers(self.browser, self.current, item.name if item else selected):
+            self.accept()
+
+    def open_revisions(self) -> None:
+        from octobrowse_ui.revision_map import show_revisions
+
+        if self.private:
+            return
+        selected = self.text.textCursor().selectedText().replace("\u2029", "\n") if self.current else ""
+        if show_revisions(self.browser, self.current, selected):
             self.accept()
 
     def open_backups(self) -> None:

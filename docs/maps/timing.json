@@ -1,0 +1,1013 @@
+{
+  "versions": {
+    "A": "4.4",
+    "B": "4.5",
+    "C": "4.4"
+  },
+  "python": "3.12.10",
+  "inputs": {
+    "A": "8aefa34198f61c15de1d89ab53233988c890f29d39bd2fabffa7ba38b91a0ae0",
+    "B": "c651c0ca0c1c30147c2082fc07eb6c2805eeac8384718637756d826dba4dcc00",
+    "C": "8aefa34198f61c15de1d89ab53233988c890f29d39bd2fabffa7ba38b91a0ae0"
+  },
+  "rounds": {
+    "dashboard": [
+      {
+        "order": "ABC",
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": false,
+          "import_ms": 966.0,
+          "construct_and_show_ms": 344.38,
+          "dashboard_after_show_ms": 471.18,
+          "total_ms": 1781.56
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": false,
+          "import_ms": 956.63,
+          "construct_and_show_ms": 344.87,
+          "dashboard_after_show_ms": 437.42,
+          "total_ms": 1738.91
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": false,
+          "import_ms": 970.14,
+          "construct_and_show_ms": 353.64,
+          "dashboard_after_show_ms": 450.04,
+          "total_ms": 1773.82
+        }
+      },
+      {
+        "order": "ABC",
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 315.09,
+          "construct_and_show_ms": 370.3,
+          "dashboard_after_show_ms": 492.59,
+          "total_ms": 1177.99
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 327.72,
+          "construct_and_show_ms": 360.82,
+          "dashboard_after_show_ms": 457.82,
+          "total_ms": 1146.36
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 333.09,
+          "construct_and_show_ms": 365.85,
+          "dashboard_after_show_ms": 456.48,
+          "total_ms": 1155.41
+        }
+      },
+      {
+        "order": "CBA",
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 319.13,
+          "construct_and_show_ms": 378.09,
+          "dashboard_after_show_ms": 430.57,
+          "total_ms": 1127.79
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 316.02,
+          "construct_and_show_ms": 356.88,
+          "dashboard_after_show_ms": 489.26,
+          "total_ms": 1162.16
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 327.03,
+          "construct_and_show_ms": 376.95,
+          "dashboard_after_show_ms": 388.22,
+          "total_ms": 1092.19
+        }
+      },
+      {
+        "order": "BCA",
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 352.88,
+          "construct_and_show_ms": 349.87,
+          "dashboard_after_show_ms": 458.92,
+          "total_ms": 1161.66
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 344.8,
+          "construct_and_show_ms": 358.88,
+          "dashboard_after_show_ms": 662.2,
+          "total_ms": 1365.89
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 357.83,
+          "construct_and_show_ms": 366.62,
+          "dashboard_after_show_ms": 566.17,
+          "total_ms": 1290.63
+        }
+      },
+      {
+        "order": "ACB",
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 333.82,
+          "construct_and_show_ms": 370.74,
+          "dashboard_after_show_ms": 616.4,
+          "total_ms": 1320.96
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 366.44,
+          "construct_and_show_ms": 355.76,
+          "dashboard_after_show_ms": 466.84,
+          "total_ms": 1189.04
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 411.71,
+          "construct_and_show_ms": 465.61,
+          "dashboard_after_show_ms": 682.24,
+          "total_ms": 1559.56
+        }
+      },
+      {
+        "order": "CAB",
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 353.77,
+          "construct_and_show_ms": 397.3,
+          "dashboard_after_show_ms": 641.94,
+          "total_ms": 1393.02
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 319.71,
+          "construct_and_show_ms": 360.83,
+          "dashboard_after_show_ms": 673.66,
+          "total_ms": 1354.21
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 336.15,
+          "construct_and_show_ms": 344.1,
+          "dashboard_after_show_ms": 698.87,
+          "total_ms": 1379.12
+        }
+      },
+      {
+        "order": "BAC",
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 356.99,
+          "construct_and_show_ms": 368.91,
+          "dashboard_after_show_ms": 443.49,
+          "total_ms": 1169.39
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 357.52,
+          "construct_and_show_ms": 376.46,
+          "dashboard_after_show_ms": 442.63,
+          "total_ms": 1176.6
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 330.3,
+          "construct_and_show_ms": 362.51,
+          "dashboard_after_show_ms": 452.53,
+          "total_ms": 1145.34
+        }
+      },
+      {
+        "order": "ABC",
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 322.62,
+          "construct_and_show_ms": 403.67,
+          "dashboard_after_show_ms": 649.24,
+          "total_ms": 1375.52
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 337.55,
+          "construct_and_show_ms": 375.32,
+          "dashboard_after_show_ms": 469.52,
+          "total_ms": 1182.39
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 390.03,
+          "construct_and_show_ms": 374.21,
+          "dashboard_after_show_ms": 468.25,
+          "total_ms": 1232.49
+        }
+      },
+      {
+        "order": "CBA",
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 324.67,
+          "construct_and_show_ms": 371.58,
+          "dashboard_after_show_ms": 647.24,
+          "total_ms": 1343.5
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 328.83,
+          "construct_and_show_ms": 356.23,
+          "dashboard_after_show_ms": 440.18,
+          "total_ms": 1125.24
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 329.86,
+          "construct_and_show_ms": 351.36,
+          "dashboard_after_show_ms": 498.98,
+          "total_ms": 1180.2
+        }
+      },
+      {
+        "order": "BCA",
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 325.94,
+          "construct_and_show_ms": 368.68,
+          "dashboard_after_show_ms": 672.56,
+          "total_ms": 1367.18
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 349.99,
+          "construct_and_show_ms": 365.42,
+          "dashboard_after_show_ms": 479.99,
+          "total_ms": 1195.4
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 345.51,
+          "construct_and_show_ms": 390.28,
+          "dashboard_after_show_ms": 680.69,
+          "total_ms": 1416.48
+        }
+      },
+      {
+        "order": "ACB",
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 316.02,
+          "construct_and_show_ms": 357.62,
+          "dashboard_after_show_ms": 418.24,
+          "total_ms": 1091.89
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 326.58,
+          "construct_and_show_ms": 359.91,
+          "dashboard_after_show_ms": 407.41,
+          "total_ms": 1093.89
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 326.52,
+          "construct_and_show_ms": 352.1,
+          "dashboard_after_show_ms": 414.07,
+          "total_ms": 1092.69
+        }
+      },
+      {
+        "order": "CAB",
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 336.87,
+          "construct_and_show_ms": 361.31,
+          "dashboard_after_show_ms": 429.22,
+          "total_ms": 1127.41
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 329.81,
+          "construct_and_show_ms": 382.82,
+          "dashboard_after_show_ms": 648.49,
+          "total_ms": 1361.11
+        },
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 341.4,
+          "construct_and_show_ms": 366.62,
+          "dashboard_after_show_ms": 484.79,
+          "total_ms": 1192.81
+        }
+      },
+      {
+        "order": "BAC",
+        "B": {
+          "version": "4.5",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 344.5,
+          "construct_and_show_ms": 496.76,
+          "dashboard_after_show_ms": 459.52,
+          "total_ms": 1300.78
+        },
+        "A": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 357.56,
+          "construct_and_show_ms": 369.84,
+          "dashboard_after_show_ms": 466.64,
+          "total_ms": 1194.04
+        },
+        "C": {
+          "version": "4.4",
+          "qt": "6.12.1",
+          "platform": "windows",
+          "had_bytecode": true,
+          "import_ms": 320.18,
+          "construct_and_show_ms": 395.52,
+          "dashboard_after_show_ms": 463.01,
+          "total_ms": 1178.71
+        }
+      }
+    ],
+    "backup": [
+      {
+        "order": "ABC",
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.5428,
+              "write_and_verify": 0.3068,
+              "read": 0.1847,
+              "protected_write_and_verify": 1.0354,
+              "protected_read": 0.5274,
+              "restore": 0.402,
+              "undo": 0.187
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.8228,
+              "write_and_verify": 0.2927,
+              "read": 0.1736,
+              "protected_write_and_verify": 1.0318,
+              "protected_read": 0.5134,
+              "restore": 0.2357,
+              "undo": 0.1805
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7089,
+              "write_and_verify": 0.3032,
+              "read": 0.1797,
+              "protected_write_and_verify": 1.0368,
+              "protected_read": 0.5218,
+              "restore": 0.2755,
+              "undo": 0.1846
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "order": "CBA",
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7343,
+              "write_and_verify": 0.2966,
+              "read": 0.1777,
+              "protected_write_and_verify": 1.0674,
+              "protected_read": 0.5211,
+              "restore": 0.2703,
+              "undo": 0.189
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.8945,
+              "write_and_verify": 0.2862,
+              "read": 0.1668,
+              "protected_write_and_verify": 1.0191,
+              "protected_read": 0.5107,
+              "restore": 0.2301,
+              "undo": 0.1908
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.8352,
+              "write_and_verify": 0.2906,
+              "read": 0.164,
+              "protected_write_and_verify": 1.0319,
+              "protected_read": 0.5114,
+              "restore": 0.2387,
+              "undo": 0.1877
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "order": "BCA",
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7884,
+              "write_and_verify": 0.2822,
+              "read": 0.1626,
+              "protected_write_and_verify": 1.057,
+              "protected_read": 0.5052,
+              "restore": 0.2279,
+              "undo": 0.1846
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.5662,
+              "write_and_verify": 0.2898,
+              "read": 0.1651,
+              "protected_write_and_verify": 1.0171,
+              "protected_read": 0.5078,
+              "restore": 0.3843,
+              "undo": 0.1897
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7656,
+              "write_and_verify": 0.3419,
+              "read": 0.1779,
+              "protected_write_and_verify": 1.03,
+              "protected_read": 0.5153,
+              "restore": 0.5007,
+              "undo": 0.1892
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "order": "ACB",
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.5717,
+              "write_and_verify": 0.287,
+              "read": 0.1582,
+              "protected_write_and_verify": 1.068,
+              "protected_read": 0.4962,
+              "restore": 0.2381,
+              "undo": 0.1853
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7042,
+              "write_and_verify": 0.315,
+              "read": 0.186,
+              "protected_write_and_verify": 1.0456,
+              "protected_read": 0.5292,
+              "restore": 0.3691,
+              "undo": 0.2028
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.5999,
+              "write_and_verify": 0.2867,
+              "read": 0.1672,
+              "protected_write_and_verify": 1.0286,
+              "protected_read": 0.5013,
+              "restore": 0.2874,
+              "undo": 0.1854
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "order": "CAB",
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.4267,
+              "write_and_verify": 0.4459,
+              "read": 0.1706,
+              "protected_write_and_verify": 1.0242,
+              "protected_read": 0.5126,
+              "restore": 0.2617,
+              "undo": 0.1905
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.7847,
+              "write_and_verify": 0.3159,
+              "read": 0.1651,
+              "protected_write_and_verify": 1.0459,
+              "protected_read": 0.5012,
+              "restore": 0.2365,
+              "undo": 0.1947
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.8658,
+              "write_and_verify": 0.285,
+              "read": 0.1621,
+              "protected_write_and_verify": 1.0495,
+              "protected_read": 0.4978,
+              "restore": 0.331,
+              "undo": 0.187
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      },
+      {
+        "order": "BAC",
+        "B": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.8001,
+              "write_and_verify": 0.2888,
+              "read": 0.1619,
+              "protected_write_and_verify": 1.0424,
+              "protected_read": 0.5031,
+              "restore": 0.3434,
+              "undo": 0.2019
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "A": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.9566,
+              "write_and_verify": 0.2938,
+              "read": 0.165,
+              "protected_write_and_verify": 1.0384,
+              "protected_read": 0.5067,
+              "restore": 0.2548,
+              "undo": 0.2006
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        },
+        "C": {
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "capacity": {
+            "protected_bytes": 12041696,
+            "protected_equals_plain": true,
+            "seconds": {
+              "seed": 2.69,
+              "write_and_verify": 0.2984,
+              "read": 0.1751,
+              "protected_write_and_verify": 1.0338,
+              "protected_read": 0.5157,
+              "restore": 0.281,
+              "undo": 0.1826
+            },
+            "copies": 250,
+            "sources": 50,
+            "characters": 12000000,
+            "archive_bytes": 12041641,
+            "sha256": "7ae5282e18d97771948cff6f9acced562175ec96b68db1adefb5ba1d81fb7b46",
+            "exact_roundtrip_after_reopen": true,
+            "repeat_additions": 0,
+            "remaining_after_undo": 0,
+            "fts5": true
+          }
+        }
+      }
+    ]
+  },
+  "medians": {
+    "construct_and_show_ms": {
+      "A": 370.52,
+      "B": 363.72,
+      "C": 365.635,
+      "change_percent": -1.914,
+      "control_gap_percent": 4.859
+    },
+    "dashboard_after_show_ms": {
+      "A": 532.575,
+      "B": 464.52,
+      "C": 464.925,
+      "change_percent": -1.028,
+      "control_gap_percent": 12.99
+    },
+    "import_ms": {
+      "A": 329.835,
+      "B": 336.85,
+      "C": 334.98,
+      "change_percent": 0.799,
+      "control_gap_percent": 4.631
+    },
+    "total_ms": {
+      "A": 1242.335,
+      "B": 1175.89,
+      "C": 1183.875,
+      "change_percent": 0.191,
+      "control_gap_percent": 4.437
+    },
+    "protected_read": {
+      "A": 0.50905,
+      "B": 0.50415,
+      "C": 0.5184,
+      "change_percent": -1.69,
+      "control_gap_percent": 1.82
+    },
+    "protected_write_and_verify": {
+      "A": 1.0369,
+      "B": 1.0371,
+      "C": 1.0353,
+      "change_percent": 0.097,
+      "control_gap_percent": 1.678
+    },
+    "read": {
+      "A": 0.16505,
+      "B": 0.1647,
+      "C": 0.1764,
+      "change_percent": -4.073,
+      "control_gap_percent": 6.701
+    },
+    "restore": {
+      "A": 0.24675,
+      "B": 0.26155,
+      "C": 0.27825,
+      "change_percent": -7.462,
+      "control_gap_percent": 19.361
+    },
+    "seed": {
+      "A": 2.77515,
+      "B": 2.81145,
+      "C": 2.6971,
+      "change_percent": 4.268,
+      "control_gap_percent": 6.903
+    },
+    "undo": {
+      "A": 0.18845,
+      "B": 0.1862,
+      "C": 0.18935,
+      "change_percent": -2.706,
+      "control_gap_percent": 1.736
+    },
+    "write_and_verify": {
+      "A": 0.3003,
+      "B": 0.28645,
+      "C": 0.3008,
+      "change_percent": -4.392,
+      "control_gap_percent": 5.673
+    }
+  }
+}

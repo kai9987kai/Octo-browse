@@ -1,0 +1,1107 @@
+{
+  "protocol_lf_sha256": "d44a3dcd460613b0e5193c7f01c283e50a98560d3fbe958c84629c71e96e1f7d",
+  "page_pairs": 132,
+  "linked": 120,
+  "families": {
+    "equal": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "height": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 6,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 422.71078,
+            "p95": 829.03943,
+            "max": 929.13119
+          },
+          "viewports": {
+            "median": 0.78635,
+            "p95": 1.69687,
+            "max": 2.2612
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 365.47914,
+            "p95": 765.53963,
+            "max": 871.56196
+          },
+          "viewports": {
+            "median": 0.6773,
+            "p95": 1.52709,
+            "max": 1.95595
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 310,
+          "css_pixels": {
+            "median": 444.93405,
+            "p95": 847.76428,
+            "max": 883.50457
+          },
+          "viewports": {
+            "median": 0.85149,
+            "p95": 1.67688,
+            "max": 2.13259
+          }
+        },
+        "two_points": {
+          "n": 310,
+          "css_pixels": {
+            "median": 393.25885,
+            "p95": 786.55363,
+            "max": 825.34516
+          },
+          "viewports": {
+            "median": 0.7361,
+            "p95": 1.53767,
+            "max": 1.82498
+          }
+        },
+        "matched": {
+          "n": 310,
+          "css_pixels": {
+            "median": 0.13539,
+            "p95": 0.39241,
+            "max": 10.70626
+          },
+          "viewports": {
+            "median": 0.00024,
+            "p95": 0.00079,
+            "max": 0.02611
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "introduction": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 515.03221,
+            "p95": 1071.12305,
+            "max": 1373.74947
+          },
+          "viewports": {
+            "median": 0.98145,
+            "p95": 1.80598,
+            "max": 2.07202
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 515.89075,
+            "p95": 1027.54497,
+            "max": 1323.03454
+          },
+          "viewports": {
+            "median": 0.97185,
+            "p95": 1.75199,
+            "max": 1.99553
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 491.79438
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 1.1995
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "middle": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 249.64118,
+            "p95": 587.65212,
+            "max": 851.69245
+          },
+          "viewports": {
+            "median": 0.47766,
+            "p95": 1.01445,
+            "max": 1.33077
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 217.31881,
+            "p95": 565.30266,
+            "max": 811.78325
+          },
+          "viewports": {
+            "median": 0.40293,
+            "p95": 1.02149,
+            "max": 1.26841
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 262.28788,
+            "p95": 579.52038,
+            "max": 794.56952
+          },
+          "viewports": {
+            "median": 0.51315,
+            "p95": 1.00797,
+            "max": 1.24151
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 231.13885,
+            "p95": 579.87937,
+            "max": 817.99385
+          },
+          "viewports": {
+            "median": 0.43931,
+            "p95": 1.01007,
+            "max": 1.32576
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 166.83192,
+            "max": 825.09486
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.33491,
+            "max": 1.24449
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "deletion": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 253.65439,
+            "p95": 664.23115,
+            "max": 955.13688
+          },
+          "viewports": {
+            "median": 0.47963,
+            "p95": 1.18147,
+            "max": 1.4924
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 219.23534,
+            "p95": 610.62711,
+            "max": 929.95573
+          },
+          "viewports": {
+            "median": 0.40535,
+            "p95": 1.10913,
+            "max": 1.45306
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 265.06741,
+            "p95": 658.08198,
+            "max": 956.88147
+          },
+          "viewports": {
+            "median": 0.51661,
+            "p95": 1.15362,
+            "max": 1.44326
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 233.53621,
+            "p95": 618.01986,
+            "max": 937.32298
+          },
+          "viewports": {
+            "median": 0.43931,
+            "p95": 1.09335,
+            "max": 1.41376
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 190.37685,
+            "max": 830.3577
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.35212,
+            "max": 1.26179
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "alternating": {
+      "counts": {
+        "declined": 0,
+        "pairs": 166,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 332,
+          "css_pixels": {
+            "median": 254.55991,
+            "p95": 551.99722,
+            "max": 658.97732
+          },
+          "viewports": {
+            "median": 0.5297,
+            "p95": 0.89752,
+            "max": 0.99393
+          }
+        },
+        "two_points": {
+          "n": 332,
+          "css_pixels": {
+            "median": 275.6286,
+            "p95": 574.09484,
+            "max": 666.70059
+          },
+          "viewports": {
+            "median": 0.54268,
+            "p95": 0.92419,
+            "max": 1.00558
+          }
+        },
+        "matched": {
+          "n": 332,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 275.73893,
+            "p95": 556.36204,
+            "max": 641.4547
+          },
+          "viewports": {
+            "median": 0.54397,
+            "p95": 0.89397,
+            "max": 0.9675
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 300.3342,
+            "p95": 574.7824,
+            "max": 678.98753
+          },
+          "viewports": {
+            "median": 0.55464,
+            "p95": 0.94039,
+            "max": 1.02411
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 90.11029,
+            "p95": 337.23077,
+            "max": 434.2246
+          },
+          "viewports": {
+            "median": 0.16892,
+            "p95": 0.60834,
+            "max": 0.76382
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "reordered": {
+      "counts": {
+        "declined": 0,
+        "pairs": 118,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 236,
+          "css_pixels": {
+            "median": 49.0,
+            "p95": 112.0,
+            "max": 112.0
+          },
+          "viewports": {
+            "median": 0.07942,
+            "p95": 0.23382,
+            "max": 0.27317
+          }
+        },
+        "two_points": {
+          "n": 236,
+          "css_pixels": {
+            "median": 49.0,
+            "p95": 112.0,
+            "max": 112.0
+          },
+          "viewports": {
+            "median": 0.07942,
+            "p95": 0.23382,
+            "max": 0.27317
+          }
+        },
+        "matched": {
+          "n": 236,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 80.5,
+            "p95": 3171.0,
+            "max": 3220.0
+          },
+          "viewports": {
+            "median": 0.14105,
+            "p95": 7.32333,
+            "max": 7.73415
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 80.5,
+            "p95": 3171.0,
+            "max": 3220.0
+          },
+          "viewports": {
+            "median": 0.14105,
+            "p95": 7.32333,
+            "max": 7.73415
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 3177.46756,
+            "max": 3213.25058
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 7.33826,
+            "max": 7.69918
+          }
+        }
+      },
+      "excluded": {
+        "proportional": {
+          "n": 96,
+          "css_pixels": {
+            "median": 3059.0,
+            "p95": 3220.0,
+            "max": 3220.0
+          },
+          "viewports": {
+            "median": 5.65773,
+            "p95": 7.46098,
+            "max": 7.73415
+          }
+        },
+        "two_points": {
+          "n": 96,
+          "css_pixels": {
+            "median": 3059.0,
+            "p95": 3220.0,
+            "max": 3220.0
+          },
+          "viewports": {
+            "median": 5.65773,
+            "p95": 7.46098,
+            "max": 7.73415
+          }
+        },
+        "matched": {
+          "n": 96,
+          "css_pixels": {
+            "median": 3096.38726,
+            "p95": 3203.06926,
+            "max": 3205.7678
+          },
+          "viewports": {
+            "median": 5.65726,
+            "p95": 7.55529,
+            "max": 7.65749
+          }
+        }
+      }
+    },
+    "repeated": {
+      "counts": {
+        "declined": 0,
+        "pairs": 118,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 12
+      },
+      "used": {
+        "proportional": {
+          "n": 236,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 236,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 236,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "excluded": {
+        "proportional": {
+          "n": 96,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 96,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 96,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "viewports": {
+      "counts": {
+        "declined": 0,
+        "pairs": 165,
+        "off_page": 10,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 330,
+          "css_pixels": {
+            "median": 540.27977,
+            "p95": 967.14597,
+            "max": 1095.56717
+          },
+          "viewports": {
+            "median": 0.79161,
+            "p95": 1.80812,
+            "max": 2.57999
+          }
+        },
+        "two_points": {
+          "n": 330,
+          "css_pixels": {
+            "median": 357.19129,
+            "p95": 765.53963,
+            "max": 871.56196
+          },
+          "viewports": {
+            "median": 0.52665,
+            "p95": 1.28162,
+            "max": 1.73223
+          }
+        },
+        "matched": {
+          "n": 330,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 308,
+          "css_pixels": {
+            "median": 574.74017,
+            "p95": 965.25728,
+            "max": 1057.56811
+          },
+          "viewports": {
+            "median": 0.83026,
+            "p95": 1.82298,
+            "max": 2.4905
+          }
+        },
+        "two_points": {
+          "n": 308,
+          "css_pixels": {
+            "median": 383.16712,
+            "p95": 786.55363,
+            "max": 825.34516
+          },
+          "viewports": {
+            "median": 0.56554,
+            "p95": 1.26245,
+            "max": 1.61624
+          }
+        },
+        "matched": {
+          "n": 308,
+          "css_pixels": {
+            "median": 0.13565,
+            "p95": 0.39241,
+            "max": 57.20179
+          },
+          "viewports": {
+            "median": 0.0002,
+            "p95": 0.00067,
+            "max": 0.12124
+          }
+        }
+      },
+      "excluded": {}
+    },
+    "manual": {
+      "counts": {
+        "declined": 0,
+        "pairs": 48,
+        "off_page": 4,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {
+        "proportional": {
+          "n": 96,
+          "css_pixels": {
+            "median": 353.43919,
+            "p95": 595.84737,
+            "max": 658.97732
+          },
+          "viewports": {
+            "median": 0.67173,
+            "p95": 0.95311,
+            "max": 0.99393
+          }
+        },
+        "two_points": {
+          "n": 96,
+          "css_pixels": {
+            "median": 63.85977,
+            "p95": 482.26626,
+            "max": 549.08408
+          },
+          "viewports": {
+            "median": 0.15576,
+            "p95": 0.79345,
+            "max": 0.83573
+          }
+        },
+        "matched": {
+          "n": 96,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "unseen": {
+        "proportional": {
+          "n": 312,
+          "css_pixels": {
+            "median": 275.73893,
+            "p95": 556.36204,
+            "max": 641.4547
+          },
+          "viewports": {
+            "median": 0.54397,
+            "p95": 0.89397,
+            "max": 0.9675
+          }
+        },
+        "two_points": {
+          "n": 312,
+          "css_pixels": {
+            "median": 230.55397,
+            "p95": 540.77939,
+            "max": 714.02568
+          },
+          "viewports": {
+            "median": 0.41998,
+            "p95": 0.91222,
+            "max": 1.0899
+          }
+        },
+        "matched": {
+          "n": 312,
+          "css_pixels": {
+            "median": 102.72843,
+            "p95": 670.0,
+            "max": 700.0
+          },
+          "viewports": {
+            "median": 0.18852,
+            "p95": 1.04688,
+            "max": 1.05581
+          }
+        }
+      },
+      "excluded": {
+        "proportional": {
+          "n": 236,
+          "css_pixels": {
+            "median": 219.00012,
+            "p95": 513.39889,
+            "max": 618.0912
+          },
+          "viewports": {
+            "median": 0.44623,
+            "p95": 0.85117,
+            "max": 0.93226
+          }
+        },
+        "two_points": {
+          "n": 236,
+          "css_pixels": {
+            "median": 272.8335,
+            "p95": 646.23799,
+            "max": 739.60773
+          },
+          "viewports": {
+            "median": 0.45073,
+            "p95": 1.0941,
+            "max": 1.17927
+          }
+        },
+        "matched": {
+          "n": 236,
+          "css_pixels": {
+            "median": 212.18009,
+            "p95": 670.0,
+            "max": 700.0
+          },
+          "viewports": {
+            "median": 0.38719,
+            "p95": 1.04688,
+            "max": 1.05581
+          }
+        }
+      }
+    },
+    "unrelated": {
+      "counts": {
+        "declined": 12,
+        "pairs": 0,
+        "off_page": 0,
+        "mispaired": 0,
+        "repeated_labels": 0
+      },
+      "used": {},
+      "unseen": {},
+      "excluded": {}
+    }
+  },
+  "targets": {
+    "correct_pairs": true,
+    "unrelated_declined": true,
+    "all_comparable": true,
+    "equal_max_two_pixels": true,
+    "half_median_pixels": true
+  },
+  "changed_unseen": {
+    "proportional": {
+      "n": 2490,
+      "css_pixels": {
+        "median": 284.52048,
+        "p95": 996.78002,
+        "max": 3220.0
+      },
+      "viewports": {
+        "median": 0.52704,
+        "p95": 1.84745,
+        "max": 7.73415
+      }
+    },
+    "two_points": {
+      "n": 2490,
+      "css_pixels": {
+        "median": 150.39763,
+        "p95": 791.10455,
+        "max": 3220.0
+      },
+      "viewports": {
+        "median": 0.26626,
+        "p95": 1.43255,
+        "max": 7.73415
+      }
+    },
+    "matched": {
+      "n": 2490,
+      "css_pixels": {
+        "median": 0.0,
+        "p95": 380.68085,
+        "max": 3213.25058
+      },
+      "viewports": {
+        "median": 0.0,
+        "p95": 0.64178,
+        "max": 7.69918
+      }
+    }
+  }
+}

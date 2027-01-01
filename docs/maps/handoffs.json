@@ -1,0 +1,1017 @@
+{
+  "late_signal": {
+    "completed": 9,
+    "side": 1,
+    "before": 4142.0,
+    "delivered": 2408.0,
+    "reply_ms": 4619.5,
+    "new_measure_ms": 4727.1,
+    "signal_ms": 4738.5,
+    "held_ms": 4740.6,
+    "dirty_at_hold": true
+  },
+  "windows": {
+    "before": {
+      "moves": [
+        {
+          "driver": 0,
+          "row": 3,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 5,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 0,
+          "row": 2,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 6,
+          "stayed": false,
+          "arrived": true
+        }
+      ],
+      "external_requests": 0,
+      "handoff": {
+        "source": 2618.998779296875,
+        "target": 717.9996337890625,
+        "reverse": 2593.450266810827,
+        "after_switch": 2592.998779296875,
+        "after_scroll": 5088.99755859375,
+        "expected": 5088.819534312245,
+        "notifications": 1
+      }
+    },
+    "after": {
+      "moves": [
+        {
+          "driver": 0,
+          "row": 3,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 5,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 0,
+          "row": 2,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 6,
+          "stayed": false,
+          "arrived": true
+        }
+      ],
+      "external_requests": 0,
+      "handoff": {
+        "source": 2618.998779296875,
+        "target": 717.9996337890625,
+        "reverse": 2593.450266810827,
+        "after_switch": 2618.998779296875,
+        "after_scroll": 5088.99755859375,
+        "expected": 5088.819534312245,
+        "notifications": 1
+      }
+    },
+    "repeats": [
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2618.998779296875,
+          "target": 717.9996337890625,
+          "reverse": 2593.450266810827,
+          "after_switch": 2618.998779296875,
+          "after_scroll": 5088.99755859375,
+          "expected": 5088.819534312245,
+          "notifications": 1
+        }
+      },
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2618.998779296875,
+          "target": 717.9996337890625,
+          "reverse": 2593.450266810827,
+          "after_switch": 2618.998779296875,
+          "after_scroll": 5088.99755859375,
+          "expected": 5088.819534312245,
+          "notifications": 1
+        }
+      },
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2618.998779296875,
+          "target": 717.9996337890625,
+          "reverse": 2593.450266810827,
+          "after_switch": 2618.998779296875,
+          "after_scroll": 5088.99755859375,
+          "expected": 5088.819534312245,
+          "notifications": 1
+        }
+      }
+    ],
+    "separate": {
+      "before": {
+        "original": 2564.998779296875,
+        "follower": 717.9996337890625,
+        "projection": 2593.450266810827,
+        "after_switch": 2592.998779296875,
+        "after_genuine_scroll": 5088.99755859375,
+        "events": 1,
+        "external_requests": 0
+      },
+      "after": {
+        "original": 2564.998779296875,
+        "follower": 717.9996337890625,
+        "projection": 2593.450266810827,
+        "after_switch": 2564.998779296875,
+        "after_genuine_scroll": 5088.99755859375,
+        "events": 1,
+        "external_requests": 0
+      }
+    }
+  },
+  "offscreen": {
+    "before": {
+      "moves": [
+        {
+          "driver": 0,
+          "row": 3,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 5,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 0,
+          "row": 2,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 6,
+          "stayed": false,
+          "arrived": true
+        }
+      ],
+      "external_requests": 0,
+      "handoff": {
+        "source": 2685,
+        "target": 783,
+        "reverse": 2659.4271428571433,
+        "after_switch": 2659,
+        "after_scroll": 5154,
+        "expected": 5153.627560137456,
+        "notifications": 1
+      }
+    },
+    "after": {
+      "moves": [
+        {
+          "driver": 0,
+          "row": 3,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 5,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 0,
+          "row": 2,
+          "stayed": false,
+          "arrived": true
+        },
+        {
+          "driver": 1,
+          "row": 6,
+          "stayed": false,
+          "arrived": true
+        }
+      ],
+      "external_requests": 0,
+      "handoff": {
+        "source": 2685,
+        "target": 783,
+        "reverse": 2659.4271428571433,
+        "after_switch": 2685,
+        "after_scroll": 5154,
+        "expected": 5153.627560137456,
+        "notifications": 1
+      }
+    },
+    "repeats": [
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2685,
+          "target": 783,
+          "reverse": 2659.4271428571433,
+          "after_switch": 2685,
+          "after_scroll": 5154,
+          "expected": 5153.627560137456,
+          "notifications": 1
+        }
+      },
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2685,
+          "target": 783,
+          "reverse": 2659.4271428571433,
+          "after_switch": 2685,
+          "after_scroll": 5154,
+          "expected": 5153.627560137456,
+          "notifications": 1
+        }
+      },
+      {
+        "moves": [
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 3,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 5,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 0,
+            "row": 2,
+            "stayed": false,
+            "arrived": true
+          },
+          {
+            "driver": 1,
+            "row": 6,
+            "stayed": false,
+            "arrived": true
+          }
+        ],
+        "external_requests": 0,
+        "handoff": {
+          "source": 2685,
+          "target": 783,
+          "reverse": 2659.4271428571433,
+          "after_switch": 2685,
+          "after_scroll": 5154,
+          "expected": 5153.627560137456,
+          "notifications": 1
+        }
+      }
+    ],
+    "separate": {
+      "before": {
+        "original": 2688,
+        "follower": 783,
+        "projection": 2659.4271428571433,
+        "after_switch": 2659,
+        "after_genuine_scroll": 5154,
+        "events": 1,
+        "external_requests": 0
+      },
+      "after": {
+        "original": 2688,
+        "follower": 783,
+        "projection": 2659.4271428571433,
+        "after_switch": 2688,
+        "after_genuine_scroll": 5154,
+        "events": 1,
+        "external_requests": 0
+      }
+    }
+  }
+}

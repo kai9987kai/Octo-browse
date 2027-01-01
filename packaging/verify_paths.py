@@ -37,6 +37,7 @@ TRAILS = ("--trails-demo", "--trails-smoke")
 TEMPORARY = ("--temporary", "--temporary-smoke")
 TIMELINE = ("--timeline-demo", "--timeline-smoke")
 NUMBERS = ("--numbers-demo", "--numbers-smoke")
+MAP = ("--map-demo", "--map-smoke")
 
 
 def probe(copy: Path, index: int, args: tuple[str, ...], native: bool) -> dict:
@@ -99,7 +100,7 @@ def check(work: Path, reference: Path | None = None) -> None:
         shutil.copyfileobj(src, dest, 1024 * 1024)
     if copy.samefile(source) or sha(copy) != expected:
         raise ValueError("Invalid executable copy.")
-    modes = MODES if reference is not None else (*MODES, CORTEX, TRAILS, TEMPORARY, TIMELINE, NUMBERS)
+    modes = MODES if reference is not None else (*MODES, CORTEX, TRAILS, TEMPORARY, TIMELINE, NUMBERS, MAP)
     rows = [probe(copy, i, args, native) for i, args in enumerate(modes)]
     if sha(copy) != expected or sha(source) != expected:
         raise ValueError("An executable changed during verification.")

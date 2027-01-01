@@ -1,0 +1,837 @@
+{
+  "python": "3.12.10",
+  "qt": "6.12.1",
+  "webengine": "6.140.1",
+  "series": {
+    "map1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 24.238
+      }
+    },
+    "map2": {
+      "windows": {
+        "exit": 1,
+        "seconds": 51.377
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 23.059
+      }
+    },
+    "map3": {
+      "windows": {
+        "exit": 1,
+        "seconds": 50.85
+      }
+    },
+    "map4": {
+      "windows": {
+        "exit": 1,
+        "seconds": 30.061
+      }
+    },
+    "map5": {
+      "windows": {
+        "exit": 0,
+        "seconds": 44.854
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 31.462
+      }
+    },
+    "revs1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.031
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 7.996
+      }
+    },
+    "map6": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 16.36
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.367
+      }
+    },
+    "map7-1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 16.289
+      }
+    },
+    "map7-2": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 17.092
+      }
+    },
+    "map7-3": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 15.974
+      }
+    },
+    "map8-1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.355
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.429
+      }
+    },
+    "map8-2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.196
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.388
+      }
+    },
+    "map8-3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.965
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.252
+      }
+    },
+    "mapunit1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 1.101
+      }
+    },
+    "revunit1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 3.261
+      }
+    },
+    "revunit2": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 1.709
+      }
+    },
+    "revunit3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 3.835
+      }
+    },
+    "safe1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 7.137
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 8.167
+      }
+    },
+    "demo1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 47.475
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 4.306
+      }
+    },
+    "lesson1": {
+      "windows": {
+        "exit": 0,
+        "seconds": 6.943
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.563
+      }
+    },
+    "probedebug1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 13.144
+      }
+    },
+    "demo2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 4.252
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 4.747
+      }
+    },
+    "lesson2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.846
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 7.269
+      }
+    },
+    "map9": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.014
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.466
+      }
+    },
+    "rev2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.733
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 7.229
+      }
+    },
+    "bench1": {
+      "windows": {
+        "exit": 0,
+        "seconds": 61.219
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 57.627
+      }
+    },
+    "up44a": {
+      "console": {
+        "exit": 0,
+        "seconds": 25.605
+      }
+    },
+    "sec1": {
+      "windows": {
+        "exit": 1,
+        "seconds": 19.441
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 4.8
+      }
+    },
+    "sizes1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 2.936
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 3.015
+      }
+    },
+    "sec2": {
+      "windows": {
+        "exit": 1,
+        "seconds": 8.064
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 7.307
+      }
+    },
+    "sec3": {
+      "windows": {
+        "exit": 0,
+        "seconds": 8.74
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 8.529
+      }
+    },
+    "unitsec1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.673
+      }
+    },
+    "timemap1": {
+      "console": {
+        "exit": 0,
+        "seconds": 78.936
+      }
+    },
+    "unitwf1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 15.447
+      }
+    },
+    "limits1": {
+      "windows": {
+        "exit": 1,
+        "seconds": 25.449
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 16.018
+      }
+    },
+    "limits2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 9.993
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 7.826
+      }
+    },
+    "limits3": {
+      "windows": {
+        "exit": 0,
+        "seconds": 10.373
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 7.222
+      }
+    },
+    "maps10": {
+      "windows": {
+        "exit": 0,
+        "seconds": 6.535
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.574
+      }
+    },
+    "lesson3": {
+      "windows": {
+        "exit": 0,
+        "seconds": 7.878
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.998
+      }
+    },
+    "unitwf2": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 5.345
+      }
+    },
+    "timemap2": {
+      "console": {
+        "exit": 0,
+        "seconds": 41.568
+      }
+    },
+    "mapsunit1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 10.813
+      }
+    },
+    "verify_preview-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 5.119
+      }
+    },
+    "check_preview_controls-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 1.482
+      }
+    },
+    "verify_timeline-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 4.034
+      }
+    },
+    "check_timeline_controls-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 1.871
+      }
+    },
+    "verify_numbers-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 4.233
+      }
+    },
+    "check_number_controls-a": {
+      "console": {
+        "exit": 0,
+        "seconds": 3.292
+      }
+    },
+    "trip1": {
+      "windows": {
+        "exit": 1,
+        "seconds": 10.388
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 50.166
+      }
+    },
+    "trip2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 66.032
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 42.113
+      }
+    },
+    "unittrip1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 7.095
+      }
+    },
+    "lesson4": {
+      "windows": {
+        "exit": 1,
+        "seconds": 91.109
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 19.777
+      }
+    },
+    "trip3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 61.332
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 22.536
+      }
+    },
+    "lesson5": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 19.705
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 10.1
+      }
+    },
+    "book1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 24.783
+      }
+    },
+    "lesson6": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 10.934
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 19.646
+      }
+    },
+    "book2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 15.423
+      }
+    },
+    "demo3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 3.298
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 4.038
+      }
+    },
+    "lesson7": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.002
+      }
+    },
+    "lesson8": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.591
+      }
+    },
+    "lesson9": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.013
+      }
+    },
+    "orders1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 3.162
+      }
+    },
+    "review1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 40.871
+      },
+      "windows": {
+        "exit": 1,
+        "seconds": 43.486
+      }
+    },
+    "lesson10": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 26.76
+      }
+    },
+    "lesson11": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 22.462
+      }
+    },
+    "review2": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 24.084
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 39.754
+      }
+    },
+    "review3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 13.437
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 20.203
+      }
+    },
+    "demo4": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 6.869
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 24.701
+      }
+    },
+    "review4": {
+      "windows": {
+        "exit": 0,
+        "seconds": 26.349
+      },
+      "offscreen": {
+        "exit": 0,
+        "seconds": 15.226
+      }
+    },
+    "orders2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 8.824
+      }
+    },
+    "lesson12": {
+      "windows": {
+        "exit": 0,
+        "seconds": 18.038
+      }
+    },
+    "tripunit2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 9.782
+      }
+    },
+    "pairunit5": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 36.211
+      }
+    },
+    "pairunit6": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 47.982
+      }
+    },
+    "lessontrace1": {
+      "windows": {
+        "exit": 0,
+        "seconds": 68.747
+      }
+    },
+    "lessonhold1": {
+      "windows": {
+        "exit": 0,
+        "seconds": 28.023
+      }
+    },
+    "lessonstall1": {
+      "windows": {
+        "exit": 1,
+        "seconds": 33.308
+      }
+    },
+    "lessonstall2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 72.455
+      },
+      "offscreen": {
+        "exit": 1,
+        "seconds": 5.691
+      }
+    },
+    "session7": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 7.348
+      }
+    },
+    "lessonstall3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 14.762
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 13.929
+      }
+    },
+    "workshop1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.948
+      }
+    },
+    "workshop2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 6.949
+      }
+    },
+    "planui1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 3.804
+      }
+    },
+    "planui2": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 4.979
+      }
+    },
+    "planui3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 8.356
+      }
+    },
+    "planlive1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 4.844
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 5.426
+      }
+    },
+    "planui4": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 9.821
+      }
+    },
+    "planlive2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.229
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 6.503
+      }
+    },
+    "revisionwalk1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.914
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 7.906
+      }
+    },
+    "planlive3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 5.35
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 5.509
+      }
+    },
+    "planui5": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 9.995
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 11.288
+      }
+    },
+    "gaps1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 76.352
+      }
+    },
+    "racebefore": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 1.765
+      }
+    },
+    "queuebefore1": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 15.426
+      }
+    },
+    "queuebefore2": {
+      "windows": {
+        "exit": 1,
+        "seconds": 5.223
+      }
+    },
+    "queuebefore3": {
+      "offscreen": {
+        "exit": 1,
+        "seconds": 4.055
+      }
+    },
+    "queuebefore4": {
+      "windows": {
+        "exit": 1,
+        "seconds": 5.102
+      }
+    },
+    "raceafter": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 1.753
+      }
+    },
+    "queueafter1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 4.201
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 5.518
+      }
+    },
+    "raceafter2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 1.871
+      },
+      "windows": {
+        "exit": 0,
+        "seconds": 2.247
+      }
+    },
+    "gaps2": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 78.429
+      }
+    },
+    "gaps3": {
+      "windows": {
+        "exit": 0,
+        "seconds": 79.584
+      }
+    },
+    "paints1": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 12.235
+      }
+    },
+    "paints2": {
+      "windows": {
+        "exit": 0,
+        "seconds": 8.761
+      }
+    },
+    "paints3": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 15.851
+      }
+    },
+    "paints4": {
+      "windows": {
+        "exit": 0,
+        "seconds": 8.433
+      }
+    },
+    "paints5": {
+      "offscreen": {
+        "exit": 0,
+        "seconds": 13.149
+      }
+    },
+    "paints6": {
+      "windows": {
+        "exit": 0,
+        "seconds": 9.173
+      }
+    }
+  },
+  "attempts": 153,
+  "failed": 38
+}

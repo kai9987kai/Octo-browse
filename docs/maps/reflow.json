@@ -1,0 +1,1778 @@
+{
+  "plan_lf_sha256": "261b3ad2893a536454d32da5e1f4f1cdc568cf301421d8095696b0c44f3053f4",
+  "seed": 450627,
+  "pairs_per_family": 32,
+  "families": {
+    "equal": {
+      "counts": {
+        "declined": 0,
+        "off_page": 54,
+        "anchors": 996,
+        "wrong_anchor": 0,
+        "paused": 66,
+        "probes": 1994
+      },
+      "all": {
+        "proportional": {
+          "n": 1994,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 1994,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 1994,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1928,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 1928,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 1928,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "two_points": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "matched": {
+          "n": 997,
+          "css_pixels": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "viewports": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "reflow": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 984,
+        "wrong_anchor": 0,
+        "paused": 217,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 179.01917,
+            "p95": 573.7337,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.27301,
+            "p95": 0.97716,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 113.32621,
+            "p95": 409.49227,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18183,
+            "p95": 0.6527,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 33.23735,
+            "p95": 113.8176,
+            "max": 445.1522
+          },
+          "viewports": {
+            "median": 0.05119,
+            "p95": 0.18954,
+            "max": 0.92525
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 188.20339,
+            "p95": 616.62291,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.29202,
+            "p95": 0.93408,
+            "max": 1.60046
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 118.00579,
+            "p95": 421.44149,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18549,
+            "p95": 0.65896,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 33.47955,
+            "p95": 123.02254,
+            "max": 445.1522
+          },
+          "viewports": {
+            "median": 0.05178,
+            "p95": 0.19437,
+            "max": 0.76255
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1749,
+          "css_pixels": {
+            "median": 181.44337,
+            "p95": 566.67813,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.27405,
+            "p95": 0.97207,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1749,
+          "css_pixels": {
+            "median": 118.00579,
+            "p95": 409.49227,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18662,
+            "p95": 0.65819,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 1749,
+          "css_pixels": {
+            "median": 33.0378,
+            "p95": 104.7222,
+            "max": 216.6021
+          },
+          "viewports": {
+            "median": 0.05064,
+            "p95": 0.17853,
+            "max": 0.40167
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 169.83998,
+            "p95": 546.97923,
+            "max": 861.55261
+          },
+          "viewports": {
+            "median": 0.25642,
+            "p95": 1.02189,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 110.30248,
+            "p95": 385.9833,
+            "max": 623.48673
+          },
+          "viewports": {
+            "median": 0.1791,
+            "p95": 0.64639,
+            "max": 1.21537
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 32.8832,
+            "p95": 106.2126,
+            "max": 387.67876
+          },
+          "viewports": {
+            "median": 0.05078,
+            "p95": 0.18261,
+            "max": 0.92525
+          }
+        }
+      }
+    },
+    "intro": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 988,
+        "wrong_anchor": 0,
+        "paused": 209,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 513.90681,
+            "p95": 1084.62811,
+            "max": 1507.87652
+          },
+          "viewports": {
+            "median": 0.79606,
+            "p95": 1.96361,
+            "max": 2.94466
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 114.32899,
+            "p95": 414.84074,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18236,
+            "p95": 0.66829,
+            "max": 1.41507
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 33.5007,
+            "p95": 117.20381,
+            "max": 1210.39035
+          },
+          "viewports": {
+            "median": 0.05179,
+            "p95": 0.19455,
+            "max": 2.35485
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 570.59602,
+            "p95": 1150.33043,
+            "max": 1507.87652
+          },
+          "viewports": {
+            "median": 0.85803,
+            "p95": 1.93228,
+            "max": 2.93361
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 118.3395,
+            "p95": 442.21302,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.1868,
+            "p95": 0.67577,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 33.68534,
+            "p95": 124.71732,
+            "max": 1210.39035
+          },
+          "viewports": {
+            "median": 0.05257,
+            "p95": 0.20794,
+            "max": 2.35485
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1757,
+          "css_pixels": {
+            "median": 514.04991,
+            "p95": 1081.67266,
+            "max": 1477.71752
+          },
+          "viewports": {
+            "median": 0.79819,
+            "p95": 1.96003,
+            "max": 2.94466
+          }
+        },
+        "two_points": {
+          "n": 1757,
+          "css_pixels": {
+            "median": 117.89176,
+            "p95": 414.49234,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18549,
+            "p95": 0.67767,
+            "max": 1.41507
+          }
+        },
+        "matched": {
+          "n": 1757,
+          "css_pixels": {
+            "median": 33.05491,
+            "p95": 104.7222,
+            "max": 216.6021
+          },
+          "viewports": {
+            "median": 0.0507,
+            "p95": 0.17853,
+            "max": 0.40167
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 458.38004,
+            "p95": 970.21628,
+            "max": 1216.01576
+          },
+          "viewports": {
+            "median": 0.71038,
+            "p95": 2.02307,
+            "max": 2.94466
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 111.51591,
+            "p95": 395.90073,
+            "max": 623.48673
+          },
+          "viewports": {
+            "median": 0.17837,
+            "p95": 0.65839,
+            "max": 1.41507
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 33.2478,
+            "p95": 109.7024,
+            "max": 387.67876
+          },
+          "viewports": {
+            "median": 0.05106,
+            "p95": 0.18441,
+            "max": 0.92525
+          }
+        }
+      }
+    },
+    "missing": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 984,
+        "wrong_anchor": 0,
+        "paused": 275,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 263.28337,
+            "p95": 815.55881,
+            "max": 1253.93074
+          },
+          "viewports": {
+            "median": 0.40038,
+            "p95": 1.39269,
+            "max": 2.57834
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 162.22697,
+            "p95": 727.78528,
+            "max": 1507.85517
+          },
+          "viewports": {
+            "median": 0.23826,
+            "p95": 1.20483,
+            "max": 2.93929
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 33.94575,
+            "p95": 126.90117,
+            "max": 925.1408
+          },
+          "viewports": {
+            "median": 0.0535,
+            "p95": 0.21111,
+            "max": 1.87855
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 263.47567,
+            "p95": 788.25186,
+            "max": 1212.39313
+          },
+          "viewports": {
+            "median": 0.38295,
+            "p95": 1.33857,
+            "max": 2.35416
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 159.23939,
+            "p95": 708.90039,
+            "max": 1380.93684
+          },
+          "viewports": {
+            "median": 0.22718,
+            "p95": 1.16425,
+            "max": 2.31701
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 33.88401,
+            "p95": 124.71732,
+            "max": 445.1522
+          },
+          "viewports": {
+            "median": 0.05356,
+            "p95": 0.19699,
+            "max": 0.76255
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1691,
+          "css_pixels": {
+            "median": 260.69394,
+            "p95": 804.33081,
+            "max": 1253.93074
+          },
+          "viewports": {
+            "median": 0.396,
+            "p95": 1.36821,
+            "max": 2.57834
+          }
+        },
+        "two_points": {
+          "n": 1691,
+          "css_pixels": {
+            "median": 162.74106,
+            "p95": 718.90224,
+            "max": 1507.85517
+          },
+          "viewports": {
+            "median": 0.24082,
+            "p95": 1.1979,
+            "max": 2.93929
+          }
+        },
+        "matched": {
+          "n": 1691,
+          "css_pixels": {
+            "median": 33.048,
+            "p95": 106.2126,
+            "max": 216.6021
+          },
+          "viewports": {
+            "median": 0.05064,
+            "p95": 0.17649,
+            "max": 0.40167
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 262.76361,
+            "p95": 831.58568,
+            "max": 1253.93074
+          },
+          "viewports": {
+            "median": 0.4282,
+            "p95": 1.42805,
+            "max": 2.57834
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 168.52657,
+            "p95": 744.58548,
+            "max": 1507.85517
+          },
+          "viewports": {
+            "median": 0.25517,
+            "p95": 1.23161,
+            "max": 2.93929
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 34.216,
+            "p95": 131.1552,
+            "max": 925.1408
+          },
+          "viewports": {
+            "median": 0.05327,
+            "p95": 0.23279,
+            "max": 1.87855
+          }
+        }
+      }
+    },
+    "alternating": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 984,
+        "wrong_anchor": 0,
+        "paused": 503,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 408.24173,
+            "p95": 1078.23939,
+            "max": 1448.09229
+          },
+          "viewports": {
+            "median": 0.63282,
+            "p95": 1.88681,
+            "max": 3.01683
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 391.12251,
+            "p95": 979.5777,
+            "max": 1467.54569
+          },
+          "viewports": {
+            "median": 0.58195,
+            "p95": 1.75237,
+            "max": 2.69769
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 38.97491,
+            "p95": 383.31224,
+            "max": 949.97813
+          },
+          "viewports": {
+            "median": 0.06174,
+            "p95": 0.55233,
+            "max": 2.0043
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 446.00843,
+            "p95": 1148.97524,
+            "max": 1448.09229
+          },
+          "viewports": {
+            "median": 0.67688,
+            "p95": 1.95644,
+            "max": 3.01683
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 425.89138,
+            "p95": 1051.90151,
+            "max": 1467.54569
+          },
+          "viewports": {
+            "median": 0.63139,
+            "p95": 1.79222,
+            "max": 2.69769
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 39.73882,
+            "p95": 414.2657,
+            "max": 949.97813
+          },
+          "viewports": {
+            "median": 0.06258,
+            "p95": 0.61152,
+            "max": 1.80112
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1463,
+          "css_pixels": {
+            "median": 428.05168,
+            "p95": 1078.23939,
+            "max": 1448.09229
+          },
+          "viewports": {
+            "median": 0.66681,
+            "p95": 1.88681,
+            "max": 2.85242
+          }
+        },
+        "two_points": {
+          "n": 1463,
+          "css_pixels": {
+            "median": 405.76218,
+            "p95": 990.93426,
+            "max": 1467.54569
+          },
+          "viewports": {
+            "median": 0.60964,
+            "p95": 1.75395,
+            "max": 2.69769
+          }
+        },
+        "matched": {
+          "n": 1463,
+          "css_pixels": {
+            "median": 32.70128,
+            "p95": 103.456,
+            "max": 216.6021
+          },
+          "viewports": {
+            "median": 0.05036,
+            "p95": 0.17853,
+            "max": 0.33902
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 381.99757,
+            "p95": 956.91591,
+            "max": 1240.06352
+          },
+          "viewports": {
+            "median": 0.59173,
+            "p95": 1.83118,
+            "max": 2.72894
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 359.33635,
+            "p95": 893.11895,
+            "max": 1277.32587
+          },
+          "viewports": {
+            "median": 0.5458,
+            "p95": 1.6678,
+            "max": 2.37444
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 38.4054,
+            "p95": 285.442,
+            "max": 895.764
+          },
+          "viewports": {
+            "median": 0.06082,
+            "p95": 0.50341,
+            "max": 2.0043
+          }
+        }
+      }
+    },
+    "repeated": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 792,
+        "wrong_anchor": 0,
+        "paused": 169,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 179.01917,
+            "p95": 573.7337,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.27301,
+            "p95": 0.97716,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 113.32621,
+            "p95": 409.49227,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18183,
+            "p95": 0.6527,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 35.7118,
+            "p95": 122.07469,
+            "max": 445.1522
+          },
+          "viewports": {
+            "median": 0.05608,
+            "p95": 0.20553,
+            "max": 0.92525
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 188.20339,
+            "p95": 616.62291,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.29202,
+            "p95": 0.93408,
+            "max": 1.60046
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 118.00579,
+            "p95": 421.44149,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18549,
+            "p95": 0.65896,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 36.1321,
+            "p95": 129.24983,
+            "max": 445.1522
+          },
+          "viewports": {
+            "median": 0.05497,
+            "p95": 0.21363,
+            "max": 0.76255
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1797,
+          "css_pixels": {
+            "median": 178.64347,
+            "p95": 566.67813,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.2688,
+            "p95": 0.97383,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1797,
+          "css_pixels": {
+            "median": 119.17186,
+            "p95": 409.49227,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18841,
+            "p95": 0.65164,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 1797,
+          "css_pixels": {
+            "median": 35.72359,
+            "p95": 115.82524,
+            "max": 229.45856
+          },
+          "viewports": {
+            "median": 0.05608,
+            "p95": 0.19826,
+            "max": 0.45892
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 169.83998,
+            "p95": 546.97923,
+            "max": 861.55261
+          },
+          "viewports": {
+            "median": 0.25642,
+            "p95": 1.02189,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 110.30248,
+            "p95": 385.9833,
+            "max": 623.48673
+          },
+          "viewports": {
+            "median": 0.1791,
+            "p95": 0.64639,
+            "max": 1.21537
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 35.57478,
+            "p95": 113.8176,
+            "max": 387.67876
+          },
+          "viewports": {
+            "median": 0.05693,
+            "p95": 0.19995,
+            "max": 0.92525
+          }
+        }
+      }
+    },
+    "swapped": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 728,
+        "wrong_anchor": 0,
+        "paused": 807,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 277.54966,
+            "p95": 4040.9814,
+            "max": 5149.71921
+          },
+          "viewports": {
+            "median": 0.42813,
+            "p95": 7.54279,
+            "max": 10.05019
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 216.38198,
+            "p95": 3980.63615,
+            "max": 4809.08409
+          },
+          "viewports": {
+            "median": 0.34514,
+            "p95": 7.58564,
+            "max": 9.48924
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 50.3074,
+            "p95": 3949.23907,
+            "max": 4950.01074
+          },
+          "viewports": {
+            "median": 0.08094,
+            "p95": 7.50533,
+            "max": 9.47074
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 293.34227,
+            "p95": 4232.70543,
+            "max": 5149.71921
+          },
+          "viewports": {
+            "median": 0.44216,
+            "p95": 8.05291,
+            "max": 9.7294
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 225.4376,
+            "p95": 4177.56952,
+            "max": 4809.08409
+          },
+          "viewports": {
+            "median": 0.34685,
+            "p95": 7.78332,
+            "max": 9.09998
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 50.63054,
+            "p95": 4166.32403,
+            "max": 4950.01074
+          },
+          "viewports": {
+            "median": 0.08128,
+            "p95": 8.10821,
+            "max": 9.12234
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1159,
+          "css_pixels": {
+            "median": 176.40777,
+            "p95": 663.83736,
+            "max": 929.48327
+          },
+          "viewports": {
+            "median": 0.2711,
+            "p95": 1.04221,
+            "max": 1.93136
+          }
+        },
+        "two_points": {
+          "n": 1159,
+          "css_pixels": {
+            "median": 140.31704,
+            "p95": 452.23315,
+            "max": 774.11018
+          },
+          "viewports": {
+            "median": 0.22772,
+            "p95": 0.75926,
+            "max": 1.29784
+          }
+        },
+        "matched": {
+          "n": 1159,
+          "css_pixels": {
+            "median": 33.6973,
+            "p95": 107.1648,
+            "max": 216.6021
+          },
+          "viewports": {
+            "median": 0.05257,
+            "p95": 0.18954,
+            "max": 0.40167
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 267.9686,
+            "p95": 3809.1703,
+            "max": 4445.4691
+          },
+          "viewports": {
+            "median": 0.40264,
+            "p95": 7.42262,
+            "max": 10.05019
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 208.00038,
+            "p95": 3768.3127,
+            "max": 4418.69369
+          },
+          "viewports": {
+            "median": 0.34452,
+            "p95": 7.40805,
+            "max": 9.48924
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 49.9317,
+            "p95": 3685.75648,
+            "max": 4248.04832
+          },
+          "viewports": {
+            "median": 0.08068,
+            "p95": 7.08631,
+            "max": 9.47074
+          }
+        }
+      }
+    },
+    "homonym": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 856,
+        "wrong_anchor": 256,
+        "paused": 591,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 179.01917,
+            "p95": 573.7337,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.27301,
+            "p95": 0.97716,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 113.32621,
+            "p95": 409.49227,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18183,
+            "p95": 0.6527,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 65.47744,
+            "p95": 545.8582,
+            "max": 984.29996
+          },
+          "viewports": {
+            "median": 0.10396,
+            "p95": 0.91883,
+            "max": 1.64874
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 188.20339,
+            "p95": 616.62291,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.29202,
+            "p95": 0.93408,
+            "max": 1.60046
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 118.00579,
+            "p95": 421.44149,
+            "max": 741.90269
+          },
+          "viewports": {
+            "median": 0.18549,
+            "p95": 0.65896,
+            "max": 1.24272
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 66.30835,
+            "p95": 580.03523,
+            "max": 984.29996
+          },
+          "viewports": {
+            "median": 0.10566,
+            "p95": 0.95433,
+            "max": 1.64874
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1375,
+          "css_pixels": {
+            "median": 173.27355,
+            "p95": 572.9877,
+            "max": 861.55261
+          },
+          "viewports": {
+            "median": 0.2594,
+            "p95": 0.97716,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1375,
+          "css_pixels": {
+            "median": 107.46928,
+            "p95": 366.66316,
+            "max": 670.93366
+          },
+          "viewports": {
+            "median": 0.16861,
+            "p95": 0.63117,
+            "max": 1.21537
+          }
+        },
+        "matched": {
+          "n": 1375,
+          "css_pixels": {
+            "median": 45.9408,
+            "p95": 550.84655,
+            "max": 834.2235
+          },
+          "viewports": {
+            "median": 0.07624,
+            "p95": 0.92672,
+            "max": 1.63994
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 169.83998,
+            "p95": 546.97923,
+            "max": 861.55261
+          },
+          "viewports": {
+            "median": 0.25642,
+            "p95": 1.02189,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 110.30248,
+            "p95": 385.9833,
+            "max": 623.48673
+          },
+          "viewports": {
+            "median": 0.1791,
+            "p95": 0.64639,
+            "max": 1.21537
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 63.91475,
+            "p95": 509.35881,
+            "max": 792.4488
+          },
+          "viewports": {
+            "median": 0.1034,
+            "p95": 0.8704,
+            "max": 1.62539
+          }
+        }
+      }
+    },
+    "manual": {
+      "counts": {
+        "declined": 0,
+        "off_page": 82,
+        "anchors": 128,
+        "wrong_anchor": 0,
+        "paused": 237,
+        "probes": 1966
+      },
+      "all": {
+        "proportional": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 179.01917,
+            "p95": 573.7337,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.27301,
+            "p95": 0.97716,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 113.95945,
+            "p95": 418.48697,
+            "max": 689.71587
+          },
+          "viewports": {
+            "median": 0.17463,
+            "p95": 0.66546,
+            "max": 1.24215
+          }
+        },
+        "matched": {
+          "n": 1966,
+          "css_pixels": {
+            "median": 64.78992,
+            "p95": 238.91389,
+            "max": 594.5071
+          },
+          "viewports": {
+            "median": 0.10143,
+            "p95": 0.42246,
+            "max": 1.15438
+          }
+        }
+      },
+      "forward": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 188.20339,
+            "p95": 616.62291,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.29202,
+            "p95": 0.93408,
+            "max": 1.60046
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 119.06324,
+            "p95": 435.6843,
+            "max": 689.71587
+          },
+          "viewports": {
+            "median": 0.17666,
+            "p95": 0.6926,
+            "max": 1.15724
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 68.56628,
+            "p95": 242.99184,
+            "max": 594.5071
+          },
+          "viewports": {
+            "median": 0.10393,
+            "p95": 0.43502,
+            "max": 1.15438
+          }
+        }
+      },
+      "allowed": {
+        "proportional": {
+          "n": 1729,
+          "css_pixels": {
+            "median": 176.81418,
+            "p95": 557.14509,
+            "max": 955.47532
+          },
+          "viewports": {
+            "median": 0.2673,
+            "p95": 0.9554,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 1729,
+          "css_pixels": {
+            "median": 125.13017,
+            "p95": 425.94395,
+            "max": 689.71587
+          },
+          "viewports": {
+            "median": 0.1908,
+            "p95": 0.70003,
+            "max": 1.24215
+          }
+        },
+        "matched": {
+          "n": 1729,
+          "css_pixels": {
+            "median": 63.6112,
+            "p95": 226.37197,
+            "max": 385.37058
+          },
+          "viewports": {
+            "median": 0.09904,
+            "p95": 0.40217,
+            "max": 0.77618
+          }
+        }
+      },
+      "reverse": {
+        "proportional": {
+          "n": 983,
+          "css_pixels": {
+            "median": 169.83998,
+            "p95": 546.97923,
+            "max": 861.55261
+          },
+          "viewports": {
+            "median": 0.25642,
+            "p95": 1.02189,
+            "max": 1.93109
+          }
+        },
+        "two_points": {
+          "n": 983,
+          "css_pixels": {
+            "median": 107.56425,
+            "p95": 394.96525,
+            "max": 637.22406
+          },
+          "viewports": {
+            "median": 0.1692,
+            "p95": 0.65808,
+            "max": 1.24215
+          }
+        },
+        "matched": {
+          "n": 983,
+          "css_pixels": {
+            "median": 62.28007,
+            "p95": 226.18578,
+            "max": 510.47583
+          },
+          "viewports": {
+            "median": 0.0988,
+            "p95": 0.40331,
+            "max": 1.08244
+          }
+        }
+      }
+    },
+    "unrelated": {
+      "counts": {
+        "declined": 32,
+        "off_page": 0,
+        "anchors": 0,
+        "wrong_anchor": 0,
+        "paused": 0,
+        "probes": 0
+      }
+    }
+  },
+  "automatic": {
+    "all": {
+      "proportional": {
+        "n": 13762,
+        "css_pixels": {
+          "median": 259.59872,
+          "p95": 1105.65024,
+          "max": 5149.71921
+        },
+        "viewports": {
+          "median": 0.39775,
+          "p95": 2.02432,
+          "max": 10.05019
+        }
+      },
+      "two_points": {
+        "n": 13762,
+        "css_pixels": {
+          "median": 143.63463,
+          "p95": 923.02134,
+          "max": 4809.08409
+        },
+        "viewports": {
+          "median": 0.2272,
+          "p95": 1.59184,
+          "max": 9.48924
+        }
+      },
+      "matched": {
+        "n": 13762,
+        "css_pixels": {
+          "median": 38.97382,
+          "p95": 527.53585,
+          "max": 4950.01074
+        },
+        "viewports": {
+          "median": 0.06155,
+          "p95": 0.88438,
+          "max": 9.47074
+        }
+      }
+    },
+    "forward": {
+      "proportional": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 274.67664,
+          "p95": 1168.82824,
+          "max": 5149.71921
+        },
+        "viewports": {
+          "median": 0.41965,
+          "p95": 2.00361,
+          "max": 9.7294
+        }
+      },
+      "two_points": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 148.89664,
+          "p95": 970.38399,
+          "max": 4809.08409
+        },
+        "viewports": {
+          "median": 0.23033,
+          "p95": 1.62624,
+          "max": 9.09998
+        }
+      },
+      "matched": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 39.15014,
+          "p95": 561.63899,
+          "max": 4950.01074
+        },
+        "viewports": {
+          "median": 0.06094,
+          "p95": 0.92064,
+          "max": 9.12234
+        }
+      }
+    },
+    "allowed": {
+      "proportional": {
+        "n": 10991,
+        "css_pixels": {
+          "median": 247.07999,
+          "p95": 879.03801,
+          "max": 1477.71752
+        },
+        "viewports": {
+          "median": 0.37968,
+          "p95": 1.48571,
+          "max": 2.94466
+        }
+      },
+      "two_points": {
+        "n": 10991,
+        "css_pixels": {
+          "median": 137.06393,
+          "p95": 631.03724,
+          "max": 1507.85517
+        },
+        "viewports": {
+          "median": 0.21768,
+          "p95": 1.05435,
+          "max": 2.93929
+        }
+      },
+      "matched": {
+        "n": 10991,
+        "css_pixels": {
+          "median": 34.46952,
+          "p95": 145.962,
+          "max": 834.2235
+        },
+        "viewports": {
+          "median": 0.05438,
+          "p95": 0.2561,
+          "max": 1.63994
+        }
+      }
+    },
+    "reverse": {
+      "proportional": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 245.11548,
+          "p95": 1004.91989,
+          "max": 4445.4691
+        },
+        "viewports": {
+          "median": 0.37226,
+          "p95": 2.05045,
+          "max": 10.05019
+        }
+      },
+      "two_points": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 137.55118,
+          "p95": 852.24529,
+          "max": 4418.69369
+        },
+        "viewports": {
+          "median": 0.2241,
+          "p95": 1.56965,
+          "max": 9.48924
+        }
+      },
+      "matched": {
+        "n": 6881,
+        "css_pixels": {
+          "median": 38.8872,
+          "p95": 500.4092,
+          "max": 4248.04832
+        },
+        "viewports": {
+          "median": 0.06208,
+          "p95": 0.8556,
+          "max": 9.47074
+        }
+      }
+    }
+  },
+  "paired": {
+    "proportional": {
+      "pairs": 224,
+      "mean_pair_median_error_saved_px": 233.15741,
+      "ci95": [
+        215.41522,
+        251.98336
+      ],
+      "positive": 220,
+      "negative": 4,
+      "zero": 0
+    },
+    "two_points": {
+      "pairs": 224,
+      "mean_pair_median_error_saved_px": 130.33178,
+      "ci95": [
+        120.55818,
+        140.77374
+      ],
+      "positive": 215,
+      "negative": 9,
+      "zero": 0
+    }
+  },
+  "targets": {
+    "equal_max_two_pixels": true,
+    "unrelated_declined": true,
+    "automatic_half_median": true
+  }
+}

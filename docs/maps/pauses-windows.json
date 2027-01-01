@@ -1,0 +1,4981 @@
+{
+  "schema": 1,
+  "python": "3.12.10",
+  "platform": "Windows",
+  "qt": "6.12.1",
+  "pyqt": "6.12.2",
+  "webengine": "6.140.1",
+  "display": "windows",
+  "external_requests": 0,
+  "unrelated_declined": true,
+  "readings": [
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "equal",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2112.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1946.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 2112.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2647.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 1946.9990234375,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3318.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 2647.998779296875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4250.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 3318.99853515625,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3551.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 4250.998046875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1257.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 977.9995
+      },
+      "before": 3026.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1053.9995,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 1015.9995
+      },
+      "before": 1257.9993896484375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1914.9991,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 855.9996
+      },
+      "before": 1053.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2739.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 701.9997
+      },
+      "before": 1914.9991455078125,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3885.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 487.9998
+      },
+      "before": 2739.998779296875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3026.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 647.9997
+      },
+      "before": 3885.998046875,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2112.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 3551.998291015625,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1946.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 2112.9990234375,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2647.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 1946.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3318.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 2647.998779296875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4250.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 3318.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3551.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "before": 4250.998046875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 2112.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 1946.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 2647.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 3318.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 4250.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 3551.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 2112.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1718.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -572.9998
+      },
+      "before": 2888.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 1946.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1583.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -603.9997
+      },
+      "before": 1718.9991455078125,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 2647.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2153.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -472.9998
+      },
+      "before": 1583.999267578125,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 3318.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2699.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -347.9998
+      },
+      "before": 2153.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 4250.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3457.9983,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -173.9999
+      },
+      "before": 2699.998779296875,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 3551.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2888.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -303.9998
+      },
+      "before": 3457.998291015625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 2112.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 1946.999,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 2647.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 3318.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 4250.998,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "intro",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 3551.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6528,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1324.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 121.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1211.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 95.0
+      },
+      "before": 1324.9993896484375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2411.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 155.9999
+      },
+      "before": 1211.9993896484375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3056.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 95.0
+      },
+      "before": 2411.998779296875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3850.998,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 154.9999
+      },
+      "before": 3056.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3254.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "before": 3850.998046875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1174.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 271.9999
+      },
+      "before": 2827.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 984.9995,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 321.9998
+      },
+      "before": 1174.9993896484375,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1789.9991,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 777.9996
+      },
+      "before": 984.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2560.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 590.9997
+      },
+      "before": 1789.9991455078125,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3630.9983,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 374.9998
+      },
+      "before": 2560.998779296875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2827.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 549.9998
+      },
+      "before": 3630.998291015625,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1324.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 121.9999
+      },
+      "before": 3254.99853515625,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1211.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 95.0
+      },
+      "before": 1324.9993896484375,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2411.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 155.9999
+      },
+      "before": 1211.9993896484375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3056.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 95.0
+      },
+      "before": 2411.998779296875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3850.998,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 154.9999
+      },
+      "before": 3056.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3254.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "before": 3850.998046875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1323.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 1183.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 814.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 164.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 2444.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1586.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 94.0
+      },
+      "before": 814.9996337890625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 3028.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2195.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 155.9999
+      },
+      "before": 1586.999267578125,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3882.998,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3184.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 99.0
+      },
+      "before": 2195.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 3254.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3184.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1323.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1152.9994,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -7.0
+      },
+      "before": 2832.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 1183.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1030.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -51.0
+      },
+      "before": 1152.9993896484375,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 2444.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2127.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -446.9998
+      },
+      "before": 1030.99951171875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 3028.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2636.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -284.9999
+      },
+      "before": 2127.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3882.998,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3379.9983,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -96.0
+      },
+      "before": 2636.998779296875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 3254.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2832.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -247.9999
+      },
+      "before": 3379.998291015625,
+      "paused": false,
+      "observed_ms": 329
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1323.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 1183.9994,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 814.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 164.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 2444.9988,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1586.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 94.0
+      },
+      "before": 814.9996337890625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 3028.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2195.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 155.9999
+      },
+      "before": 1586.999267578125,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3882.998,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3184.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 99.0
+      },
+      "before": 2195.9990234375,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "heights",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 3254.9985,
+        "h": 686,
+        "w": 440,
+        "height": 6145,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3184.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 823.9996
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 313
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4247.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 5179.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 4247.998046875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4480.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 5179.99755859375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1457.9993,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": -311.9998
+      },
+      "before": 3507.998291015625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1220.9994,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": -240.9999
+      },
+      "before": 1457.999267578125,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2219.999,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": -538.9998
+      },
+      "before": 1220.9993896484375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3175.9985,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 1194.9994
+      },
+      "before": 2219.9990234375,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4503.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 798.9996
+      },
+      "before": 3175.99853515625,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3507.9983,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 1095.9995
+      },
+      "before": 4503.998046875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 4480.998046875,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2305.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": -624.9997
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4247.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 2305.998779296875,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 5179.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 4247.998046875,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "gap",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4480.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "before": 5179.99755859375,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 823.9996
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 4247.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 5179.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 4480.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 717.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 427.9998
+      },
+      "before": 3144.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 600.9997,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 378.9998
+      },
+      "before": 717.9996337890625,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1092.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 587.9997
+      },
+      "before": 600.9996948242188,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 4247.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2980.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -628.9997
+      },
+      "before": 1092.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 5179.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3634.9983,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -350.9998
+      },
+      "before": 2980.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 4480.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3144.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -559.9998
+      },
+      "before": 3634.998291015625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1425.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 254.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 4247.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1425.999267578125,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 5179.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "gap",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 4480.998,
+        "h": 686,
+        "w": 440,
+        "height": 7457,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 1454.9993
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 1061.9995
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 312
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 753.9996
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -309.9998
+      },
+      "before": 1557.999267578125,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2228.9990234375,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1270.9994,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 1040.9995
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2068.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -149.9999
+      },
+      "before": 1270.9993896484375,
+      "paused": false,
+      "observed_ms": 344
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2068.9990234375,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "swapped",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1023.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 121.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1023.99951171875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 823.9996
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 1795.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 1494.9993
+      },
+      "before": 856.9995727539062,
+      "paused": true,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -507.9998
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 1795.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1795.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 555.9998
+      },
+      "before": 2188.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1795.9991455078125,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1023.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 121.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 1023.99951171875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2299.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -618.9997
+      },
+      "before": 856.9995727539062,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 1795.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2066.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 284.9999
+      },
+      "before": 2299.9990234375,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2066.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "swapped",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3160.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2413.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "before": 0,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 235.9999
+      },
+      "before": 2413.998779296875,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3131.9985,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 493.9998
+      },
+      "before": 2188.9990234375,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4032.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 236.9999
+      },
+      "before": 3131.99853515625,
+      "paused": false,
+      "observed_ms": 266
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 5048.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 15.0
+      },
+      "before": 4032.998046875,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4344.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "before": 5048.99755859375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1409.9993,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 1126.9995
+      },
+      "before": 3392.998291015625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1180.9994,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 1243.9994
+      },
+      "before": 1409.999267578125,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2146.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 1478.9993
+      },
+      "before": 1180.9993896484375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3071.9985,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 1197.9994
+      },
+      "before": 2146.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4355.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 707.9996
+      },
+      "before": 3071.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3392.9983,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 1074.9995
+      },
+      "before": 4355.998046875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2413.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "before": 4344.998046875,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 856.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2188.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 235.9999
+      },
+      "before": 2413.998779296875,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 1557.9993,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3131.9985,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 493.9998
+      },
+      "before": 2188.9990234375,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 2228.999,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4032.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 236.9999
+      },
+      "before": 3131.99853515625,
+      "paused": false,
+      "observed_ms": 328
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 3160.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 5048.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 15.0
+      },
+      "before": 4032.998046875,
+      "paused": false,
+      "observed_ms": 282
+    },
+    {
+      "family": "manual",
+      "reverse": false,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 4344.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "before": 5048.99755859375,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "a2",
+      "source": {
+        "y": 2413.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "u1",
+      "source": {
+        "y": 2301.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 939.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 40.0
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "u3",
+      "source": {
+        "y": 3502.9983,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1833.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -152.9999
+      },
+      "before": 939.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "u4",
+      "source": {
+        "y": 4146.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2313.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 38.0
+      },
+      "before": 1833.9991455078125,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "u6",
+      "source": {
+        "y": 4940.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3053.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 229.9999
+      },
+      "before": 2313.998779296875,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "default",
+      "point": "a5",
+      "source": {
+        "y": 4344.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3053.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a2",
+      "source": {
+        "y": 2413.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1751.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -605.9997
+      },
+      "before": 3152.99853515625,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u1",
+      "source": {
+        "y": 2301.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1669.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -689.9997
+      },
+      "before": 1751.9991455078125,
+      "paused": false,
+      "observed_ms": 313
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u3",
+      "source": {
+        "y": 3502.9983,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2541.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -860.9996
+      },
+      "before": 1669.9991455078125,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u4",
+      "source": {
+        "y": 4146.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3008.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -656.9997
+      },
+      "before": 2541.998779296875,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "u6",
+      "source": {
+        "y": 4940.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3584.9983,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -300.9998
+      },
+      "before": 3008.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "fraction",
+      "point": "a5",
+      "source": {
+        "y": 4344.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3152.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -567.9998
+      },
+      "before": 3584.998291015625,
+      "paused": false,
+      "observed_ms": 265
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a2",
+      "source": {
+        "y": 2413.9988,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1022.9995,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 2461.998779296875,
+      "paused": false,
+      "observed_ms": 312
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u1",
+      "source": {
+        "y": 2301.999,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 939.9996,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 40.0
+      },
+      "before": 1022.99951171875,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u3",
+      "source": {
+        "y": 3502.9983,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 1833.9991,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": -152.9999
+      },
+      "before": 939.9995727539062,
+      "paused": false,
+      "observed_ms": 297
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u4",
+      "source": {
+        "y": 4146.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2313.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 38.0
+      },
+      "before": 1833.9991455078125,
+      "paused": false,
+      "observed_ms": 250
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "u6",
+      "source": {
+        "y": 4940.9976,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 3053.9985,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 229.9999
+      },
+      "before": 2313.998779296875,
+      "paused": false,
+      "observed_ms": 296
+    },
+    {
+      "family": "manual",
+      "reverse": true,
+      "mode": "matched",
+      "point": "a5",
+      "source": {
+        "y": 4344.998,
+        "h": 686,
+        "w": 440,
+        "height": 7235,
+        "element": 122.9999
+      },
+      "target": {
+        "y": 2461.9988,
+        "h": 686,
+        "w": 440,
+        "height": 5438,
+        "element": 122.9999
+      },
+      "before": 3053.99853515625,
+      "paused": false,
+      "observed_ms": 281
+    }
+  ]
+}

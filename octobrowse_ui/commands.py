@@ -22,15 +22,18 @@ if TYPE_CHECKING:
 
 _SECTIONS = {
     "Navigation": (
+        "Tab Journey", "Page Map",
         "Open dashboard", "Go home", "Back", "Forward", "Reload", "Focus address bar", "Find in page",
         "Find across tabs", "Zoom in", "Zoom out", "Fullscreen", "Copy current URL", "Copy markdown link",
     ),
     "Tabs": (
+        "Match Pane Scrolling",
         "Switch tabs", "Next tab", "Previous tab", "Mute tab", "Pin tab", "Duplicate tab", "Restore saved tabs",
         "Private tab", "New tab", "Close tab", "Reopen closed tab", "Tab overview", "Toggle split view",
         "Focus other pane", "Compare pane text", "Hibernate background tabs",
     ),
     "Research": (
+        "Revision Map",
         "Library search", "Research boards", "Cortex Research Lab", "Research backup", "Review research board",
         "Highlight on board",
         "Research workspaces", "Save tabs as workspace", "Add note", "Capture selection as note",
@@ -61,6 +64,7 @@ _ICONS = {
     "Privacy": "shield", "Panels": "rail", "Tools": "settings", "Reader": "reading", "Find": "find",
 }
 _ACTION_ICONS = {
+    "Tab Journey": "history", "Page Map": "reading", "Match Pane Scrolling": "split", "Revision Map": "compare",
     "Open dashboard": "dashboard", "Go home": "home", "Back": "back", "Forward": "forward", "Reload": "reload",
     "Library search": "library", "Highlight on board": "highlight", "Review research board": "audit",
     "Research backup": "export", "Saved pages backup": "export", "Capture selection as note": "notes",
@@ -74,6 +78,10 @@ _ACTION_ICONS = {
     "Feature audit": "audit", "View source": "code", "Keyboard shortcuts": "command", "Command palette": "command",
 }
 _DETAILS = {
+    "Tab Journey": "Search this tab’s Back and Forward entries",
+    "Page Map": "Jump to headings and pin passages while you read",
+    "Match Pane Scrolling": "Align split panes at common paragraphs or your own pairs",
+    "Revision Map": "Find returning passages and order changes across saved versions",
     "Open dashboard": "Visit your collections and recent pages",
     "Library search": "Search tabs, notes, boards and saved text",
     "Find across tabs": "Search readable passages in open tabs",

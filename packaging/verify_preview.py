@@ -154,21 +154,27 @@ def studies() -> None:
                             f"Different timing median for {key}.")
 
 
-def application(info: dict, *, timeline: bool = False, numbers: bool = False) -> None:
+def application(info: dict, *, timeline: bool = False, numbers: bool = False, maps: bool = False) -> None:
     prior = audit.read("windows")["application_inputs"]
     # audit() independently enumerates files and checks the sidecar against
     # the original package. A report never gets to pick paths to open.
     paths = set(prior["application_input_sha256"]) | set(evolution.historical()["new_inputs"])
     changes = evolution.step()["updated"]
     require(changes.keys() <= paths, "Unexpected 4.2 application comparison.")
-    if timeline or numbers:
+    if timeline or numbers or maps:
         paths.update(evolution.timeline()["new_inputs"])
-        changes = evolution.numbers()["updated"]
+        changes = evolution.since_timeline()["updated"]
         require(changes.keys() <= paths, "Unexpected 4.3 application comparison.")
-    if numbers:
-        paths.update(evolution.numbers()["new_inputs"])
-        changes = {}
+    if numbers or maps:
+        paths.update(evolution.numbers_release()["new_inputs"])
+        changes = evolution.maps()["updated"]
+        require(changes.keys() <= paths, "Unexpected 4.4 application comparison.")
     expected = 169 if numbers else 150 if timeline else 134
+    if maps:
+        additions = evolution.maps()["new_inputs"]
+        paths.update(additions)
+        expected = 169 + len(additions)
+        changes = {}
     hashes = info["application_input_sha256"]
     require(info["cortex"] == prior["cortex"] and hashes.keys() == paths
             and len(hashes) == info["python_sources"] + info["assets"] == expected,
@@ -186,22 +192,26 @@ def application(info: dict, *, timeline: bool = False, numbers: bool = False) ->
         require(hashes[name].lower() in variants, f"Different preview input {name}.")
 
 
-def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numbers: bool = False) -> None:
+def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numbers: bool = False,
+             maps: bool = False) -> None:
     """Check each retained release independently, with a fixed set of probes for each."""
-    version = "4.4" if numbers else "4.3" if timeline else "4.2"
+    version = "4.5" if maps else "4.4" if numbers else "4.3" if timeline else "4.2"
     exe, setup = f"OctoBrowse-{version}.exe", f"OctoBrowse-{version}-Setup.exe"
-    modes = MODES | {"--timeline-smoke"} if timeline or numbers else MODES
+    modes = MODES | {"--timeline-smoke"} if timeline or numbers or maps else MODES
     validation = {
         "embedded_versions", "qt_resources", "python_archives", "compiled_code_and_assets",
         "runtime_files_and_embedded_entries", "browser_assets", "startup_smoke_tests",
         "offline_workflow_both_formats", "isolated_demo_both_formats", "isolated_cortex_both_formats",
         "isolated_trails_both_formats", "temporary_session_both_formats",
     }
-    if timeline or numbers:
+    if timeline or numbers or maps:
         validation.add("isolated_timeline_both_formats")
-    if numbers:
+    if numbers or maps:
         modes = modes | {"--numbers-smoke"}
         validation.add("isolated_numbers_both_formats")
+    if maps:
+        modes = modes | {"--map-smoke"}
+        validation.add("isolated_map_both_formats")
     build, installer, diff = (reports[n] for n in ("windows", "installer", "distribution"))
     paths, fallback = reports["paths"], reports["fallback"]
     require({r["version"] for r in (build, installer, paths, fallback)} == {version}
@@ -229,6 +239,8 @@ def packages(reports: dict, folder: Path | None, *, timeline: bool = False, numb
     previous = read("installer") if timeline else audit.read("installer")
     if numbers:
         previous = json.loads((ROOT / "docs/timeline/installer.json").read_bytes())
+    if maps:
+        previous = json.loads((ROOT / "docs/numbers/installer.json").read_bytes())
     changed = diff["changed"]
     require(diff["reference"] == previous["version"] and diff["candidate"] == version
             and installer["unpacker_archive_sha256"] == previous["unpacker_archive_sha256"]

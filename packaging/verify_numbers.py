@@ -136,7 +136,7 @@ def profile_history(run: dict, reference: list, current: str) -> None:
 
 
 def matrix(data: dict) -> None:
-    source = evolution.numbers()
+    source = evolution.numbers_release()
     require(data["version"] == source["version"] == VERSION and data["base"] == evolution.TIMELINE_RELEASE
             and data["tree"] == "001425feec1661de29a50bc58aee11396353c99b" and data["files"] == 635
             and (source["prior_tests"], source["added_tests"]) == (925, 90), "Different 4.3 baseline or tests.")
@@ -343,7 +343,14 @@ def offline(data: dict) -> None:
         record = data["launchers"][file.name]
         choices = [[f"OctoBrowse-4.{minor}.exe", "--" + mode] for minor in range(first, 5)]
         choices.append(["python.exe", "main.py|--" + mode])
-        require(file.resolve(strict=True) == file and record["sha256_lf"] == evolution.digest(file.read_bytes())
+        # Verify all original bytes after removing exactly the new choice at its prescribed position.
+        head = b"@echo off\nsetlocal\n"
+        addition = (f'if exist "%~dp0OctoBrowse-4.5.exe" (\n'
+                    f'    start "" "%~dp0OctoBrowse-4.5.exe" --{mode}\n    exit /b\n)\n').encode("ascii")
+        require(file.resolve(strict=True) == file, "Redirected launcher.")
+        raw = file.read_bytes().replace(b"\r\n", b"\n")
+        require(raw.startswith(head + addition)
+                and record["sha256_lf"] == evolution.digest(head + raw[len(head + addition):])
                 and record["recorded"] == choices, "Changed Windows launcher or lost an older target.")
     workshop = data["workshop"]
     require(len(workshop) == 4 and {(r["python"], r["qt"]) for r in workshop} == timeline.PLATFORMS,

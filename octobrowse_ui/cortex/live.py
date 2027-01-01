@@ -3,41 +3,27 @@
 from __future__ import annotations
 
 import json
-import re
 import secrets
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
-from urllib.parse import unquote, urlsplit
 
 from PyQt6.QtCore import QObject, QTimer
 from PyQt6.QtWebEngineCore import QWebEnginePage
 
 from octobrowse.cortex.budget import MAX_DOM_NODES
-from octobrowse.cortex.sources import Document, Kind, Passage, check_plain, safe_address
-from octobrowse.readability import MAX_READABLE_CHARS, MAX_READABLE_TITLE_CHARS
+from octobrowse.cortex.sources import Document, Kind, Passage
+from octobrowse.readability import MAX_READABLE_CHARS
+from ..article_guard import CONTROL_GUARD, FRAME_GUARD, WATCH_ATTRIBUTES, public_title
 from ..highlights import WORLD, LiveSource, research_url
 
 if TYPE_CHECKING:
     from main import OctoBrowse
 
-_RESTRICTED = re.compile(
-    r"\b(?:sign[ _-]?in|log[ _-]?in|checkout|check out|enter passcode|one.time (?:code|password)|"
-    r"verify (?:your )?(?:identity|account)|billing details|payment|credit card|bank transfer|"
-    r"auth|oauth2?|authentication|reset password|two.factor|passkey|my account)\b", re.I
-)
-
 
 def _article(live: LiveSource) -> str:
-    """Refuse common sensitive routes before accessing even the isolated top-frame reader."""
-    safe_address(live.address)
-    title = live.view.title() or "Untitled article"
-    check_plain(title, MAX_READABLE_TITLE_CHARS)
-    route = unquote(unquote(urlsplit(live.address).query)).replace("+", " ")
-    if _RESTRICTED.search(title) or _RESTRICTED.search(route):
-        raise ValueError("Choose a public web article outside account or payment pages.")
-    return title
+    return public_title(live.address, live.view.title())
 
 
 # The isolated world holds node references, a one-bit invalidation flag and
@@ -45,35 +31,9 @@ def _article(live: LiveSource) -> str:
 _CAPTURE = r"""
 (() => {
     const tag = TAG, cap = CAP, maxVisits = VISITS;
-    const denied = 'input[type="password" i],[autocomplete*="cc-" i],[autocomplete*="password" i],'
-       + '[autocomplete*="one-time-code" i],[autocomplete~="username" i],input[name*="password" i],'
-       + 'input[name*="cardnumber" i],input[name*="card-number" i],input[name*="card_number" i],'
-       + 'form[action*="checkout" i],form[action*="login" i],form[action*="signin" i],'
-       + 'form[action*="payment" i],form[action*="authorize" i],form[action*="purchase" i],'
-       + 'input[name*="passcode" i],input[name*="securitycode" i],input[name*="cvv" i],'
-       + 'input[name*="cvc" i],input[name*="otp" i],input[autocomplete~="webauthn" i],'
-       + 'iframe[src*="stripe" i],iframe[src*="payment" i],iframe[src*="login" i],'
-       + 'iframe[src*="checkout" i],iframe[src*="signin" i],iframe[src*="captcha" i],'
-       + 'iframe[title*="payment" i],iframe[title*="card number" i],iframe[title*="sign in" i],'
-       + '[data-stripe],[data-payment],[data-authentication],[data-credential],'
-       + 'form[id*="login" i],form[id*="checkout" i],form[action*="oauth" i],'
-       + '[aria-label*="password" i],[aria-label*="security code" i],[aria-label*="card number" i],'
-       + '[aria-label*="one-time code" i],input[placeholder*="password" i],input[placeholder*="card number" i],'
-       + 'input[id*="password" i],input[id*="cardnumber" i],input[id*="passcode" i],input[name*="passkey" i]';
-    const doc = document;
-    if (!doc.body || doc.body.isContentEditable || doc.designMode === 'on' || doc.querySelector(denied)) return null;
+FRAME_GUARD
     const root = doc.querySelector('article,main,[role~="main" i]') || doc.body;
-    // A role may have whitespace and fallback tokens. Exclude the whole
-    // control subtree, including light-DOM text outside a native form.
-    const controls = ['form','button','switch','listbox','option','checkbox','radio','radiogroup',
-        'textbox','searchbox','combobox','spinbutton','slider','scrollbar','tab','tablist','treeitem',
-        'menu','menuitem','menuitemradio','menuitemcheckbox','dialog','alertdialog']
-        .map(role => '[role~="' + role + '" i]').join(',');
-    const excluded = 'script,style,noscript,template,svg,canvas,object,embed,iframe,form,fieldset,button,'
-      + 'input,textarea,select,option,label,output,datalist,[hidden],[inert],[aria-hidden~="true" i],'
-      + 'summary,details:not([open]),[contenteditable],dialog,[aria-modal~="true" i],[aria-autocomplete],'
-      + '[aria-pressed],[aria-checked],[aria-valuenow],[aria-valuetext],'
-      + 'nav,footer,aside,[data-private],[data-sensitive],' + controls;
+CONTROL_GUARD
     const walk = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let count = 0, scanned = 0, text = '', last = null, offset = 0, clipped = false;
     const parts = [], visibility = new WeakMap();
@@ -115,10 +75,7 @@ _CAPTURE = r"""
     let dirty = false;
     const watch = new MutationObserver(() => {dirty = true; watch.disconnect();});
     watch.observe(doc.documentElement, {subtree:true, childList:true, characterData:true, attributes:true,
-        attributeFilter:['class','style','hidden','aria-hidden','type','autocomplete','contenteditable',
-            'role','open','aria-modal','aria-autocomplete','aria-pressed','aria-checked','aria-valuenow','aria-valuetext',
-            'data-private','data-sensitive','inert','src','name','action',
-            'aria-label','title','id','placeholder','data-stripe','data-payment','data-authentication','data-credential']});
+        attributeFilter:WATCH_ATTRIBUTES});
     // The observer covers the restricted selectors. Do not rescan a whole article on every timer tick.
     const valid = () => !dirty && !watch.takeRecords().length && doc.body === body &&
         root.isConnected && location.href === address && doc.title === title && doc.designMode !== 'on';
@@ -137,6 +94,8 @@ _CAPTURE = r"""
     return {text, clipped, tag};
 })()
 """.replace("VISITS", str(MAX_DOM_NODES)).replace("CAP", str(MAX_READABLE_CHARS))
+_CAPTURE = (_CAPTURE.replace("FRAME_GUARD\n", FRAME_GUARD).replace("CONTROL_GUARD\n", CONTROL_GUARD)
+            .replace("WATCH_ATTRIBUTES", WATCH_ATTRIBUTES))
 
 
 def _script(token: str, operation: str) -> str:
